@@ -1,0 +1,17 @@
+name: Render CrashShort
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx remotion render CrashShort out/CrashShort.mp4 --gl=swangle --timeout=120000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CrashShort-video
+          path: out/CrashShort.mp4
