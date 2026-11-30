@@ -15,7 +15,7 @@ jobs:
         run: |
           mkdir -p public/skinnyhouse
           if [ -f public/skinnyhouse-clean.mp3 ]; then
-            ffmpeg -y -i public/skinnyhouse-clean.mp3 -ar 48000 -ac 2 -c:a pcm_s16le public/skinnyhouse/mix.wav
+            sudo apt-get update && sudo apt-get install -y ffmpeg && ffmpeg -y -i public/skinnyhouse-clean.mp3 -ar 48000 -ac 2 -c:a pcm_s16le public/skinnyhouse/mix.wav
           elif [ ! -f public/skinnyhouse/mix.wav ]; then
             python3 public/skinnyhouse/build_audio.py
           fi
