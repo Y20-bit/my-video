@@ -2,7 +2,7 @@
 import { LightName } from "./lights";
 
 export const FPS = 30;
-export const DURATION_SEC = 46.0; // Updated automatically to exact ffprobe duration of mix.wav
+export const DURATION_SEC = 46.600000; // Updated automatically to exact ffprobe duration of mix.wav
 export const TOTAL = Math.round(DURATION_SEC * FPS);
 export type V3 = [number, number, number];
 
@@ -104,7 +104,7 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
 const zoom  = (pos: V3, look: V3, fov: number, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos, look, fov: (360 / Math.PI) * Math.atan(Math.tan((fov * Math.PI) / 360) * k), ...rest });
 
-const S1a = (f: number) => dolly([1.8, 1.85, -16.5], [-0.4, 5.2, -2.5], pushK(f, F(0.00), 0.0032, 0.0068, 28), { fov: 44, roll: -0.045 });
+const S1a = (f: number) => dolly([2.2, 2.1, -19.5], [-0.4, 3.6, -2.5], pushK(f, F(0.00), 0.0032, 0.0068, 28), { fov: 44, roll: -0.045 });
 const S1b = (f: number) => dolly([0.4, 1.62, -9.8],  [0.2,  1.52, -5.4], pushK(f, F(0.065), 0.0038, 0.006, 24), { fov: 36, roll: 0.035 });
 
 const S2a = (f: number) => zoom([-9.5, 6.8, -23.5], [-2.0, 1.4, -1.5], 46, pushK(f, F(0.13), 0.0025));
@@ -123,8 +123,8 @@ const S6a = (f: number) => dolly([SKINNY_X + 1.8, 1.60, -8.8], [SKINNY_X - 0.1, 
 const S6b = (f: number) => dolly([SKINNY_X + 1.2, 1.62, -7.8], [SKINNY_X - 0.1, 1.62, -5.4], pushK(f, F(0.613), 0.0036), { fov: 29, roll:  0.03 });
 const S6c = (f: number) => dolly([SKINNY_X + 0.6, 1.64, -7.1], [SKINNY_X - 0.1, 1.64, -5.4], pushK(f, F(0.636), 0.0046), { fov: 24, roll: -0.04 });
 
-const S7a = (f: number) => dolly([4.6, 2.8, -17.5], [0.8, 3.8, -1.2], pushK(f, F(0.66), 0.0026), { fov: 44, roll: -0.035 });
-const S7b = (f: number) => dolly([3.8, 6.2, -18.5], [0.9, 7.2, -0.8], pushK(f, F(0.71), 0.0028, 0.0055, 24), { fov: 44, roll: 0.03 });
+const S7a = (f: number) => dolly([5.2, 2.4, -20.0], [0.6, 3.0, -1.8], pushK(f, F(0.66), 0.0026), { fov: 44, roll: -0.035 });
+const S7b = (f: number) => dolly([4.8, 4.8, -21.5], [0.8, 5.2, -1.2], pushK(f, F(0.71), 0.0028, 0.0055, 24), { fov: 44, roll: 0.03 });
 const S7c = (f: number) => dolly([-0.8, 1.64, -9.2], [-2.0, 1.56, -5.4], pushK(f, F(0.755), 0.0038), { fov: 34, roll: -0.04 });
 
 const S8a = (f: number) => dolly([0.8, 5.2, -15.0],  [-0.2, 4.8, -0.8], pushK(f, F(0.79), 0.0030, 0.006, 24), { fov: 40, roll: 0.03 });

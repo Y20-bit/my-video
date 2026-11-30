@@ -6,9 +6,7 @@ import { World, loadKit } from "./world";
 import { InkPass, noInkFallback } from "./ink";
 import { LensBlur } from "./lensblur";
 import { GradeEffect, GRADE_DAY2, gradeFor } from "./grade";
-import { SHOTS, layersAt, dofAt, FLASH_AT, TOTAL } from "./story";
-
-export const SKINNY_FRAMES = TOTAL;
+import { SHOTS, layersAt, dofAt, FLASH_AT } from "./story";
 
 type Pipeline = {
   renderer: THREE.WebGLRenderer;
@@ -48,7 +46,7 @@ export const Skinnyhouse: React.FC = () => {
         const world = new World(kit);
         scene.add(world.root);
 
-        const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType, multisampling: 4 });
+        const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType, multisampling: 0 });
         composer.setSize(width, height);
         const renderPass = new RenderPass(scene, cam);
         const inkPass = new InkPass(scene, cam);
@@ -56,10 +54,12 @@ export const Skinnyhouse: React.FC = () => {
         const bloom = new BloomEffect({ luminanceThreshold: 1.05, intensity: 0.35, mipmapBlur: true });
         const tone = new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL });
         const gradeFx = new GradeEffect(GRADE_DAY2, 1);
-        const fxPass = new EffectPass(cam, blur.pre, blur.main, bloom, tone, gradeFx);
+        const preBlurPass = new EffectPass(cam, blur.pre);
+        const fxPass = new EffectPass(cam, blur.main, bloom, tone, gradeFx);
 
         composer.addPass(renderPass);
         composer.addPass(inkPass);
+        composer.addPass(preBlurPass);
         composer.addPass(fxPass);
 
         pipeRef.current = { renderer, scene, cam, world, composer, blur, gradeFx };

@@ -1,4 +1,4 @@
-// Shade.ts for skinnyhouse — identical to crash/shade.ts (two-tone shader + untone).
+// Two-tone shader + untone for SkinnyHouseShort.
 import * as THREE from "three";
 
 export const TONE = {

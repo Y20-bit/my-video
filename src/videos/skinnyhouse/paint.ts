@@ -1,5 +1,5 @@
 // Hand-painted HD look textures drawn on canvases (cached): grass, asphalt, sidewalk, stone, roof tiles,
-// bricks, plaster facades with windows/doors/timber frames, Texas scrub dirt, clouds, and Polaroid snapshots.
+// bricks, plaster facades with windows/doors/timber frames, dirt strip, clouds, and snapshots.
 import * as THREE from "three";
 
 export const rng = (seed: number) => {
@@ -210,7 +210,6 @@ export const grassHD = () => ctex("grassHD", 1024, 1024, (g, r) => {
   }
 });
 
-/** Warm-charcoal asphalt with subtle aggregate speckles and painted wear (non-crushed L* ~36). */
 export const asphaltHD = () => ctex("asphaltHD", 1024, 1024, (g, r) => {
   const S = 1024;
   g.fillStyle = "#565a66"; g.fillRect(0, 0, S, S);
@@ -225,7 +224,6 @@ export const asphaltHD = () => ctex("asphaltHD", 1024, 1024, (g, r) => {
   }
 });
 
-/** Warm beige-stone sidewalk slabs with subtle painted joint seams. */
 export const sidewalkHD = () => ctex("sidewalkHD", 1024, 1024, (g, r) => {
   const S = 1024, N = 4, D = S / N;
   g.fillStyle = "#cfc3af"; g.fillRect(0, 0, S, S);
@@ -242,7 +240,6 @@ export const sidewalkHD = () => ctex("sidewalkHD", 1024, 1024, (g, r) => {
   }
 });
 
-/** Texas warm dusty prairie grass/sand ground for the 2007 SCAD drop site. */
 export const texasGroundHD = () => ctex("texasGroundHD", 1024, 1024, (g, r) => {
   const S = 1024;
   g.fillStyle = "#b59b65"; g.fillRect(0, 0, S, S);
@@ -353,7 +350,6 @@ export const cloudHD = (seed: number, pal = CLOUD_DAY) => ctex(`cloudHD_${pal.li
   g.globalCompositeOperation = "source-over";
 });
 
-/** Painted cartoon Polaroid snapshot textures (no text!) for the memory photo-album analogy. */
 export const polaroidTex = (kind: "dull" | "car" | "coffee" | "van" | "coins" | "lamp") => ctex("pol_" + kind, 256, 300, (g) => {
   g.fillStyle = "#f4efe4"; g.fillRect(0, 0, 256, 300);
   g.strokeStyle = "#241726"; g.lineWidth = 6; g.strokeRect(3, 3, 250, 294);

@@ -14,7 +14,12 @@ jobs:
       - name: Build audio mix if not committed
         run: |
           if [ ! -f public/skinnyhouse/mix.wav ]; then
-            python3 public/skinnyhouse/build_audio.py
+            mkdir -p public/skinnyhouse
+            if [ -f public/skinnyhouse-clean.mp3 ]; then
+              ffmpeg -y -i public/skinnyhouse-clean.mp3 -ar 48000 -ac 2 -c:a pcm_s16le public/skinnyhouse/mix.wav
+            else
+              python3 public/skinnyhouse/build_audio.py
+            fi
           fi
       - name: Render SkinnyHouseShort (2K vertical)
         run: TEMP=/tmp/remotion-tmp TMP=/tmp/remotion-tmp npx remotion render SkinnyHouseShort out/skinnyhouse/video.mp4 --codec h264 --crf 16 --scale 1.3333 --gl=swangle --timeout=180000

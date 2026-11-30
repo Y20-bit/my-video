@@ -1,4 +1,4 @@
-// Flat 2D cartoon cast (Leo, Eagleman, Volunteer, Observer) + 2D crash & neuroscience effects.
+// Flat 2D cartoon cast + 2D comic effects.
 // Construction: superellipse bean heads, bean torsos, single-stroke limbs with ink-dot hands, thick-thin plum outline
 // (#241726) weighted away from light, soft painted crescents, no blush, no catchlights. 600x1000 design space (soles y=975).
 export const INK = "#241726";
@@ -544,7 +544,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   p.rot = null;
 };
 
-// ---------------- crash & science effects ----------------
+// ---------------- 2D comic & shadow effects ----------------
 export const fxBurst = (p: Pen, t: number, col = "#fff3b0", rays = 10, r0 = 40, r1 = 230) => {
   const c = 250, e = 1 - (1 - t) ** 3;
   for (let i = 0; i < rays; i++) {
@@ -579,21 +579,18 @@ export const fxCreak = (p: Pen, t: number) => {
   }
 };
 
-/** Glossy cartoon coffee droplet on a 180x220 canvas. */
 export const fxCoffeeDrop = (p: Pen) => {
   const pts: P2[] = [[90, 22], [142, 110], [146, 152], [122, 190], [90, 200], [58, 190], [34, 152], [38, 110]];
   p.poly(pts, "#6e3d20", 10);
   p.ell(72, 134, 10, 22, "#a86c42", 0, 0, 360, -18);
 };
 
-/** Spinning gold coin on a 180x180 canvas (phase 0..1 turns width into oval). */
 export const fxCoin = (p: Pen, phase: number) => {
   const rx = Math.max(12, Math.abs(Math.cos(phase * Math.PI * 2)) * 66);
   p.ell(90, 90, rx, 66, "#f0c84b", 10);
   if (rx > 24) p.ell(90, 90, rx * 0.62, 42, "#ffe680", 4);
 };
 
-/** Floating ceramic coffee mug on a 240x240 canvas. */
 export const fxCoffeeMug = (p: Pen) => {
   p.poly(rrect(54, 62, 162, 194, 16), "#f4efe4", 10);
   p.arc(166, 126, 26, 30, -90, 90, 12, INK);
@@ -601,15 +598,11 @@ export const fxCoffeeMug = (p: Pen) => {
   p.ell(108, 62, 52, 14, "#6e3d20", 8);
 };
 
-/** Wrist-mounted perceptual chronometer on a 420x300 canvas (blurred unreadable flickering red LED digits). */
 export const fxChrono = (p: Pen, phase: number) => {
   const g = p.g;
-  // strap
   p.poly(rrect(24, 108, 396, 192, 18), "#3a3d47", 10);
-  // housing
   p.poly(rrect(100, 44, 320, 256, 28), "#565c6b", 12);
   p.poly(rrect(122, 68, 298, 232, 16), "#1e1b24", 8);
-  // rapidly alternating blurred LED 7-segment flicker (unreadable speed!)
   const seg = (x: number, y: number, w: number, h: number, col: string) => {
     g.fillStyle = col; g.fillRect(x, y, w, h);
   };
@@ -624,7 +617,6 @@ export const fxChrono = (p: Pen, phase: number) => {
   }
 };
 
-/** Glowing concentric ring wave for the amygdala alarm bell (400x400 canvas). */
 export const fxPulseRing = (p: Pen, u: number) => {
   const g = p.g;
   g.strokeStyle = `rgba(255,196,92,${(1 - u).toFixed(3)})`;

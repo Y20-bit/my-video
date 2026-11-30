@@ -368,15 +368,15 @@ export const buildSkinnyHouse = (root: THREE.Object3D): SkinnyRefs => {
 
 export const buildSoldSign = (root: THREE.Object3D): THREE.Group => {
   const g = new THREE.Group();
-  const signM = new THREE.MeshLambertMaterial({ map: soldSignTex(), side: THREE.DoubleSide });
+  const signM = new THREE.MeshBasicMaterial({ map: soldSignTex(), side: THREE.DoubleSide });
   const postM = lam("signPostV2", () => ({ color: "#6b4428" }));
   const b = new Batch();
   const sx = SKINNY_X + 1.45, sz = -4.95;
-  b.add(boxGeo(V(sx - 0.06, 0.14, sz - 0.06), V(sx + 0.06, 1.95, sz + 0.06)), postM);
-  b.add(boxGeo(V(sx - 0.95, 1.85, sz - 0.05), V(sx + 0.95, 1.95, sz + 0.05)), postM);
+  b.add(boxGeo(V(sx - 0.06, 0.14, sz + 0.04), V(sx + 0.06, 1.95, sz + 0.16)), postM);
+  b.add(boxGeo(V(sx - 0.95, 1.85, sz + 0.04), V(sx + 0.95, 1.95, sz + 0.16)), postM);
   b.build(g);
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.98), signM);
-  sign.position.set(sx, 1.32, sz - 0.04);
+  sign.position.set(sx, 1.32, sz - 0.10);
   sign.rotation.y = Math.PI + 0.14;
   g.add(sign);
   g.visible = false;
