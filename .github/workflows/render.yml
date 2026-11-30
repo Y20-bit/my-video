@@ -11,15 +11,13 @@ jobs:
           node-version: 22
       - run: npm install
       - run: mkdir -p out/skinnyhouse
-      - name: Build audio mix if not committed
+      - name: Build audio mix from cleaned MP3
         run: |
-          if [ ! -f public/skinnyhouse/mix.wav ]; then
-            mkdir -p public/skinnyhouse
-            if [ -f public/skinnyhouse-clean.mp3 ]; then
-              ffmpeg -y -i public/skinnyhouse-clean.mp3 -ar 48000 -ac 2 -c:a pcm_s16le public/skinnyhouse/mix.wav
-            else
-              python3 public/skinnyhouse/build_audio.py
-            fi
+          mkdir -p public/skinnyhouse
+          if [ -f public/skinnyhouse-clean.mp3 ]; then
+            ffmpeg -y -i public/skinnyhouse-clean.mp3 -ar 48000 -ac 2 -c:a pcm_s16le public/skinnyhouse/mix.wav
+          elif [ ! -f public/skinnyhouse/mix.wav ]; then
+            python3 public/skinnyhouse/build_audio.py
           fi
       - name: Render SkinnyHouseShort (2K vertical)
         run: TEMP=/tmp/remotion-tmp TMP=/tmp/remotion-tmp npx remotion render SkinnyHouseShort out/skinnyhouse/video.mp4 --codec h264 --crf 16 --scale 1.3333 --gl=swangle --timeout=180000
