@@ -1,4 +1,4 @@
-name: Render CrashShort
+name: Render SkinnyHouseShort
 on:
   workflow_dispatch:
 jobs:
@@ -10,8 +10,17 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: npx remotion render CrashShort out/CrashShort.mp4 --gl=swangle --timeout=120000
+      - run: mkdir -p out/skinnyhouse
+      - name: Build audio mix if not committed
+        run: |
+          if [ ! -f public/skinnyhouse/mix.wav ]; then
+            python3 public/skinnyhouse/build_audio.py
+          fi
+      - name: Render SkinnyHouseShort (2K vertical)
+        run: TEMP=/tmp/remotion-tmp TMP=/tmp/remotion-tmp npx remotion render SkinnyHouseShort out/skinnyhouse/video.mp4 --codec h264 --crf 16 --scale 1.3333 --gl=swangle --timeout=180000
+      - name: Mux video and audio
+        run: ffmpeg -y -i out/skinnyhouse/video.mp4 -i public/skinnyhouse/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest out/skinnyhouse/SkinnyHouseShort_final.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: CrashShort-video
-          path: out/CrashShort.mp4
+          name: SkinnyHouseShort-video
+          path: out/skinnyhouse/SkinnyHouseShort_final.mp4
