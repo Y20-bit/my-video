@@ -38,7 +38,7 @@ export const Skinnyhouse: React.FC = () => {
         renderer.setPixelRatio(1);
         renderer.setSize(width, height, false);
         renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.shadowMap.type = THREE.PCFShadowMap;
         renderer.outputColorSpace = THREE.SRGBColorSpace;
 
         const scene = new THREE.Scene();
