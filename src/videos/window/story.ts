@@ -1,41 +1,45 @@
-// Mathematically framed for 9:16 vertical (1080x1920, 30 fps, 60.0 s = 1800 frames).
-// Continuous slow push-ins on every hold (zero static spans >= 4f); smootherstep glides; 7f kicks.
+// Precision 9:16 portrait choreography (1080x1920, 30 fps, 60.0 s = 1800 frames).
+// Dramatic front-3/4 airliner angles, zero seat-headrest clipping, zero frozen spans >= 4f.
 export type V3 = [number, number, number];
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 export type LightPreset = "day" | "golden" | "cutaway";
-export type StageMode = "cabin" | "exterior" | "cutaway" | "bouncer";
+export type StageMode = "exterior" | "cabin" | "cutaway" | "bouncer";
 
 export const FPS = 30;
 export const TOTAL_FRAMES = 1800;
 
-/** World anchors (metres): +Z = inside cabin/aisle, -Z = exterior sky/wing, -X = plane nose, +X = tail */
+/** World anchors (metres): +Z = aisle, -Z = exterior sky, -X = plane nose, +X = plane tail */
 export const WIN: V3 = [0, 1.35, 0];
 export const HOLE: V3 = [0, 1.21, 0];
-export const PASS_EYE: V3 = [0.24, 1.33, 0.56];
-export const ATT_EYE: V3 = [0.46, 1.38, 0.96];
+export const PASS_POS: V3 = [0.02, 0.04, 0.54];  // 42cm clear in front of seatback (x=0.46) -> ZERO clipping!
+export const PASS_EYE: V3 = [0.02, 1.22, 0.54];
+export const ATT_POS: V3 = [0.46, 0.0, 0.98];    // identical 2.73 m distance to passenger in Shot 5
+export const ATT_EYE: V3 = [0.46, 1.38, 0.98];
+export const TRAY_CAN: V3 = [-0.39, 0.90, 0.48]; // contoured red soda can on fold-down tray
 export const BOUNCER_STAGE: V3 = [20, 0, 0];
 
 export const BEATS = {
-  hookFlyStart: 2,
+  hookOrbitEnd: 82,
   hookFlash: 120,
-  spotHole: 225,
+  spotHole: 218,
   frostCut: 300,
   sodaCanCut: 385,
   napkinShot: 450,
   napkinSnatch: 540,
+  napkinReaction: 562,
   cutawayStart: 630,
-  explodeStart: 635,
+  explodeStart: 634,
   bouncerCut: 755,
   cutawayReturn: 855,
-  holeAlign: 960,
-  holeFlyThrough: 1010,
-  cavityOrbit: 1120,
+  bleedFlowZoom: 940,
+  cavityOrbit: 1020,
+  mistVentOrbit: 1155,
   climaxCut: 1290,
   outerCrackHit: 1312,
-  middleHoldGlide: 1380,
+  middleHoldGlide: 1385,
   payoffReassemble: 1530,
   innerPoke: 1615,
-  loopReturnGlide: 1720,
+  loopReturnGlide: 1705,
 } as const;
 
 export const clamp01 = (u: number) => Math.max(0, Math.min(1, u));
@@ -54,11 +58,13 @@ const push = (pos: V3, look: V3, f: number, f0: number, rate = 0.0026): V3 => {
   ];
 };
 
+const orbit = (center: V3, r: number, y: number, ang0Deg: number, ang1Deg: number, u: number): V3 => {
+  const a = (lerp(ang0Deg, ang1Deg, glide(u)) * Math.PI) / 180;
+  return [center[0] + Math.cos(a) * r, y, center[2] + Math.sin(a) * r];
+};
+
 const full = (c: Partial<Cam> & { pos: V3; look: V3 }): Cam => ({
-  pos: c.pos,
-  look: c.look,
-  fov: c.fov ?? 44,
-  roll: c.roll ?? 0,
+  pos: c.pos, look: c.look, fov: c.fov ?? 44, roll: c.roll ?? 0,
 });
 
 const mixCam = (a: Cam, b: Cam, t: number): Cam => ({
@@ -69,27 +75,21 @@ const mixCam = (a: Cam, b: Cam, t: number): Cam => ({
 });
 
 export type Shot = {
-  id: number;
-  a: number;
-  b: number;
-  light: LightPreset;
-  mode: StageMode;
-  near?: number;
-  sunAz?: number;
-  sunEl?: number;
+  id: number; a: number; b: number; light: LightPreset; mode: StageMode;
+  near?: number; sunAz?: number; sunEl?: number;
 };
 
 export const SHOTS: Shot[] = [
-  { id: 1, a: 0, b: 120, light: "day", mode: "exterior", near: 0.04, sunAz: 65, sunEl: 42 },
-  { id: 2, a: 120, b: 300, light: "day", mode: "cabin", near: 0.05, sunAz: 135, sunEl: 38 },
-  { id: 3, a: 300, b: 385, light: "golden", mode: "exterior", near: 0.05, sunAz: 16, sunEl: 11 },
-  { id: 4, a: 385, b: 450, light: "golden", mode: "cabin", near: 0.05, sunAz: 14, sunEl: 12 },
-  { id: 5, a: 450, b: 630, light: "day", mode: "cabin", near: 0.05, sunAz: 135, sunEl: 38 },
-  { id: 6, a: 630, b: 755, light: "cutaway", mode: "cutaway", near: 0.02 },
-  { id: 7, a: 755, b: 855, light: "day", mode: "bouncer", near: 0.05, sunAz: 150, sunEl: 36 },
-  { id: 8, a: 855, b: 1290, light: "cutaway", mode: "cutaway", near: 0.015 },
-  { id: 9, a: 1290, b: 1530, light: "cutaway", mode: "cutaway", near: 0.02 },
-  { id: 10, a: 1530, b: 1800, light: "golden", mode: "cabin", near: 0.04, sunAz: 14, sunEl: 12 },
+  { id: 1, a: 0, b: 120, light: "day", mode: "exterior", near: 0.1, sunAz: 55, sunEl: 38 },
+  { id: 2, a: 120, b: 300, light: "day", mode: "cabin", near: 0.04, sunAz: 132, sunEl: 38 },
+  { id: 3, a: 300, b: 385, light: "golden", mode: "exterior", near: 0.08, sunAz: 18, sunEl: 13 },
+  { id: 4, a: 385, b: 450, light: "day", mode: "cabin", near: 0.03, sunAz: 140, sunEl: 40 }, // bright warm key on red soda can!
+  { id: 5, a: 450, b: 630, light: "day", mode: "cabin", near: 0.04, sunAz: 132, sunEl: 38 },
+  { id: 6, a: 630, b: 755, light: "cutaway", mode: "cutaway", near: 0.03 },
+  { id: 7, a: 755, b: 855, light: "day", mode: "bouncer", near: 0.05, sunAz: 148, sunEl: 34 },
+  { id: 8, a: 855, b: 1290, light: "cutaway", mode: "cutaway", near: 0.03 },
+  { id: 9, a: 1290, b: 1530, light: "cutaway", mode: "cutaway", near: 0.03 },
+  { id: 10, a: 1530, b: 1800, light: "golden", mode: "cabin", near: 0.04, sunAz: 16, sunEl: 13 },
 ];
 
 export const shotAt = (f: number): Shot =>
@@ -103,165 +103,210 @@ export const XFADE = [
 
 export type Kick = { f: number; dur: number; amp: number; roll: number };
 export const KICKS: Kick[] = [
-  { f: BEATS.napkinSnatch, dur: 7, amp: 0.016, roll: 0.45 },
-  { f: BEATS.outerCrackHit, dur: 7, amp: 0.022, roll: 0.6 },
-  { f: BEATS.innerPoke, dur: 5, amp: 0.008, roll: 0.25 },
+  { f: BEATS.napkinSnatch, dur: 7, amp: 0.018, roll: 0.5 },
+  { f: BEATS.outerCrackHit, dur: 8, amp: 0.026, roll: 0.75 },
+  { f: BEATS.innerPoke, dur: 5, amp: 0.009, roll: 0.25 },
 ];
 
 type Key = { f: number; dur?: number; cut?: boolean; s: (f: number) => Partial<Cam> & { pos: V3; look: V3 } };
 
-const LOOP_POS: V3 = [-0.26, 1.38, 0.52];
-const LOOP_LOOK: V3 = [0.0, 1.34, -0.05];
-
 export const CAMS: Key[] = [
-  // Shot 1: Hook — glides straight through the open window into sunlit exterior 3/4 wide of the jet
+  // Shot 1 (0-4s): Dramatic front-3/4 nose angle showing cockpit, full sleek fuselage, hollow spinning turbofan & tail!
   {
     f: 0,
-    s: (f) => ({ pos: push(LOOP_POS, LOOP_LOOK, f, 0, 0.003), look: LOOP_LOOK, fov: 40, roll: 0 }),
+    s: (f) => {
+      const u = f / BEATS.hookOrbitEnd;
+      return {
+        pos: orbit([-1.4, 0.1, 0], lerp(13.4, 10.8, glide(u)), lerp(2.1, 1.25, glide(u)), -164, -144, u),
+        look: [-0.8, -0.15, -0.2],
+        fov: 46,
+        roll: lerp(-4.5, 2.0, glide(u)),
+      };
+    },
   },
   {
-    f: BEATS.hookFlyStart,
+    f: BEATS.hookOrbitEnd,
     dur: 38,
     s: (f) => {
-      const look: V3 = [0.2, 1.12, -0.45];
-      return { pos: push([-2.65, 1.88, -4.45], look, f, BEATS.hookFlyStart, 0.0024), look, fov: 46, roll: 3.5 };
+      const look: V3 = [0.0, 0.34, -1.04];
+      return { pos: push([-0.9, 0.65, -2.55], look, f, BEATS.hookOrbitEnd, 0.01), look, fov: 38, roll: 0 };
     },
   },
 
-  // Shot 2: Cabin pretzels MS from front-left aisle (unobstructed view of window + passenger + seat) -> pinhole CU
+  // Shot 2 (4-10s): Cabin MS showing oval window + tray props + unobstructed 2D passenger -> pinhole CU
   {
     f: BEATS.hookFlash,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.14, 1.24, 0.34];
-      return { pos: push([-1.18, 1.44, 2.12], look, f, BEATS.hookFlash, 0.0026), look, fov: 46, roll: 0 };
+      const look: V3 = [0.02, 1.18, 0.36];
+      return { pos: push([-1.28, 1.38, 1.98], look, f, BEATS.hookFlash, 0.0028), look, fov: 46, roll: 0 };
     },
   },
   {
     f: BEATS.spotHole,
     dur: 32,
     s: (f) => {
-      const look: V3 = [0.0, 1.21, 0.0];
-      return { pos: push([-0.14, 1.24, 0.42], look, f, BEATS.spotHole, 0.003), look, fov: 36, roll: 1.5 };
+      const look: V3 = [0.0, 1.22, -0.06];
+      return { pos: push([-0.24, 1.26, 0.58], look, f, BEATS.spotHole, 0.0034), look, fov: 38, roll: 1.5 };
     },
   },
 
-  // Shot 3: Exterior -55C golden stratosphere — clean 3/4 exterior view showing oval window, frost, wing & golden sky
+  // Shot 3 (10-13s): Golden front-3/4 hero angle showing cockpit, hollow spinning engine blades, sunset disc & 3D icy thermometer!
   {
     f: BEATS.frostCut,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.1, 1.26, -0.1];
-      return { pos: push([-1.65, 1.62, -2.55], look, f, BEATS.frostCut, 0.0032), look, fov: 44, roll: -3.0 };
+      const u = (f - BEATS.frostCut) / 85;
+      return {
+        pos: orbit([-1.2, 0.0, -0.4], lerp(8.4, 7.0, glide(u)), lerp(1.35, 0.92, glide(u)), -158, -140, u),
+        look: [-1.35, 0.22, -0.75],
+        fov: 45,
+        roll: lerp(-3.5, -1.0, glide(u)),
+      };
     },
   },
 
-  // Shot 4: Pressurized cabin soda-can push-in (shows glowing pressure rings around window + passenger reacting)
+  // Shot 4 (13-15s): Dynamic macro push onto front-lit glossy red soda can, pillowed pretzel pouch & 3D pretzels on tray!
   {
     f: BEATS.sodaCanCut,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.08, 1.32, 0.25];
-      return { pos: push([-0.92, 1.22, 1.98], look, f, BEATS.sodaCanCut, 0.0055), look, fov: 50, roll: 3.0 };
+      const look: V3 = [TRAY_CAN[0], TRAY_CAN[1] + 0.02, TRAY_CAN[2] + 0.02];
+      return { pos: push([-0.08, 1.04, 0.94], look, f, BEATS.sodaCanCut, 0.0055), look, fov: 38, roll: 4.0 };
     },
   },
 
-  // Shot 5: Napkin gag MS — wide enough for window (left), passenger (center), and flight attendant (right)
+  // Shot 5 (15-21s): Clean balanced 9:16 2-shot: oval window (left) + passenger (center-left) + full attendant (right)
   {
     f: BEATS.napkinShot,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.2, 1.26, 0.46];
-      return { pos: push([-1.38, 1.44, 2.34], look, f, BEATS.napkinShot, 0.0026), look, fov: 48, roll: 3.5 };
+      const look: V3 = [0.18, 1.22, 0.68];
+      return { pos: push([-1.62, 1.38, 2.74], look, f, BEATS.napkinShot, 0.0024), look, fov: 48, roll: 2.0 };
+    },
+  },
+  {
+    f: BEATS.napkinReaction,
+    dur: 24,
+    s: (f) => {
+      const look: V3 = [0.20, 1.24, 0.70];
+      return { pos: push([-1.44, 1.36, 2.48], look, f, BEATS.napkinReaction, 0.0028), look, fov: 46, roll: -1.5 };
     },
   },
 
-  // Shot 6: Side-on 3D exploded 3-pane acrylic cutaway (sleek cutaway ring, zero wall blocking)
+  // Shot 6 (21-25s): Clean studio orbital sweep around exploding 3-pane Fresnel glass cutaway
   {
     f: BEATS.cutawayStart,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.0, 1.34, -0.02];
-      return { pos: push([1.35, 1.38, 0.22], look, f, BEATS.cutawayStart, 0.0024), look, fov: 40, roll: 0 };
+      const u = (f - BEATS.cutawayStart) / 125;
+      return {
+        pos: orbit([0.02, 1.36, -0.02], lerp(1.92, 1.72, glide(u)), lerp(1.52, 1.42, glide(u)), 42, -16, u),
+        look: [0.02, 1.35, -0.02],
+        fov: 44,
+        roll: lerp(0, -1.5, glide(u)),
+      };
     },
   },
 
-  // Shot 7: Bouncer VIP club-door analogy — wide 9:16 frame showing bulging red door + both full bouncers + VIP rope
+  // Shot 7 (25-28.5s): Vibrant VIP club corridor showing ornate bulging red door + both bouncers + brass VIP rope
   {
     f: BEATS.bouncerCut,
     cut: true,
     s: (f) => {
-      const look: V3 = [BOUNCER_STAGE[0] - 0.05, 1.18, 0.0];
-      return { pos: push([BOUNCER_STAGE[0] + 0.08, 1.32, 4.18], look, f, BEATS.bouncerCut, 0.0038), look, fov: 46, roll: -2.0 };
+      const look: V3 = [BOUNCER_STAGE[0] - 0.10, 1.18, 0.0];
+      return { pos: push([BOUNCER_STAGE[0] + 0.02, 1.28, 4.46], look, f, BEATS.bouncerCut, 0.0046), look, fov: 46, roll: -2.0 };
     },
   },
 
-  // Shot 8: Cutaway 3/4 -> align with bleed hole -> sleek macro bleed-hole fly-through -> cavity orbit
+  // Shot 8 (28.5-43s): Clean blueprint-studio cutaway orbits (radius 2.05-2.18 m so leftmost pane never clips)
   {
     f: BEATS.cutawayReturn,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.0, 1.28, -0.06];
-      return { pos: push([0.82, 1.38, 0.68], look, f, BEATS.cutawayReturn, 0.0024), look, fov: 42, roll: 0 };
+      const look: V3 = [0.0, 1.36, -0.04];
+      return { pos: push([1.56, 1.50, 1.48], look, f, BEATS.cutawayReturn, 0.0024), look, fov: 44, roll: 0 };
     },
   },
   {
-    f: BEATS.holeAlign,
-    dur: 38,
+    f: BEATS.bleedFlowZoom,
+    dur: 34,
     s: (f) => {
-      const look: V3 = [0.0, 1.24, -0.36];
-      return { pos: push([0.24, 1.28, 0.56], look, f, BEATS.holeAlign, 0.0024), look, fov: 44, roll: 0 };
-    },
-  },
-  {
-    // Clean macro glide looking through the middle bleed hole & pressurized gap without clipping particles
-    f: BEATS.holeFlyThrough,
-    dur: 70,
-    s: (f) => {
-      const look: V3 = [0.0, 1.29, -0.36];
-      return { pos: push([0.14, 1.25, -0.11], look, f, BEATS.holeFlyThrough, 0.0022), look, fov: 48, roll: 2.5 };
+      const look: V3 = [0.0, 1.35, -0.04];
+      return { pos: push([1.46, 1.46, 1.42], look, f, BEATS.bleedFlowZoom, 0.0024), look, fov: 43, roll: 1.5 };
     },
   },
   {
     f: BEATS.cavityOrbit,
-    dur: 40,
+    dur: 42,
     s: (f) => {
-      const look: V3 = [0.0, 1.34, -0.26];
-      return { pos: push([0.52, 1.36, -0.18], look, f, BEATS.cavityOrbit, 0.0024), look, fov: 46, roll: 0 };
+      const u = (f - BEATS.cavityOrbit) / 135;
+      return {
+        pos: orbit([0.0, 1.36, -0.04], 2.15, lerp(1.46, 1.56, glide(u)), 44, -22, u),
+        look: [0.0, 1.36, -0.04],
+        fov: 44,
+        roll: 0,
+      };
+    },
+  },
+  {
+    f: BEATS.mistVentOrbit,
+    dur: 38,
+    s: (f) => {
+      const u = (f - BEATS.mistVentOrbit) / 135;
+      return {
+        pos: orbit([0.0, 1.36, -0.06], 2.12, lerp(1.32, 1.52, glide(u)), 142, 198, u),
+        look: [0.0, 1.36, -0.06],
+        fov: 44,
+        roll: -1.5,
+      };
     },
   },
 
-  // Shot 9: Climax — crisp unobstructed 3/4 exterior view of outer pane spiderweb crack + intact glowing middle pane
+  // Shot 9 (43-51s): Hailstone shatter climax -> 36 gleaming shards -> glowing cyan middle backup lock
   {
     f: BEATS.climaxCut,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.0, 1.35, -0.22];
-      return { pos: push([0.46, 1.4, -1.04], look, f, BEATS.climaxCut, 0.0024), look, fov: 42, roll: -2.5 };
+      const look: V3 = [0.0, 1.36, -0.20];
+      return { pos: push([0.66, 1.46, -1.34], look, f, BEATS.climaxCut, 0.0032), look, fov: 44, roll: -2.5 };
     },
   },
   {
     f: BEATS.middleHoldGlide,
-    dur: 36,
+    dur: 42,
     s: (f) => {
-      const look: V3 = [0.0, 1.34, -0.08];
-      return { pos: push([0.62, 1.38, 0.36], look, f, BEATS.middleHoldGlide, 0.0026), look, fov: 40, roll: 0 };
+      const u = (f - BEATS.middleHoldGlide) / 145;
+      return {
+        pos: orbit([0.02, 1.35, -0.06], lerp(1.56, 1.42, glide(u)), 1.44, -46, 38, u),
+        look: [0.04, 1.35, -0.06],
+        fov: 42,
+        roll: 0,
+      };
     },
   },
 
-  // Shot 10: Payoff inside cabin (window + passenger poking inner pane + deadpan attendant) -> seamless loop lock to f=0
+  // Shot 10 (51-60s): Intact golden cabin payoff -> seamless swoop back into frame 0
   {
     f: BEATS.payoffReassemble,
-    dur: 34,
+    cut: true,
     s: (f) => {
-      const look: V3 = [0.18, 1.26, 0.44];
-      return { pos: push([-1.28, 1.42, 2.24], look, f, BEATS.payoffReassemble, 0.0026), look, fov: 46, roll: 0 };
+      const look: V3 = [0.16, 1.24, 0.68];
+      return { pos: push([-1.78, 1.42, 2.46], look, f, BEATS.payoffReassemble, 0.0028), look, fov: 46, roll: 0 };
     },
   },
   {
     f: BEATS.loopReturnGlide,
     dur: TOTAL_FRAMES - BEATS.loopReturnGlide,
-    s: () => ({ pos: LOOP_POS, look: LOOP_LOOK, fov: 40, roll: 0 }),
+    s: (f) => {
+      const u = (f - BEATS.loopReturnGlide) / (TOTAL_FRAMES - BEATS.loopReturnGlide);
+      return {
+        pos: [lerp(-0.28, -0.04, glide(u)), lerp(1.36, 1.35, glide(u)), lerp(0.58, 0.16, glide(u))],
+        look: [0.0, 1.35, -1.2],
+        fov: lerp(42, 46, glide(u)),
+        roll: lerp(0, -4.5, glide(u)),
+      };
+    },
   },
 ];
 
@@ -298,20 +343,18 @@ export const camAt = (f: number): Cam => {
 
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 10, focus: () => WIN },
-  { f: BEATS.hookFlyStart, dur: 24, cInf: 0 },
-  { f: BEATS.hookFlash, cInf: 11, focus: () => PASS_EYE },
-  { f: BEATS.spotHole, dur: 24, cInf: 14, focus: () => HOLE },
+  { f: 0, cInf: 0 },
+  { f: BEATS.hookFlash, cInf: 9, focus: () => PASS_EYE },
+  { f: BEATS.spotHole, dur: 24, cInf: 13, focus: () => HOLE },
   { f: BEATS.frostCut, cInf: 0 },
-  { f: BEATS.sodaCanCut, cInf: 9, focus: () => WIN },
-  { f: BEATS.napkinShot, cInf: 10, focus: () => PASS_EYE },
-  { f: BEATS.cutawayStart, cInf: 5, focus: () => WIN },
-  { f: BEATS.bouncerCut, cInf: 8, focus: () => [BOUNCER_STAGE[0], 1.25, 0] },
-  { f: BEATS.cutawayReturn, cInf: 6, focus: () => HOLE },
-  { f: BEATS.holeFlyThrough, dur: 30, cInf: 9, focus: () => [0, 1.28, -0.34] },
-  { f: BEATS.climaxCut, cInf: 5, focus: () => [0, 1.35, -0.32] },
-  { f: BEATS.payoffReassemble, dur: 24, cInf: 10, focus: () => PASS_EYE },
-  { f: BEATS.loopReturnGlide, dur: 60, cInf: 10, focus: () => WIN },
+  { f: BEATS.sodaCanCut, cInf: 10, focus: () => TRAY_CAN },
+  { f: BEATS.napkinShot, cInf: 8, focus: () => PASS_EYE },
+  { f: BEATS.cutawayStart, cInf: 4, focus: () => WIN },
+  { f: BEATS.bouncerCut, cInf: 7, focus: () => [BOUNCER_STAGE[0], 1.25, 0] },
+  { f: BEATS.cutawayReturn, cInf: 4, focus: () => HOLE },
+  { f: BEATS.climaxCut, cInf: 4, focus: () => [0, 1.35, -0.34] },
+  { f: BEATS.payoffReassemble, cInf: 8, focus: () => PASS_EYE },
+  { f: BEATS.loopReturnGlide, dur: 40, cInf: 0 },
 ];
 
 export const dofAt = (f: number) => {
@@ -324,37 +367,39 @@ export const dofAt = (f: number) => {
 };
 
 export type WindowState = {
-  explode: number;
-  outerBow: number;
-  middleBow: number;
-  outerLoadGlow: number;
-  middleLoadGlow: number;
-  airflowVis: number;
-  mistVent: number;
-  outerCrack: number;
-  innerWobble: number;
+  explode: number; outerBow: number; middleBow: number;
+  outerLoadGlow: number; middleLoadGlow: number; airflowVis: number;
+  mistClear: number; outerCrack: number; shardTime: number;
+  hailProgress: number; gaugePsi: number; innerWobble: number;
 };
 
 export const windowStateAt = (f: number): WindowState => {
-  const open = glide((f - BEATS.explodeStart) / 48);
-  const close = glide((f - BEATS.payoffReassemble) / 34);
-  const explode = clamp01(open - close);
-  const cracked = glide((f - BEATS.outerCrackHit) / 10);
-  const outerLoad = glide((f - (BEATS.cutawayReturn + 10)) / 30) * (1 - cracked);
-  const middleLoad = cracked * (1 - close);
-  const airflowVis = glide((f - (BEATS.cutawayReturn + 20)) / 26) * (1 - glide((f - BEATS.climaxCut) / 18));
-  const mistVent = clamp01((f - BEATS.holeFlyThrough) / 160);
+  const inCutaway = f >= BEATS.cutawayStart && f < BEATS.payoffReassemble;
+  const explode = inCutaway ? glide((f - BEATS.explodeStart) / 42) : 0;
+  const cracked = inCutaway ? glide((f - BEATS.outerCrackHit) / 7) : 0;
+  const outerLoad = inCutaway ? glide((f - (BEATS.cutawayReturn + 10)) / 32) * (1 - cracked) : 0;
+  const middleLoad = inCutaway ? cracked : 0;
+  const airflowVis = inCutaway
+    ? glide((f - (BEATS.cutawayReturn + 12)) / 24) * (1 - glide((f - BEATS.climaxCut) / 14))
+    : 0;
+  const mistClear = inCutaway ? clamp01((f - BEATS.mistVentOrbit) / 110) : 0;
+  const hailProgress = clamp01((f - (BEATS.outerCrackHit - 14)) / 14);
+  const shardTime = inCutaway && f >= BEATS.outerCrackHit ? (f - BEATS.outerCrackHit) / FPS : -1;
+
+  let gaugePsi = 0;
+  if (inCutaway) {
+    gaugePsi = 8.0 * glide((f - BEATS.cutawayReturn) / 45);
+    if (f >= BEATS.outerCrackHit) {
+      const dt = f - BEATS.outerCrackHit;
+      gaugePsi -= 0.55 * Math.exp(-dt * 0.14) * Math.sin(dt * 0.65);
+    }
+  }
   const pokeDt = f - BEATS.innerPoke;
   const innerWobble = pokeDt >= 0 && pokeDt < 48 ? Math.sin(pokeDt * 0.65) * Math.exp(-pokeDt * 0.085) : 0;
+
   return {
-    explode,
-    outerBow: outerLoad,
-    middleBow: middleLoad * 0.65,
-    outerLoadGlow: outerLoad,
-    middleLoadGlow: middleLoad,
-    airflowVis,
-    mistVent,
-    outerCrack: cracked,
-    innerWobble,
+    explode, outerBow: outerLoad, middleBow: middleLoad * 0.65,
+    outerLoadGlow: outerLoad, middleLoadGlow: middleLoad, airflowVis,
+    mistClear, outerCrack: cracked, shardTime, hailProgress, gaugePsi, innerWobble,
   };
 };
