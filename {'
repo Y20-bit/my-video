@@ -1,0 +1,16 @@
+import os, re, wave
+
+os.makedirs("src/videos/skinnyhouse", exist_ok=True)
+
+frames = 1380
+wav = "public/skinnyhouse/mix.wav"
+if os.path.exists(wav):
+    with wave.open(wav, "rb") as w:
+        frames = round(w.getnframes() / w.getframerate() * 30)
+print("SKINNY_FRAMES:", frames)
+
+tsx = "\n".join([
+    'import React from "react";',
+    'import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring } from "remotion";',
+    f'export const SKINNY_FRAMES = {frames};',
+    'export const Skinnyhouse: React.FC = (

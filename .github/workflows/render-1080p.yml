@@ -1,0 +1,75 @@
+name: Render Short (1080p High Quality)
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Remotion Composition ID (e.g. WindowShort)"
+        required: true
+        default: "WindowShort"
+      folder:
+        description: "Folder under src/videos/ (e.g. window)"
+        required: true
+        default: "window"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: "npm" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+
+      - name: Install FFmpeg & headless Chromium deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+          mkdir -p /tmp/remotion-tmp
+
+      - name: Install Node & Python packages
+        run: |
+          npm ci
+          pip install numpy scipy
+
+      - name: Build procedural SFX + Music + Voice mix.wav
+        run: |
+          if [ -f "window-short/audio/build_audio.py" ]; then
+            python window-short/audio/build_audio.py
+          fi
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      - name: Render 1080p Lossless-Frame H.264
+        env:
+          TEMP: /tmp/remotion-tmp
+          TMP: /tmp/remotion-tmp
+        run: |
+          mkdir -p "out/${{ inputs.folder }}"
+          npx remotion render src/index.ts "${{ inputs.composition }}" "out/${{ inputs.folder }}/video.mp4" \
+            --image-format=png \
+            --codec=h264 \
+            --crf=15 \
+            --pixel-format=yuv420p \
+            --scale=1 \
+            --gl=swangle \
+            --concurrency=2
+
+      - name: Mux audio cleanly
+        run: |
+          MIX="public/${{ inputs.folder }}/mix.wav"
+          OUT="out/${{ inputs.folder }}/final_1080p.mp4"
+          if [ -f "$MIX" ]; then
+            ffmpeg -y -i "out/${{ inputs.folder }}/video.mp4" -i "$MIX" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k "$OUT"
+          else
+            cp "out/${{ inputs.folder }}/video.mp4" "$OUT"
+          fi
+
+      - name: Upload 1080p artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.composition }}-1080p
+          path: out/${{ inputs.folder }}/final_1080p.mp4
