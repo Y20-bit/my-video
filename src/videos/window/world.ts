@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { NOINK } from "./ink";
 import { TONE, CHAR } from "./shade";
 import { LIGHTS, SKY } from "./lights";
-import { ATT_EYE, BOUNCER_STAGE, PASS_EYE, camAt, shotAt, windowStateAt } from "./story";
+import { ATT_POS, BOUNCER_STAGE, PASS_POS, camAt, shotAt, windowStateAt } from "./story";
 import { WindowCutaway } from "./windowCutaway";
 import { WindowCast } from "./cast";
 import { WindowWorldSets } from "./build";
@@ -118,6 +118,9 @@ export class WindowWorld {
     const S = SKY[sh.light];
     const c = camAt(f);
 
+    cam.layers.enable(0);
+    cam.layers.enable(NOINK);
+
     cam.fov = c.fov;
     cam.near = sh.near ?? 0.05;
     cam.far = 420;
@@ -126,8 +129,6 @@ export class WindowWorld {
     cam.up.set(0, 1, 0);
     cam.lookAt(this.focusOut);
     if (c.roll !== 0) cam.rotateZ(THREE.MathUtils.degToRad(c.roll));
-    cam.layers.enable(0);
-    cam.layers.enable(NOINK);
     cam.updateProjectionMatrix();
     cam.updateMatrixWorld(true);
 
@@ -173,8 +174,9 @@ export class WindowWorld {
     CHAR.uSideTint.value.set(...L.sideTint);
     this.blobMat.uniforms.uRatio.value.setRGB(...L.blob);
 
+    // Keep sky dome visible in Cutaway too (rich blueprint gradient + drifting sunlit clouds!)
     this.skyMesh.position.copy(cam.position);
-    this.skyMesh.visible = sh.mode !== "cutaway";
+    this.skyMesh.visible = true;
     this.skyMat.uniforms.uC0.value.set(S.c[0]);
     this.skyMat.uniforms.uC1.value.set(S.c[1]);
     this.skyMat.uniforms.uC2.value.set(S.c[2]);
@@ -189,11 +191,11 @@ export class WindowWorld {
       scene.fog = new THREE.Fog(L.fog, L.fogNear, L.fogFar);
     }
 
-    const showSun = sh.light === "golden" && sh.mode !== "cutaway";
+    const showSun = (sh.light === "golden" || sh.mode === "exterior") && sh.mode !== "cutaway";
     this.sunSprite.visible = showSun;
     if (showSun) {
       this.sunSprite.position.copy(cam.position).addScaledVector(this.sunDir, 180);
-      this.sunSpriteMat.color.set(L.sunDisc).multiplyScalar(2.4);
+      this.sunSpriteMat.color.set(sh.light === "golden" ? L.sunDisc : "#fff5e0").multiplyScalar(sh.light === "golden" ? 2.5 : 1.5);
     }
 
     let bi = 0;
@@ -205,18 +207,18 @@ export class WindowWorld {
       this.blobs.setMatrixAt(bi++, this.dummy.matrix);
     };
     if (sh.mode === "cabin") {
-      placeBlob(PASS_EYE[0], 0, PASS_EYE[2], 0.52, 0.44);
-      placeBlob(ATT_EYE[0], 0, ATT_EYE[2], 0.56, 0.48);
+      placeBlob(PASS_POS[0], 0, PASS_POS[2], 0.52, 0.44);
+      placeBlob(ATT_POS[0], 0, ATT_POS[2], 0.56, 0.48);
     } else if (sh.mode === "bouncer") {
-      placeBlob(BOUNCER_STAGE[0] - 0.34, 0, BOUNCER_STAGE[2], 0.68, 0.52);
-      placeBlob(BOUNCER_STAGE[0] + 0.56, 0, BOUNCER_STAGE[2] + 0.14, 0.64, 0.5);
+      placeBlob(BOUNCER_STAGE[0] - 0.36, 0, BOUNCER_STAGE[2], 0.68, 0.52);
+      placeBlob(BOUNCER_STAGE[0] + 0.44, 0, BOUNCER_STAGE[2] + 0.15, 0.64, 0.5);
     }
     this.blobs.count = bi;
     this.blobs.instanceMatrix.needsUpdate = true;
 
-    this.cutaway.update(windowStateAt(f), f);
-    this.sets.update(f, cam.position);
-    this.cast.update(f, cam);
+    this.cutaway.update(windowStateAt(f), f, cam.position);
+    this.sets.update(f);
+    this.cast.update(f, cam, this.sunDir);
     return this.focusOut;
   }
 
