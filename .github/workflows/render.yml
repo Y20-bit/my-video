@@ -12,6 +12,8 @@ jobs:
           node-version: 22
       - run: npm install
       - run: mkdir -p out/skinnyhouse
+      - name: Install ffmpeg and create temp folder
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg && mkdir -p /tmp/remotion-tmp
       - name: Build audio mix from cleaned MP3
         run: |
           mkdir -p public/skinnyhouse
