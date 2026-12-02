@@ -60,7 +60,7 @@ jobs:
             --scale=1 \
             --gl=swangle \
             --concurrency=3 \
-            --timeout=120000
+            --timeout=600000
 
       - name: Mux audio cleanly
         run: |
