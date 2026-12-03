@@ -4,17 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       composition:
-        description: "Remotion Composition ID (e.g. ParachuteShort or WindowShort)"
+        description: "Remotion Composition ID (e.g. ShipShort, ParachuteShort, WindowShort)"
         required: true
-        default: "ParachuteShort"
+        default: "ShipShort"
       folder:
-        description: "Folder under src/videos/ (e.g. parachute or window)"
+        description: "Folder under src/videos/ (e.g. ship, parachute, window)"
         required: true
-        default: "parachute"
+        default: "ship"
       scale:
         description: "Render scale (1 for 1080x1920, 1.3333 for 2K 1440x2560)"
         required: true
-        default: "1.3333"
+        default: "1"
 
 jobs:
   render:
@@ -40,15 +40,19 @@ jobs:
           npm ci
           pip install numpy scipy
 
-      - name: Build procedural SFX + Music + Voice mix.wav
+      - name: Build procedural SFX + Music + Voice mix.wav (if not already committed)
         run: |
-          if [ -f "${{ inputs.folder }}-short/audio/prep_voice.py" ]; then
-            python "${{ inputs.folder }}-short/audio/prep_voice.py"
-          fi
-          if [ -f "${{ inputs.folder }}-short/audio/build_audio.py" ]; then
-            python "${{ inputs.folder }}-short/audio/build_audio.py"
-          elif [ -f "window-short/audio/build_audio.py" ]; then
-            python window-short/audio/build_audio.py
+          if [ -f "public/${{ inputs.folder }}/mix.wav" ]; then
+            echo "Using committed public/${{ inputs.folder }}/mix.wav"
+          else
+            if [ -f "${{ inputs.folder }}-short/audio/prep_voice.py" ]; then
+              python "${{ inputs.folder }}-short/audio/prep_voice.py"
+            fi
+            if [ -f "${{ inputs.folder }}-short/audio/build_audio.py" ]; then
+              python "${{ inputs.folder }}-short/audio/build_audio.py"
+            elif [ -f "window-short/audio/build_audio.py" ]; then
+              python window-short/audio/build_audio.py
+            fi
           fi
 
       - name: Type-check

@@ -10,10 +10,20 @@ import {
   FPS as PARACHUTE_FPS,
   TOTAL_FRAMES as PARACHUTE_FRAMES,
 } from "./videos/parachute/timing";
+import { ShipShort, SHIP_FPS, SHIP_FRAMES } from "./videos/ship/Ship";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="ShipShort"
+        component={ShipShort}
+        durationInFrames={SHIP_FRAMES}
+        fps={SHIP_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ withAudio: true }}
+      />
       <Composition
         id="ParachuteShort"
         component={ParachuteShort}
