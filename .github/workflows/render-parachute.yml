@@ -1,0 +1,53 @@
+name: Render ParachuteShort
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "Output resolution"
+        required: true
+        default: "2K (1440x2560)"
+        type: choice
+        options:
+          - "2K (1440x2560)"
+          - "1080p (1080x1920)"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+
+      - name: Render ParachuteShort
+        run: |
+          mkdir -p out
+          SCALE="1.3333"
+          if [ "${{ github.event.inputs.quality }}" = "1080p (1080x1920)" ]; then
+            SCALE="1"
+          fi
+          npx remotion render src/index.ts ParachuteShort out/ParachuteShort.mp4 \
+            --scale=$SCALE \
+            --codec=h264 \
+            --crf=18 \
+            --gl=swangle \
+            --concurrency=2
+
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: ParachuteShort-video
+          path: out/ParachuteShort.mp4
+          retention-days: 7

@@ -1,7 +1,9 @@
-node_modules
-dist
+node_modules/
+out/
+.remotion/
+dist/
+*.log
 .DS_Store
 .env
-
-# Ignore the output video from Git but not videos you import into src/.
-out
+__pycache__/
+*.pyc
