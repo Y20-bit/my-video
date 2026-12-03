@@ -1,0 +1,31 @@
+{
+  "fps": 30,
+  "total_frames": 1888,
+  "duration_s": 62.93333333333333,
+  "beats": {
+    "hookStart": 0,
+    "holeReveal": 68,
+    "prizeCut": 127,
+    "copyCut": 269,
+    "nightCut": 375,
+    "snipHit": 465,
+    "rockLaugh": 526,
+    "rockThud": 575,
+    "morningCut": 589,
+    "balloonRise": 683,
+    "waveCrowd": 737,
+    "leapMoment": 765,
+    "rivalOpenCut": 782,
+    "heroShockCut": 887,
+    "lookUpHole": 929,
+    "tooLateBeat": 1010,
+    "bowlCut": 1045,
+    "bowlRock": 1164,
+    "rivalWhipCut": 1311,
+    "heroSteadyCut": 1440,
+    "landingCut": 1584,
+    "rivalSwingBeat": 1664,
+    "mudHit": 1725,
+    "outroCut": 1747
+  }
+}

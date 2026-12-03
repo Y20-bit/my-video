@@ -1,16 +1,20 @@
-name: Render Short (1080p High Quality)
+name: Render Short (1080p / 2K High Quality)
 
 on:
   workflow_dispatch:
     inputs:
       composition:
-        description: "Remotion Composition ID (e.g. WindowShort)"
+        description: "Remotion Composition ID (e.g. ParachuteShort or WindowShort)"
         required: true
-        default: "WindowShort"
+        default: "ParachuteShort"
       folder:
-        description: "Folder under src/videos/ (e.g. window)"
+        description: "Folder under src/videos/ (e.g. parachute or window)"
         required: true
-        default: "window"
+        default: "parachute"
+      scale:
+        description: "Render scale (1 for 1080x1920, 1.3333 for 2K 1440x2560)"
+        required: true
+        default: "1.3333"
 
 jobs:
   render:
@@ -28,7 +32,7 @@ jobs:
       - name: Install FFmpeg & headless Chromium deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu-core libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
           mkdir -p /tmp/remotion-tmp
 
       - name: Install Node & Python packages
@@ -38,42 +42,51 @@ jobs:
 
       - name: Build procedural SFX + Music + Voice mix.wav
         run: |
-          if [ -f "window-short/audio/build_audio.py" ]; then
+          if [ -f "${{ inputs.folder }}-short/audio/prep_voice.py" ]; then
+            python "${{ inputs.folder }}-short/audio/prep_voice.py"
+          fi
+          if [ -f "${{ inputs.folder }}-short/audio/build_audio.py" ]; then
+            python "${{ inputs.folder }}-short/audio/build_audio.py"
+          elif [ -f "window-short/audio/build_audio.py" ]; then
             python window-short/audio/build_audio.py
           fi
 
       - name: Type-check
         run: npx tsc --noEmit
 
-      - name: Render 1080p High-Quality H.264
+      - name: Render High-Quality H.264
         env:
           TEMP: /tmp/remotion-tmp
           TMP: /tmp/remotion-tmp
+          REMOTION_TMP: /tmp/remotion-tmp
         run: |
           mkdir -p "out/${{ inputs.folder }}"
           npx remotion render src/index.ts "${{ inputs.composition }}" "out/${{ inputs.folder }}/video.mp4" \
             --image-format=jpeg \
             --jpeg-quality=95 \
             --codec=h264 \
-            --crf=15 \
+            --crf=16 \
             --pixel-format=yuv420p \
-            --scale=1 \
+            --scale=${{ inputs.scale }} \
             --gl=swangle \
-            --concurrency=3 \
+            --concurrency=2 \
             --timeout=600000
 
       - name: Mux audio cleanly
         run: |
           MIX="public/${{ inputs.folder }}/mix.wav"
-          OUT="out/${{ inputs.folder }}/final_1080p.mp4"
+          if [ ! -f "$MIX" ] && [ "${{ inputs.folder }}" = "parachute" ] && [ -f "public/audio/mix.wav" ]; then
+            MIX="public/audio/mix.wav"
+          fi
+          OUT="out/${{ inputs.folder }}/final.mp4"
           if [ -f "$MIX" ]; then
-            ffmpeg -y -i "out/${{ inputs.folder }}/video.mp4" -i "$MIX" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k "$OUT"
+            ffmpeg -y -i "out/${{ inputs.folder }}/video.mp4" -i "$MIX" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k "$OUT"
           else
             cp "out/${{ inputs.folder }}/video.mp4" "$OUT"
           fi
 
-      - name: Upload 1080p artifact
+      - name: Upload video artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.composition }}-1080p
-          path: out/${{ inputs.folder }}/final_1080p.mp4
+          name: ${{ inputs.composition }}-render
+          path: out/${{ inputs.folder }}/final.mp4

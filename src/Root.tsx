@@ -5,10 +5,23 @@ import { Skinnyhouse } from "./videos/skinnyhouse/Skinnyhouse";
 import { TOTAL } from "./videos/skinnyhouse/story";
 import { WindowShort } from "./videos/window/Window";
 import { FPS, TOTAL_FRAMES } from "./videos/window/story";
+import { ParachuteShort } from "./videos/parachute/Parachute";
+import {
+  FPS as PARACHUTE_FPS,
+  TOTAL_FRAMES as PARACHUTE_FRAMES,
+} from "./videos/parachute/timing";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="ParachuteShort"
+        component={ParachuteShort}
+        durationInFrames={PARACHUTE_FRAMES}
+        fps={PARACHUTE_FPS}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="WindowShort"
         component={WindowShort}
