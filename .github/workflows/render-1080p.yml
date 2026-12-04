@@ -44,6 +44,8 @@ jobs:
         run: |
           if [ -f "public/${{ inputs.folder }}/mix.wav" ]; then
             echo "Using committed public/${{ inputs.folder }}/mix.wav"
+          elif [ "${{ inputs.folder }}" = "parachute" ] && [ -f "public/audio/mix.wav" ]; then
+            echo "Using committed public/audio/mix.wav"
           else
             if [ -f "${{ inputs.folder }}-short/audio/prep_voice.py" ]; then
               python "${{ inputs.folder }}-short/audio/prep_voice.py"
