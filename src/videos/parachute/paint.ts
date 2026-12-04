@@ -51,7 +51,7 @@ export function ctex(
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(repeatX, repeatY);
-  tex.anisotropy = 16;
+  tex.anisotropy = 4;
   tex.needsUpdate = true;
   TEX_CACHE.set(fullKey, tex);
   return tex;
@@ -148,8 +148,8 @@ function nail(g: CanvasRenderingContext2D, x: number, y: number, rad: number, co
   g.fill();
 }
 
-export const planksHD = (_key = "para4_planks", repX = 2, repY = 2, warm = true) => {
-  const baseKey = warm ? "para4_planks_warm" : "para4_planks_dark";
+export const planksHD = (_key = "para5_planks", repX = 2, repY = 2, warm = true) => {
+  const baseKey = warm ? "para5_planks_warm" : "para5_planks_dark";
   const fullKey = `${baseKey}_${repX}_${repY}`;
   const cached = TEX_CACHE.get(fullKey);
   if (cached) return cached;
@@ -161,10 +161,10 @@ export const planksHD = (_key = "para4_planks", repX = 2, repY = 2, warm = true)
     (g, r) => {
       const S = 1024;
       const B = 128;
-      const GAP = 4.5;
+      const GAP = 4.2;
       const fills = warm
         ? ["#efbd82", "#e8b47a", "#f4c58b", "#e3ae74", "#ecb97e"]
-        : ["#c49464", "#b88759", "#cc9c6c", "#ae7d50", "#bf8f5e"];
+        : ["#bc8d5e", "#b08254", "#c49668", "#a6784b", "#b7885a"];
       const seam = warm ? "#66300f" : "#4a2410";
 
       for (let i = 0; i < 8; i++) {
@@ -176,35 +176,35 @@ export const planksHD = (_key = "para4_planks", repX = 2, repY = 2, warm = true)
         g.fillStyle = pick(r, fills);
         g.fillRect(0, y, S, B);
 
-        for (let k = 0; k < 5; k++) {
+        for (let k = 0; k < 6; k++) {
           const x = U(r, 0, S);
-          const rad = U(r, 60, 130);
+          const rad = U(r, 60, 135);
           const light = r() > 0.5;
           wrapX(S, x - rad * 3, rad * 6, (xx) =>
-            blotch(g, xx + rad * 3, y + B / 2, rad, 3, light ? "255,236,200" : "150,90,40", light ? 0.12 : 0.08)
+            blotch(g, xx + rad * 3, y + B / 2, rad, 3, light ? "255,238,204" : "148,88,38", light ? 0.13 : 0.09)
           );
         }
-        for (let k = 0; k < 10; k++) {
-          const light = r() < 0.3;
+        for (let k = 0; k < 12; k++) {
+          const light = r() < 0.32;
           grain(
             g,
             r,
             S,
             U(r, 0, S),
             y + U(r, 9, B - 9),
-            U(r, 250, 725),
+            U(r, 260, 740),
             U(r, 1, 3),
-            U(r, 1, 2),
-            light ? "rgba(255,238,205,0.14)" : "rgba(140,82,36,0.13)"
+            U(r, 1, 2.2),
+            light ? "rgba(255,240,208,0.16)" : "rgba(138,80,34,0.14)"
           );
         }
-        if (r() < 0.35) {
+        if (r() < 0.38) {
           const kx = U(r, 70, S - 70);
           const ky = y + U(r, 35, B - 35);
-          const rx = U(r, 7, 12);
-          const ry = rx * U(r, 0.45, 0.6);
-          g.strokeStyle = "rgba(140,82,36,0.20)";
-          g.lineWidth = 1.5;
+          const rx = U(r, 7, 13);
+          const ry = rx * U(r, 0.45, 0.62);
+          g.strokeStyle = "rgba(140,82,36,0.22)";
+          g.lineWidth = 1.6;
           g.beginPath();
           g.ellipse(kx, ky, rx * 2.2, ry * 1.9, 0, 0, TAU);
           g.stroke();
@@ -213,11 +213,11 @@ export const planksHD = (_key = "para4_planks", repX = 2, repY = 2, warm = true)
           g.ellipse(kx, ky, rx, ry, 0, 0, TAU);
           g.fill();
         }
-        g.fillStyle = "rgba(255,238,200,0.34)";
+        g.fillStyle = "rgba(255,238,200,0.36)";
         g.fillRect(0, y + GAP / 2 + 0.5, S, 1.5);
         const sh = g.createLinearGradient(0, y + B - GAP / 2 - 9, 0, y + B - GAP / 2);
         sh.addColorStop(0, "rgba(80,35,10,0)");
-        sh.addColorStop(1, "rgba(80,35,10,0.22)");
+        sh.addColorStop(1, "rgba(80,35,10,0.24)");
         g.fillStyle = sh;
         g.fillRect(0, y + B - GAP / 2 - 9, S, 9);
 
@@ -227,7 +227,7 @@ export const planksHD = (_key = "para4_planks", repX = 2, repY = 2, warm = true)
         g.fillStyle = "rgba(255,238,200,0.28)";
         g.fillRect(jx + 1.5, y, 1, B);
         for (const nx of [jx - 12, jx + 12]) {
-          for (const f of [0.28, 0.72]) nail(g, nx, y + B * f, 2.5);
+          for (const f of [0.28, 0.72]) nail(g, nx, y + B * f, 2.6);
         }
         g.restore();
       }
@@ -249,7 +249,7 @@ export const planksHD = (_key = "para4_planks", repX = 2, repY = 2, warm = true)
   return tex;
 };
 
-export const beamHD = (key = "para4_beam", repX = 1, repY = 1) =>
+export const beamHD = (key = "para5_beam", repX = 1, repY = 1) =>
   ctex(
     key,
     1024,
@@ -296,9 +296,8 @@ export const beamHD = (key = "para4_beam", repX = 1, repY = 1) =>
     repY
   );
 
-/** Ashlar masonry blocks with bevels, mortar & cracks (textures.md 5.1) */
 export const stoneHD = (
-  key = "para4_stone",
+  key = "para5_stone",
   cols: readonly string[] = ["#ddd0bf", "#d3c5b3", "#e5d9c9", "#cabba8"],
   mortar = "#a39584",
   repX = 1,
@@ -330,20 +329,20 @@ export const stoneHD = (
             g.clip();
             g.fillStyle = col;
             g.fillRect(dx, by, bw, bh);
-            g.fillStyle = "rgba(255,250,240,0.22)";
+            g.fillStyle = "rgba(255,250,240,0.24)";
             g.fillRect(dx, by, bw, 6);
-            g.fillStyle = "rgba(255,250,240,0.10)";
+            g.fillStyle = "rgba(255,250,240,0.12)";
             g.fillRect(dx, by, 4, bh);
-            g.fillStyle = "rgba(70,55,45,0.14)";
+            g.fillStyle = "rgba(70,55,45,0.16)";
             g.fillRect(dx, by + bh - 5, bw, 5);
-            for (let s = 0; s < 14; s++) {
-              g.fillStyle = r() > 0.5 ? "rgba(255,248,236,0.24)" : "rgba(85,72,58,0.18)";
+            for (let s = 0; s < 16; s++) {
+              g.fillStyle = r() > 0.5 ? "rgba(255,248,236,0.25)" : "rgba(85,72,58,0.18)";
               g.beginPath();
               g.arc(dx + U(r, 8, bw - 8), by + U(r, 8, bh - 8), U(r, 1, 2.2), 0, TAU);
               g.fill();
             }
-            if (r() < 0.16) {
-              g.strokeStyle = "rgba(85,72,58,0.24)";
+            if (r() < 0.18) {
+              g.strokeStyle = "rgba(85,72,58,0.26)";
               g.lineWidth = 1.6;
               g.beginPath();
               const cx0 = dx + U(r, 24, bw - 24);
@@ -363,18 +362,19 @@ export const stoneHD = (
     repY
   );
 
-/** Staggered cobblestone setts (textures.md 5.1) */
 export const cobbleHD = (repX = 4, repY = 4) =>
   ctex(
-    "para4_cobble",
-    1024,
-    1024,
+    "para5_cobble",
+    512,
+    512,
     (g, r) => {
+      g.save();
+      g.scale(0.5, 0.5);
       const S = 1024;
       const R = 42.67;
       g.fillStyle = "#8c7e69";
       g.fillRect(0, 0, S, S);
-      const cols = ["#c4baa8", "#b9ae9b", "#cfc5b3", "#b3a793", "#c9bfae", "#bdb4a6"];
+      const cols = ["#c8bea9", "#bdb29e", "#d3c9b7", "#b5a994", "#ccc2b0", "#bfb6a6"];
       for (let row = 0; row < 24; row++) {
         const y = row * R;
         let x = row % 2 ? -30 : 0;
@@ -389,9 +389,9 @@ export const cobbleHD = (repX = 4, repY = 4) =>
             g.fillStyle = col;
             g.fillRect(dx, y + 2.5, w - 5, h);
             const gr = g.createLinearGradient(dx, y + 2.5, dx + w - 5, y + 2.5 + h);
-            gr.addColorStop(0, "rgba(255,248,236,0.20)");
+            gr.addColorStop(0, "rgba(255,248,236,0.22)");
             gr.addColorStop(0.55, "rgba(255,248,236,0)");
-            gr.addColorStop(1, "rgba(65,52,38,0.18)");
+            gr.addColorStop(1, "rgba(65,52,38,0.20)");
             g.fillStyle = gr;
             g.fillRect(dx, y + 2.5, w - 5, h);
             g.restore();
@@ -399,6 +399,7 @@ export const cobbleHD = (repX = 4, repY = 4) =>
           x += w;
         }
       }
+      g.restore();
     },
     repX,
     repY
@@ -406,33 +407,35 @@ export const cobbleHD = (repX = 4, repY = 4) =>
 
 export const grassHD = (rep = 24) =>
   ctex(
-    "para4_grass",
-    1024,
-    1024,
+    "para5_grass",
+    512,
+    512,
     (g, r) => {
+      g.save();
+      g.scale(0.5, 0.5);
       const S = 1024;
-      g.fillStyle = "#73b23d";
+      g.fillStyle = "#72b13b";
       g.fillRect(0, 0, S, S);
-      for (let i = 0; i < 18; i++) {
+      for (let i = 0; i < 16; i++) {
         const x = U(r, 0, S);
         const y = U(r, 0, S);
         const rad = U(r, 120, 320);
         const light = r() > 0.5;
         wrap2(S, S, x, y, rad * 1.4, (xx, yy) =>
-          blotch(g, xx, yy, rad, 1.4, light ? "140,198,80" : "92,154,48", 0.35)
+          blotch(g, xx, yy, rad, 1.4, light ? "142,202,82" : "88,150,46", 0.36)
         );
       }
       g.lineWidth = 2;
       g.lineCap = "round";
       g.lineJoin = "round";
-      for (let i = 0; i < 850; i++) {
+      for (let i = 0; i < 650; i++) {
         const x = U(r, 0, S);
         const y = U(r, 0, S);
         const h = U(r, 7, 16);
         const lean = U(r, -3, 3);
-        const light = r() < 0.4;
+        const light = r() < 0.42;
         wrap2(S, S, x, y, 20, (xx, yy) => {
-          g.strokeStyle = light ? "rgba(165,218,98,0.36)" : "rgba(78,138,38,0.42)";
+          g.strokeStyle = light ? "rgba(170,222,102,0.40)" : "rgba(74,134,36,0.44)";
           g.beginPath();
           g.moveTo(xx - 3 + lean, yy - h);
           g.lineTo(xx, yy);
@@ -440,77 +443,124 @@ export const grassHD = (rep = 24) =>
           g.stroke();
         });
       }
-      for (let i = 0; i < 16; i++) {
+      for (let i = 0; i < 20; i++) {
         const x = U(r, 0, S);
         const y = U(r, 0, S);
         const c = pick(r, ["#f7f3e8", "#f4d24a", "#f3a9bb", "#f7f3e8"]);
         wrap2(S, S, x, y, 8, (xx, yy) => {
           g.fillStyle = c;
           g.beginPath();
-          g.arc(xx, yy, 3.6, 0, TAU);
+          g.arc(xx, yy, 3.8, 0, TAU);
           g.fill();
           g.fillStyle = "rgba(240,190,60,0.9)";
           g.beginPath();
-          g.arc(xx, yy, 1.4, 0, TAU);
+          g.arc(xx, yy, 1.5, 0, TAU);
           g.fill();
         });
       }
+      g.restore();
     },
     rep,
     rep
   );
 
-/** High-altitude organic rolling pastoral meadows for sky shots */
+/** High-resolution storybook patchwork farmland with crop furrows, hedgerows & lanes */
 export const farmlandHD = () =>
   ctex(
-    "para4_farmland_v2",
+    "para5_farmland_hd",
     1024,
     1024,
     (g, r) => {
-      const S = 1024;
-      g.fillStyle = "#529634";
+      g.save();
+      g.scale(0.5, 0.5);
+      const S = 2048;
+      g.fillStyle = "#5ea33a";
       g.fillRect(0, 0, S, S);
-      const patches = ["#61a83c", "#47852e", "#76b848", "#c8b254", "#3d7428", "#89c052"];
-      for (let i = 0; i < 48; i++) {
-        const x = U(r, 0, S);
-        const y = U(r, 0, S);
-        const rx = U(r, 95, 210);
-        const ry = U(r, 70, 165);
-        const rot = U(r, -0.6, 0.6);
-        const col = pick(r, patches);
-        wrap2(S, S, x, y, Math.max(rx, ry), (xx, yy) => {
+
+      // Large geometric/organic agricultural fields with furrows & hedgerows
+      const fieldCols = [
+        "#73b844",
+        "#61a438",
+        "#85c652",
+        "#dfbd62",
+        "#d0a64c",
+        "#508c32",
+        "#94cc5a",
+        "#a8784c",
+      ];
+      const grid = 6;
+      const cell = S / grid;
+      for (let gy = 0; gy < grid; gy++) {
+        for (let gx = 0; gx < grid; gx++) {
+          const x0 = gx * cell + U(r, -18, 18);
+          const y0 = gy * cell + U(r, -18, 18);
+          const w = cell + U(r, -10, 14);
+          const h = cell + U(r, -10, 14);
+          const col = pick(r, fieldCols);
+
           g.save();
-          g.translate(xx, yy);
-          g.rotate(rot);
+          rr(g, x0 + 10, y0 + 10, w - 20, h - 20, 24);
+          g.clip();
           g.fillStyle = col;
-          g.beginPath();
-          g.ellipse(0, 0, rx, ry, 0, 0, TAU);
-          g.fill();
-          g.strokeStyle = "rgba(42,88,28,0.45)";
-          g.lineWidth = 7;
-          g.stroke();
+          g.fillRect(x0, y0, w, h);
+
+          // Plowed crop lines across field
+          const angle = pick(r, [0, 0.25, -0.25, 1.57]);
+          g.translate(x0 + w * 0.5, y0 + h * 0.5);
+          g.rotate(angle);
+          g.strokeStyle = col === "#dfbd62" || col === "#d0a64c"
+            ? "rgba(148,106,36,0.28)"
+            : "rgba(42,84,26,0.22)";
+          g.lineWidth = 4;
+          for (let py = -w; py < w; py += 20) {
+            g.beginPath();
+            g.moveTo(-w, py);
+            g.lineTo(w, py);
+            g.stroke();
+          }
           g.restore();
-        });
+
+          // Lush dark-green hedgerow border around each field
+          g.strokeStyle = "#3c7426";
+          g.lineWidth = 14;
+          rr(g, x0 + 8, y0 + 8, w - 16, h - 16, 22);
+          g.stroke();
+          g.strokeStyle = "#8cd054";
+          g.lineWidth = 4;
+          rr(g, x0 + 13, y0 + 13, w - 26, h - 26, 20);
+          g.stroke();
+        }
       }
-      // Winding country dirt lane & soft orchard clusters
-      g.strokeStyle = "#caa26e";
-      g.lineWidth = 22;
+
+      // Winding dusty country road
+      g.strokeStyle = "#8a6842";
+      g.lineWidth = 46;
       g.lineCap = "round";
       g.beginPath();
-      g.moveTo(0, 260);
-      g.bezierCurveTo(320, 180, 680, 620, 1024, 520);
+      g.moveTo(0, 480);
+      g.bezierCurveTo(600, 340, 1360, 1280, S, 1020);
       g.stroke();
-      for (let i = 0; i < 95; i++) {
+      g.strokeStyle = "#dfc08e";
+      g.lineWidth = 34;
+      g.stroke();
+
+      // Hedgerow tree canopy puffs along field edges
+      for (let i = 0; i < 120; i++) {
         const tx = U(r, 0, S);
         const ty = U(r, 0, S);
-        const tr = U(r, 9, 20);
-        wrap2(S, S, tx, ty, tr, (xx, yy) => {
-          g.fillStyle = "rgba(38,78,24,0.65)";
+        const tr = U(r, 14, 30);
+        wrap2(S, S, tx, ty, tr + 4, (xx, yy) => {
+          g.fillStyle = "rgba(38,76,22,0.72)";
           g.beginPath();
-          g.arc(xx, yy, tr, 0, TAU);
+          g.arc(xx + 3, yy + 4, tr, 0, TAU);
+          g.fill();
+          g.fillStyle = r() > 0.4 ? "#599e36" : "#74b844";
+          g.beginPath();
+          g.arc(xx, yy, tr * 0.85, 0, TAU);
           g.fill();
         });
       }
+      g.restore();
     },
     3,
     3
@@ -518,40 +568,43 @@ export const farmlandHD = () =>
 
 export const dirtPathHD = (repX = 4, repY = 2) =>
   ctex(
-    "para4_dirt",
-    1024,
-    1024,
+    "para5_dirt",
+    512,
+    512,
     (g, r) => {
+      g.save();
+      g.scale(0.5, 0.5);
       const S = 1024;
       g.fillStyle = "#dfb98a";
       g.fillRect(0, 0, S, S);
-      for (let i = 0; i < 24; i++) {
+      for (let i = 0; i < 20; i++) {
         const x = U(r, 0, S);
         const y = U(r, 0, S);
         const rad = U(r, 80, 220);
         const light = r() > 0.5;
         wrap2(S, S, x, y, rad * 1.4, (xx, yy) =>
-          blotch(g, xx, yy, rad, 1.4, light ? "244,220,180" : "172,130,84", 0.24)
+          blotch(g, xx, yy, rad, 1.4, light ? "244,220,180" : "172,130,84", 0.25)
         );
       }
-      for (let i = 0; i < 300; i++) {
+      for (let i = 0; i < 240; i++) {
         const x = U(r, 0, S);
         const y = U(r, 0, S);
         const rad = U(r, 2, 5.5);
         wrap2(S, S, x, y, 10, (xx, yy) => {
-          g.fillStyle = r() > 0.5 ? "rgba(130,98,64,0.30)" : "rgba(255,244,224,0.36)";
+          g.fillStyle = r() > 0.5 ? "rgba(130,98,64,0.32)" : "rgba(255,244,224,0.38)";
           g.beginPath();
           g.ellipse(xx, yy, rad, rad * 0.68, 0.3, 0, TAU);
           g.fill();
         });
       }
+      g.restore();
     },
     repX,
     repY
   );
 
 export const roofHD = (col: string, slate = false) =>
-  ctex(`para4_roof_${col}_${slate ? 1 : 0}`, 1024, 1024, (g, r) => {
+  ctex(`para5_roof_${col}_${slate ? 1 : 0}`, 1024, 1024, (g, r) => {
     const S = 1024;
     const C = 64;
     const TW = slate ? 52 : 77;
@@ -564,21 +617,21 @@ export const roofHD = (col: string, slate = false) =>
       for (let i = 0; i < n; i++) {
         const x = i * TW - off;
         const tone = U(r, -1, 1);
-        const fill = tone > 0 ? `rgba(255,240,225,${0.1 * tone})` : `rgba(60,25,20,${-0.1 * tone})`;
+        const fill = tone > 0 ? `rgba(255,240,225,${0.12 * tone})` : `rgba(60,25,20,${-0.12 * tone})`;
         wrapX(S, x, TW, (xx) => {
           g.fillStyle = fill;
           g.fillRect(xx, y, TW, C);
           const gr = g.createLinearGradient(xx, 0, xx + TW, 0);
-          gr.addColorStop(0, "rgba(255,240,225,0.12)");
+          gr.addColorStop(0, "rgba(255,240,225,0.14)");
           gr.addColorStop(0.55, "rgba(255,240,225,0)");
-          gr.addColorStop(1, slate ? "rgba(20,25,35,0.10)" : "rgba(60,25,20,0.12)");
+          gr.addColorStop(1, slate ? "rgba(20,25,35,0.12)" : "rgba(60,25,20,0.14)");
           g.fillStyle = gr;
           g.fillRect(xx, y, TW, C);
           g.fillStyle = slate ? "rgba(20,25,35,0.22)" : "rgba(60,25,20,0.20)";
           g.fillRect(xx, y, 2, C);
         });
       }
-      g.fillStyle = slate ? "rgba(220,230,245,0.18)" : "rgba(255,235,220,0.22)";
+      g.fillStyle = slate ? "rgba(220,230,245,0.20)" : "rgba(255,235,220,0.24)";
       g.fillRect(0, y + C - 9, S, 3);
       g.fillStyle = slate ? "rgba(15,20,30,0.30)" : "rgba(55,22,18,0.30)";
       g.fillRect(0, y + C - 5, S, 5);
@@ -586,7 +639,9 @@ export const roofHD = (col: string, slate = false) =>
   });
 
 export const facadeHD = (key: string, wallCol: string, shutterCol: string, brick = false) =>
-  ctex(`para4_fac_${key}_${brick ? 1 : 0}`, 1024, 1024, (g, r) => {
+  ctex(`para5_fac_${key}_${brick ? 1 : 0}`, 512, 512, (g, r) => {
+    g.save();
+    g.scale(0.5, 0.5);
     const S = 1024;
     g.fillStyle = wallCol;
     g.fillRect(0, 0, S, S);
@@ -608,21 +663,15 @@ export const facadeHD = (key: string, wallCol: string, shutterCol: string, brick
       for (let i = 0; i < 16; i++) {
         blotch(g, U(r, 0, S), U(r, 0, S), U(r, 90, 220), 1.4, r() > 0.5 ? "255,246,232" : "110,92,74", 0.06);
       }
-      for (let i = 0; i < 6; i++) {
-        g.strokeStyle = "rgba(85,72,58,0.14)";
-        g.lineWidth = 1.5;
-        const cx0 = U(r, 80, S - 80);
-        const cy0 = U(r, 80, S - 140);
-        g.beginPath();
-        g.moveTo(cx0, cy0);
-        g.lineTo(cx0 + U(r, -28, 28), cy0 + U(r, 20, 50));
-        g.stroke();
-      }
+      // Subtle timber framing posts on plaster facades
+      g.fillStyle = "#7a4e32";
+      g.fillRect(0, 0, 28, S);
+      g.fillRect(S - 28, 0, 28, S);
+      g.fillRect(0, 420, S, 22);
     }
-    // Plinth
     g.fillStyle = "#c9bfb0";
     g.fillRect(0, S - 92, S, 92);
-    g.fillStyle = "rgba(85,72,58,0.32)";
+    g.fillStyle = "rgba(85,72,58,0.34)";
     g.fillRect(0, S - 95, S, 5);
 
     const curtains = ["#f5c4c8", "#f3e3c6", "#d7e6cf"];
@@ -631,7 +680,6 @@ export const facadeHD = (key: string, wallCol: string, shutterCol: string, brick
     for (const wy of ys) {
       for (const wx of xs) {
         if (wy === 620 && wx === 512) {
-          // Arched front door
           g.fillStyle = "#f7f2e8";
           g.beginPath();
           g.arc(wx, wy + 24, 84, Math.PI, 0);
@@ -655,7 +703,7 @@ export const facadeHD = (key: string, wallCol: string, shutterCol: string, brick
         g.fillStyle = shutterCol;
         g.fillRect(wx - 118, wy - 86, 48, 172);
         g.fillRect(wx + 70, wy - 86, 48, 172);
-        g.fillStyle = "rgba(40,34,46,0.18)";
+        g.fillStyle = "rgba(40,34,46,0.20)";
         for (let sy = wy - 76; sy < wy + 80; sy += 14) {
           g.fillRect(wx - 114, sy, 40, 3);
           g.fillRect(wx + 74, sy, 40, 3);
@@ -686,7 +734,7 @@ export const facadeHD = (key: string, wallCol: string, shutterCol: string, brick
         g.beginPath();
         g.rect(wx - 56, wy - 78, 112, 156);
         g.clip();
-        g.fillStyle = "rgba(255,255,255,0.42)";
+        g.fillStyle = "rgba(255,255,255,0.44)";
         g.beginPath();
         g.moveTo(wx - 56, wy - 20);
         g.lineTo(wx + 20, wy - 96);
@@ -702,10 +750,12 @@ export const facadeHD = (key: string, wallCol: string, shutterCol: string, brick
         g.fillRect(wx - 82, wy + 86, 164, 18);
       }
     }
+    g.restore();
   });
 
+/** Ripstop stitched parachute/balloon silk texture with gore panels, stitch ticks & load tapes */
 export const stripesHD = (key: string, c1: string, c2: string, bands = 12) =>
-  ctex(key, 1024, 512, (g) => {
+  ctex(`para5_str_${key}_${bands}`, 1024, 512, (g) => {
     const W = 1024;
     const H = 512;
     const bw = W / bands;
@@ -713,15 +763,33 @@ export const stripesHD = (key: string, c1: string, c2: string, bands = 12) =>
       g.fillStyle = i % 2 === 0 ? c1 : c2;
       g.fillRect(i * bw, 0, bw + 1, H);
       const gr = g.createLinearGradient(i * bw, 0, (i + 1) * bw, 0);
-      gr.addColorStop(0, "rgba(255,255,255,0.16)");
+      gr.addColorStop(0, "rgba(255,255,255,0.18)");
       gr.addColorStop(0.5, "rgba(255,255,255,0)");
-      gr.addColorStop(1, "rgba(55,28,36,0.15)");
+      gr.addColorStop(1, "rgba(55,28,36,0.16)");
       g.fillStyle = gr;
       g.fillRect(i * bw, 0, bw, H);
       g.fillStyle = "rgba(68,36,42,0.42)";
       g.fillRect(i * bw, 0, 2.5, H);
+      // Stitched ripstop crosshatch & gore stitch ticks
+      g.strokeStyle = "rgba(255,255,255,0.18)";
+      g.lineWidth = 1.5;
+      g.setLineDash([5, 6]);
+      g.beginPath();
+      g.moveTo(i * bw + 6, 0);
+      g.lineTo(i * bw + 6, H);
+      g.stroke();
+      g.setLineDash([]);
     }
-    g.strokeStyle = "rgba(68,36,42,0.22)";
+    // Subtle ripstop micro-grid
+    g.strokeStyle = "rgba(45,25,35,0.08)";
+    g.lineWidth = 1;
+    for (let x = 0; x < W; x += 24) {
+      g.beginPath();
+      g.moveTo(x, 0);
+      g.lineTo(x, H);
+      g.stroke();
+    }
+    g.strokeStyle = "rgba(68,36,42,0.24)";
     g.lineWidth = 2.5;
     for (let y = 96; y < H; y += 96) {
       g.beginPath();
@@ -729,13 +797,12 @@ export const stripesHD = (key: string, c1: string, c2: string, bands = 12) =>
       g.lineTo(W, y);
       g.stroke();
     }
-    // Reinforced hem trim along canopy bottom
-    g.fillStyle = "rgba(55,32,40,0.28)";
+    g.fillStyle = "rgba(55,32,40,0.30)";
     g.fillRect(0, H - 22, W, 22);
   });
 
 export const flatRadialChuteHD = () =>
-  ctex("para4_flatchute", 1024, 1024, (g) => {
+  ctex("para5_flatchute", 1024, 1024, (g) => {
     const C = 512;
     const R = 508;
     const wedges = 12;
@@ -748,11 +815,11 @@ export const flatRadialChuteHD = () =>
       g.arc(C, C, R, a0, a1);
       g.closePath();
       g.fill();
-      g.strokeStyle = "rgba(68,36,42,0.45)";
+      g.strokeStyle = "rgba(68,36,42,0.48)";
       g.lineWidth = 3.5;
       g.stroke();
     }
-    g.strokeStyle = "rgba(68,36,42,0.22)";
+    g.strokeStyle = "rgba(68,36,42,0.24)";
     g.lineWidth = 2.5;
     for (const rrVal of [178, 312, 432, 496]) {
       g.beginPath();
@@ -761,8 +828,8 @@ export const flatRadialChuteHD = () =>
     }
     g.save();
     g.setLineDash([14, 12]);
-    g.strokeStyle = "rgba(255,235,130,0.92)";
-    g.lineWidth = 6;
+    g.strokeStyle = "rgba(255,235,120,0.95)";
+    g.lineWidth = 7;
     g.beginPath();
     g.arc(C, C, 179, 0, TAU);
     g.stroke();
@@ -770,7 +837,7 @@ export const flatRadialChuteHD = () =>
   });
 
 export const targetHD = () =>
-  ctex("para4_target", 1024, 1024, (g) => {
+  ctex("para5_target", 1024, 1024, (g) => {
     const C = 512;
     g.clearRect(0, 0, 1024, 1024);
     const rings: [number, string][] = [
@@ -794,19 +861,19 @@ export const targetHD = () =>
   });
 
 export const mudHD = () =>
-  ctex("para4_mud", 512, 512, (g, r) => {
+  ctex("para5_mud", 1024, 1024, (g, r) => {
     g.fillStyle = "#7a5130";
-    g.fillRect(0, 0, 512, 512);
-    for (let i = 0; i < 40; i++) {
+    g.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 60; i++) {
       const light = r() > 0.45;
-      blotch(g, U(r, 0, 512), U(r, 0, 512), U(r, 28, 86), 1.3, light ? "148,104,64" : "86,52,28", 0.44);
+      blotch(g, U(r, 0, 1024), U(r, 0, 1024), U(r, 56, 170), 1.3, light ? "154,108,68" : "82,48,24", 0.46);
     }
-    for (let i = 0; i < 16; i++) {
-      const x = U(r, 36, 476);
-      const y = U(r, 36, 476);
-      const rad = U(r, 8, 24);
-      g.strokeStyle = "rgba(224,186,140,0.52)";
-      g.lineWidth = 3;
+    for (let i = 0; i < 24; i++) {
+      const x = U(r, 64, 960);
+      const y = U(r, 64, 960);
+      const rad = U(r, 16, 48);
+      g.strokeStyle = "rgba(232,196,152,0.55)";
+      g.lineWidth = 4;
       g.beginPath();
       g.arc(x, y, rad, 0, TAU);
       g.stroke();
@@ -814,40 +881,91 @@ export const mudHD = () =>
   });
 
 export const blueprintHD = () =>
-  ctex("para4_blueprint", 512, 512, (g) => {
-    g.fillStyle = "#245282";
-    g.fillRect(0, 0, 512, 512);
-    g.strokeStyle = "rgba(180,228,255,0.22)";
-    g.lineWidth = 1.5;
-    for (let i = 0; i <= 512; i += 32) {
+  ctex("para5_blueprint", 1024, 1024, (g) => {
+    g.fillStyle = "#1d4a7c";
+    g.fillRect(0, 0, 1024, 1024);
+    g.strokeStyle = "rgba(180,228,255,0.20)";
+    g.lineWidth = 2;
+    for (let i = 0; i <= 1024; i += 64) {
       g.beginPath();
       g.moveTo(i, 0);
-      g.lineTo(i, 512);
+      g.lineTo(i, 1024);
       g.stroke();
       g.beginPath();
       g.moveTo(0, i);
-      g.lineTo(512, i);
+      g.lineTo(1024, i);
       g.stroke();
     }
+    g.strokeStyle = "rgba(180,228,255,0.45)";
+    g.lineWidth = 4;
+    g.strokeRect(36, 36, 952, 952);
+    // Canopy elevation schematic with shroud convergence & stitch marks
     g.strokeStyle = "#f4f9ff";
-    g.lineWidth = 5;
+    g.lineWidth = 8;
     g.beginPath();
-    g.arc(256, 206, 134, Math.PI, 0);
+    g.arc(512, 412, 268, Math.PI, 0);
     g.closePath();
     g.stroke();
     for (let i = -3; i <= 3; i++) {
+      g.lineWidth = 4;
       g.beginPath();
-      g.moveTo(256 + i * 40, 206);
-      g.lineTo(256, 362);
+      g.moveTo(512 + i * 82, 412);
+      g.lineTo(512, 710);
       g.stroke();
     }
-    g.fillStyle = "#f4f9ff";
-    g.font = "bold 32px sans-serif";
-    g.textAlign = "center";
-    g.fillText("STITCH FOR STITCH", 256, 434);
+    // Dotted dimension arc & harness circle
+    g.setLineDash([12, 10]);
     g.strokeStyle = "#ffe074";
     g.lineWidth = 4;
-    g.strokeRect(18, 18, 476, 476);
+    g.beginPath();
+    g.arc(512, 412, 304, Math.PI * 1.1, Math.PI * 1.9);
+    g.stroke();
+    g.setLineDash([]);
+    g.fillStyle = "#f4f9ff";
+    g.font = "900 54px sans-serif";
+    g.textAlign = "center";
+    g.fillText("STITCH FOR STITCH", 512, 855);
+    g.font = "700 32px sans-serif";
+    g.fillStyle = "#ffe074";
+    g.fillText("12-GORE SILK CANOPY · SPEC A1", 512, 916);
+  });
+
+export const quiltHD = () =>
+  ctex("para5_quilt", 512, 512, (g) => {
+    const cols = ["#c94e46", "#f2cf78", "#4d8ac8", "#f6ebd4"];
+    const sz = 64;
+    for (let y = 0; y < 512; y += sz) {
+      for (let x = 0; x < 512; x += sz) {
+        const idx = ((x / sz) + (y / sz)) % cols.length;
+        g.fillStyle = cols[idx];
+        g.fillRect(x, y, sz, sz);
+        g.strokeStyle = "rgba(45,25,35,0.28)";
+        g.lineWidth = 2;
+        g.strokeRect(x + 2, y + 2, sz - 4, sz - 4);
+      }
+    }
+  });
+
+export const braidedRugHD = () =>
+  ctex("para5_rug", 512, 512, (g) => {
+    g.clearRect(0, 0, 512, 512);
+    const rings: [number, string][] = [
+      [246, "#3a4c78"],
+      [216, "#d97a46"],
+      [182, "#f0d494"],
+      [144, "#9e3e3e"],
+      [104, "#568c74"],
+      [64, "#d97a46"],
+    ];
+    for (const [r, c] of rings) {
+      g.fillStyle = c;
+      g.beginPath();
+      g.arc(256, 256, r, 0, TAU);
+      g.fill();
+      g.strokeStyle = "rgba(40,25,20,0.35)";
+      g.lineWidth = 4;
+      g.stroke();
+    }
   });
 
 export const bannerSignHD = (key: string, topText: string, subText: string, bg: string, fg: string) =>
@@ -873,7 +991,7 @@ export const bannerSignHD = (key: string, topText: string, subText: string, bg: 
   });
 
 export const glassHighlightHD = () =>
-  ctex("para4_glass", 512, 512, (g) => {
+  ctex("para5_glass", 512, 512, (g) => {
     g.clearRect(0, 0, 512, 512);
     g.fillStyle = "rgba(185,238,255,0.08)";
     g.fillRect(0, 0, 512, 512);
@@ -902,16 +1020,18 @@ export const cloudHD = (seed: number, pal: { lit: string; mid: string; shade: st
     const n = parseInt(h.slice(1), 16);
     return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
   };
-  return ctex(`para4_cloud_${seed}_${pal.lit}`, 512, 256, (g, r) => {
-    g.clearRect(0, 0, 512, 256);
+  return ctex(`para5_cloud_${seed}_${pal.lit}`, 512, 256, (g, r) => {
+    g.save();
+    g.scale(0.5, 0.5);
+    g.clearRect(0, 0, 1024, 512);
     const lobes: [number, number, number][] = [];
-    const n = 7;
+    const n = 8;
     for (let i = 0; i < n; i++) {
       const f = i / (n - 1);
-      const x = 95 + f * 320 + U(r, -12, 12);
+      const x = 180 + f * 660 + U(r, -24, 24);
       const arch = Math.sin(f * Math.PI);
-      const rad = 41 + arch * 47 + U(r, -6, 8);
-      const y = 165 - arch * 34 + U(r, -6, 6);
+      const rad = 82 + arch * 94 + U(r, -12, 16);
+      const y = 330 - arch * 68 + U(r, -12, 12);
       lobes.push([x, y, rad]);
     }
     const drawLayer = (rgb: string, ox: number, oy: number, sc: number) => {
@@ -932,12 +1052,13 @@ export const cloudHD = (seed: number, pal: { lit: string; mid: string; shade: st
     drawLayer(hex2rgb(pal.mid), -0.04, -0.10, 0.90);
     drawLayer(hex2rgb(pal.lit), -0.10, -0.24, 0.72);
     g.globalCompositeOperation = "destination-out";
-    const cut = g.createLinearGradient(0, 178, 0, 206);
+    const cut = g.createLinearGradient(0, 356, 0, 412);
     cut.addColorStop(0, "rgba(0,0,0,0)");
     cut.addColorStop(1, "rgba(0,0,0,1)");
     g.fillStyle = cut;
-    g.fillRect(0, 178, 512, 80);
+    g.fillRect(0, 356, 1024, 160);
     g.globalCompositeOperation = "source-over";
+    g.restore();
   });
 };
 
@@ -991,11 +1112,11 @@ function makeWaterData(key: string, coverM: number, nArcs: number, nGlints: numb
   );
 }
 
-export const waterNearHD = () => makeWaterData("para4_wnear", 8, 28, 5);
-export const waterFarHD = () => makeWaterData("para4_wfar", 40, 220, 28);
+export const waterNearHD = () => makeWaterData("para5_wnear", 8, 28, 5);
+export const waterFarHD = () => makeWaterData("para5_wfar", 40, 220, 28);
 
 export const glowSpriteTex = () =>
-  ctex("para4_glow", 256, 256, (g) => {
+  ctex("para5_glow", 256, 256, (g) => {
     g.clearRect(0, 0, 256, 256);
     const gr = g.createRadialGradient(128, 128, 8, 128, 128, 124);
     gr.addColorStop(0, "rgba(255,244,205,0.95)");
@@ -1007,7 +1128,7 @@ export const glowSpriteTex = () =>
   });
 
 export const starFxTex = () =>
-  ctex("para4_starfx", 128, 128, (g) => {
+  ctex("para5_starfx", 128, 128, (g) => {
     g.clearRect(0, 0, 128, 128);
     g.fillStyle = "#ffe666";
     g.strokeStyle = "#241726";
@@ -1028,7 +1149,7 @@ export const starFxTex = () =>
   });
 
 export const windLineTex = () =>
-  ctex("para4_windline", 64, 256, (g) => {
+  ctex("para5_windline", 64, 256, (g) => {
     g.clearRect(0, 0, 64, 256);
     const gr = g.createLinearGradient(0, 0, 0, 256);
     gr.addColorStop(0, "rgba(255,255,255,0)");
@@ -1036,7 +1157,7 @@ export const windLineTex = () =>
     gr.addColorStop(0.65, "rgba(255,255,255,0.72)");
     gr.addColorStop(1, "rgba(255,255,255,0)");
     g.strokeStyle = gr;
-    g.lineWidth = 7;
+    g.lineWidth = 6;
     g.lineCap = "round";
     g.beginPath();
     g.moveTo(32, 14);

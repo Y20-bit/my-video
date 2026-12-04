@@ -97,15 +97,15 @@ export const GRADES: Record<LightMode, GradeParams> = {
     tintS: [0.01, 0.002],
     tintM: [0, 0],
     tintH: [0.004, 0],
-    vig: [0.27, 0.34],
+    vig: [0.16, 0.44],
   },
   golden: {
-    ky: [0, 0.11, 0.28, 0.57, 0.82, 0.945, 1],
+    ky: [0, 0.11, 0.28, 0.56, 0.84, 0.96, 1],
     sat: [0.98, 1.02, 1.04],
     tintS: [0.018, 0.002],
     tintM: [0, 0],
     tintH: [-0.010, 0.005],
-    vig: [0.26, 0.36],
+    vig: [0.14, 0.44],
   },
   workshop: {
     ky: [0, 0.085, 0.23, 0.52, 0.80, 0.94, 1],
@@ -113,7 +113,7 @@ export const GRADES: Record<LightMode, GradeParams> = {
     tintS: [0.024, -0.004],
     tintM: [0.006, 0.0],
     tintH: [-0.008, 0.004],
-    vig: [0.26, 0.38],
+    vig: [0.22, 0.40],
   },
 };
 

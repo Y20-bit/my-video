@@ -6,8 +6,8 @@ export const SOLE_Y = 975;
 export const INK = "#241726";
 export const WHITE_HEAD = "#ffffff";
 
-const SH_WHITE: [number, number, number] = [0.92, 0.90, 0.96];
-const SH_SKIN: [number, number, number] = [0.96, 0.86, 0.84];
+const SH_WHITE: [number, number, number] = [0.91, 0.89, 0.96];
+const SH_SKIN: [number, number, number] = [0.95, 0.85, 0.84];
 const SH_CLOTH: [number, number, number] = [0.64, 0.66, 0.74];
 
 export type P2 = [number, number];
@@ -19,11 +19,16 @@ export type Expr =
   | "deadpan"
   | "smug"
   | "evil"
+  | "cackle"
   | "snore"
   | "proud"
   | "panic"
+  | "gasp"
+  | "wince"
+  | "awe"
   | "relieved"
   | "muddy"
+  | "dizzy"
   | "focused";
 
 export type Pose =
@@ -35,13 +40,14 @@ export type Pose =
   | "snoreSit"
   | "wave"
   | "hang"
+  | "freefall"
+  | "ripcord"
   | "flail"
   | "chill"
   | "push"
   | "trophy"
   | "mudSit"
-  | "snip"
-  | "rockHoist";
+  | "snip";
 
 export interface Outfit {
   id: string;
@@ -65,6 +71,7 @@ export interface DrawOpts {
   blink: BlinkState;
   phase: number;
   look?: number;
+  lookY?: number;
   tiltDeg?: number;
   headTiltDeg?: number;
   lightRad?: number;
@@ -145,7 +152,7 @@ function blobPts(cx: number, cy: number, B: Blob, n = 96): P2[] {
 function headBlob(seed: number, a: number, facing: number): Blob {
   return {
     a,
-    b: a * (0.94 + 0.06 * (rnd(seed, 1) - 0.5)),
+    b: a * (0.94 + 0.05 * (rnd(seed, 1) - 0.5)),
     nTop: 1.75 + 0.25 * (rnd(seed, 2) - 0.5),
     nBot: 2.3 + 0.25 * (rnd(seed, 3) - 0.5),
     egg: -0.12 + 0.05 * (rnd(seed, 4) - 0.5),
@@ -284,28 +291,45 @@ function drawFace(
   expr: Expr,
   facing: number,
   look: number,
+  lookY: number,
   blink: BlinkState
 ) {
   const u = W / 100;
-  const ex = hx + (7.5 * facing + 3.5 * look) * u;
-  const ey = hy + 1 * u;
-  const my = hy + 19 * u;
+  const ex = hx + (7.5 * facing + 5.0 * look) * u;
+  const ey = hy + (1 + 4.5 * lookY) * u;
+  const my = hy + (19 + 2.5 * lookY) * u;
   const eyeSep = 13 * u;
 
   for (const s of [-1, 1]) {
     const x = ex + s * eyeSep;
 
     if (blink === 2 || expr === "snore") {
-      strokeLine(g, [[x - 6.8 * u, ey + 1 * u], [x, ey + 4 * u], [x + 6.8 * u, ey + 1 * u]], 3.6 * u);
+      strokeLine(g, [[x - 6.8 * u, ey + 1 * u], [x, ey + 4.2 * u], [x + 6.8 * u, ey + 1 * u]], 3.6 * u);
       continue;
     }
 
     if (expr === "happy" || expr === "relieved") {
-      strokeLine(g, [[x - 7.2 * u, ey + 3 * u], [x, ey - 4.2 * u], [x + 7.2 * u, ey + 3 * u]], 4.0 * u);
+      strokeLine(g, [[x - 7.2 * u, ey + 3 * u], [x, ey - 4.4 * u], [x + 7.2 * u, ey + 3 * u]], 4.0 * u);
       continue;
     }
 
-    if (expr === "muddy") {
+    if (expr === "cackle") {
+      // Maniacal squeezed > < laughing eyes
+      const inward = s === -1 ? 6.5 * u : -6.5 * u;
+      strokeLine(g, [[x - inward, ey - 4.5 * u], [x + inward * 0.65, ey], [x - inward, ey + 4.5 * u]], 4.0 * u);
+      continue;
+    }
+
+    if (expr === "wince") {
+      if (s === 1) {
+        strokeLine(g, [[x - 7 * u, ey - 4 * u], [x + 3 * u, ey], [x - 7 * u, ey + 4 * u]], 3.8 * u);
+      } else {
+        strokeLine(g, [[x - 7 * u, ey + 1 * u], [x + 7 * u, ey + 2.5 * u]], 3.8 * u);
+      }
+      continue;
+    }
+
+    if (expr === "muddy" || expr === "dizzy") {
       g.strokeStyle = INK;
       g.lineWidth = 2.8 * u;
       g.lineCap = "round";
@@ -321,9 +345,9 @@ function drawFace(
       continue;
     }
 
-    if (expr === "panic") {
-      const rShock = 11.2 * u;
-      const sx = ex + s * 11.2 * u;
+    if (expr === "panic" || expr === "gasp") {
+      const rShock = expr === "panic" ? 11.4 * u : 9.8 * u;
+      const sx = ex + s * 11.5 * u;
       g.fillStyle = "#ffffff";
       g.strokeStyle = INK;
       g.lineWidth = 3.8 * u;
@@ -331,33 +355,49 @@ function drawFace(
       g.arc(sx, ey - 1 * u, rShock, 0, TAU);
       g.fill();
       g.stroke();
-      dot(g, sx + facing * 1.8 * u, ey - 1 * u, 2.7 * u, INK);
+      dot(g, sx + (facing * 1.6 + look * 3.5) * u, ey - 1 * u + lookY * 4.5 * u, 2.8 * u, INK);
       continue;
     }
 
-    const lidded = blink === 1 || expr === "deadpan" || expr === "smug" || expr === "focused";
+    if (expr === "awe") {
+      g.fillStyle = "#ffffff";
+      g.strokeStyle = INK;
+      g.lineWidth = 3.4 * u;
+      g.beginPath();
+      g.ellipse(x, ey, 7.6 * u, 8.8 * u, 0, 0, TAU);
+      g.fill();
+      g.stroke();
+      dot(g, x + look * 3.0 * u, ey + lookY * 3.6 * u, 3.6 * u, INK);
+      continue;
+    }
+
+    const lidded = blink === 1 || expr === "deadpan" || expr === "smug" || expr === "focused" || expr === "evil";
     if (lidded) {
       g.fillStyle = INK;
       g.beginPath();
-      g.arc(x, ey, 6.2 * u, 0, Math.PI);
+      g.arc(x + look * 2.2 * u, ey + lookY * 2.2 * u, 6.2 * u, 0, Math.PI);
       g.closePath();
       g.fill();
-      strokeLine(g, [[x - 7.8 * u, ey], [x + 7.8 * u, ey]], 3.2 * u);
+      strokeLine(g, [[x - 7.8 * u, ey + lookY * 2.2 * u], [x + 7.8 * u, ey + lookY * 2.2 * u]], 3.2 * u);
     } else {
       g.fillStyle = INK;
       g.beginPath();
-      g.ellipse(x, ey, 4.6 * u, 6.4 * u, 0, 0, TAU);
+      g.ellipse(x + look * 2.5 * u, ey + lookY * 3.0 * u, 4.6 * u, 6.4 * u, 0, 0, TAU);
       g.fill();
     }
   }
 
-  const by = ey - 18.5 * u;
-  if (expr === "evil" || expr === "smug") {
-    taper(g, [ex - 20 * u, by - 2 * u], [ex - 6 * u, by + 5 * u], 4.2 * u, 2.4 * u);
-    taper(g, [ex + 20 * u, by - 2 * u], [ex + 6 * u, by + 5 * u], 4.2 * u, 2.4 * u);
-  } else if (expr === "panic") {
-    taper(g, [ex - 21 * u, by + 1 * u], [ex - 8 * u, by - 6 * u], 3.8 * u, 2.2 * u);
-    taper(g, [ex + 21 * u, by + 1 * u], [ex + 8 * u, by - 6 * u], 3.8 * u, 2.2 * u);
+  // Expressive eyebrows
+  const by = ey - 18.0 * u;
+  if (expr === "evil" || expr === "smug" || expr === "cackle") {
+    taper(g, [ex - 21 * u, by - 3 * u], [ex - 6 * u, by + 6 * u], 4.4 * u, 2.4 * u);
+    taper(g, [ex + 21 * u, by - 3 * u], [ex + 6 * u, by + 6 * u], 4.4 * u, 2.4 * u);
+  } else if (expr === "panic" || expr === "gasp" || expr === "awe") {
+    taper(g, [ex - 21 * u, by - 1 * u], [ex - 8 * u, by - 8 * u], 3.8 * u, 2.2 * u);
+    taper(g, [ex + 21 * u, by - 1 * u], [ex + 8 * u, by - 8 * u], 3.8 * u, 2.2 * u);
+  } else if (expr === "wince") {
+    taper(g, [ex - 20 * u, by + 2 * u], [ex - 7 * u, by - 3 * u], 3.8 * u, 2.4 * u);
+    taper(g, [ex + 20 * u, by + 4 * u], [ex + 7 * u, by + 1 * u], 3.8 * u, 2.4 * u);
   } else if (expr === "deadpan" || expr === "focused") {
     taper(g, [ex - 19 * u, by + 3 * u], [ex - 7 * u, by + 3 * u], 3.8 * u, 2.6 * u);
     taper(g, [ex + 19 * u, by + 3 * u], [ex + 7 * u, by + 3 * u], 3.8 * u, 2.6 * u);
@@ -366,39 +406,60 @@ function drawFace(
     taper(g, [ex + 19 * u, by + 1 * u], [ex + 7 * u, by - 2 * u], 3.8 * u, 2.2 * u);
   }
 
+  // Rival signature moustache + gold monocle
   if (o.role === "rival") {
     const musY = my - 5.5 * u;
     taper(g, [ex, musY], [ex - 18 * u, musY - 4 * u], 4.4 * u, 1.8 * u);
     taper(g, [ex, musY], [ex + 18 * u, musY - 4 * u], 4.4 * u, 1.8 * u);
     if (expr !== "panic") {
       g.save();
-      if (expr === "muddy") {
+      if (expr === "muddy" || expr === "dizzy") {
         g.translate(ex + eyeSep, ey + 6 * u);
-        g.rotate(0.42);
+        g.rotate(0.45);
       } else {
         g.translate(ex + eyeSep, ey);
       }
       g.strokeStyle = "#e8b838";
-      g.lineWidth = 2.5 * u;
+      g.lineWidth = 2.6 * u;
       g.beginPath();
-      g.arc(0, 0, 10.5 * u, 0, TAU);
+      g.arc(0, 0, 10.6 * u, 0, TAU);
       g.stroke();
       g.restore();
     }
   }
 
+  // Mouths
   if (expr === "happy" || expr === "relieved" || expr === "proud") {
     g.fillStyle = "#7a2534";
     g.strokeStyle = INK;
     g.lineWidth = 3.2 * u;
     g.beginPath();
-    g.arc(ex, my - 2 * u, 11.5 * u, 0.08, Math.PI - 0.08);
+    g.arc(ex, my - 2 * u, 11.8 * u, 0.08, Math.PI - 0.08);
     g.closePath();
     g.fill();
     g.stroke();
     g.fillStyle = "#ec7686";
     g.beginPath();
     g.arc(ex, my + 5.5 * u, 5.2 * u, Math.PI, 0);
+    g.fill();
+  } else if (expr === "cackle") {
+    g.fillStyle = "#6e1c2b";
+    g.strokeStyle = INK;
+    g.lineWidth = 3.4 * u;
+    g.beginPath();
+    g.moveTo(ex - 14 * u, my - 3 * u);
+    g.lineTo(ex + 14 * u, my - 3 * u);
+    g.quadraticCurveTo(ex + 12 * u, my + 17 * u, ex, my + 16 * u);
+    g.quadraticCurveTo(ex - 12 * u, my + 17 * u, ex - 14 * u, my - 3 * u);
+    g.closePath();
+    g.fill();
+    g.stroke();
+    // Upper teeth row
+    g.fillStyle = "#ffffff";
+    g.fillRect(ex - 10 * u, my - 2 * u, 20 * u, 4.5 * u);
+    g.fillStyle = "#eb7688";
+    g.beginPath();
+    g.arc(ex, my + 12 * u, 5.5 * u, Math.PI, 0);
     g.fill();
   } else if (expr === "evil") {
     g.fillStyle = "#ffffff";
@@ -415,9 +476,10 @@ function drawFace(
     g.strokeStyle = INK;
     g.lineWidth = 3.6 * u;
     g.beginPath();
-    g.ellipse(ex, my + 3 * u, 8.8 * u, 11.8 * u, 0, 0, TAU);
+    g.ellipse(ex, my + 3 * u, 9.2 * u, 12.2 * u, 0, 0, TAU);
     g.fill();
     g.stroke();
+    // Sweat drop
     g.fillStyle = "#8ce2ff";
     g.lineWidth = 2.4 * u;
     const swx = hx + 38 * u;
@@ -428,15 +490,34 @@ function drawFace(
     g.quadraticCurveTo(swx - 7 * u, swy + 4 * u, swx, swy - 9 * u);
     g.fill();
     g.stroke();
+  } else if (expr === "gasp" || expr === "awe") {
+    g.fillStyle = "#5c1b29";
+    g.strokeStyle = INK;
+    g.lineWidth = 3.2 * u;
+    g.beginPath();
+    g.ellipse(ex, my + 2 * u, 6.2 * u, expr === "awe" ? 7.6 * u : 8.8 * u, 0, 0, TAU);
+    g.fill();
+    g.stroke();
+  } else if (expr === "wince") {
+    strokeLine(
+      g,
+      [
+        [ex - 11 * u, my + 2 * u],
+        [ex - 4 * u, my - 2 * u],
+        [ex + 3 * u, my + 3 * u],
+        [ex + 10 * u, my - 1 * u],
+      ],
+      3.6 * u
+    );
   } else if (expr === "snore") {
     g.fillStyle = "#5c1b29";
     g.strokeStyle = INK;
     g.lineWidth = 3.0 * u;
     g.beginPath();
-    g.arc(ex + 3 * u, my + 1 * u, 5.0 * u, 0, TAU);
+    g.arc(ex + 3 * u, my + 1 * u, 5.2 * u, 0, TAU);
     g.fill();
     g.stroke();
-  } else if (expr === "deadpan" || expr === "muddy" || expr === "focused") {
+  } else if (expr === "deadpan" || expr === "muddy" || expr === "dizzy" || expr === "focused") {
     strokeLine(g, [[ex - 9.5 * u, my + 1.5 * u], [ex + 9.5 * u, my + 1.5 * u]], 3.6 * u);
   } else if (expr === "smug") {
     strokeLine(g, [[ex - 7.5 * u, my + 2.5 * u], [ex + 5.5 * u, my + 2.5 * u], [ex + 12 * u, my - 2.5 * u]], 3.6 * u);
@@ -525,7 +606,7 @@ function drawHeadgear(
   if (o.role === "rival" || o.hat === "tophat") {
     g.save();
     g.translate(hx - facing * 3 * u, hy - H.b * 0.88);
-    g.rotate(expr === "muddy" ? -0.18 : facing * 0.06);
+    g.rotate(expr === "muddy" ? -0.22 : facing * 0.06);
     g.fillStyle = "#2e2439";
     g.strokeStyle = INK;
     g.lineWidth = 3.8 * u;
@@ -601,27 +682,33 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
   const thick = thickAngle(light);
   const ow = 5.0 * u;
 
+  const breathe = opts.pose === "snoreSit" ? Math.sin(TAU * opts.phase) * 3.5 * u : 0;
   const walkBob =
     opts.pose === "walk"
       ? 0.05 * HH * (1 - Math.cos(TAU * 2 * opts.phase)) * 0.5
       : opts.pose === "sneak"
       ? 0.04 * HH * (1 - Math.cos(TAU * 2 * opts.phase)) * 0.5
       : 0;
+
   const leanDeg =
     opts.tiltDeg ??
     (opts.pose === "walk"
       ? 3.5 * opts.facing
       : opts.pose === "sneak"
-      ? 7.5 * opts.facing
+      ? 8.0 * opts.facing
       : opts.pose === "push"
       ? 8.5 * opts.facing
+      : opts.pose === "freefall"
+      ? -10.0 * (opts.facing || 1)
+      : opts.pose === "ripcord"
+      ? -6.5 * (opts.facing || 1)
       : 0);
 
   const isSitting = opts.pose === "snoreSit" || opts.pose === "mudSit";
   const sole = isSitting ? 942 : SOLE_Y;
   const legLen = isSitting ? B.legs * HH * 0.62 : B.legs * HH;
   const torsoBot = sole - legLen + walkBob;
-  const chin = torsoBot - B.torso * HH;
+  const chin = torsoBot - B.torso * HH - breathe;
   const hc = chin - H.b * 0.92;
   const cx = DESIGN_W * 0.5;
   const sw = Math.sin(TAU * opts.phase);
@@ -630,7 +717,7 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
   const armCol = mixHex(o.vest, INK, 0.5);
 
   if (opts.pose === "mudSit") {
-    // Lower body submerged in mud pit
+    // Lower body submerged cleanly in mud pit
   } else if (opts.pose === "snoreSit") {
     for (const side of [-1, 1] as const) {
       const hx = cx + side * 14 * u;
@@ -648,10 +735,18 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
         opts.pose === "walk" || opts.pose === "sneak"
           ? Math.max(0, Math.sin(TAU * (opts.phase + ph))) * (opts.pose === "sneak" ? 42 : 52)
           : 0;
-      const kick = opts.pose === "flail" ? Math.sin(TAU * 2 * (opts.phase + ph)) * 22 * u : 0;
+      const kick =
+        opts.pose === "flail" || opts.pose === "freefall"
+          ? Math.sin(TAU * 2 * (opts.phase + ph)) * (opts.pose === "flail" ? 22 : 14) * u
+          : 0;
       const hx = cx + side * 15 * u;
       const hy = torsoBot - 0.12 * HH;
-      const spread = opts.pose === "hang" || opts.pose === "chill" ? 16 : 22;
+      const spread =
+        opts.pose === "hang" || opts.pose === "chill"
+          ? 15
+          : opts.pose === "freefall" || opts.pose === "ripcord"
+          ? 24
+          : 22;
       const fx = cx + side * spread * u + kick;
       const fy = sole - 4 * u - walkLift - Math.abs(kick) * 0.35;
       strokeLine(
@@ -711,7 +806,6 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
       [tcx + 1.48 * T.a + sw * 12 * u, shY - 0.62 * HH],
     ]);
   } else if (opts.pose === "hang") {
-    // Raised hands reaching cleanly ABOVE the head & goggles to grip overhead parachute risers
     for (const s of [-1, 1] as const) {
       drawArm([
         [tcx + s * 0.85 * T.a, shY],
@@ -719,6 +813,17 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
         [tcx + s * 1.18 * T.a, hc - H.b - 22 * u],
       ]);
     }
+  } else if (opts.pose === "freefall") {
+    drawArm([
+      [tcx - 0.85 * T.a, shY],
+      [tcx - 1.62 * T.a, shY - 0.18 * HH + sw * 8 * u],
+      [tcx - 1.98 * T.a, shY - 0.42 * HH - sw * 10 * u],
+    ]);
+    drawArm([
+      [tcx + 0.85 * T.a, shY],
+      [tcx + 1.62 * T.a, shY - 0.18 * HH - sw * 8 * u],
+      [tcx + 1.98 * T.a, shY - 0.42 * HH + sw * 10 * u],
+    ]);
   } else if (opts.pose === "flail") {
     drawArm([
       [tcx - 0.85 * T.a, shY],
@@ -745,23 +850,8 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
       [tcx + 1.42 * T.a, shY - 0.10 * HH],
       [tcx + 1.52 * T.a, shY - 0.54 * HH],
     ]);
-  } else if (opts.pose === "push" || opts.pose === "wallet" || opts.pose === "sketch") {
-    // Arms drawn after torso to hold foreground prop cleanly
-  } else if (opts.pose === "snip") {
-    drawArm([
-      [tcx - 0.85 * T.a, shY],
-      [tcx - 1.42 * T.a, shY + 0.18 * HH],
-      [tcx - 1.75 * T.a, shY + 0.36 * HH + sw * 6 * u],
-    ]);
-    drawArm(armRest(1, 0.15));
-  } else if (opts.pose === "rockHoist") {
-    for (const s of [-1, 1] as const) {
-      drawArm([
-        [tcx + s * 0.85 * T.a, shY],
-        [tcx + s * 1.38 * T.a, shY - 0.22 * HH],
-        [tcx + s * 0.92 * T.a, hc - H.b - 10 * u],
-      ]);
-    }
+  } else if (opts.pose === "push" || opts.pose === "wallet" || opts.pose === "sketch" || opts.pose === "snip" || opts.pose === "ripcord") {
+    // Drawn foreground after torso so held props read clearly
   } else if (opts.pose === "sneak") {
     drawArm([
       [tcx - 0.85 * T.a, shY],
@@ -807,6 +897,7 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
     g.fillRect(tcx + T.a * 0.34, chin - 20, T.a * 0.86, torsoBot - chin + 40);
     strokeLine(g, [[tcx - T.a * 0.34, chin], [tcx - T.a * 0.34, torsoBot]], 2.6 * u, INK);
     strokeLine(g, [[tcx + T.a * 0.34, chin], [tcx + T.a * 0.34, torsoBot]], 2.6 * u, INK);
+    // Parachute chest harness straps & steel buckle
     strokeLine(g, [[tcx - T.a * 0.54, chin], [tcx - T.a * 0.44, torsoBot]], 5.0 * u, "#4c2f20");
     strokeLine(g, [[tcx + T.a * 0.54, chin], [tcx + T.a * 0.44, torsoBot]], 5.0 * u, "#4c2f20");
     strokeLine(g, [[tcx - T.a * 1.1, torsoBot - 0.30 * HH], [tcx + T.a * 1.1, torsoBot - 0.30 * HH]], 5.8 * u, "#4c2f20");
@@ -848,7 +939,9 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
   varInkRing(g, tp, ow * 0.94, thick);
 
   if (o.role === "hero") {
-    const waveY = Math.sin(opts.phase * TAU * 2) * 7 * u;
+    const waveFreq = opts.pose === "freefall" || opts.pose === "ripcord" ? 4 : 2;
+    const waveAmp = opts.pose === "freefall" || opts.pose === "ripcord" ? 13 * u : 7 * u;
+    const waveY = Math.sin(opts.phase * TAU * waveFreq) * waveAmp;
     g.fillStyle = "#f7ca44";
     g.strokeStyle = INK;
     g.lineWidth = 3.4 * u;
@@ -871,6 +964,7 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
     g.stroke();
   }
 
+  // Foreground prop poses
   if (opts.pose === "wallet") {
     const wy = shY + 0.42 * HH;
     drawArm([[tcx - 0.85 * T.a, shY], [tcx - 1.15 * T.a, wy - 8 * u], [tcx - 24 * u, wy]]);
@@ -881,30 +975,32 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
     g.strokeStyle = INK;
     g.lineWidth = 3.4 * u;
     g.beginPath();
-    g.moveTo(-26 * u, -10 * u);
+    g.moveTo(-28 * u, -10 * u);
     g.lineTo(0, -2 * u);
-    g.lineTo(26 * u, -10 * u);
-    g.lineTo(23 * u, 18 * u);
+    g.lineTo(28 * u, -10 * u);
+    g.lineTo(24 * u, 18 * u);
     g.lineTo(0, 24 * u);
-    g.lineTo(-23 * u, 18 * u);
+    g.lineTo(-24 * u, 18 * u);
     g.closePath();
     g.fill();
     g.stroke();
     g.fillStyle = "#4d2a12";
     g.beginPath();
-    g.moveTo(-21 * u, -6 * u);
+    g.moveTo(-22 * u, -6 * u);
     g.lineTo(0, 2 * u);
-    g.lineTo(21 * u, -6 * u);
+    g.lineTo(22 * u, -6 * u);
     g.lineTo(0, 12 * u);
     g.closePath();
     g.fill();
-    const my = (-18 - opts.phase * 26) * u;
-    const mx = Math.sin(opts.phase * TAU * 3) * 10 * u;
+    // Fluttering moth emerging from empty wallet
+    const my = (-18 - opts.phase * 28) * u;
+    const mx = Math.sin(opts.phase * TAU * 3) * 11 * u;
+    const flap = 0.65 + 0.35 * Math.cos(opts.phase * TAU * 6);
     g.fillStyle = "#fffaf0";
     g.lineWidth = 2.0 * u;
     g.beginPath();
-    g.ellipse(mx - 6 * u, my, 6.5 * u, 3.5 * u, -0.35, 0, TAU);
-    g.ellipse(mx + 6 * u, my, 6.5 * u, 3.5 * u, 0.35, 0, TAU);
+    g.ellipse(mx - 6 * u * flap, my, 6.8 * u * flap, 3.6 * u, -0.35, 0, TAU);
+    g.ellipse(mx + 6 * u * flap, my, 6.8 * u * flap, 3.6 * u, 0.35, 0, TAU);
     g.fill();
     g.stroke();
     g.restore();
@@ -914,6 +1010,71 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
     const wy = shY + 0.35 * HH;
     drawArm([[tcx - 0.85 * T.a, shY], [tcx - 1.1 * T.a, wy], [tcx - 16 * u, wy + 12 * u]]);
     drawArm([[tcx + 0.85 * T.a, shY], [tcx + 1.1 * T.a, wy], [tcx + 16 * u, wy + 12 * u]]);
+  }
+
+  if (opts.pose === "ripcord") {
+    // One arm yanking gleaming silver D-ring harness handle at chest, other spread wide
+    drawArm([
+      [tcx - 0.85 * T.a, shY],
+      [tcx - 1.56 * T.a, shY - 0.22 * HH],
+      [tcx - 1.92 * T.a, shY - 0.50 * HH],
+    ]);
+    const rx = tcx + 18 * u;
+    const ry = shY + 0.28 * HH;
+    drawArm([[tcx + 0.85 * T.a, shY], [tcx + 1.25 * T.a, ry - 4 * u], [rx, ry]]);
+    // Silver D-ring ripcord handle
+    g.save();
+    g.translate(rx, ry + 2 * u);
+    g.rotate(0.25);
+    g.strokeStyle = "#f0f4ff";
+    g.lineWidth = 4.6 * u;
+    g.beginPath();
+    g.arc(0, 0, 11 * u, -0.4, Math.PI + 0.4);
+    g.closePath();
+    g.stroke();
+    g.strokeStyle = INK;
+    g.lineWidth = 2.0 * u;
+    g.stroke();
+    g.restore();
+  }
+
+  if (opts.pose === "snip") {
+    // Foreground tailor shears held forward with opening/snapping steel blades
+    const sx = tcx - 22 * u;
+    const sy = shY + 0.32 * HH;
+    drawArm([[tcx - 0.85 * T.a, shY], [tcx - 1.18 * T.a, sy - 10 * u], [sx, sy]]);
+    drawArm(armRest(1, 0.18));
+    const snap = Math.max(0.05, Math.abs(Math.sin(opts.phase * TAU * 3))) * 0.42;
+    g.save();
+    g.translate(sx - 6 * u, sy);
+    g.rotate(-0.28);
+    for (const s of [-1, 1] as const) {
+      g.save();
+      g.rotate(s * snap);
+      // Chrome blade
+      g.fillStyle = "#e6eef8";
+      g.strokeStyle = INK;
+      g.lineWidth = 2.6 * u;
+      g.beginPath();
+      g.moveTo(0, -3 * u);
+      g.lineTo(-34 * u, s * 2 * u);
+      g.lineTo(-2 * u, s * 6 * u);
+      g.closePath();
+      g.fill();
+      g.stroke();
+      // Gold scissor bow handle
+      g.strokeStyle = "#f2c138";
+      g.lineWidth = 4.5 * u;
+      g.beginPath();
+      g.ellipse(12 * u, s * 7 * u, 7.5 * u, 5 * u, 0, 0, TAU);
+      g.stroke();
+      g.strokeStyle = INK;
+      g.lineWidth = 1.8 * u;
+      g.stroke();
+      g.restore();
+    }
+    dot(g, 0, 0, 3.2 * u, "#d4a428");
+    g.restore();
   }
 
   if (opts.pose === "sketch") {
@@ -968,7 +1129,7 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
   const headShade = mulHex(o.headCol, o.headCol === WHITE_HEAD ? SH_WHITE : SH_SKIN);
   shadedFill(g, hp, cx, hc, H.a, o.headCol, headShade, light, 0.56);
   drawHeadgear(g, o, hp, H, cx, hc, W, opts.facing, opts.expr, ow, thick);
-  drawFace(g, cx, hc, W, o, opts.expr, opts.facing, opts.look ?? 0, opts.blink);
+  drawFace(g, cx, hc, W, o, opts.expr, opts.facing, opts.look ?? 0, opts.lookY ?? 0, opts.blink);
   g.restore();
 
   g.restore();

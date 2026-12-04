@@ -139,11 +139,15 @@ export class CartoonActor {
     facing: -1 | 0 | 1,
     blink: BlinkState,
     phase: number,
-    headTiltDeg = 0
+    headTiltDeg = 0,
+    look = 0,
+    lookY = 0
   ) {
     const qPhase = Math.round(phase * 24);
     const qTilt = Math.round(headTiltDeg * 2);
-    const key = `${expr}|${pose}|${facing}|${blink}|${qPhase}|${qTilt}`;
+    const qLook = Math.round(look * 10);
+    const qLookY = Math.round(lookY * 10);
+    const key = `${expr}|${pose}|${facing}|${blink}|${qPhase}|${qTilt}|${qLook}|${qLookY}`;
     if (key === this.lastKey) return;
     this.lastKey = key;
 
@@ -156,6 +160,8 @@ export class CartoonActor {
       blink,
       phase: qPhase / 24,
       headTiltDeg: qTilt / 2,
+      look: qLook / 10,
+      lookY: qLookY / 10,
     });
     this.ctx.restore();
     this.tex.needsUpdate = true;
@@ -175,7 +181,7 @@ export function makeSpeechCard(text: string, fg = "#a8e6ff"): THREE.Mesh {
   cv.height = 128;
   const g = cv.getContext("2d")!;
   g.clearRect(0, 0, 256, 128);
-  g.font = "900 78px sans-serif";
+  g.font = "900 72px sans-serif";
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.lineWidth = 12;

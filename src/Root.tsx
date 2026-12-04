@@ -31,6 +31,7 @@ export const RemotionRoot = () => {
         fps={PARACHUTE_FPS}
         width={1080}
         height={1920}
+        defaultProps={{ withAudio: true }}
       />
       <Composition
         id="WindowShort"
