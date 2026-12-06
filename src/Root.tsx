@@ -12,10 +12,20 @@ import {
 } from "./videos/parachute/timing";
 import { ShipShort, SHIP_FPS, SHIP_FRAMES } from "./videos/ship/Ship";
 import { TeacherMomShort, TEACHER_FPS, TEACHER_FRAMES } from "./videos/teacher/TeacherMom";
+import { BarberShort, BARBER_FPS, BARBER_FRAMES } from "./videos/barber/Barber";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="BarberShort"
+        component={BarberShort}
+        durationInFrames={BARBER_FRAMES}
+        fps={BARBER_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ withAudio: true }}
+      />
       <Composition
         id="TeacherMomShort"
         component={TeacherMomShort}
