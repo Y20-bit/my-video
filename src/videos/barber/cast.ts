@@ -38,10 +38,10 @@ export const BARBER_OUTFIT: Outfit = {
   role: "barber",
   headCol: WHITE_HEAD,
   shirt: "#fbf5ea",
-  vest: "#3e92ad",
-  pants: "#4d5e80",
+  vest: "#4ca6c2",
+  pants: "#5c7094",
   accent: "#e24a4a",
-  hairColor: "#8a502c",
+  hairColor: "#9c5c32",
   defaultHair: "pompadour",
   hasMustache: true,
 };

@@ -601,7 +601,7 @@ export class BarberWorld {
     if (f < BEATS.nowTwins) {
       return {
         expr: f < BEATS.stareMirror ? "panic" : "crying",
-        pose: "backSit",
+        pose: f >= BEATS.step2Start + 12 ? "backSit" : "sit",
         facing: 0,
         look: 0,
         hairState,
@@ -889,8 +889,8 @@ export class BarberWorld {
       if (f >= BEATS.step2Start && f < BEATS.nowTwins) {
         // Hovering & shaving right over Barber's scalp!
         const cx = lerp(sim.heroX + 0.32, 0.06, smootherstep(BEATS.step2Start, BEATS.shaveDisaster + 14, f)) + buzzX;
-        const cy = 1.66 + buzzY;
-        const cz = lerp(sim.heroZ - 0.08, -2.14, smootherstep(BEATS.step2Start, BEATS.shaveDisaster + 14, f));
+        const cy = 1.56 + buzzY;
+        const cz = lerp(sim.heroZ - 0.08, -2.44, smootherstep(BEATS.step2Start, BEATS.shaveDisaster + 14, f));
         this.barberRig.heldClippers.position.set(cx, cy, cz);
         this.barberRig.heldClippers.rotation.set(-0.55, 0.2, 0.45);
         this.clippersMirror.visible = true;
@@ -919,11 +919,11 @@ export class BarberWorld {
       this.clippersMirror.visible = false;
     }
 
-    // 7. Hand Mirror (identical world spot (-0.42, 1.24, -2.02) on f=0 & f=976!)
+    // 7. Hand Mirror (identical world spot (-0.46, 1.22, -2.40) on f=0 & f=976!)
     if (sim.mirrorHeldBy !== "none") {
       this.barberRig.handMirror.visible = true;
-      this.barberRig.handMirror.position.set(-0.42, 1.24 + Math.sin(f * 0.15) * 0.015, -2.02);
-      this.barberRig.handMirror.lookAt(0, 1.44, -2.15);
+      this.barberRig.handMirror.position.set(-0.46, 1.22 + Math.sin(f * 0.15) * 0.015, -2.40);
+      this.barberRig.handMirror.lookAt(0, 1.36, -2.44);
     } else {
       this.barberRig.handMirror.visible = false;
     }
@@ -932,7 +932,7 @@ export class BarberWorld {
     if (f >= BEATS.youSee && f < BEATS.thinksGod) {
       const u = smootherstep(BEATS.youSee, BEATS.weakHit + 8, f);
       this.barberRig.cashBill.visible = true;
-      this.barberRig.cashBill.position.set(lerp(-0.18, -0.62, u), lerp(1.02, 1.14, u), lerp(-2.08, -1.92, u));
+      this.barberRig.cashBill.position.set(lerp(-0.20, -0.58, u), lerp(1.02, 1.12, u), lerp(-2.46, -2.48, u));
       this.barberRig.cashBill.rotation.set(0.25, u * 0.5, -0.18);
     } else {
       this.barberRig.cashBill.visible = false;
@@ -940,9 +940,9 @@ export class BarberWorld {
 
     if (f >= BEATS.reachesWallet - 4) {
       const pop = smootherstep(BEATS.reachesWallet - 4, BEATS.walletGrab + 4, f);
-      const wy = 0.84 + Math.sin(f * 0.2) * 0.02 + pop * 0.08;
+      const wy = 0.80 + Math.sin(f * 0.2) * 0.02 + pop * 0.08;
       this.barberRig.walletGroup.visible = true;
-      this.barberRig.walletGroup.position.set(-0.14, wy, -2.28);
+      this.barberRig.walletGroup.position.set(-0.16, wy, -2.54);
       this.barberRig.walletGroup.rotation.set(0.2, 0.35 + pop * 0.25, -0.12);
       this.barberRig.walletGroup.scale.setScalar(0.85 + pop * 0.25);
       this.lastWalletPos.copy(this.barberRig.walletGroup.position);
@@ -971,8 +971,8 @@ export class BarberWorld {
     const shavingBarber = f >= BEATS.shaveDisaster && f < BEATS.nowTwins;
     const shavingVictim = f >= BEATS.ruinHairline && f < BEATS.spinMirror + 4;
     if (shavingBarber || shavingVictim) {
-      const originY = 1.50;
-      const baseZ = shavingBarber ? MIRROR_Z * 2 - (-2.15) : -2.15;
+      const originY = 1.46;
+      const baseZ = shavingBarber ? MIRROR_Z * 2 - (-2.44) : -2.44;
       for (const ht of this.barberRig.hairTufts) {
         const cyc = ((f * 0.065 + ht.seed * 0.17) % 1);
         ht.mesh.visible = true;
@@ -987,28 +987,14 @@ export class BarberWorld {
       for (const ht of this.barberRig.hairTufts) ht.mesh.visible = false;
     }
 
-    // 11. Animated Fountain Tear Droplets on Crying Barber
-    const showTears = f >= BEATS.nowTwins && f < BEATS.step3Start;
-    if (showTears) {
-      for (const td of this.barberRig.tearDrops) {
-        const u = ((f - BEATS.nowTwins) * 0.085 + td.phase) % 1;
-        td.mesh.visible = true;
-        td.mesh.position.set(
-          sim.barberX + td.side * (0.12 + u * 0.34),
-          sim.barberY + 1.36 + Math.sin(u * Math.PI) * 0.18 - u * 0.42,
-          sim.barberZ - 0.05
-        );
-        td.mesh.rotation.z = td.side * (-0.3 - u * 0.9);
-      }
-    } else {
-      for (const td of this.barberRig.tearDrops) td.mesh.visible = false;
-    }
+    // 11. Disable oversized 3D sphere teardrops (clean anime/comic tear streams & droplets render on 2D face!)
+    for (const td of this.barberRig.tearDrops) td.mesh.visible = false;
 
     // 12. Pure Icon Comic FX Cards (ZERO text!)
     this.fxBrokenScissors.visible = f >= BEATS.mistakeHit && f < BEATS.youSee;
     if (this.fxBrokenScissors.visible) {
       const pop = smootherstep(BEATS.mistakeHit, BEATS.mistakeHit + 5, f);
-      this.fxBrokenScissors.position.set(0.36, 1.78, -2.05);
+      this.fxBrokenScissors.position.set(0.36, 1.78, -2.25);
       this.fxBrokenScissors.scale.setScalar(0.75 * pop);
       billboardY(this.fxBrokenScissors, cam.pos);
     }
@@ -1027,8 +1013,8 @@ export class BarberWorld {
     this.fxTwinEqual.visible = f >= BEATS.nowTwins && f < BEATS.step3Start;
     if (this.fxTwinEqual.visible) {
       const pop = smootherstep(BEATS.nowTwins, BEATS.nowTwins + 6, f);
-      this.fxTwinEqual.position.set(-0.08, 1.94 + Math.sin(f * 0.22) * 0.025, -2.02);
-      this.fxTwinEqual.scale.setScalar(0.85 * pop);
+      this.fxTwinEqual.position.set(-0.24, 1.88 + Math.sin(f * 0.22) * 0.025, -2.36);
+      this.fxTwinEqual.scale.setScalar(0.66 * pop);
       billboardY(this.fxTwinEqual, cam.pos);
     }
 

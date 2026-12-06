@@ -721,8 +721,8 @@ export const glowSpriteTex = (col = "255,244,200") =>
 export const starFxTex = () =>
   ctex("barber_star_fx", 128, 128, (g) => {
     g.fillStyle = "#ffe554";
-    g.strokeStyle = "#241726";
-    g.lineWidth = 6;
+    g.strokeStyle = "#8a4e16";
+    g.lineWidth = 5;
     g.beginPath();
     for (let i = 0; i < 10; i++) {
       const rad = i % 2 === 0 ? 52 : 22;

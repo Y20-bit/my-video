@@ -297,7 +297,8 @@ function drawFace(
   facing: number,
   look: number,
   blink: BlinkState,
-  speakAmp: number
+  speakAmp: number,
+  phase = 0
 ) {
   const u = W / 100;
   const ex = hx + (7.5 * facing + 3.5 * look) * u;
@@ -320,7 +321,7 @@ function drawFace(
     }
 
     if (expr === "crying") {
-      // Tightly squeezed wincing eyes + fountain tear streams
+      // Squeezed wincing eyes with subtle glistening corner tear glints (ZERO big blobs or tubes across face/mustache!)
       strokeLine(
         g,
         [
@@ -330,15 +331,13 @@ function drawFace(
         ],
         3.8 * u
       );
-      g.fillStyle = "#72d8ff";
+      const glX = x + s * (6.2 + Math.sin(phase * 6) * 0.6) * u;
+      const glY = ey + 5.2 * u;
+      g.fillStyle = "#b8efff";
       g.strokeStyle = INK;
-      g.lineWidth = 2.0 * u;
+      g.lineWidth = 1.6 * u;
       g.beginPath();
-      g.moveTo(x - 2 * u, ey + 5 * u);
-      g.quadraticCurveTo(x + s * 10 * u, ey + 24 * u, x + s * 16 * u, ey + 42 * u);
-      g.lineTo(x + s * 6 * u, ey + 44 * u);
-      g.quadraticCurveTo(x + s * 2 * u, ey + 22 * u, x - 3 * u, ey + 6 * u);
-      g.closePath();
+      g.ellipse(glX, glY, 2.8 * u, 2.2 * u, s * 0.25, 0, TAU);
       g.fill();
       g.stroke();
       continue;
@@ -750,7 +749,7 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
       ? 7.0
       : 0);
 
-  const sole = isSeated ? SOLE_Y - 95 : SOLE_Y;
+  const sole = isSeated ? SOLE_Y - 76 : SOLE_Y;
   const legLen = B.legs * HH * (isSeated ? 0.56 : 1.0);
   const torsoBot = sole - legLen + walkBob;
   const chin = torsoBot - B.torso * HH;
@@ -773,16 +772,16 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
   } else {
     for (const [side, ph] of [[-1, 0], [1, 0.5]] as const) {
       const walkLift = opts.pose === "walk" ? Math.max(0, Math.sin(TAU * (opts.phase + ph))) * 48 : 0;
-      const hx = cx + side * 15 * u;
-      const hy = torsoBot - 0.12 * HH;
-      const fx = cx + side * (isSeated ? 18 : 22) * u;
+      const hx = cx + side * 14 * u;
+      const hy = torsoBot - (isSeated ? 0.04 : 0.12) * HH;
+      const fx = cx + side * (isSeated ? 16 : 22) * u;
       const stepX = opts.pose === "walk" ? Math.sin(TAU * (opts.phase + ph)) * 34 * (opts.facing || 1) : 0;
       const fy = sole - walkLift;
-      const kx = (hx + fx + stepX) * 0.5 + (opts.facing || side * 0.35) * 14 * u;
-      const ky = (hy + fy) * 0.5 - walkLift * 0.35;
+      const kx = (hx + fx + stepX) * 0.5 + (isSeated ? side * 10 * u : (opts.facing || side * 0.35) * 14 * u);
+      const ky = isSeated ? torsoBot + 18 * u : (hy + fy) * 0.5 - walkLift * 0.35;
       strokeLine(g, [[hx, hy], [kx, ky], [fx + stepX, fy]], 4.0 * u, legCol);
       const footDir = opts.facing !== 0 ? opts.facing : side;
-      strokeLine(g, [[fx + stepX, fy], [fx + stepX + footDir * 15 * u, fy]], 4.6 * u, INK);
+      strokeLine(g, [[fx + stepX, fy], [fx + stepX + footDir * 14 * u, fy]], 4.6 * u, INK);
     }
   }
 
@@ -957,7 +956,7 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
     opts.shavePct ?? 0
   );
   if (!isBack) {
-    drawFace(g, cx, headY, W, o, opts.expr, opts.facing, opts.look ?? 0, opts.blink, opts.speakAmp ?? 0);
+    drawFace(g, cx, headY, W, o, opts.expr, opts.facing, opts.look ?? 0, opts.blink, opts.speakAmp ?? 0, opts.phase);
   }
 
   g.restore();

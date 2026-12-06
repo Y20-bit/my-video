@@ -223,59 +223,59 @@ function makeBarberChair(): { root: THREE.Group; seatPivot: THREE.Group; pedal: 
   const darkMetal = phong("#363d4c", 1.0, 42);
   const leather = phong(leatherTuftHD(), 1.0, 30);
 
-  const basePlate = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.46, 0.04, 24), chrome);
+  const basePlate = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.38, 0.04, 24), chrome);
   basePlate.position.y = 0.02;
-  const rubberRing = new THREE.Mesh(new THREE.CylinderGeometry(0.465, 0.47, 0.015, 24), darkMetal);
+  const rubberRing = new THREE.Mesh(new THREE.CylinderGeometry(0.385, 0.39, 0.015, 24), darkMetal);
   rubberRing.position.y = 0.008;
-  const column = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.11, 0.42, 16), chrome);
-  column.position.y = 0.23;
+  const column = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.11, 0.40, 16), chrome);
+  column.position.y = 0.22;
 
-  const pedal = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.30), chrome);
-  pedal.position.set(0.24, 0.16, -0.18);
+  const pedal = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.28), chrome);
+  pedal.position.set(0.24, 0.15, 0.12);
   pedal.rotation.x = 0.2;
   root.add(basePlate, rubberRing, column, pedal);
 
   const seatPivot = new THREE.Group();
-  seatPivot.position.set(0, 0.44, 0);
+  seatPivot.position.set(0, 0.35, 0);
 
-  const seatCushion = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.14, 0.58), leather);
-  seatCushion.position.set(0, 0.07, 0);
-  const seatPan = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.04, 0.60), chrome);
-  seatPan.position.set(0, 0.01, 0);
+  // Sleek cushion pushed slightly back (+0.06 local Z -> front edge -0.12) so seated legs hang completely clear in front!
+  const seatCushion = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.11, 0.36), leather);
+  seatCushion.position.set(0, 0.055, 0.06);
+  const seatPan = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.035, 0.38), chrome);
+  seatPan.position.set(0, 0.01, 0.06);
 
-  // Tufted angled backrest (positioned behind seated character along +Z when chair faces -Z!)
-  const backRest = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.56, 0.12), leather);
-  backRest.position.set(0, 0.39, 0.27);
-  backRest.rotation.x = -0.12;
-  const backChrome = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.58, 0.03), chrome);
-  backChrome.position.set(0, 0.39, 0.33);
-  backChrome.rotation.x = -0.12;
+  // Compact tufted backrest & low headrest (strictly behind seated shoulders/neck!)
+  const backRest = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.40, 0.10), leather);
+  backRest.position.set(0, 0.28, 0.26);
+  backRest.rotation.x = -0.10;
+  const backChrome = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.42, 0.03), chrome);
+  backChrome.position.set(0, 0.28, 0.31);
+  backChrome.rotation.x = -0.10;
 
-  // Adjustable headrest
-  const hrPost = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.16, 8), chrome);
-  hrPost.position.set(0, 0.70, 0.30);
-  const headrest = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.10), leather);
-  headrest.position.set(0, 0.80, 0.30);
+  const hrPost = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.09, 8), chrome);
+  hrPost.position.set(0, 0.51, 0.28);
+  const headrest = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.11, 0.08), leather);
+  headrest.position.set(0, 0.57, 0.28);
 
-  // Curved armrests
-  for (const sx of [-0.36, 0.36]) {
-    const postF = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.24, 10), chrome);
-    postF.position.set(sx, 0.14, -0.18);
-    const postB = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.24, 10), chrome);
-    postB.position.set(sx, 0.14, 0.18);
-    const armPad = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.06, 0.46), leather);
-    armPad.position.set(sx, 0.27, 0.0);
+  // Set-back armrests (stay well behind -0.08 so they frame torso without ever cutting front knees/legs)
+  for (const sx of [-0.34, 0.34]) {
+    const postF = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.19, 10), chrome);
+    postF.position.set(sx, 0.11, -0.05);
+    const postB = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.19, 10), chrome);
+    postB.position.set(sx, 0.11, 0.17);
+    const armPad = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.048, 0.26), leather);
+    armPad.position.set(sx, 0.21, 0.06);
     seatPivot.add(postF, postB, armPad);
   }
 
-  // Front footrest bar & aluminum tread plate
-  const footArmL = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.30, 0.04), chrome);
-  footArmL.position.set(-0.22, -0.12, -0.32);
-  footArmL.rotation.x = 0.25;
+  // Footrest tucked neatly at Z=-0.22, Y=0.12 (right beneath hanging shoes, never piercing forward of card plane!)
+  const footArmL = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.22, 0.032), chrome);
+  footArmL.position.set(-0.18, -0.12, -0.16);
+  footArmL.rotation.x = 0.28;
   const footArmR = footArmL.clone();
-  footArmR.position.x = 0.22;
-  const footPlate = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.035, 0.18), chrome);
-  footPlate.position.set(0, -0.25, -0.38);
+  footArmR.position.x = 0.18;
+  const footPlate = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.028, 0.14), chrome);
+  footPlate.position.set(0, -0.22, -0.21);
 
   seatPivot.add(seatCushion, seatPan, backRest, backChrome, hrPost, headrest, footArmL, footArmR, footPlate);
   root.add(seatPivot);

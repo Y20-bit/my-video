@@ -170,14 +170,14 @@ export const BarberShort: React.FC<{ withAudio?: boolean }> = ({ withAudio = tru
       cam.layers.enable(NOINK);
       const world = new BarberWorld();
       const ink = new InkPass(world.scene, cam, {
-        widthNear: 4.0,
-        widthFar: 1.95,
-        distNear: 3.0,
-        distFar: 55.0,
-        angleLo: 32,
-        angleHi: 50,
-        creaseScale: 0.76,
-        concaveGain: 0.42,
+        widthNear: 1.55,
+        widthFar: 2.15,
+        distNear: 2.2,
+        distFar: 5.5,
+        angleLo: 42,
+        angleHi: 64,
+        creaseScale: 0.40,
+        concaveGain: 0.22,
       });
       const lens = new LensBlur({ maxCoC: 22, nearScale: 1.15 });
       const bloom = new BloomEffect({
