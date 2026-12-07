@@ -13,16 +13,16 @@ export interface ShotDef {
 }
 
 export const SHOTS: ShotDef[] = [
-  { id: "hook_ruined", s: 0, e: BEATS.mistakeHit, light: "shop", subjectPos: [0.0, 1.38, -2.15] },
-  { id: "punch_mistake", s: BEATS.mistakeHit, e: BEATS.youSee, light: "doom", subjectPos: [0.0, 1.34, -2.15] },
-  { id: "weak_god", s: BEATS.youSee, e: BEATS.threeSteps, light: "shop", subjectPos: [-0.60, 1.42, -1.90] },
-  { id: "step1_stand", s: BEATS.threeSteps, e: BEATS.step2Start, light: "shop", subjectPos: [0.35, 1.38, -2.20] },
-  { id: "step2_mirror", s: BEATS.step2Start, e: BEATS.nowTwins, light: "shop", subjectPos: [0.0, 1.44, -5.85] },
-  { id: "punch_twins", s: BEATS.nowTwins, e: BEATS.step3Start, light: "shop", subjectPos: [0.0, 1.40, -2.10] },
-  { id: "step3_apron", s: BEATS.step3Start, e: BEATS.tossWindow, light: "shop", subjectPos: [0.0, 1.38, -1.60] },
+  { id: "hook_ruined", s: 0, e: BEATS.mistakeHit, light: "shop", subjectPos: [0.0, 1.24, -2.26] },
+  { id: "punch_mistake", s: BEATS.mistakeHit, e: BEATS.youSee, light: "doom", subjectPos: [0.0, 1.22, -2.26] },
+  { id: "weak_god", s: BEATS.youSee, e: BEATS.threeSteps, light: "shop", subjectPos: [-0.60, 1.32, -2.10] },
+  { id: "step1_stand", s: BEATS.threeSteps, e: BEATS.step2Start, light: "shop", subjectPos: [0.35, 1.28, -2.26] },
+  { id: "step2_mirror", s: BEATS.step2Start, e: BEATS.nowTwins, light: "shop", subjectPos: [0.0, 1.30, -5.74] },
+  { id: "punch_twins", s: BEATS.nowTwins, e: BEATS.step3Start, light: "shop", subjectPos: [-0.30, 1.28, -2.32] },
+  { id: "step3_apron", s: BEATS.step3Start, e: BEATS.tossWindow, light: "shop", subjectPos: [0.0, 1.30, -2.40] },
   { id: "step3_toss", s: BEATS.tossWindow, e: BEATS.runShop + 16, light: "day", subjectPos: [0.0, 1.35, 5.60] },
-  { id: "step3_victim", s: BEATS.runShop + 16, e: BEATS.reachesWallet, light: "shop", subjectPos: [0.0, 1.38, -2.15] },
-  { id: "loop_wallet", s: BEATS.reachesWallet, e: TOTAL_FRAMES, light: "shop", subjectPos: [0.0, 1.34, -2.15] },
+  { id: "step3_victim", s: BEATS.runShop + 16, e: BEATS.reachesWallet, light: "shop", subjectPos: [0.0, 1.24, -2.26] },
+  { id: "loop_wallet", s: BEATS.reachesWallet, e: TOTAL_FRAMES, light: "shop", subjectPos: [0.0, 1.22, -2.26] },
 ];
 
 /** Hard cuts ONLY on the sharpest 2 comedy punchlines */
@@ -66,6 +66,12 @@ export function lerp(a: number, b: number, t: number): number {
 export function smootherstep(a: number, b: number, x: number): number {
   const t = clamp01((x - a) / Math.max(1e-5, b - a));
   return t * t * t * (t * (t * 6 - 15) + 10);
+}
+
+/** Smooth easing with 22% linear velocity floor so endpoints never plateau or freeze */
+export function glide(a: number, b: number, x: number): number {
+  const tLin = clamp01((x - a) / Math.max(1e-5, b - a));
+  return 0.22 * tLin + 0.78 * smootherstep(a, b, x);
 }
 
 /** Damped spring oscillator for physical chair hydraulics, shop door, bell & awning */
@@ -132,14 +138,14 @@ export function simAt(f: number): SimState {
     chairYaw = lerp(-1.15, 0, smootherstep(BEATS.spinMirror, BEATS.reachesWallet - 4, f));
   }
 
-  // Exact front-cushion seating point along chair facing (-sin yaw, -cos yaw) cleanly in front of cushion & footrest!
-  const seatFrontX = -0.29 * Math.sin(chairYaw);
-  const seatFrontZ = -2.15 - 0.29 * Math.cos(chairYaw);
+  // Exact front-cushion seating point along chair facing (-sin yaw, -cos yaw) seated cleanly IN the chair!
+  const seatFrontX = -0.11 * Math.sin(chairYaw);
+  const seatFrontZ = -2.15 - 0.11 * Math.cos(chairYaw);
 
   // ---- HERO MOTION ----
   let heroX = 0.0;
   let heroY = 0.0;
-  let heroZ = -2.44;
+  let heroZ = -2.26;
   let heroWalkCycle = 0;
   let heroInChair = true;
   let heroHasCape = true;
@@ -155,65 +161,64 @@ export function simAt(f: number): SimState {
     heroHasCape = false;
     heroX = lerp(0.0, 0.58, u);
     heroY = 0.0;
-    heroZ = lerp(-2.44, -2.98, u);
+    heroZ = lerp(-2.26, -2.98, u);
     heroWalkCycle = u * 1.4;
   } else if (f < BEATS.pointChair) {
     heroInChair = false;
     heroHasCape = false;
     const u = smootherstep(BEATS.grabClippers, BEATS.pointChair, f);
-    heroX = lerp(0.58, 0.56, u);
+    heroX = lerp(0.58, 0.62, u);
     heroY = 0.0;
-    heroZ = lerp(-2.98, -2.52, u);
+    heroZ = lerp(-2.98, -2.22, u);
   } else if (f < BEATS.step2Start) {
     heroInChair = false;
     heroHasCape = false;
-    const u = smootherstep(BEATS.pointChair, BEATS.step2Start, f);
-    heroX = lerp(0.58, 0.56, u);
+    heroX = 0.62;
     heroY = 0.0;
-    heroZ = -2.32;
+    heroZ = -2.22;
   } else if (f < BEATS.nowTwins) {
     // Steps behind/beside chair to shave Barber while staring through the mirror!
     const u = smootherstep(BEATS.step2Start, BEATS.shaveDisaster + 12, f);
     heroInChair = false;
     heroHasCape = false;
-    heroX = lerp(0.56, -0.44, u);
+    heroX = lerp(0.62, -0.44, u);
     heroY = 0.0;
-    heroZ = lerp(-2.32, -1.78, u);
+    heroZ = lerp(-2.22, -1.78, u) + Math.sin(u * Math.PI) * 0.74;
   } else if (f < BEATS.step3Start) {
     // Twins side-by-side cleanly clear of armrests in front of chair!
     heroInChair = false;
     heroHasCape = false;
-    heroX = -0.56;
+    heroX = -0.74;
     heroY = 0.0;
-    heroZ = -2.42;
+    heroZ = -2.38;
   } else if (f < BEATS.tossWindow) {
     // Put on apron cleanly IN FRONT of chair side-by-side with Barber!
     const u = smootherstep(BEATS.putApron, BEATS.tossWindow, f);
     heroInChair = false;
     heroHasCape = false;
     heroHasApron = f >= BEATS.putApron + 8;
-    heroX = lerp(-0.56, -0.26, u);
+    heroX = lerp(-0.74, -0.54, u);
     heroY = 0.0;
-    heroZ = lerp(-2.42, -2.62, u);
+    heroZ = lerp(-2.38, -2.62, u);
   } else if (f < BEATS.runShop) {
     // Toss wind-up & follow-through toward window
     const u = smootherstep(BEATS.tossWindow, BEATS.windowCrash + 12, f);
     heroInChair = false;
     heroHasCape = false;
     heroHasApron = true;
-    heroX = lerp(-0.26, -0.10, u);
+    heroX = lerp(-0.54, -0.10, u);
     heroY = 0.0;
-    heroZ = lerp(-2.46, 1.45, u);
+    heroZ = lerp(-2.62, 1.45, u);
     heroWalkCycle = u * 2.0;
   } else if (f < BEATS.waitVictim) {
-    // Walks back beside chair proudly running the shop (cleanly clear of chair arms & Victim!)
+    // Walks back proudly running the shop (cleanly inside camera view as Victim enters!)
     const u = smootherstep(BEATS.runShop, BEATS.waitVictim, f);
     heroInChair = false;
     heroHasCape = false;
     heroHasApron = true;
-    heroX = lerp(-0.10, -0.78, u);
+    heroX = lerp(-0.10, -0.52, u);
     heroY = 0.0;
-    heroZ = lerp(1.45, -1.95, u);
+    heroZ = lerp(1.45, 0.35, u);
     heroWalkCycle = u * 2.4;
   } else if (f < BEATS.leanClose) {
     // Cleanly clear beside chair ruining victim's hairline & spinning him!
@@ -221,9 +226,9 @@ export function simAt(f: number): SimState {
     heroInChair = false;
     heroHasCape = false;
     heroHasApron = true;
-    heroX = lerp(-0.78, -0.82, u);
+    heroX = lerp(-0.52, -0.82, u);
     heroY = 0.0;
-    heroZ = lerp(-1.95, -2.46, u);
+    heroZ = lerp(0.35, -2.46, u);
   } else {
     // Leans in close beside chair matching exact Frame 0 Barber spot (cleanly clear in front of chair)!
     const u = smootherstep(BEATS.leanClose, BEATS.tellHim + 10, f);
@@ -250,24 +255,24 @@ export function simAt(f: number): SimState {
     barberY = 0.0;
     barberZ = -2.48;
   } else if (f < BEATS.sitsDown) {
-    // Walks cleanly into front seat cushion!
+    // Walks cleanly into seat cushion!
     const u = smootherstep(BEATS.pointChair, BEATS.sitsDown, f);
     barberX = lerp(-0.78, 0.0, u);
     barberY = 0.0;
-    barberZ = lerp(-2.48, -2.44, u) - Math.sin(u * Math.PI) * 0.14;
+    barberZ = lerp(-2.48, -2.26, u) - Math.sin(u * Math.PI) * 0.14;
   } else if (f < BEATS.nowTwins) {
     barberInChair = true;
     barberX = 0.0;
     barberY = 0.0;
-    barberZ = -2.44;
+    barberZ = -2.26;
     barberShavePct = smootherstep(BEATS.shaveDisaster, BEATS.stareMirror + 16, f);
   } else if (f < BEATS.tossWindow) {
     const isTwins = f < BEATS.step3Start;
     barberInChair = isTwins;
     const standU = smootherstep(BEATS.step3Start, BEATS.putApron + 10, f);
-    barberX = isTwins ? 0.0 : lerp(0.0, 0.28, standU);
+    barberX = isTwins ? 0.0 : lerp(0.0, 0.16, standU);
     barberY = 0.0;
-    barberZ = isTwins ? -2.44 : lerp(-2.44, -2.68, standU);
+    barberZ = isTwins ? -2.26 : lerp(-2.26, -2.32, standU);
     barberShavePct = 1.0;
   } else if (f < BEATS.runShop) {
     // Two-phase exact physics: Phase A inside shop -> strikes plate glass RIGHT AT BEATS.windowCrash!
@@ -275,8 +280,8 @@ export function simAt(f: number): SimState {
     barberShavePct = 1.0;
     if (f < BEATS.windowCrash) {
       const uA = smootherstep(BEATS.tossWindow, BEATS.windowCrash, f);
-      barberX = lerp(0.28, -0.08, uA);
-      barberZ = lerp(-2.68, 5.20, uA);
+      barberX = lerp(0.16, -0.08, uA);
+      barberZ = lerp(-2.32, 5.20, uA);
       barberY = lerp(0.0, 1.48, Math.sin(uA * Math.PI * 0.5));
     } else {
       const tLand = BEATS.runShop - 2;
@@ -308,8 +313,8 @@ export function simAt(f: number): SimState {
 
   if (f >= BEATS.waitVictim - 10 && f < BEATS.ruinHairline) {
     const u = smootherstep(BEATS.waitVictim - 10, BEATS.ruinHairline - 2, f);
-    victimX = lerp(2.85, seatFrontX, u) + Math.sin(u * Math.PI) * 0.18;
-    victimZ = lerp(5.40, seatFrontZ, u);
+    victimX = lerp(2.85, seatFrontX, Math.pow(u, 1.25)) + Math.sin(u * Math.PI) * 0.14;
+    victimZ = lerp(5.40, seatFrontZ, Math.pow(u, 1.85));
     victimY = 0.0;
     victimWalkCycle = u * 4.5;
     victimInChair = u > 0.85;
@@ -333,13 +338,12 @@ export function simAt(f: number): SimState {
   if (f < BEATS.youSee) clippersHeldBy = "barber";
   else if (f >= BEATS.grabClippers && f < BEATS.nowTwins) clippersHeldBy = "hero";
   else if (f >= BEATS.ruinHairline - 8 && f < BEATS.spinMirror + 8) clippersHeldBy = "hero";
-  else if (f >= BEATS.leanClose) clippersHeldBy = "hero";
 
   let mirrorHeldBy: "barber" | "hero" | "none" = "none";
   if (f < BEATS.mostPeopleSmile + 12) mirrorHeldBy = "barber";
   else if (f >= BEATS.leanClose) mirrorHeldBy = "hero";
 
-  const wallApronVisible = f < BEATS.putApron + 8;
+  const wallApronVisible = f < BEATS.putApron + 8 || f >= BEATS.leanClose + 12;
 
   // Door swings open smoothly as Victim arrives
   let doorAngle = 0;
@@ -352,8 +356,8 @@ export function simAt(f: number): SimState {
   const bellAngle = bellDt > 0 ? Math.exp(-bellDt * 0.12) * Math.sin(bellDt * 0.75) * 0.42 : 0;
 
   const winDt = f - BEATS.windowCrash;
-  const awningBounce = winDt > 0 ? Math.exp(-winDt * 0.15) * Math.sin(winDt * 0.65) * 0.16 : 0;
-  const windowBroken = f >= BEATS.windowCrash;
+  const awningBounce = winDt > 0 && f < BEATS.leanClose + 12 ? Math.exp(-winDt * 0.15) * Math.sin(winDt * 0.65) * 0.16 : 0;
+  const windowBroken = f >= BEATS.windowCrash && f < BEATS.leanClose + 12;
 
   return {
     heroX,
@@ -417,6 +421,29 @@ function lerpCam(a: CamPose, b: CamPose, t: number): CamPose {
   };
 }
 
+function cubicBezierCam(p0: CamPose, c1: CamPose, c2: CamPose, p2: CamPose, t: number): CamPose {
+  const u = clamp01(t);
+  const iu = 1 - u;
+  const w0 = iu * iu * iu;
+  const w1 = 3 * iu * iu * u;
+  const w2 = 3 * iu * u * u;
+  const w3 = u * u * u;
+  return {
+    pos: new THREE.Vector3(
+      w0 * p0.pos.x + w1 * c1.pos.x + w2 * c2.pos.x + w3 * p2.pos.x,
+      w0 * p0.pos.y + w1 * c1.pos.y + w2 * c2.pos.y + w3 * p2.pos.y,
+      w0 * p0.pos.z + w1 * c1.pos.z + w2 * c2.pos.z + w3 * p2.pos.z
+    ),
+    look: new THREE.Vector3(
+      w0 * p0.look.x + w1 * c1.look.x + w2 * c2.look.x + w3 * p2.look.x,
+      w0 * p0.look.y + w1 * c1.look.y + w2 * c2.look.y + w3 * p2.look.y,
+      w0 * p0.look.z + w1 * c1.look.z + w2 * c2.look.z + w3 * p2.look.z
+    ),
+    fov: w0 * p0.fov + w1 * c1.fov + w2 * c2.fov + w3 * p2.fov,
+    roll: w0 * p0.roll + w1 * c1.roll + w2 * c2.roll + w3 * p2.roll,
+  };
+}
+
 function pushHold(base: CamPose, localF: number, ratePerFrame: number): CamPose {
   const dir = base.look.clone().sub(base.pos).normalize();
   return {
@@ -454,142 +481,151 @@ export function cameraAt(f: number): CamPose {
   const sim = simAt(f);
   let cam: CamPose;
 
-  // Shared exact loop endpoint pose (Frame 0 === Frame TOTAL_FRAMES - 1, completely clear of vanity towels!)
-  const LOOP_POSE = makeCam(1.90, 1.40, -3.58, -0.32, 1.20, -2.44, 54, -0.02);
+  // Shared exact loop endpoint pose (Frame 0 === Frame TOTAL_FRAMES - 1, cleanly clear of slimmed vanity!)
+  const LOOP_POSE = makeCam(2.18, 1.42, -3.22, -0.36, 1.08, -2.35, 46, -0.02);
+  const punchBase = makeCam(1.86, 1.32, -3.18, -0.26, 1.08, -2.35, 48, -0.04);
 
   // 1. HOOK (0..155): Opens on full-body chair + barber -> medium fake smile "I love it"
   if (f < BEATS.mistakeHit) {
-    const cAsk = makeCam(1.84, 1.40, -3.40, -0.30, 1.20, -2.44, 53, 0.015);
-    const cAsk2 = makeCam(1.68, 1.38, -3.22, -0.26, 1.18, -2.44, 52, 0.01);
-    const cSmile = makeCam(-0.95, 1.48, -3.72, -0.08, 0.98, -2.44, 55, -0.015);
-    const cTight = makeCam(-0.98, 1.46, -3.76, -0.06, 0.98, -2.44, 54, 0.02);
+    const cAsk = makeCam(2.10, 1.42, -3.12, -0.34, 1.10, -2.35, 46, 0.015);
+    const cAsk2 = makeCam(1.96, 1.40, -2.96, -0.30, 1.10, -2.35, 45, 0.01);
+    const cSmile = makeCam(1.92, 1.38, -3.20, -0.32, 1.12, -2.35, 46, -0.015);
+    const cTight = makeCam(1.84, 1.34, -3.14, -0.30, 1.14, -2.35, 46, 0.02);
     if (f < BEATS.asksHowLooks) {
-      cam = lerpCam(LOOP_POSE, cAsk, smootherstep(0, BEATS.asksHowLooks, f));
+      cam = lerpCam(LOOP_POSE, cAsk, glide(0, BEATS.asksHowLooks, f));
     } else if (f < BEATS.mostPeopleSmile) {
-      cam = lerpCam(cAsk, cAsk2, smootherstep(BEATS.asksHowLooks, BEATS.mostPeopleSmile, f));
+      cam = lerpCam(cAsk, cAsk2, glide(BEATS.asksHowLooks, BEATS.mostPeopleSmile, f));
     } else if (f < BEATS.iLoveIt) {
-      cam = lerpCam(cAsk2, cSmile, smootherstep(BEATS.mostPeopleSmile, BEATS.iLoveIt, f));
+      cam = lerpCam(cAsk2, cSmile, glide(BEATS.mostPeopleSmile, BEATS.iLoveIt, f));
     } else {
-      cam = lerpCam(cSmile, cTight, smootherstep(BEATS.iLoveIt, BEATS.mistakeHit, f));
+      cam = lerpCam(cSmile, cTight, glide(BEATS.iLoveIt, BEATS.mistakeHit, f));
     }
   }
-  // 2. HARD CUT PUNCHLINE #1 (155..184): "That's a MISTAKE!" doom push-in
+  // 2. HARD CUT PUNCHLINE #1 (155..173): "That's a MISTAKE!" doom push-in
   else if (f < BEATS.youSee) {
-    const base = makeCam(-0.75, 1.36, -3.88, -0.05, 1.24, -2.42, 52, -0.045);
-    cam = pushHold(base, f - BEATS.mistakeHit, 0.008);
+    cam = pushHold(punchBase, f - BEATS.mistakeHit, 0.008);
     cam.roll += (f - BEATS.mistakeHit) * 0.0014;
   }
-  // 3. PAYING PROVES WEAK -> THINKS HE'S A GOD -> THREE STEPS (184..334)
+  // 3. PAYING PROVES WEAK -> THINKS HE'S A GOD -> THREE STEPS (173..334) - continuous glide from punchEnd!
   else if (f < BEATS.standUp) {
-    const cPay = makeCam(1.88, 1.38, -3.56, -0.34, 1.16, -2.44, 54, 0.015);
-    const cPayPull = makeCam(1.98, 1.36, -3.44, -0.38, 1.16, -2.44, 54, -0.01);
-    const cGodLow = makeCam(0.52, 1.24, -3.76, -0.82, 1.34, -2.46, 52, -0.025);
-    const cGodPeak = makeCam(0.46, 1.20, -3.66, -0.82, 1.36, -2.46, 51, 0.02);
-    const cThree = makeCam(1.95, 1.50, -0.15, 0.05, 1.22, -2.35, 54, 0.015);
-    const cStep1 = makeCam(2.05, 1.48, -0.65, 0.42, 1.20, -2.62, 54, -0.01);
+    const punchEnd = pushHold(punchBase, BEATS.youSee - BEATS.mistakeHit, 0.008);
+    punchEnd.roll += (BEATS.youSee - BEATS.mistakeHit) * 0.0014;
+    const cPay = makeCam(2.05, 1.38, -3.15, -0.34, 1.10, -2.35, 46, 0.015);
+    const cPayPull = makeCam(2.15, 1.36, -2.98, -0.38, 1.12, -2.35, 46, -0.01);
+    const cGodLow = makeCam(1.80, 1.24, -2.80, -0.42, 1.14, -2.38, 47, -0.025);
+    const cGodPeak = makeCam(1.74, 1.20, -2.68, -0.44, 1.16, -2.38, 46, 0.02);
+    const cThree = makeCam(2.15, 1.48, -0.25, 0.16, 1.18, -2.35, 47, 0.015);
+    const cStep1 = makeCam(2.28, 1.44, -0.82, 0.42, 1.24, -2.55, 47, -0.01);
 
-    if (f < BEATS.weakHit) {
-      cam = lerpCam(cPay, cPayPull, smootherstep(BEATS.youSee, BEATS.weakHit, f));
+    if (f < BEATS.youSee + 18) {
+      cam = lerpCam(punchEnd, cPay, glide(BEATS.youSee, BEATS.youSee + 18, f));
+    } else if (f < BEATS.weakHit) {
+      cam = lerpCam(cPay, cPayPull, glide(BEATS.youSee + 18, BEATS.weakHit, f));
     } else if (f < BEATS.godReveal) {
-      cam = lerpCam(cPayPull, cGodLow, smootherstep(BEATS.weakHit, BEATS.godReveal, f));
+      cam = lerpCam(cPayPull, cGodLow, glide(BEATS.weakHit, BEATS.godReveal, f));
     } else if (f < BEATS.threeSteps) {
-      cam = lerpCam(cGodLow, cGodPeak, smootherstep(BEATS.godReveal, BEATS.threeSteps, f));
+      cam = lerpCam(cGodLow, cGodPeak, glide(BEATS.godReveal, BEATS.threeSteps, f));
     } else if (f < BEATS.step1Start) {
-      cam = lerpCam(cGodPeak, cThree, smootherstep(BEATS.threeSteps, BEATS.step1Start, f));
+      cam = lerpCam(cGodPeak, cThree, glide(BEATS.threeSteps, BEATS.step1Start, f));
     } else {
-      cam = lerpCam(cThree, cStep1, smootherstep(BEATS.step1Start, BEATS.standUp, f));
+      cam = lerpCam(cThree, cStep1, glide(BEATS.step1Start, BEATS.standUp, f));
     }
   }
   // 4. STEP ONE: STAND UP, GRAB CLIPPERS, POINT AT CHAIR, DO NOT BLINK UNTIL HE SITS (334..458)
   else if (f < BEATS.step2Start) {
-    const cStep1 = makeCam(2.05, 1.48, -0.65, 0.42, 1.20, -2.62, 54, -0.01);
-    const cGrab = makeCam(2.25, 1.46, -1.35, 0.42, 1.20, -3.05, 53, 0.02);
-    const cPoint = makeCam(2.22, 1.48, -1.85, 0.08, 1.22, -2.44, 54, -0.02);
-    const cBlink = makeCam(1.92, 1.46, -3.62, 0.16, 1.20, -2.40, 56, 0.015);
-    const cSit = makeCam(1.90, 1.44, -3.62, 0.14, 1.20, -2.40, 56, -0.015);
+    const cStep1 = makeCam(2.28, 1.44, -0.82, 0.42, 1.24, -2.55, 47, -0.01);
+    const cGrab = makeCam(2.45, 1.44, -1.45, 0.48, 1.22, -2.85, 47, 0.02);
+    const cPoint = makeCam(2.62, 1.46, -3.06, -0.06, 1.18, -2.24, 48, -0.02);
+    const cBlink = makeCam(2.56, 1.44, -3.16, -0.04, 1.16, -2.24, 48, 0.015);
+    const cSit = makeCam(2.35, 1.40, -2.92, -0.02, 1.14, -2.28, 48, -0.015);
 
     if (f < BEATS.grabClippers) {
-      cam = lerpCam(cStep1, cGrab, smootherstep(BEATS.standUp, BEATS.grabClippers, f));
+      cam = lerpCam(cStep1, cGrab, glide(BEATS.standUp, BEATS.grabClippers, f));
     } else if (f < BEATS.pointChair) {
-      cam = lerpCam(cGrab, cPoint, smootherstep(BEATS.grabClippers, BEATS.pointChair, f));
+      cam = lerpCam(cGrab, cPoint, glide(BEATS.grabClippers, BEATS.pointChair, f));
     } else if (f < BEATS.doNotBlink) {
-      cam = lerpCam(cPoint, cBlink, smootherstep(BEATS.pointChair, BEATS.doNotBlink, f));
+      cam = lerpCam(cPoint, cBlink, glide(BEATS.pointChair, BEATS.doNotBlink, f));
     } else {
-      cam = lerpCam(cBlink, cSit, smootherstep(BEATS.doNotBlink, BEATS.step2Start, f));
+      cam = lerpCam(cBlink, cSit, glide(BEATS.doNotBlink, BEATS.step2Start, f));
     }
   }
   // 5. STEP TWO: SHAVE DISASTER & STARE INTO HIS SOUL THROUGH THE MIRROR (458..613)
   else if (f < BEATS.nowTwins) {
-    const cFrom = makeCam(1.90, 1.44, -3.62, 0.14, 1.20, -2.40, 56, -0.015);
+    const cFrom = makeCam(2.35, 1.40, -2.92, -0.02, 1.14, -2.28, 48, -0.015);
+    const cStep2Arc = makeCam(1.92, 1.44, -1.35, -0.22, 1.22, -2.20, 46, 0.01);
     const cBehind = makeCam(1.05, 1.48, -1.08, -0.14, 1.34, -5.55, 38, 0.02);
     const cShave = makeCam(0.68, 1.44, -1.85, -0.18, 1.32, -5.68, 32, -0.015);
-    const cMirrorPush = makeCam(0.56, 1.44, -2.06, -0.22, 1.38, -5.68, 31, 0.01);
+    const cMirrorPush = makeCam(0.52, 1.44, -2.14, -0.22, 1.38, -5.68, 31, 0.01);
 
     if (f < BEATS.shaveDisaster + 14) {
-      cam = lerpCam(cFrom, cBehind, smootherstep(BEATS.step2Start, BEATS.shaveDisaster + 14, f));
+      const u = glide(BEATS.step2Start, BEATS.shaveDisaster + 14, f);
+      cam = u < 0.50 ? lerpCam(cFrom, cStep2Arc, u / 0.50) : lerpCam(cStep2Arc, cBehind, (u - 0.50) / 0.50);
     } else if (f < BEATS.stareMirror) {
-      cam = lerpCam(cBehind, cShave, smootherstep(BEATS.shaveDisaster + 14, BEATS.stareMirror, f));
+      cam = lerpCam(cBehind, cShave, glide(BEATS.shaveDisaster + 14, BEATS.stareMirror, f));
     } else {
-      cam = lerpCam(cShave, cMirrorPush, smootherstep(BEATS.stareMirror, BEATS.nowTwins, f));
+      cam = lerpCam(cShave, cMirrorPush, glide(BEATS.stareMirror, BEATS.nowTwins, f));
     }
   }
   // 6. HARD CUT PUNCHLINE #2 (613..679): "Now, you're twins, and he's crying too."
   else if (f < BEATS.step3Start) {
-    const cTwinsA = makeCam(-1.55, 1.40, -3.86, -0.22, 1.22, -2.42, 56, 0.016);
-    const cTwinsB = makeCam(-1.60, 1.40, -3.82, -0.22, 1.22, -2.42, 55, -0.014);
-    const tLin = clamp01((f - BEATS.nowTwins) / Math.max(1, BEATS.step3Start - BEATS.nowTwins));
-    const u = 0.25 * tLin + 0.75 * smootherstep(BEATS.nowTwins, BEATS.step3Start, f);
-    cam = lerpCam(cTwinsA, cTwinsB, u);
+    const cTwinsA = makeCam(2.14, 1.38, -3.28, -0.32, 1.14, -2.32, 48, 0.016);
+    const cTwinsB = makeCam(2.20, 1.40, -3.08, -0.34, 1.14, -2.32, 47, -0.014);
+    cam = lerpCam(cTwinsA, cTwinsB, glide(BEATS.nowTwins, BEATS.step3Start, f));
   }
   // 7. STEP THREE: PUT ON APRON -> TOSS OUT WINDOW -> RUN SHOP -> VICTIM -> SPIN -> WALLET -> LOOP (679..977)
   else {
-    const cTwinsB = makeCam(-1.60, 1.40, -3.82, -0.22, 1.22, -2.42, 55, -0.014);
-    const cApron = makeCam(-1.82, 1.44, -3.78, 0.0, 1.20, -2.48, 56, -0.02);
-    const cTossLaunch = makeCam(1.25, 1.56, 1.65, -0.05, 1.48, 4.90, 47, 0.025);
-    const cPassWindow = makeCam(2.05, 1.56, 8.20, -0.10, 1.65, 5.20, 49, -0.02);
-    const cOutCrash = makeCam(2.35, 1.56, 10.65, -0.20, 1.68, 5.20, 49, -0.02);
-    const cSidewalk = makeCam(0.55, 1.44, 10.15, -0.55, 1.38, 5.80, 54, 0.02);
-    const cRunBack = makeCam(-1.35, 1.50, -3.72, 0.36, 1.28, 1.85, 52, -0.015);
-    const cWaitDoor = makeCam(-1.35, 1.48, -3.72, 0.38, 1.28, 1.65, 52, 0.015);
-    const cRuinCut = makeCam(1.96, 1.42, -3.46, -0.24, 1.22, -2.44, 54, -0.02);
-    const cSpinChair = makeCam(1.92, 1.40, -3.52, -0.26, 1.32, -2.44, 53, 0.018);
-    const cWallet = makeCam(1.86, 1.36, -3.56, -0.28, 1.22, -2.44, 53, -0.018);
+    const cTwinsB = makeCam(2.20, 1.40, -3.08, -0.34, 1.14, -2.32, 47, -0.014);
+    const cApron = makeCam(1.96, 1.42, -3.32, -0.24, 1.12, -2.38, 48, -0.02);
+    const cTossLaunch = makeCam(0.72, 1.46, -0.95, -0.04, 1.44, 5.20, 62, 0.02);
+    const cPassWindow = makeCam(2.25, 1.52, 3.70, -0.08, 1.50, 5.20, 58, -0.02);
+    const cOutCrash = makeCam(1.98, 1.54, 9.65, -0.18, 1.48, 6.00, 51, -0.02);
+    const cSidewalk = makeCam(0.65, 1.44, 9.85, -0.45, 1.38, 5.80, 52, 0.02);
+    const cRunBack = makeCam(-1.22, 1.22, -2.85, 0.34, 1.44, 2.80, 60, -0.015);
+    const cWaitDoor = makeCam(-1.22, 1.22, -2.95, 0.38, 1.44, 2.80, 60, 0.015);
+    const cRuinCtrlA = makeCam(-1.45, 1.44, 3.60, -0.46, 1.24, -2.20, 57, 0.008);
+    const cRuinCtrlB = makeCam(2.15, 1.44, 3.50, -0.42, 1.22, -2.22, 55, -0.008);
+    const cRuinCut = makeCam(2.05, 1.42, -3.08, -0.30, 1.12, -2.35, 46, -0.02);
+    const cSpinChair = makeCam(2.12, 1.40, -3.14, -0.32, 1.14, -2.35, 46, 0.018);
+    const cWallet = makeCam(2.08, 1.36, -3.18, -0.34, 1.10, -2.35, 46, -0.018);
 
     if (f < BEATS.tossWindow) {
-      const tLin = clamp01((f - BEATS.step3Start) / Math.max(1, BEATS.tossWindow - BEATS.step3Start));
-      const u = 0.20 * tLin + 0.80 * smootherstep(BEATS.step3Start, BEATS.tossWindow, f);
-      cam = lerpCam(cTwinsB, cApron, u);
+      cam = lerpCam(cTwinsB, cApron, glide(BEATS.step3Start, BEATS.tossWindow, f));
     } else if (f < BEATS.windowCrash) {
-      const u = smootherstep(BEATS.tossWindow, BEATS.windowCrash, f);
+      const u = glide(BEATS.tossWindow, BEATS.windowCrash, f);
       cam = u < 0.50 ? lerpCam(cApron, cTossLaunch, u / 0.50) : lerpCam(cTossLaunch, cPassWindow, (u - 0.50) / 0.50);
     } else if (f < BEATS.runShop) {
-      const u = smootherstep(BEATS.windowCrash, BEATS.runShop, f);
-      cam = u < 0.30 ? lerpCam(cPassWindow, cOutCrash, u / 0.30) : lerpCam(cOutCrash, cSidewalk, (u - 0.30) / 0.70);
+      const u = glide(BEATS.windowCrash, BEATS.runShop, f);
+      cam = u < 0.34 ? lerpCam(cPassWindow, cOutCrash, u / 0.34) : lerpCam(cOutCrash, cSidewalk, (u - 0.34) / 0.66);
     } else if (f < BEATS.waitVictim) {
-      cam = lerpCam(cSidewalk, cRunBack, smootherstep(BEATS.runShop, BEATS.waitVictim, f));
+      cam = lerpCam(cSidewalk, cRunBack, glide(BEATS.runShop, BEATS.waitVictim, f));
     } else if (f < BEATS.ruinHairline) {
-      cam = lerpCam(cRunBack, cWaitDoor, smootherstep(BEATS.waitVictim, BEATS.ruinHairline, f));
+      cam = lerpCam(cRunBack, cWaitDoor, glide(BEATS.waitVictim, BEATS.ruinHairline, f));
     } else if (f < BEATS.spinMirror) {
-      cam = lerpCam(cWaitDoor, cRuinCut, smootherstep(BEATS.ruinHairline, BEATS.spinMirror, f));
+      // Smooth C1 cubic Bezier +Z arc around chair/Hero so both Hero & Victim stay framed and clear of mirror/counter!
+      cam = cubicBezierCam(cWaitDoor, cRuinCtrlA, cRuinCtrlB, cRuinCut, glide(BEATS.ruinHairline, BEATS.spinMirror, f));
     } else if (f < BEATS.reachesWallet) {
-      cam = lerpCam(cRuinCut, cSpinChair, smootherstep(BEATS.spinMirror, BEATS.reachesWallet, f));
+      cam = lerpCam(cRuinCut, cSpinChair, glide(BEATS.spinMirror, BEATS.reachesWallet, f));
     } else if (f < BEATS.leanClose) {
-      const tLin = clamp01((f - BEATS.reachesWallet) / Math.max(1, BEATS.leanClose - BEATS.reachesWallet));
-      const u = 0.25 * tLin + 0.75 * smootherstep(BEATS.reachesWallet, BEATS.leanClose, f);
-      cam = lerpCam(cSpinChair, cWallet, u);
+      cam = lerpCam(cSpinChair, cWallet, glide(BEATS.reachesWallet, BEATS.leanClose, f));
     } else {
-      // Exact seamless loop back to Frame 0 (linear-blend ease prevents plateau freeze at leanClose boundary)!
-      const tLin = clamp01((f - BEATS.leanClose) / Math.max(1, TOTAL_FRAMES - 1 - BEATS.leanClose));
-      const u = 0.25 * tLin + 0.75 * smootherstep(BEATS.leanClose, TOTAL_FRAMES - 1, f);
-      cam = lerpCam(cWallet, LOOP_POSE, u);
+      // Exact seamless loop back to Frame 0!
+      cam = lerpCam(cWallet, LOOP_POSE, glide(BEATS.leanClose, TOTAL_FRAMES - 1, f));
     }
   }
 
-  // Track Barber flying through window & keep Victim + shop interior cleanly composed!
-  if (f >= BEATS.windowCrash && f < BEATS.runShop) {
-    cam.look.set(sim.barberX, Math.max(1.30, sim.barberY + 0.80), sim.barberZ);
+  // Smooth bell-blended look-target tracking (zero instantaneous look-at snaps!)
+  if (f >= BEATS.tossWindow && f < BEATS.runShop) {
+    const wIn = smootherstep(BEATS.tossWindow, BEATS.tossWindow + 4, f);
+    const wOut = 1 - smootherstep(BEATS.runShop - 7, BEATS.runShop, f);
+    const wFly = wIn * wOut;
+    const trackLook = new THREE.Vector3(sim.barberX, Math.max(1.10, sim.barberY + 0.72), sim.barberZ);
+    cam.look.lerp(trackLook, wFly);
   } else if (f >= BEATS.waitVictim && f < BEATS.ruinHairline) {
-    cam.look.set(lerp(cam.look.x, sim.victimX * 0.65, 0.58), lerp(cam.look.y, 1.32, 0.58), lerp(cam.look.z, sim.victimZ * 0.55, 0.58));
+    const wIn = smootherstep(BEATS.waitVictim, BEATS.waitVictim + 10, f);
+    const wOut = 1 - smootherstep(BEATS.ruinHairline - 10, BEATS.ruinHairline, f);
+    const wVic = 0.24 * wIn * wOut;
+    const vLook = new THREE.Vector3(lerp(sim.heroX, sim.victimX, 0.45), 1.44, lerp(sim.heroZ, sim.victimZ, 0.45));
+    cam.look.lerp(vLook, wVic);
   }
 
   return addKick(cam, f);
@@ -623,8 +659,12 @@ export function dofAt(f: number, cam: CamPose): { focusM: number; cInf: number }
     return { focusM: Math.max(1.2, cam.pos.distanceTo(target)), cInf: 5.5 };
   }
   if (f >= BEATS.waitVictim && f < BEATS.ruinHairline) {
-    target.set(sim.victimX, 1.35, sim.victimZ);
-    return { focusM: Math.max(1.2, cam.pos.distanceTo(target)), cInf: 6.0 };
+    target.set(lerp(sim.heroX, sim.victimX, 0.45), 1.34, lerp(sim.heroZ, sim.victimZ, 0.45));
+    return { focusM: Math.max(1.2, cam.pos.distanceTo(target)), cInf: 4.2 };
+  }
+  if (f >= BEATS.ruinHairline && f < BEATS.spinMirror) {
+    target.set(-0.35, 1.28, -2.05);
+    return { focusM: Math.max(1.2, cam.pos.distanceTo(target)), cInf: 5.5 };
   }
   const focusM = Math.max(1.2, cam.pos.distanceTo(target));
   if (sh.id === "punch_mistake") return { focusM, cInf: 14 };

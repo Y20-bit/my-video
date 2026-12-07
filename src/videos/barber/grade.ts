@@ -93,15 +93,15 @@ export type GradeParams = {
 export const GRADES: Record<LightMode, GradeParams> = {
   shop: {
     ky: [0, 0.136, 0.255, 0.495, 0.775, 0.948, 1],
-    sat: [1.14, 1.28, 1.16],
+    sat: [1.18, 1.32, 1.18],
     tintS: [0.008, 0.004],
     tintM: [0.002, 0.003],
     tintH: [-0.002, 0.002],
-    vig: [0.21, 0.35],
+    vig: [0.20, 0.32],
   },
   doom: {
     ky: [0, 0.125, 0.285, 0.525, 0.785, 0.946, 1],
-    sat: [1.06, 1.18, 1.08],
+    sat: [1.04, 1.14, 1.06],
     tintS: [0.020, -0.006],
     tintM: [0.010, -0.003],
     tintH: [0.004, 0.0],
@@ -109,7 +109,7 @@ export const GRADES: Record<LightMode, GradeParams> = {
   },
   day: {
     ky: [0, 0.105, 0.275, 0.545, 0.825, 0.968, 1],
-    sat: [1.26, 1.40, 1.24],
+    sat: [1.20, 1.32, 1.18],
     tintS: [0.008, 0.002],
     tintM: [0, 0],
     tintH: [0.003, 0],

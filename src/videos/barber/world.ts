@@ -39,6 +39,30 @@ const _wp = new THREE.Vector3();
 const _pq = new THREE.Quaternion();
 const _pe = new THREE.Euler();
 const _dummy = new THREE.Object3D();
+const _UP = new THREE.Vector3(0, 1, 0);
+const _tmpFwd = new THREE.Vector3();
+const _tmpRight = new THREE.Vector3();
+
+/** Compute exact world position of a 2D billboarded character's hand offset (dx = canvas right m, dy = height m) */
+function handWorldPos(
+  ax: number,
+  ay: number,
+  az: number,
+  camPos: THREE.Vector3,
+  dx: number,
+  dy: number,
+  dzFwd = 0.06
+): THREE.Vector3 {
+  _tmpFwd.set(camPos.x - ax, 0, camPos.z - az);
+  if (_tmpFwd.lengthSq() < 1e-6) _tmpFwd.set(0, 0, 1);
+  _tmpFwd.normalize();
+  _tmpRight.crossVectors(_UP, _tmpFwd).normalize();
+  return new THREE.Vector3(
+    ax + _tmpRight.x * dx + _tmpFwd.x * dzFwd,
+    ay + dy,
+    az + _tmpRight.z * dx + _tmpFwd.z * dzFwd
+  );
+}
 
 function makeBlobTexture(): THREE.CanvasTexture {
   const cv = document.createElement("canvas");
@@ -332,7 +356,7 @@ export class BarberWorld {
         expr: "slump",
         pose: "sitCape",
         facing: 0,
-        look: -0.6,
+        look: 0.5,
         hairState: "ruined",
         headTilt: -4,
       };
@@ -342,7 +366,7 @@ export class BarberWorld {
         expr: "fakeSmile",
         pose: "sitCape",
         facing: 0,
-        look: -0.4 + Math.sin(f * 0.25) * 0.2,
+        look: 0.4 + Math.sin(f * 0.25) * 0.2,
         hairState: "ruined",
         headTilt: 5,
       };
@@ -361,8 +385,8 @@ export class BarberWorld {
       return {
         expr: "nervous",
         pose: "handMoney",
-        facing: -1,
-        look: -1.0,
+        facing: 1,
+        look: 0.9,
         hairState: "ruined",
         headTilt: 3,
       };
@@ -411,18 +435,18 @@ export class BarberWorld {
       return {
         expr: "angry",
         pose: "pointChair",
-        facing: -1,
-        look: -1.0,
+        facing: 1,
+        look: 0.9,
         hairState: "ruined",
         headTilt: 0,
       };
     }
     if (f < BEATS.step2Start) {
       return {
-        expr: "focused",
+        expr: "stare",
         pose: "pointChair",
-        facing: -1,
-        look: -1.0,
+        facing: 1,
+        look: 0.9,
         hairState: "ruined",
         headTilt: 0,
       };
@@ -492,8 +516,8 @@ export class BarberWorld {
       return {
         expr: "evilGrin",
         pose: "shaveBarber",
-        facing: 1,
-        look: 0.8,
+        facing: -1,
+        look: -0.9,
         hairState: "ruined",
         headTilt: -2,
       };
@@ -502,8 +526,8 @@ export class BarberWorld {
       return {
         expr: "smug",
         pose: "spinChair",
-        facing: 1,
-        look: 0.6,
+        facing: -1,
+        look: -0.8,
         hairState: "ruined",
         headTilt: 4,
       };
@@ -512,8 +536,8 @@ export class BarberWorld {
       return {
         expr: "evilGrin",
         pose: "stand",
-        facing: 1,
-        look: 1.0,
+        facing: -1,
+        look: -0.9,
         hairState: "ruined",
         headTilt: -4,
       };
@@ -521,10 +545,10 @@ export class BarberWorld {
     return {
       expr: speak > 0.1 ? "smug" : "evilGrin",
       pose: "leanClose",
-      facing: 1,
-      look: 0.9,
+      facing: -1,
+      look: -0.9,
       hairState: "ruined",
-      headTilt: -6,
+      headTilt: -5,
     };
   }
 
@@ -542,8 +566,8 @@ export class BarberWorld {
       return {
         expr: "smug",
         pose: "leanClose",
-        facing: 1,
-        look: 0.9,
+        facing: -1,
+        look: -0.9,
         hairState,
         headTilt: -5,
       };
@@ -552,8 +576,8 @@ export class BarberWorld {
       return {
         expr: f < BEATS.mistakeHit ? "happy" : "evilGrin",
         pose: "stand",
-        facing: 1,
-        look: 0.6,
+        facing: -1,
+        look: -0.6,
         hairState,
         headTilt: 2,
       };
@@ -562,8 +586,8 @@ export class BarberWorld {
       return {
         expr: "smug",
         pose: "takeMoney",
-        facing: 1,
-        look: 0.9,
+        facing: -1,
+        look: -0.9,
         hairState,
         headTilt: 4,
       };
@@ -582,8 +606,8 @@ export class BarberWorld {
       return {
         expr: "jawdrop",
         pose: "stand",
-        facing: 1,
-        look: 0.9,
+        facing: -1,
+        look: -0.9,
         hairState,
         headTilt: 6,
       };
@@ -592,8 +616,8 @@ export class BarberWorld {
       return {
         expr: "nervous",
         pose: "walk",
-        facing: 1,
-        look: 0.8,
+        facing: -1,
+        look: -0.8,
         hairState,
         headTilt: -4,
       };
@@ -700,7 +724,7 @@ export class BarberWorld {
       expr: "slump",
       pose: "sitCape",
       facing: 0,
-      look: -0.7,
+      look: 0.5,
       hairState: "ruined",
       headTilt: -4,
     };
@@ -757,8 +781,10 @@ export class BarberWorld {
 
     // 3. Update Hero (real + virtual mirror reflection)
     const hAct = this.heroActAt(f);
-    const disableHeroBlink = f >= BEATS.doNotBlink - 2 && f < BEATS.step2Start;
-    const hBlink = blinkAt(f, 11, [BEATS.mistakeHit, BEATS.standUp, BEATS.nowTwins, BEATS.putApron], disableHeroBlink);
+    const disableHeroBlink =
+      (f >= BEATS.asksHowLooks - 2 && f < BEATS.mostPeopleSmile) ||
+      (f >= BEATS.doNotBlink - 2 && f < BEATS.step2Start);
+    const hBlink = blinkAt(f, 17, [BEATS.mistakeHit, BEATS.standUp, BEATS.nowTwins, BEATS.putApron], disableHeroBlink);
     const hPhase = f * 0.05 + sim.heroWalkCycle;
     const hSpeak =
       (f >= BEATS.iLoveIt && f < BEATS.thatsMistake) || f >= BEATS.threeSteps ? speak * 0.72 : 0;
@@ -875,12 +901,14 @@ export class BarberWorld {
       });
     }
 
-    // 6. Held Clippers (hero/barber hand) + buzzing mirror clone
+    // 6. Held Clippers anchored to character's billboarded hand + buzzing mirror clone
     const buzzX = sim.clippersHeldBy === "hero" ? Math.sin(f * 2.4) * 0.014 : 0;
     const buzzY = sim.clippersHeldBy === "hero" ? Math.cos(f * 2.9) * 0.012 : 0;
     if (sim.clippersHeldBy === "barber") {
+      const bDx = f < BEATS.mostPeopleSmile ? 0.17 : -0.17;
+      const bHand = handWorldPos(sim.barberX, sim.barberY, sim.barberZ, cam.pos, bDx, 0.72, 0.07);
       this.barberRig.heldClippers.visible = true;
-      this.barberRig.heldClippers.position.set(sim.barberX + 0.36, sim.barberY + 1.08, sim.barberZ - 0.06);
+      this.barberRig.heldClippers.position.copy(bHand);
       this.barberRig.heldClippers.rotation.set(0.3, 0.2, -0.4);
       this.lastClipperPos.copy(this.barberRig.heldClippers.position);
       this.clippersMirror.visible = false;
@@ -888,29 +916,33 @@ export class BarberWorld {
       this.barberRig.heldClippers.visible = true;
       if (f >= BEATS.step2Start && f < BEATS.nowTwins) {
         // Hovering & shaving right over Barber's scalp!
-        const cx = lerp(sim.heroX + 0.32, 0.06, smootherstep(BEATS.step2Start, BEATS.shaveDisaster + 14, f)) + buzzX;
-        const cy = 1.56 + buzzY;
-        const cz = lerp(sim.heroZ - 0.08, -2.44, smootherstep(BEATS.step2Start, BEATS.shaveDisaster + 14, f));
+        const hHand = handWorldPos(sim.heroX, sim.heroY, sim.heroZ, cam.pos, 0.36, 1.02, 0.06);
+        const uShave = smootherstep(BEATS.step2Start, BEATS.shaveDisaster + 14, f);
+        const cx = lerp(hHand.x, 0.04, uShave) + buzzX;
+        const cy = lerp(hHand.y, 1.46, uShave) + buzzY;
+        const cz = lerp(hHand.z, -2.28, uShave);
         this.barberRig.heldClippers.position.set(cx, cy, cz);
         this.barberRig.heldClippers.rotation.set(-0.55, 0.2, 0.45);
         this.clippersMirror.visible = true;
         this.clippersMirror.position.set(cx, cy, MIRROR_Z * 2 - cz);
         this.clippersMirror.rotation.set(0.55, -0.2, 0.45);
       } else if (f >= BEATS.ruinHairline - 8 && f < BEATS.spinMirror + 8) {
-        const cx = sim.heroX + 0.38 + buzzX;
-        const cy = 1.56 + buzzY;
-        const cz = sim.heroZ - 0.14;
+        const hHand = handWorldPos(sim.heroX, sim.heroY, sim.heroZ, cam.pos, -0.38, 1.04, 0.06);
+        const uCut = smootherstep(BEATS.ruinHairline - 4, BEATS.ruinHairline + 12, f);
+        const cx = lerp(hHand.x, sim.victimX + 0.04, uCut * 0.60) + buzzX;
+        const cy = lerp(hHand.y, 1.38, uCut * 0.65) + buzzY;
+        const cz = lerp(hHand.z, sim.victimZ - 0.04, uCut * 0.60);
         this.barberRig.heldClippers.position.set(cx, cy, cz);
-        this.barberRig.heldClippers.rotation.set(0.45, -0.35, -0.55);
+        this.barberRig.heldClippers.rotation.set(0.45, -0.35, 0.45);
         this.clippersMirror.visible = true;
         this.clippersMirror.position.set(cx, cy, MIRROR_Z * 2 - cz);
-        this.clippersMirror.rotation.set(-0.45, 0.35, -0.55);
+        this.clippersMirror.rotation.set(-0.45, 0.35, 0.45);
       } else {
-        const cx = sim.heroX + 0.34 + buzzX;
-        const cy = 1.12 + Math.sin(f * 0.22) * 0.03 + buzzY;
-        const cz = sim.heroZ - 0.10;
-        this.barberRig.heldClippers.position.set(cx, cy, cz);
-        this.barberRig.heldClippers.rotation.set(0.25, 0.15, -0.35);
+        const dy = f >= BEATS.pointChair ? 1.12 : 1.02;
+        const dx = f >= BEATS.pointChair ? -0.32 : 0.38;
+        const hHand = handWorldPos(sim.heroX, sim.heroY, sim.heroZ, cam.pos, dx, dy + Math.sin(f * 0.22) * 0.02, 0.07);
+        this.barberRig.heldClippers.position.set(hHand.x + buzzX, hHand.y + buzzY, hHand.z);
+        this.barberRig.heldClippers.rotation.set(0.25, 0.15, f >= BEATS.pointChair ? 0.35 : -0.35);
         this.clippersMirror.visible = false;
       }
       this.lastClipperPos.copy(this.barberRig.heldClippers.position);
@@ -919,32 +951,41 @@ export class BarberWorld {
       this.clippersMirror.visible = false;
     }
 
-    // 7. Hand Mirror (identical world spot (-0.46, 1.22, -2.40) on f=0 & f=976!)
-    if (sim.mirrorHeldBy !== "none") {
+    // 7. Hand Mirror anchored cleanly to Barber's (f=0) or Hero's (f=976) reaching hand!
+    if (sim.mirrorHeldBy === "barber") {
+      const mHand = handWorldPos(sim.barberX, sim.barberY, sim.barberZ, cam.pos, -0.40, 1.18 + Math.sin(f * 0.15) * 0.015, 0.07);
       this.barberRig.handMirror.visible = true;
-      this.barberRig.handMirror.position.set(-0.46, 1.22 + Math.sin(f * 0.15) * 0.015, -2.40);
-      this.barberRig.handMirror.lookAt(0, 1.36, -2.44);
+      this.barberRig.handMirror.position.copy(mHand);
+      this.barberRig.handMirror.lookAt(sim.heroX, 1.24, sim.heroZ);
+    } else if (sim.mirrorHeldBy === "hero") {
+      const mHand = handWorldPos(sim.heroX, sim.heroY, sim.heroZ, cam.pos, -0.39, 1.16 + Math.sin(f * 0.15) * 0.015, 0.07);
+      this.barberRig.handMirror.visible = true;
+      this.barberRig.handMirror.position.copy(mHand);
+      this.barberRig.handMirror.lookAt(sim.victimX, 1.24, sim.victimZ);
     } else {
       this.barberRig.handMirror.visible = false;
     }
 
-    // 8. Cash Bill (Hero -> Barber paying proof of weakness) & Victim's Wallet
+    // 8. Cash Bill (Hero hand -> Barber hand) & Victim's Wallet (anchored to Victim's reaching hand, retracted before f=976!)
     if (f >= BEATS.youSee && f < BEATS.thinksGod) {
       const u = smootherstep(BEATS.youSee, BEATS.weakHit + 8, f);
+      const fromHand = handWorldPos(sim.heroX, sim.heroY, sim.heroZ, cam.pos, 0.38, 0.86, 0.07);
+      const toHand = handWorldPos(sim.barberX, sim.barberY, sim.barberZ, cam.pos, -0.40, 1.00, 0.07);
       this.barberRig.cashBill.visible = true;
-      this.barberRig.cashBill.position.set(lerp(-0.20, -0.58, u), lerp(1.02, 1.12, u), lerp(-2.46, -2.48, u));
+      this.barberRig.cashBill.position.copy(fromHand).lerp(toHand, u);
       this.barberRig.cashBill.rotation.set(0.25, u * 0.5, -0.18);
     } else {
       this.barberRig.cashBill.visible = false;
     }
 
-    if (f >= BEATS.reachesWallet - 4) {
+    if (f >= BEATS.reachesWallet - 4 && f < BEATS.leanClose + 12) {
       const pop = smootherstep(BEATS.reachesWallet - 4, BEATS.walletGrab + 4, f);
-      const wy = 0.80 + Math.sin(f * 0.2) * 0.02 + pop * 0.08;
-      this.barberRig.walletGroup.visible = true;
-      this.barberRig.walletGroup.position.set(-0.16, wy, -2.54);
+      const hideOut = 1 - smootherstep(BEATS.leanClose, BEATS.leanClose + 12, f);
+      const wHand = handWorldPos(sim.victimX, sim.victimY, sim.victimZ, cam.pos, 0.31, 0.74 + Math.sin(f * 0.2) * 0.015 + pop * 0.04, 0.08);
+      this.barberRig.walletGroup.visible = hideOut > 0.02;
+      this.barberRig.walletGroup.position.copy(wHand);
       this.barberRig.walletGroup.rotation.set(0.2, 0.35 + pop * 0.25, -0.12);
-      this.barberRig.walletGroup.scale.setScalar(0.85 + pop * 0.25);
+      this.barberRig.walletGroup.scale.setScalar((0.85 + pop * 0.22) * hideOut);
       this.lastWalletPos.copy(this.barberRig.walletGroup.position);
     } else {
       this.barberRig.walletGroup.visible = false;
@@ -971,8 +1012,8 @@ export class BarberWorld {
     const shavingBarber = f >= BEATS.shaveDisaster && f < BEATS.nowTwins;
     const shavingVictim = f >= BEATS.ruinHairline && f < BEATS.spinMirror + 4;
     if (shavingBarber || shavingVictim) {
-      const originY = 1.46;
-      const baseZ = shavingBarber ? MIRROR_Z * 2 - (-2.44) : -2.44;
+      const originY = 1.40;
+      const baseZ = shavingBarber ? MIRROR_Z * 2 - (-2.26) : -2.26;
       for (const ht of this.barberRig.hairTufts) {
         const cyc = ((f * 0.065 + ht.seed * 0.17) % 1);
         ht.mesh.visible = true;
@@ -994,8 +1035,8 @@ export class BarberWorld {
     this.fxBrokenScissors.visible = f >= BEATS.mistakeHit && f < BEATS.youSee;
     if (this.fxBrokenScissors.visible) {
       const pop = smootherstep(BEATS.mistakeHit, BEATS.mistakeHit + 5, f);
-      this.fxBrokenScissors.position.set(0.36, 1.78, -2.25);
-      this.fxBrokenScissors.scale.setScalar(0.75 * pop);
+      this.fxBrokenScissors.position.set(0.08, 1.72, -2.26);
+      this.fxBrokenScissors.scale.setScalar(0.70 * pop);
       billboardY(this.fxBrokenScissors, cam.pos);
     }
 
@@ -1013,7 +1054,7 @@ export class BarberWorld {
     this.fxTwinEqual.visible = f >= BEATS.nowTwins && f < BEATS.step3Start;
     if (this.fxTwinEqual.visible) {
       const pop = smootherstep(BEATS.nowTwins, BEATS.nowTwins + 6, f);
-      this.fxTwinEqual.position.set(-0.24, 1.88 + Math.sin(f * 0.22) * 0.025, -2.36);
+      this.fxTwinEqual.position.set(-0.33, 1.82 + Math.sin(f * 0.22) * 0.025, -2.32);
       this.fxTwinEqual.scale.setScalar(0.66 * pop);
       billboardY(this.fxTwinEqual, cam.pos);
     }
@@ -1050,9 +1091,9 @@ export class BarberWorld {
 
   getTrackingAnchors(f: number): TrackingAnchors {
     const sim = simAt(f);
-    const hEyeY = sim.heroY + (sim.heroInChair ? 1.44 : 1.50);
-    const bEyeY = sim.barberY + (sim.barberInChair ? 1.46 : 1.54);
-    const vEyeY = sim.victimY + (sim.victimInChair ? 1.44 : 1.50);
+    const hEyeY = sim.heroY + (sim.heroInChair ? 1.18 : 1.30);
+    const bEyeY = sim.barberY + (sim.barberInChair ? 1.26 : 1.38);
+    const vEyeY = sim.victimY + (sim.victimInChair ? 1.18 : 1.30);
     return {
       heroHead: new THREE.Vector3(sim.heroX, hEyeY, sim.heroZ),
       barberHead: new THREE.Vector3(sim.barberX, bEyeY, sim.barberZ),

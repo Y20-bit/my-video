@@ -11,6 +11,7 @@ export const TONE = {
   uSat: { value: 1.15 },
   uLampPos: { value: new THREE.Vector3(0.0, 3.4, -2.15) },
   uLampPos2: { value: new THREE.Vector3(0.0, 2.35, -3.55) },
+  uLampPos3: { value: new THREE.Vector3(1.8, 3.15, 3.65) },
   uLampCol: { value: new THREE.Vector3(1.68, 1.36, 0.86) },
   uLampRad: { value: 7.5 },
   uLampStrength: { value: 0.92 },
@@ -24,6 +25,7 @@ export const CHAR = {
   uSideTint: { value: new THREE.Vector3(0.90, 0.90, 0.98) },
   uCardLampPos: { value: new THREE.Vector3(0.0, 3.4, -2.15) },
   uCardLampPos2: { value: new THREE.Vector3(0.0, 2.35, -3.55) },
+  uCardLampPos3: { value: new THREE.Vector3(1.8, 3.15, 3.65) },
   uCardLampCol: { value: new THREE.Vector3(1.68, 1.36, 0.86) },
   uCardLampRad: { value: 7.5 },
   uCardLampStrength: { value: 0.92 },
@@ -74,6 +76,16 @@ const TWO_TONE = /* glsl */ `
     float att2 = 1.0 - smoothstep( 0.6, uLampRad * 0.75, dLamp2 );
     att2 *= att2;
     lampAdd += uLampCol * uLampStrength * 0.52 * att2;
+
+    if ( wp.z < 5.35 ) {
+      vec3 toLamp3 = uLampPos3 - wp;
+      float dLamp3 = length( toLamp3 );
+      float att3 = 1.0 - smoothstep( 0.6, uLampRad * 0.85, dLamp3 );
+      att3 *= att3;
+      vec3 lamp3V = normalize( ( viewMatrix * vec4( toLamp3, 0.0 ) ).xyz );
+      float l3ndl = max( dot( geometryNormal, lamp3V ), 0.0 );
+      lampAdd += uLampCol * uLampStrength * 0.88 * att3 * ( 0.55 + 0.45 * l3ndl );
+    }
   }
 
   reflectedLight.directDiffuse = alb * ( mix( uShadeCol, lit, sunTerm ) * skyK + lampAdd
@@ -88,7 +100,7 @@ const DECL = `#include <common>
 uniform vec3 uLitCol; uniform vec3 uShadeCol; uniform vec3 uShadeLift;
 uniform float uLambert; uniform float uSideK; uniform float uTerm;
 uniform vec3 uBounce; uniform float uSat;
-uniform vec3 uLampPos; uniform vec3 uLampPos2; uniform vec3 uLampCol; uniform float uLampRad; uniform float uLampStrength;
+uniform vec3 uLampPos; uniform vec3 uLampPos2; uniform vec3 uLampPos3; uniform vec3 uLampCol; uniform float uLampRad; uniform float uLampStrength;
 varying vec3 vWorldPos;`;
 
 export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMaterial>(m: T, liftK = 1): T {
@@ -137,7 +149,8 @@ outgoingLight = diffuseColor.rgb * tintK;
 
   vec3 cardLamp = vec3( 1.0 );
   if ( uCardLampStrength > 0.001 ) {
-    float dL = min( length( uCardLampPos - cwp ), length( uCardLampPos2 - cwp ) );
+    float dL3 = cwp.z < 5.35 ? length( uCardLampPos3 - cwp ) : 99.0;
+    float dL = min( min( length( uCardLampPos - cwp ), length( uCardLampPos2 - cwp ) ), dL3 );
     float att = 1.0 - smoothstep( 0.8, uCardLampRad, dL );
     att *= att;
     cardLamp = mix( vec3( 0.88, 0.90, 1.02 ), vec3( 1.18, 1.08, 0.92 ), att );
@@ -167,7 +180,7 @@ outgoingLight = diffuseColor.rgb * tintK;
 const CARD_DECL = `#include <common>
 uniform vec3 uCharTint; uniform float uCharShade; uniform float uGrad; uniform float uBodyGrad; uniform vec3 uSideTint;
 uniform float uGradK; uniform float uGradKB; uniform float uTintK; uniform float uNorm; uniform float uGain; uniform float uPx;
-uniform vec3 uCardLampPos; uniform vec3 uCardLampPos2; uniform vec3 uCardLampCol; uniform float uCardLampRad; uniform float uCardLampStrength;
+uniform vec3 uCardLampPos; uniform vec3 uCardLampPos2; uniform vec3 uCardLampPos3; uniform vec3 uCardLampCol; uniform float uCardLampRad; uniform float uCardLampStrength;
 varying vec3 vCardWorldPos;`;
 
 export const CARD_K = {

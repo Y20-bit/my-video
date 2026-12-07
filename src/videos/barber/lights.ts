@@ -142,7 +142,7 @@ export const LOOK: Record<LightMode, WorldLook> = {
     sky: { c: ["#a6d2f5", "#6eb2eb", "#3b88d6", "#2364b4", "#174b94"], e: [0, 3, 8, 16, 40] },
     cloud: { lit: "#fbf8f2", mid: "#e0e7f5", shade: "#c0cce9" },
     bounce: [0.11, 0.09, 0.05],
-    sat: 1.22,
+    sat: 1.24,
   },
   doom: {
     sky: { c: ["#485078", "#353c60", "#262c4a", "#1c2038", "#121526"], e: [0, 3, 8, 16, 40] },
@@ -154,6 +154,6 @@ export const LOOK: Record<LightMode, WorldLook> = {
     sky: { c: ["#8ec2ee", "#5ea4e4", "#3680cf", "#2364b4", "#174b94"], e: [0, 3, 8, 16, 40] },
     cloud: { lit: "#fbf8f2", mid: "#e0e7f5", shade: "#c0cce9" },
     bounce: [0.07, 0.08, 0.09],
-    sat: 1.32,
+    sat: 1.24,
   },
 };

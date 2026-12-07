@@ -22,13 +22,16 @@ if (fs.existsSync(storyPath)) {
   fs.writeFileSync(tmpStory, built.outputFiles[0].text);
   const mod = await import(`file://${tmpStory.replace(/\\/g, "/")}`);
   if (typeof mod.camAt === "function" && typeof mod.TOTAL_FRAMES === "number") {
+    const px = (v) => (Array.isArray(v) ? v[0] : v.x);
+    const py = (v) => (Array.isArray(v) ? v[1] : v.y);
+    const pz = (v) => (Array.isArray(v) ? v[2] : v.z);
     let frozenRun = 0;
     const ranges = [];
     let prev = mod.camAt(0);
     for (let f = 1; f < mod.TOTAL_FRAMES; f++) {
       const cur = mod.camAt(f);
-      const d = Math.hypot(cur.pos[0] - prev.pos[0], cur.pos[1] - prev.pos[1], cur.pos[2] - prev.pos[2])
-        + Math.hypot(cur.look[0] - prev.look[0], cur.look[1] - prev.look[1], cur.look[2] - prev.look[2]);
+      const d = Math.hypot(px(cur.pos) - px(prev.pos), py(cur.pos) - py(prev.pos), pz(cur.pos) - pz(prev.pos))
+        + Math.hypot(px(cur.look) - px(prev.look), py(cur.look) - py(prev.look), pz(cur.look) - pz(prev.look));
       if (d < 1e-4 && Math.abs((cur.fov ?? 40) - (prev.fov ?? 40)) < 1e-3 && Math.abs((cur.roll ?? 0) - (prev.roll ?? 0)) < 1e-3) {
         frozenRun++;
       } else {

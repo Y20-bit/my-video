@@ -238,11 +238,11 @@ function makeBarberChair(): { root: THREE.Group; seatPivot: THREE.Group; pedal: 
   const seatPivot = new THREE.Group();
   seatPivot.position.set(0, 0.35, 0);
 
-  // Sleek cushion pushed slightly back (+0.06 local Z -> front edge -0.12) so seated legs hang completely clear in front!
-  const seatCushion = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.11, 0.36), leather);
-  seatCushion.position.set(0, 0.055, 0.06);
-  const seatPan = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.035, 0.38), chrome);
-  seatPan.position.set(0, 0.01, 0.06);
+  // Sleek shallower cushion pushed back (+0.08 local Z -> front edge -0.08) so seated character sits IN the chair without leg clipping!
+  const seatCushion = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.11, 0.32), leather);
+  seatCushion.position.set(0, 0.055, 0.08);
+  const seatPan = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.035, 0.34), chrome);
+  seatPan.position.set(0, 0.01, 0.08);
 
   // Compact tufted backrest & low headrest (strictly behind seated shoulders/neck!)
   const backRest = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.40, 0.10), leather);
@@ -257,25 +257,25 @@ function makeBarberChair(): { root: THREE.Group; seatPivot: THREE.Group; pedal: 
   const headrest = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.11, 0.08), leather);
   headrest.position.set(0, 0.57, 0.28);
 
-  // Set-back armrests (stay well behind -0.08 so they frame torso without ever cutting front knees/legs)
-  for (const sx of [-0.34, 0.34]) {
+  // Set-back armrests (wide & tucked behind front knees/legs)
+  for (const sx of [-0.35, 0.35]) {
     const postF = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.19, 10), chrome);
-    postF.position.set(sx, 0.11, -0.05);
+    postF.position.set(sx, 0.11, -0.04);
     const postB = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.19, 10), chrome);
-    postB.position.set(sx, 0.11, 0.17);
-    const armPad = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.048, 0.26), leather);
-    armPad.position.set(sx, 0.21, 0.06);
+    postB.position.set(sx, 0.11, 0.18);
+    const armPad = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.048, 0.24), leather);
+    armPad.position.set(sx, 0.21, 0.08);
     seatPivot.add(postF, postB, armPad);
   }
 
-  // Footrest tucked neatly at Z=-0.22, Y=0.12 (right beneath hanging shoes, never piercing forward of card plane!)
+  // Footrest tucked neatly beneath hanging shoes without piercing card plane!
   const footArmL = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.22, 0.032), chrome);
-  footArmL.position.set(-0.18, -0.12, -0.16);
-  footArmL.rotation.x = 0.28;
+  footArmL.position.set(-0.18, -0.12, -0.14);
+  footArmL.rotation.x = 0.24;
   const footArmR = footArmL.clone();
   footArmR.position.x = 0.18;
   const footPlate = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.028, 0.14), chrome);
-  footPlate.position.set(0, -0.22, -0.21);
+  footPlate.position.set(0, -0.22, -0.19);
 
   seatPivot.add(seatCushion, seatPan, backRest, backChrome, hrPost, headrest, footArmL, footArmR, footPlate);
   root.add(seatPivot);
@@ -293,17 +293,17 @@ function makeVanityStation(includeInteractiveClippers: boolean): {
   const chromeMat = phong("#dfe5ee", 1.0, 72);
   const brassMat = phong("#dfb44c", 1.0, 62);
 
-  // Main counter body & 6 paneled drawers
-  const cabinet = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.84, 0.62), woodMat);
+  // Slimmer counter body & 6 paneled drawers tucked tightly against mirror wall
+  const cabinet = new THREE.Mesh(new THREE.BoxGeometry(2.86, 0.84, 0.48), woodMat);
   cabinet.position.set(0, 0.42, 0);
-  const counterTop = new THREE.Mesh(new THREE.BoxGeometry(3.56, 0.06, 0.68), marbleMat);
+  const counterTop = new THREE.Mesh(new THREE.BoxGeometry(2.98, 0.06, 0.52), marbleMat);
   counterTop.position.set(0, 0.87, 0.02);
   g.add(cabinet, counterTop);
 
-  for (const dx of [-1.1, 0, 1.1]) {
+  for (const dx of [-0.92, 0, 0.92]) {
     for (const dy of [0.64, 0.34]) {
-      const dr = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.22, 0.04), lam("#8e5226"));
-      dr.position.set(dx, dy, 0.32);
+      const dr = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.22, 0.04), lam("#8e5226"));
+      dr.position.set(dx, dy, 0.25);
       const pull = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.03, 0.04), brassMat);
       pull.position.set(0, 0, 0.025);
       dr.add(pull);
@@ -313,62 +313,62 @@ function makeVanityStation(includeInteractiveClippers: boolean): {
 
   // Left: Blue Barbicide glass jar with floating comb + colorful pomade/tonic bottles
   const jarGlass = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.075, 0.075, 0.22, 16),
+    new THREE.CylinderGeometry(0.070, 0.070, 0.22, 16),
     phong("#36a6e6", 1.0, 72, { transparent: true, opacity: 0.78 })
   );
-  jarGlass.position.set(-1.32, 1.01, 0.08);
+  jarGlass.position.set(-1.18, 1.01, 0.05);
   setNoInk(jarGlass);
-  const jarLid = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.025, 16), chromeMat);
-  jarLid.position.set(-1.32, 1.13, 0.08);
+  const jarLid = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.025, 16), chromeMat);
+  jarLid.position.set(-1.18, 1.13, 0.05);
   const combStick = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.16, 0.01), lam("#2c3444"));
-  combStick.position.set(-1.32, 1.04, 0.08);
+  combStick.position.set(-1.18, 1.04, 0.05);
   combStick.rotation.z = 0.22;
   g.add(jarGlass, jarLid, combStick);
 
   const bottleSpecs: Array<[number, string, number]> = [
-    [-1.10, "#e24844", 0.22],
-    [-0.95, "#42a86e", 0.18],
-    [-0.80, "#e6a43c", 0.15],
+    [-0.98, "#e24844", 0.22],
+    [-0.84, "#42a86e", 0.18],
+    [-0.70, "#e6a43c", 0.15],
   ];
   for (const [bx, col, bh] of bottleSpecs) {
-    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.052, bh, 12), phong(col, 1.0, 56));
-    b.position.set(bx, 0.90 + bh * 0.5, -0.08);
-    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.028, 0.04, 10), brassMat);
-    cap.position.set(bx, 0.90 + bh + 0.02, -0.08);
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.050, bh, 12), phong(col, 1.0, 56));
+    b.position.set(bx, 0.90 + bh * 0.5, -0.06);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.04, 10), brassMat);
+    cap.position.set(bx, 0.90 + bh + 0.02, -0.06);
     g.add(b, cap);
   }
 
   // Spray bottle & talcum brush
-  const sprayBody = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.062, 0.18, 12), phong("#3894c8", 1.0, 48));
-  sprayBody.position.set(-0.62, 0.99, 0.12);
-  const sprayNoz = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.04, 0.04), lam("#faf6ea"));
-  sprayNoz.position.set(-0.60, 1.11, 0.12);
+  const sprayBody = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.058, 0.18, 12), phong("#3894c8", 1.0, 48));
+  sprayBody.position.set(-0.54, 0.99, 0.08);
+  const sprayNoz = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.04, 0.04), lam("#faf6ea"));
+  sprayNoz.position.set(-0.52, 1.11, 0.08);
   g.add(sprayBody, sprayNoz);
 
   // Right: Hot towel warmer & stacked rolled towels
-  const warmer = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.28, 0.30), chromeMat);
-  warmer.position.set(1.24, 1.04, -0.06);
-  const wDoor = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.18, 0.04), lam("#2a3444"));
-  wDoor.position.set(1.24, 1.04, 0.08);
+  const warmer = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.26, 0.26), chromeMat);
+  warmer.position.set(1.08, 1.03, -0.04);
+  const wDoor = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.17, 0.04), lam("#2a3444"));
+  wDoor.position.set(1.08, 1.03, 0.08);
   g.add(warmer, wDoor);
   for (let i = 0; i < 3; i++) {
-    const tw = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.22, 12), lam("#fbf7ee"));
+    const tw = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.20, 12), lam("#fbf7ee"));
     tw.rotation.x = Math.PI / 2;
-    tw.position.set(1.15 + (i % 2) * 0.11, 1.22 + (i === 2 ? 0.07 : 0), -0.04);
+    tw.position.set(1.00 + (i % 2) * 0.10, 1.20 + (i === 2 ? 0.065 : 0), -0.02);
     g.add(tw);
   }
 
   // Clipper charging dock + LED
-  const dock = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 0.16), lam("#2e3442"));
-  dock.position.set(0.84, 0.93, 0.12);
+  const dock = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.06, 0.15), lam("#2e3442"));
+  dock.position.set(0.72, 0.93, 0.08);
   const led = new THREE.Mesh(new THREE.SphereGeometry(0.015, 8, 8), new THREE.MeshBasicMaterial({ color: "#4dff6a" }));
-  led.position.set(0.84, 0.96, 0.18);
+  led.position.set(0.72, 0.96, 0.14);
   g.add(dock, led);
 
   let dockClippers: THREE.Group | null = null;
   if (includeInteractiveClippers) {
     dockClippers = make3DClippers();
-    dockClippers.position.set(0.84, 0.99, 0.12);
+    dockClippers.position.set(0.72, 0.99, 0.08);
     dockClippers.rotation.set(-0.35, -0.2, 0);
     g.add(dockClippers);
   }
@@ -487,29 +487,31 @@ export function buildBarberWorld(): BarberWorldRig {
   floor.receiveShadow = true;
   group.add(floor);
 
-  // Dark rubber anti-fatigue barber chair mat
-  const chairMat = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.14, 0.014, 32), lam("#2d3440"));
+  // Slate-blue anti-fatigue barber chair mat
+  const chairMat = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.14, 0.014, 32), lam("#4c5464"));
   chairMat.position.set(0, 0.007, -2.15);
   chairMat.receiveShadow = true;
   group.add(chairMat);
 
   // Ceiling (castShadow = false so sunlight pours unobstructed through storefront windows)
-  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(sw, sd), lam("#efe4cc"));
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(sw, sd), lam("#f6dfaa"));
   ceil.rotation.x = Math.PI / 2;
   ceil.position.set(0, sh, 0.6);
   ceil.castShadow = false;
   group.add(ceil);
 
+  const ceilingBeams: THREE.Mesh[] = [];
   for (const bz of [-2.2, 0.6, 3.2]) {
     const beam = new THREE.Mesh(new THREE.BoxGeometry(sw, 0.18, 0.24), lam("#6e3e22"));
     beam.position.set(0, sh - 0.09, bz);
     beam.castShadow = false;
+    ceilingBeams.push(beam);
     group.add(beam);
   }
 
   // Hanging brass & milk-glass pendant lamps
   const sconceHalos: THREE.Mesh[] = [];
-  for (const [lx, lz] of [[0, -2.15], [-2.8, -1.8], [0, 1.6]] as const) {
+  for (const [lx, lz] of [[0, -2.15], [-2.8, -1.8], [0, 1.6], [1.8, 3.5]] as const) {
     const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.72, 8), phong("#dfb44c", 1.0, 64));
     rod.position.set(lx, sh - 0.36, lz);
     const shade = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.20, 16, 1, true), phong("#306874", 1.0, 42, { side: THREE.DoubleSide }));
@@ -602,9 +604,9 @@ export function buildBarberWorld(): BarberWorldRig {
     group.add(scBase, scGlobe, scHalo);
   }
 
-  // Real Vanity Counter at Z = -3.65
+  // Real Vanity Counter tucked tightly against mirror wall at Z = -3.76
   const realStation = makeVanityStation(true);
-  realStation.group.position.set(0, 0, -3.65);
+  realStation.group.position.set(0, 0, -3.76);
   group.add(realStation.group);
 
   // Hanging Barber Apron on right wall hook (visible until Hero puts it on in Step 3!)
@@ -613,7 +615,7 @@ export function buildBarberWorld(): BarberWorldRig {
   const hookPeg = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.08, 8), mBrassMat);
   hookPeg.rotation.x = Math.PI / 2;
   hookPeg.position.set(0, 0.34, 0.02);
-  const apronBody = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.68, 0.03), lam(stripedAwningHD(2, "#2f5f72", "#fbf7ee")));
+  const apronBody = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.68, 0.03), lam(stripedAwningHD(2, "#5ab4c4", "#fbf7ee")));
   apronBody.position.set(0, 0, 0.04);
   const apronPocket = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.16, 0.04), lam("#fbf7ee"));
   apronPocket.position.set(0, -0.10, 0.05);
@@ -633,9 +635,9 @@ export function buildBarberWorld(): BarberWorldRig {
   mWallL.position.set(-4.92, sh * 0.5, -8.6);
   const mWallR = new THREE.Mesh(new THREE.BoxGeometry(0.24, sh, sd), lam(barberWallHD(3, 1)));
   mWallR.position.set(+4.92, sh * 0.5, -8.6);
-  // Mirrored counter at z' = -8.0 - (-3.65) = -4.35 (rotated PI so drawers face -Z into mirror room, counter top aligns!)
+  // Mirrored counter at z' = -8.0 - (-3.76) = -4.24 (rotated PI so drawers face -Z into mirror room, counter top aligns!)
   const mirrorStation = makeVanityStation(false);
-  mirrorStation.group.position.set(0, 0, -4.35);
+  mirrorStation.group.position.set(0, 0, -4.24);
   mirrorStation.group.rotation.y = Math.PI;
   // Mirrored back storefront wall & sunny sky glow at z' = -8.0 - 5.2 = -13.2
   const mBackWallL = new THREE.Mesh(new THREE.BoxGeometry(2.7, sh, 0.24), lam(barberWallHD(1, 1)));
@@ -646,34 +648,80 @@ export function buildBarberWorld(): BarberWorldRig {
   mBackKnee.position.set(0, 0.40, -13.2);
   const mBackHead = new THREE.Mesh(new THREE.BoxGeometry(4.3, 1.05, 0.24), lam(barberWallHD(2, 1)));
   mBackHead.position.set(0, 3.88, -13.2);
-  // Bright sunlit sky + clouds reflection backdrop behind mirrored storefront window (transparent cloud over sky-blue backdrop!)
+  // Richer sunlit neighborhood + layered clouds backdrop behind mirrored storefront window!
   const mSkyFill = new THREE.Mesh(
-    new THREE.PlaneGeometry(7.2, 4.2),
-    new THREE.MeshBasicMaterial({ color: "#68b8f6" })
+    new THREE.PlaneGeometry(8.4, 4.8),
+    new THREE.MeshBasicMaterial({ color: "#62b2f2" })
   );
-  mSkyFill.position.set(0, 2.25, -13.9);
+  mSkyFill.position.set(0, 2.35, -14.8);
   setNoInk(mSkyFill);
   const mSkyGreen = new THREE.Mesh(
-    new THREE.PlaneGeometry(7.2, 1.2),
-    new THREE.MeshBasicMaterial({ color: "#7cc85a" })
+    new THREE.PlaneGeometry(8.4, 1.4),
+    new THREE.MeshBasicMaterial({ color: "#7ec468" })
   );
-  mSkyGreen.position.set(0, 0.85, -13.85);
+  mSkyGreen.position.set(0, 0.85, -14.7);
   setNoInk(mSkyGreen);
-  const mSkyBackdrop = new THREE.Mesh(
-    new THREE.PlaneGeometry(5.5, 3.2),
+  const mCloud1 = new THREE.Mesh(
+    new THREE.PlaneGeometry(4.2, 2.2),
     new THREE.MeshBasicMaterial({
-      map: cloudHD(888, { lit: "#ffffff", mid: "#dff0ff", shade: "#b8defc" }),
+      map: cloudHD(888, { lit: "#ffffff", mid: "#e4f2ff", shade: "#c2e0fa" }),
       transparent: true,
       depthWrite: false,
     })
   );
-  mSkyBackdrop.position.set(0, 2.15, -13.6);
-  setNoInk(mSkyBackdrop);
+  mCloud1.position.set(-1.35, 2.65, -14.5);
+  setNoInk(mCloud1);
+  const mCloud2 = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.8, 2.0),
+    new THREE.MeshBasicMaterial({
+      map: cloudHD(991, { lit: "#ffffff", mid: "#e4f2ff", shade: "#c2e0fa" }),
+      transparent: true,
+      depthWrite: false,
+    })
+  );
+  mCloud2.position.set(+1.55, 2.35, -14.3);
+  setNoInk(mCloud2);
+  const mCloud3 = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.2, 1.6),
+    new THREE.MeshBasicMaterial({
+      map: cloudHD(773, { lit: "#ffffff", mid: "#e4f2ff", shade: "#c2e0fa" }),
+      transparent: true,
+      depthWrite: false,
+    })
+  );
+  mCloud3.position.set(0.10, 2.95, -14.1);
+  setNoInk(mCloud3);
+
+  // Distant pastel neighborhood buildings & trees visible through the mirrored street window
+  const mDistantGroup = new THREE.Group();
+  const mDistCols = ["#e89c74", "#86bed4", "#ecc874", "#9ac490"];
+  for (let i = 0; i < 4; i++) {
+    const dbx = -2.4 + i * 1.65;
+    const dbh = 1.6 + (i % 2) * 0.55;
+    const db = new THREE.Mesh(new THREE.BoxGeometry(1.42, dbh, 0.6), lam(mDistCols[i]));
+    db.position.set(dbx, 0.72 + dbh * 0.5, -14.05);
+    const droof = new THREE.Mesh(new THREE.BoxGeometry(1.50, 0.14, 0.68), lam("#8a4b38"));
+    droof.position.set(dbx, 0.72 + dbh + 0.07, -14.05);
+    const dwin = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.45, 0.04), lam("#a6d6ee"));
+    dwin.position.set(dbx, 0.72 + dbh * 0.55, -13.74);
+    mDistantGroup.add(db, droof, dwin);
+  }
+  const mDistTreeL = makeStylizedTree(0.45);
+  mDistTreeL.position.set(-1.55, 0.70, -13.65);
+  const mDistTreeR = makeStylizedTree(0.42);
+  mDistTreeR.position.set(+1.75, 0.70, -13.68);
+  mDistantGroup.add(mDistTreeL, mDistTreeR);
+
   // Mirrored barber chair at (0, 0, -8.0 - (-2.15) = -5.85)
   const mirrorChairRig = makeBarberChair();
   mirrorChairRig.root.position.set(0, 0, -5.85);
   mirrorChairRig.seatPivot.rotation.y = Math.PI; // mirrored orientation!
-  mirrorRoom.add(mFloor, mCeil, mWallL, mWallR, mirrorStation.group, mBackWallL, mBackWallR, mBackKnee, mBackHead, mSkyFill, mSkyGreen, mSkyBackdrop, mirrorChairRig.root);
+  mirrorRoom.add(
+    mFloor, mCeil, mWallL, mWallR, mirrorStation.group,
+    mBackWallL, mBackWallR, mBackKnee, mBackHead,
+    mSkyFill, mSkyGreen, mCloud1, mCloud2, mCloud3, mDistantGroup,
+    mirrorChairRig.root
+  );
   enableShadows(mirrorRoom, false, true); // never cast false shadows from mirror chamber!
   group.add(mirrorRoom);
 
@@ -682,9 +730,9 @@ export function buildBarberWorld(): BarberWorldRig {
   chairRig.root.position.set(0, 0, -2.15);
   group.add(chairRig.root);
 
-  // Chrome rolling tool caddy next to barber chair
+  // Chrome rolling tool caddy placed cleanly on left shop aisle (never intruding under right-side lenses!)
   const caddy = new THREE.Group();
-  caddy.position.set(0.94, 0, -2.25);
+  caddy.position.set(-1.85, 0, -3.15);
   const cBase = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.20, 0.04, 14), phong("#dce4ee", 1.0, 64));
   cBase.position.y = 0.02;
   const cPost = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.78, 10), phong("#dce4ee", 1.0, 64));
@@ -911,7 +959,7 @@ export function buildBarberWorld(): BarberWorldRig {
   for (const bx of [-0.95, 0.95]) {
     const beam = new THREE.Mesh(
       new THREE.CylinderGeometry(0.55, 1.35, 4.8, 14, 1, true),
-      new THREE.MeshBasicMaterial({ color: "#fff4c8", transparent: true, opacity: 0.08, depthWrite: false, side: THREE.DoubleSide })
+      new THREE.MeshBasicMaterial({ color: "#fff4c8", transparent: true, opacity: 0.03, depthWrite: false, side: THREE.DoubleSide })
     );
     beam.position.set(bx, 1.55, 2.8);
     beam.rotation.x = 0.86;
@@ -1028,13 +1076,29 @@ export function buildBarberWorld(): BarberWorldRig {
     const bh = 4.8 + (i % 3) * 0.9;
     const bldg = new THREE.Mesh(new THREE.BoxGeometry(5.6, bh, 4.5), lam(shopCols[i % shopCols.length]));
     bldg.position.set(bx, bh * 0.5, 22.8);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(5.9, 0.45, 4.8), lam("#8a4b38"));
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(5.74, 0.42, 4.64), lam("#9c9282"));
+    plinth.position.set(bx, 0.21, 22.8);
+    const cornice = new THREE.Mesh(new THREE.BoxGeometry(5.82, 0.24, 4.72), lam("#efe5d0"));
+    cornice.position.set(bx, bh - 0.12, 22.8);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(5.95, 0.45, 4.85), lam("#8a4b38"));
     roof.position.set(bx, bh + 0.22, 22.8);
     const awn = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.38, 1.1), lam(stripedAwningHD(3, i % 2 === 0 ? "#3878b8" : "#44a25e", "#fbf6eb")));
     awn.position.set(bx, 3.05, 20.1);
-    const win = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.7, 0.12), lam("#92cbe6"));
-    win.position.set(bx, 1.65, 20.55);
-    group.add(bldg, roof, awn, win);
+    const winFrame = new THREE.Mesh(new THREE.BoxGeometry(2.55, 1.65, 0.14), lam("#f6efe0"));
+    winFrame.position.set(bx - 0.72, 1.68, 20.54);
+    const win = new THREE.Mesh(new THREE.BoxGeometry(2.28, 1.38, 0.16), lam("#92cbe6"));
+    win.position.set(bx - 0.72, 1.70, 20.55);
+    const sill = new THREE.Mesh(new THREE.BoxGeometry(2.72, 0.12, 0.26), lam("#efe5d0"));
+    sill.position.set(bx - 0.72, 0.86, 20.52);
+    const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.18, 2.28, 0.14), lam("#f6efe0"));
+    doorFrame.position.set(bx + 1.48, 1.30, 20.54);
+    const door = new THREE.Mesh(new THREE.BoxGeometry(0.98, 2.12, 0.16), lam("#6c3a1e"));
+    door.position.set(bx + 1.48, 1.26, 20.55);
+    const doorGlass = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.82, 0.18), lam("#a6daf2"));
+    doorGlass.position.set(bx + 1.48, 1.72, 20.55);
+    const doorKnob = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), mBrassMat);
+    doorKnob.position.set(bx + 1.10, 1.18, 20.46);
+    group.add(bldg, plinth, cornice, roof, awn, winFrame, win, sill, doorFrame, door, doorGlass, doorKnob);
   }
   for (const [tx, tz, sc] of [[-8.5, 19.2, 1.25], [2.5, 19.2, 1.15], [13.5, 19.2, 1.3], [-14.0, 8.2, 1.2], [14.0, 8.2, 1.25]] as const) {
     const tr = makeStylizedTree(sc);
@@ -1124,9 +1188,24 @@ export function buildBarberWorld(): BarberWorldRig {
   }
 
   enableShadows(group, true, true);
-  // Don't shadow-cast mirror room, ceiling, beams, halos, glass, or smoke
+  // Don't shadow-cast mirror room, ceiling, beams, halos, glass, or enclosing shell walls so interior sunlight casts crisp actor/furniture shadows onto the floor!
   enableShadows(mirrorRoom, false, true);
   ceil.castShadow = false;
+  for (const b of ceilingBeams) b.castShadow = false;
+  sideWallL.castShadow = false;
+  sideWallR.castShadow = false;
+  mwL.castShadow = false;
+  mwR.castShadow = false;
+  mwBot.castShadow = false;
+  mwTop.castShadow = false;
+  extWallL.castShadow = false;
+  extWallR.castShadow = false;
+  extUpper.castShadow = false;
+  sfHead.castShadow = false;
+  sfWallL.castShadow = false;
+  sfWallR.castShadow = false;
+  sfDoorHead.castShadow = false;
+  sfKnee.castShadow = false;
   for (const b of sunbeams) b.castShadow = false;
   for (const h of sconceHalos) h.castShadow = false;
   windowGlassIntact.castShadow = false;

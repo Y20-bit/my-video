@@ -56,7 +56,7 @@ export const VICTIM_OUTFIT: Outfit = {
   vest: "#d85648",
   pants: "#485b7c",
   accent: "#f4c442",
-  hairColor: "#b86832",
+  hairColor: "#2e354a",
   defaultHair: "neat",
 };
 

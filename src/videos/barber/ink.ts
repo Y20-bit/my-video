@@ -214,7 +214,9 @@ void main() {
     float ft = max(0.0, f - fogStart) / max(1.0 - fogStart, 0.001) * 0.30;
     col = mix(inkCol, fogCol, ft);
   }
-  gl_FragColor = vec4(mix(base.rgb, col, a), base.a);
+  vec3 g = pow(max(base.rgb, vec3(1e-6)), vec3(1.0 / 2.2));
+  vec3 colG = pow(max(col, vec3(1e-6)), vec3(1.0 / 2.2));
+  gl_FragColor = vec4(pow(max(mix(g, colG, a), vec3(1e-6)), vec3(2.2)), base.a);
 }`;
 
 const COPY_FRAG = /* glsl */ `

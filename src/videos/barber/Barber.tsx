@@ -170,21 +170,24 @@ export const BarberShort: React.FC<{ withAudio?: boolean }> = ({ withAudio = tru
       cam.layers.enable(NOINK);
       const world = new BarberWorld();
       const ink = new InkPass(world.scene, cam, {
-        widthNear: 1.55,
-        widthFar: 2.15,
-        distNear: 2.2,
-        distFar: 5.5,
-        angleLo: 42,
-        angleHi: 64,
-        creaseScale: 0.40,
-        concaveGain: 0.22,
+        strength: 0.90,
+        widthNear: 0.58,
+        widthFar: 2.08,
+        distNear: 3.0,
+        distFar: 12,
+        angleLo: 54,
+        angleHi: 74,
+        creaseScale: 0.13,
+        concaveGain: 0.06,
       });
       const lens = new LensBlur({ maxCoC: 22, nearScale: 1.15 });
       const bloom = new BloomEffect({
-        luminanceThreshold: 1.06,
+        luminanceThreshold: 1.04,
         luminanceSmoothing: 0.22,
-        intensity: 0.44,
+        intensity: 0.48,
         mipmapBlur: true,
+        levels: 6,
+        radius: 0.6,
       });
       const toneMap = new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL });
       const grade = new GradeEffect("shop");
@@ -289,7 +292,7 @@ export const BarberShort: React.FC<{ withAudio?: boolean }> = ({ withAudio = tru
           <ShockRingFx pt={tracked.barberHead} frame={frame} triggerF={BEATS.godReveal} dur={16} minR={96} color="#ffe142" s={s} />
           <ShockRingFx pt={tracked.clipperTip} frame={frame} triggerF={BEATS.grabClippers} dur={14} color="#52e3ff" s={s} />
           <ShockRingFx pt={tracked.chairCenter} frame={frame} triggerF={BEATS.sitsDown} dur={14} color="#ffd84d" s={s} />
-          <ShockRingFx pt={tracked.chairCenter} frame={frame} triggerF={BEATS.nowTwins} dur={18} color="#ff73b9" s={s} />
+          <ShockRingFx pt={tracked.chairCenter} frame={frame} triggerF={BEATS.nowTwins} dur={10} color="#ff73b9" s={s} />
           <ShockRingFx pt={tracked.windowCenter} frame={frame} triggerF={BEATS.windowCrash} dur={18} color="#9eeeff" s={s} />
           <ShockRingFx pt={tracked.walletPos} frame={frame} triggerF={BEATS.walletGrab} dur={14} color="#6dff74" s={s} />
 

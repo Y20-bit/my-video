@@ -20,6 +20,7 @@ export type Expr =
   | "smug"
   | "deadpan"
   | "focused"
+  | "stare"
   | "panic"
   | "jawdrop"
   | "crying"
@@ -361,6 +362,20 @@ function drawFace(
       continue;
     }
 
+    if (expr === "stare") {
+      const rx = 9.4 * u;
+      const sx = ex + s * 11.8 * u;
+      g.fillStyle = "#ffffff";
+      g.strokeStyle = INK;
+      g.lineWidth = 3.8 * u;
+      g.beginPath();
+      g.arc(sx, ey - 0.5 * u, rx, 0, TAU);
+      g.fill();
+      g.stroke();
+      dot(g, sx + facing * 1.4 * u + look * 2.4 * u, ey - 0.5 * u, 3.8 * u, INK);
+      continue;
+    }
+
     if (expr === "panic" || expr === "jawdrop" || expr === "nervous") {
       const rShock = (expr === "jawdrop" ? 11.8 : 10.4) * u;
       const sx = ex + s * 11.2 * u;
@@ -404,7 +419,7 @@ function drawFace(
   if (expr === "smug" || expr === "evilGrin") {
     taper(g, [ex - 20 * u, by - 3 * u], [ex - 6 * u, by + 5 * u], 4.4 * u, 2.4 * u);
     taper(g, [ex + 20 * u, by - 3 * u], [ex + 6 * u, by + 5 * u], 4.4 * u, 2.4 * u);
-  } else if (expr === "angry" || expr === "focused") {
+  } else if (expr === "angry" || expr === "focused" || expr === "stare") {
     taper(g, [ex - 21 * u, by - 5 * u], [ex - 6 * u, by + 6 * u], 4.8 * u, 2.6 * u);
     taper(g, [ex + 21 * u, by - 5 * u], [ex + 6 * u, by + 6 * u], 4.8 * u, 2.6 * u);
   } else if (expr === "panic" || expr === "jawdrop" || expr === "nervous" || expr === "crying") {
@@ -536,7 +551,7 @@ function drawFace(
       ],
       3.5 * u
     );
-  } else if (expr === "deadpan" || expr === "focused") {
+  } else if (expr === "deadpan" || expr === "focused" || expr === "stare") {
     strokeLine(g, [[ex - 9.5 * u, my + 2.5 * u], [ex + 9.5 * u, my + 2.5 * u]], 3.6 * u);
   } else if (expr === "smug") {
     strokeLine(g, [[ex - 7.5 * u, my + 3.5 * u], [ex + 5.5 * u, my + 3.5 * u], [ex + 12 * u, my - 1.5 * u]], 3.6 * u);
@@ -635,23 +650,43 @@ function drawHair(
   g.fillStyle = o.hairColor;
 
   if (hairState === "ruined" || hairState === "baldPatch") {
-    // Hilarious botched haircut: left half shaved down to skin/stubble, ragged zigzag cut, lone crooked tuft on right!
-    g.beginPath();
-    g.moveTo(hx + 2 * u, hy - H.b * 1.15);
-    g.lineTo(hx + H.a * 1.15, hy - H.b * 1.15);
-    g.lineTo(hx + H.a * 1.15, hy - H.b * 0.45);
-    g.lineTo(hx + 22 * u, hy - H.b * 0.68);
-    g.lineTo(hx + 12 * u, hy - H.b * 0.42);
-    g.lineTo(hx - 2 * u, hy - H.b * 0.72);
-    g.lineTo(hx - 16 * u, hy - H.b * 0.96);
-    g.closePath();
-    g.fill();
-    g.strokeStyle = INK;
-    g.lineWidth = ow * 0.72;
-    g.stroke();
-    // Tiny buzz stubble specks across the shaved side
-    for (const [sx, sy] of [[-26, -34], [-18, -38], [-10, -32], [-28, -26], [-16, -24], [-6, -26], [-22, -31]]) {
-      dot(g, hx + sx * u, hy + sy * u, 1.4 * u, "#8f7d8a");
+    if (o.role === "victim") {
+      // Victim's distinct ruined cut: right half shaved to stubble, jagged tuft on LEFT side!
+      g.beginPath();
+      g.moveTo(hx - 2 * u, hy - H.b * 1.15);
+      g.lineTo(hx - H.a * 1.15, hy - H.b * 1.15);
+      g.lineTo(hx - H.a * 1.15, hy - H.b * 0.42);
+      g.lineTo(hx - 22 * u, hy - H.b * 0.66);
+      g.lineTo(hx - 10 * u, hy - H.b * 0.40);
+      g.lineTo(hx + 4 * u, hy - H.b * 0.72);
+      g.lineTo(hx + 16 * u, hy - H.b * 0.96);
+      g.closePath();
+      g.fill();
+      g.strokeStyle = INK;
+      g.lineWidth = ow * 0.72;
+      g.stroke();
+      for (const [sx, sy] of [[26, -34], [18, -38], [10, -32], [28, -26], [16, -24], [6, -26], [22, -31]]) {
+        dot(g, hx + sx * u, hy + sy * u, 1.4 * u, "#8f7d8a");
+      }
+    } else {
+      // Hilarious botched haircut: left half shaved down to skin/stubble, ragged zigzag cut, lone crooked tuft on right!
+      g.beginPath();
+      g.moveTo(hx + 2 * u, hy - H.b * 1.15);
+      g.lineTo(hx + H.a * 1.15, hy - H.b * 1.15);
+      g.lineTo(hx + H.a * 1.15, hy - H.b * 0.45);
+      g.lineTo(hx + 22 * u, hy - H.b * 0.68);
+      g.lineTo(hx + 12 * u, hy - H.b * 0.42);
+      g.lineTo(hx - 2 * u, hy - H.b * 0.72);
+      g.lineTo(hx - 16 * u, hy - H.b * 0.96);
+      g.closePath();
+      g.fill();
+      g.strokeStyle = INK;
+      g.lineWidth = ow * 0.72;
+      g.stroke();
+      // Tiny buzz stubble specks across the shaved side
+      for (const [sx, sy] of [[-26, -34], [-18, -38], [-10, -32], [-28, -26], [-16, -24], [-6, -26], [-22, -31]]) {
+        dot(g, hx + sx * u, hy + sy * u, 1.4 * u, "#8f7d8a");
+      }
     }
   } else if (hairState === "pompadour") {
     const shrink = 1 - shavePct * 0.75;
@@ -687,24 +722,45 @@ function drawHair(
     g.fill();
     g.stroke();
   } else if (hairState === "ruined" || hairState === "baldPatch") {
-    // Lone crooked tuft sticking sideways on the right side
-    g.fillStyle = o.hairColor;
-    g.strokeStyle = INK;
-    g.lineWidth = 3.0 * u;
-    g.beginPath();
-    g.moveTo(hx + 16 * u, hy - H.b * 0.90);
-    g.quadraticCurveTo(hx + 34 * u, hy - H.b * 1.30, hx + 40 * u, hy - H.b * 0.86);
-    g.quadraticCurveTo(hx + 26 * u, hy - H.b * 0.88, hx + 16 * u, hy - H.b * 0.90);
-    g.fill();
-    g.stroke();
+    if (o.role === "victim") {
+      // Lone tuft on LEFT side for Victim
+      g.fillStyle = o.hairColor;
+      g.strokeStyle = INK;
+      g.lineWidth = 3.0 * u;
+      g.beginPath();
+      g.moveTo(hx - 16 * u, hy - H.b * 0.90);
+      g.quadraticCurveTo(hx - 34 * u, hy - H.b * 1.30, hx - 40 * u, hy - H.b * 0.86);
+      g.quadraticCurveTo(hx - 26 * u, hy - H.b * 0.88, hx - 16 * u, hy - H.b * 0.90);
+      g.fill();
+      g.stroke();
+    } else {
+      // Lone crooked tuft sticking sideways on the right side
+      g.fillStyle = o.hairColor;
+      g.strokeStyle = INK;
+      g.lineWidth = 3.0 * u;
+      g.beginPath();
+      g.moveTo(hx + 16 * u, hy - H.b * 0.90);
+      g.quadraticCurveTo(hx + 34 * u, hy - H.b * 1.30, hx + 40 * u, hy - H.b * 0.86);
+      g.quadraticCurveTo(hx + 26 * u, hy - H.b * 0.88, hx + 16 * u, hy - H.b * 0.90);
+      g.fill();
+      g.stroke();
+    }
   } else if (hairState === "neat") {
     g.fillStyle = o.hairColor;
     g.strokeStyle = INK;
     g.lineWidth = 3.0 * u;
     g.beginPath();
-    g.moveTo(hx - 14 * u, hy - H.b * 0.92);
-    g.quadraticCurveTo(hx - 2 * u, hy - H.b * 1.28, hx + 16 * u, hy - H.b * 0.96);
-    g.quadraticCurveTo(hx + 2 * u, hy - H.b * 0.88, hx - 14 * u, hy - H.b * 0.92);
+    if (o.role === "victim") {
+      // Wavy swept curls on Victim's neat head
+      g.moveTo(hx - 22 * u, hy - H.b * 0.88);
+      g.quadraticCurveTo(hx - 8 * u, hy - H.b * 1.24, hx + 2 * u, hy - H.b * 1.02);
+      g.quadraticCurveTo(hx + 14 * u, hy - H.b * 1.26, hx + 24 * u, hy - H.b * 0.88);
+      g.quadraticCurveTo(hx, hy - H.b * 0.85, hx - 22 * u, hy - H.b * 0.88);
+    } else {
+      g.moveTo(hx - 14 * u, hy - H.b * 0.92);
+      g.quadraticCurveTo(hx - 2 * u, hy - H.b * 1.28, hx + 16 * u, hy - H.b * 0.96);
+      g.quadraticCurveTo(hx + 2 * u, hy - H.b * 0.88, hx - 14 * u, hy - H.b * 0.92);
+    }
     g.fill();
     g.stroke();
   }
@@ -721,7 +777,7 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
   const u = W / 100;
   const light = opts.lightRad ?? rad(-135);
   const thick = thickAngle(light);
-  const ow = 2.6 * u;
+  const ow = 1.66 * u;
 
   const isSeated =
     opts.pose === "sit" ||
@@ -764,11 +820,11 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
   if (opts.pose === "ragdollFly") {
     for (const s of [-1, 1] as const) {
       const flail = Math.sin(TAU * opts.phase + s * 1.4) * 32 * u;
-      strokeLine(g, [[cx + s * 14 * u, torsoBot - 10 * u], [cx + s * 42 * u, torsoBot + 40 * u + flail], [cx + s * 72 * u, torsoBot + 22 * u - flail]], 4.0 * u, legCol);
+      strokeLine(g, [[cx + s * 14 * u, torsoBot - 10 * u], [cx + s * 42 * u, torsoBot + 40 * u + flail], [cx + s * 72 * u, torsoBot + 22 * u - flail]], 3.1 * u, legCol);
     }
   } else if (opts.pose === "sidewalkDizzy") {
-    strokeLine(g, [[cx - 12 * u, torsoBot - 8 * u], [cx - 48 * u, sole - 12 * u], [cx - 72 * u, sole - 4 * u]], 4.0 * u, legCol);
-    strokeLine(g, [[cx + 12 * u, torsoBot - 8 * u], [cx + 42 * u, sole - 18 * u], [cx + 68 * u, sole - 2 * u]], 4.0 * u, legCol);
+    strokeLine(g, [[cx - 12 * u, torsoBot - 8 * u], [cx - 48 * u, sole - 12 * u], [cx - 72 * u, sole - 4 * u]], 3.1 * u, legCol);
+    strokeLine(g, [[cx + 12 * u, torsoBot - 8 * u], [cx + 42 * u, sole - 18 * u], [cx + 68 * u, sole - 2 * u]], 3.1 * u, legCol);
   } else {
     for (const [side, ph] of [[-1, 0], [1, 0.5]] as const) {
       const walkLift = opts.pose === "walk" ? Math.max(0, Math.sin(TAU * (opts.phase + ph))) * 48 : 0;
@@ -779,9 +835,9 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
       const fy = sole - walkLift;
       const kx = (hx + fx + stepX) * 0.5 + (isSeated ? side * 10 * u : (opts.facing || side * 0.35) * 14 * u);
       const ky = isSeated ? torsoBot + 18 * u : (hy + fy) * 0.5 - walkLift * 0.35;
-      strokeLine(g, [[hx, hy], [kx, ky], [fx + stepX, fy]], 4.0 * u, legCol);
+      strokeLine(g, [[hx, hy], [kx, ky], [fx + stepX, fy]], 3.1 * u, legCol);
       const footDir = opts.facing !== 0 ? opts.facing : side;
-      strokeLine(g, [[fx + stepX, fy], [fx + stepX + footDir * 14 * u, fy]], 4.6 * u, INK);
+      strokeLine(g, [[fx + stepX, fy], [fx + stepX + footDir * 14 * u, fy]], 3.6 * u, INK);
     }
   }
 
@@ -818,7 +874,7 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
   if (opts.hasCape) {
     // Classic crisp blue-and-cream striped barbershop cape draped around seated customer!
     for (let sx = -4; sx <= 4; sx++) {
-      g.fillStyle = sx % 2 === 0 ? "#2e6ec4" : "#f7f3e8";
+      g.fillStyle = sx % 2 === 0 ? "#5ea6f2" : "#f7f3e8";
       g.fillRect(cx + sx * 16 * u - 6 * u, ty - T.b * 0.92, 12 * u, T.b * 2.1);
     }
     // Neck collar band
@@ -861,11 +917,11 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
     }
 
     if (opts.hasApron) {
-      // Crisp white-and-navy striped barbershop apron over chest/waist!
+      // Crisp white-and-teal striped barbershop apron over chest/waist!
       g.fillStyle = "#fbf8f0";
       g.fillRect(cx - T.a * 0.78, ty - T.b * 0.56, T.a * 1.56, T.b * 1.6);
       for (let k = -3; k <= 3; k++) {
-        g.fillStyle = "#2b5b70";
+        g.fillStyle = "#5ab4c4";
         g.fillRect(cx + k * 14 * u - 2.5 * u, ty - T.b * 0.56, 5 * u, T.b * 1.6);
       }
       g.strokeStyle = INK;
@@ -886,23 +942,29 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
 
   varInkRing(g, tp, ow * 0.92, thick);
 
-  // Arms & expressive gestures
+  // Arms & expressive gestures (tucked under cape unless reaching out with money/wallet!)
   const drawArm = (side: -1 | 1, elbow: P2, hand: P2) => {
     const sx = cx + side * T.a * 0.74;
     const sy = ty - T.b * 0.50;
-    strokeLine(g, [[sx, sy], elbow, hand], 3.8 * u, armCol);
-    dot(g, hand[0], hand[1], 4.6 * u, INK);
+    strokeLine(g, [[sx, sy], elbow, hand], 3.0 * u, armCol);
+    dot(g, hand[0], hand[1], 3.5 * u, INK);
   };
 
-  if (opts.pose === "godPose") {
+  const capeCoversArms = opts.hasCape && opts.pose !== "handMoney" && opts.pose !== "reachWallet";
+  const reachDir = (opts.facing || 1) as -1 | 1;
+
+  if (capeCoversArms) {
+    // Arms stay neatly tucked under the striped barbershop cape
+  } else if (opts.pose === "godPose") {
     drawArm(-1, [cx - 60 * u, ty - 38 * u], [cx - 48 * u, hc - 38 * u]);
     drawArm(1, [cx + 60 * u, ty - 38 * u], [cx + 48 * u, hc - 38 * u]);
   } else if (opts.pose === "pointChair") {
-    drawArm(-1, [cx - 56 * u, ty - 10 * u], [cx - 86 * u, ty - 28 * u]); // pointing at chair!
-    drawArm(1, [cx + 52 * u, ty - 26 * u], [cx + 68 * u, ty - 52 * u]); // holding clippers!
+    drawArm(reachDir, [cx + reachDir * 56 * u, ty - 10 * u], [cx + reachDir * 86 * u, ty - 28 * u]); // pointing at chair!
+    drawArm((-reachDir) as -1 | 1, [cx - reachDir * 52 * u, ty - 26 * u], [cx - reachDir * 68 * u, ty - 52 * u]); // holding clippers!
   } else if (opts.pose === "grabClippers" || opts.pose === "shaveBarber" || opts.pose === "backShave") {
-    drawArm(-1, [cx - 44 * u, ty + 12 * u], [cx - 34 * u, ty + 38 * u]);
-    drawArm(1, [cx + 56 * u, ty - 20 * u], [cx + 82 * u, ty - 32 * u]);
+    const sDir = opts.pose === "shaveBarber" ? reachDir : 1;
+    drawArm((-sDir) as -1 | 1, [cx - sDir * 44 * u, ty + 12 * u], [cx - sDir * 34 * u, ty + 38 * u]);
+    drawArm(sDir as -1 | 1, [cx + sDir * 56 * u, ty - 20 * u], [cx + sDir * 82 * u, ty - 32 * u]);
   } else if (opts.pose === "ripCape" || opts.pose === "putApron") {
     drawArm(-1, [cx - 52 * u, ty - 18 * u], [cx - 24 * u, ty - 28 * u]);
     drawArm(1, [cx + 52 * u, ty - 18 * u], [cx + 24 * u, ty - 28 * u]);
@@ -913,11 +975,12 @@ export function drawCharacter(g: CanvasRenderingContext2D, o: Outfit, opts: Draw
     drawArm(-1, [cx - 52 * u, ty - 28 * u], [cx - 22 * u, hc + 14 * u]);
     drawArm(1, [cx + 52 * u, ty - 28 * u], [cx + 22 * u, hc + 14 * u]);
   } else if (opts.pose === "handMoney" || opts.pose === "takeMoney" || opts.pose === "leanMirror" || opts.pose === "leanClose" || opts.pose === "spinChair") {
-    drawArm(-1, [cx - 44 * u, ty + 14 * u], [cx - 34 * u, ty + 42 * u]);
-    drawArm(1, [cx + 52 * u, ty - 14 * u], [cx + 82 * u, ty - 22 * u]);
+    if (!opts.hasCape) {
+      drawArm((-reachDir) as -1 | 1, [cx - reachDir * 44 * u, ty + 14 * u], [cx - reachDir * 34 * u, ty + 42 * u]);
+    }
+    drawArm(reachDir, [cx + reachDir * 52 * u, ty - 14 * u], [cx + reachDir * 82 * u, ty - 22 * u]);
   } else if (opts.pose === "reachWallet") {
-    drawArm(-1, [cx - 44 * u, ty + 12 * u], [cx - 34 * u, ty + 42 * u]);
-    drawArm(1, [cx + 54 * u, ty + 12 * u], [cx + 38 * u, torsoBot + 6 * u]);
+    drawArm(1, [cx + 56 * u, ty + 14 * u], [cx + 66 * u, ty + 4 * u]);
   } else if (opts.pose === "ragdollFly") {
     drawArm(-1, [cx - 58 * u, ty - 42 * u], [cx - 84 * u, ty - 72 * u]);
     drawArm(1, [cx + 58 * u, ty - 42 * u], [cx + 84 * u, ty - 72 * u]);
