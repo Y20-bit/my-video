@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import {
   Pen, bodyFront, bodySide, OUTFITS, Role, CharacterPose, Expr, FrontOpts, SideOpts,
-  fxSweatDrop, fxSweatSplat, fxBurst, fxSpookyEyes, fxSleepBreath, fxShadow, fxContact,
+  fxSweatDrop, fxSweatSplat, fxBurst, fxSpookyEyes, fxSleepBreath, fxContact,
 } from "./toon";
 import { NOINK } from "./ink";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
@@ -142,7 +142,6 @@ const hh = (i: number, s = 0) => {
 const q = (v: number, n = 60) => Math.round(v * n) / n;
 const LID = [0.5, 1, 1, 0.5];
 
-/** 4-frame shaped blinks every 0.7-2.2 s + on expression swaps (characters.md) */
 export function lidAt(f: number, actorSeed: number, swaps: readonly number[] = []): number {
   for (const fs of swaps) {
     const k = f - (fs - 2) + 1;
@@ -209,8 +208,8 @@ export function setCardPixelScale(height: number) {
 }
 
 const CONTACT_COL: Record<LightMode, string> = {
-  night: "#2b325e",
-  doom: "#36204a",
+  night: "#252b54",
+  doom: "#361c46",
   day: "#4a4e73",
 };
 
@@ -307,15 +306,8 @@ export function stageActors(
         key: `blob|contact|${cc}`,
         cw: 128, ch: 128,
         draw: (p) => fxContact(p, cc),
-        x: sp.x + ox * 0.04, y: sp.y + 0.015, z: sp.z + oz * 0.04,
+        x: sp.x + ox * 0.03, y: sp.y + 0.015, z: sp.z + oz * 0.03,
         w: 0.52 * sc, h: 0.40 * sc, flat: true, rot,
-      });
-      allFx.push({
-        key: `blob|shadow|${cc}`,
-        cw: 128, ch: 256,
-        draw: (p) => fxShadow(p, cc),
-        x: sp.x + ox * 0.35 * sc, y: sp.y + 0.012, z: sp.z + oz * 0.35 * sc,
-        w: 0.65 * sc, h: 1.25 * sc, flat: true, rot,
       });
     }
   }

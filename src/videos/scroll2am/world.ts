@@ -3,6 +3,7 @@ import {
   Actor, ActorSpec, Fx, FxSpec, Pool, stageActors, lidAt,
   fxSweatSplat, fxSpookyEyes, fxSleepBreath,
 } from "./cast";
+import { Scroll2amAssets } from "./assets";
 import { NOINK } from "./ink";
 import { LIGHTS, LightMode, LightPreset, LOOK } from "./lights";
 import { CHAR, TONE, untone } from "./shade";
@@ -78,14 +79,16 @@ export class Scroll2amWorld {
   private oldRoom: BedroomRig;
   private newRoom: BedroomRig;
   private skyMat: THREE.ShaderMaterial;
-  private fog = new THREE.Fog("#1f2a54", 12, 90);
+  private fog = new THREE.Fog("#131938", 12, 90);
   private hemi: THREE.HemisphereLight;
   private sun: THREE.DirectionalLight;
   private sunDir = new THREE.Vector3();
   private sweatMesh: THREE.Mesh;
+  private dustPoints: THREE.Points;
+  private dustBase: Float32Array;
   private newWinNight = false;
 
-  constructor() {
+  constructor(assets: Scroll2amAssets) {
     this.scene.fog = this.fog;
 
     this.skyMat = new THREE.ShaderMaterial({
@@ -116,30 +119,51 @@ export class Scroll2amWorld {
     sky.layers.set(NOINK);
     this.scene.add(sky);
 
-    this.hemi = new THREE.HemisphereLight("#4b5f9e", "#242c52", 0.85);
-    this.sun = new THREE.DirectionalLight("#bfd4ff", 1.85);
+    this.hemi = new THREE.HemisphereLight("#243062", "#121734", 0.44);
+    this.sun = new THREE.DirectionalLight("#9cbaff", 1.05);
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.set(2048, 2048);
     this.sun.shadow.camera.near = 1;
     this.sun.shadow.camera.far = 90;
     this.scene.add(this.hemi, this.sun, this.sun.target);
 
-    this.oldRoom = buildBedroomUnit(0, false);
-    this.newRoom = buildBedroomUnit(NEW_X, true);
+    this.oldRoom = buildBedroomUnit(0, false, assets);
+    this.newRoom = buildBedroomUnit(NEW_X, true, assets);
     this.scene.add(this.oldRoom.root, this.newRoom.root);
-    this.scene.add(buildHallway());
-    this.scene.add(buildSuburbanYardAndTruck().root);
+    this.scene.add(buildHallway(assets));
+    this.scene.add(buildSuburbanYardAndTruck(assets).root);
 
-    // 3D teardrop sweat drop mesh (falls from ceiling onto Dad's bald head!)
+    // 3D teardrop sweat drop mesh with dynamic gravity elongation
     const dropGeo = new THREE.SphereGeometry(0.036, 14, 14);
-    dropGeo.scale(0.85, 1.45, 0.85);
     this.sweatMesh = new THREE.Mesh(
       dropGeo,
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(0.8, 1.45, 1.8) })
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(0.85, 1.50, 1.85) })
     );
     this.sweatMesh.visible = false;
     this.sweatMesh.layers.set(NOINK);
     this.scene.add(this.sweatMesh);
+
+    // Atmospheric drifting dust motes inside Old & New Bedroom moonlight/lamp beams
+    const nDust = 60;
+    const dPos = new Float32Array(nDust * 3);
+    for (let i = 0; i < nDust; i++) {
+      const roomOff = i >= nDust / 2 ? NEW_X : 0;
+      const u1 = ((i * 73) % 100) / 100;
+      const u2 = ((i * 37) % 100) / 100;
+      const u3 = ((i * 53) % 100) / 100;
+      dPos[i * 3] = roomOff - 1.9 + u1 * 3.2;
+      dPos[i * 3 + 1] = 0.45 + u2 * 2.1;
+      dPos[i * 3 + 2] = -3.2 + u3 * 3.8;
+    }
+    this.dustBase = dPos.slice();
+    const dGeo = new THREE.BufferGeometry();
+    dGeo.setAttribute("position", new THREE.BufferAttribute(dPos, 3));
+    this.dustPoints = new THREE.Points(
+      dGeo,
+      new THREE.PointsMaterial({ color: "#b6d2ff", size: 0.024, transparent: true, opacity: 0.42, depthWrite: false })
+    );
+    this.dustPoints.layers.set(NOINK);
+    this.scene.add(this.dustPoints);
 
     for (let i = 0; i < 4; i++) this.actors.push(new Actor(this.scene));
     for (let i = 0; i < 16; i++) this.fxs.push(new Fx(this.scene));
@@ -152,7 +176,6 @@ export class Scroll2amWorld {
     let preset = LIGHTS[mode];
     let lookMode = LOOK[mode];
 
-    // Smooth day -> 2AM night transition in New Bedroom so Frame TOTAL_FRAMES - 1 matches Frame 0!
     if (f >= BEATS.setupBed && f < BEATS.handleTurn) {
       const nb = sim.newNightBlend;
       preset = blendPreset(LIGHTS.day, LIGHTS.night, nb);
@@ -160,7 +183,6 @@ export class Scroll2amWorld {
       lookMode = LOOK[nb > 0.55 ? "night" : "day"];
     }
 
-    // Update sky shader & fog
     const u = this.skyMat.uniforms;
     lookMode.sky.c.forEach((hex, idx) => untone(hex, u["c" + idx].value));
     const radStops = lookMode.sky.e.map((d) => (d * Math.PI) / 180);
@@ -170,7 +192,6 @@ export class Scroll2amWorld {
     this.fog.near = preset.fogNear;
     this.fog.far = preset.fogFar;
 
-    // Camera-relative sun
     const fw = camPose.look.clone().sub(camPose.pos);
     let fx = fw.x, fz = fw.z;
     const fl = Math.hypot(fx, fz) || 1;
@@ -198,37 +219,59 @@ export class Scroll2amWorld {
     this.sun.shadow.bias = preset.bias;
     this.sun.shadow.normalBias = preset.normalBias;
 
-    // World two-tone uniforms
+    const isHall = f >= BEATS.momSprint && f < BEATS.crawlCeiling;
+    const isCeilingShot = f >= BEATS.crawlCeiling && f < BEATS.sellingHouse;
+    const isTruck = f >= BEATS.hideTruck && f < BEATS.setupBed + 12;
+    const isNewDayRoom = f >= BEATS.setupBed + 14 && f < BEATS.handleTurn;
     TONE.uLitCol.value.set(...preset.lit);
-    TONE.uShadeCol.value.set(...preset.shade);
-    TONE.uShadeLift.value.set(...preset.lift);
+    if (isNewDayRoom) {
+      const sunKeep = 1 - sim.newNightBlend;
+      TONE.uShadeCol.value.set(
+        lerpNum(preset.shade[0], 0.39, sunKeep),
+        lerpNum(preset.shade[1], 0.41, sunKeep),
+        lerpNum(preset.shade[2], 0.57, sunKeep)
+      );
+      TONE.uShadeLift.value.set(
+        lerpNum(preset.lift[0], 0.08, sunKeep),
+        lerpNum(preset.lift[1], 0.09, sunKeep),
+        lerpNum(preset.lift[2], 0.15, sunKeep)
+      );
+    } else {
+      TONE.uShadeCol.value.set(...preset.shade);
+      TONE.uShadeLift.value.set(...preset.lift);
+    }
     TONE.uLambert.value = preset.lambert;
     TONE.uSideK.value = preset.sideK;
     TONE.uTerm.value = preset.term;
     TONE.uBounce.value.set(...lookMode.bounce);
     TONE.uSat.value = lookMode.sat;
     TONE.uLampCol.value.set(...preset.lampCol);
-    TONE.uLampRad.value = preset.lampRad;
-    TONE.uLampStrength.value = preset.lampStrength;
+    TONE.uLampRad.value = isHall ? 4.0 : isTruck ? 4.2 : isNewDayRoom ? 8.5 : preset.lampRad;
+    TONE.uLampStrength.value = isHall ? 1.28 : isCeilingShot ? 0.55 : isTruck ? 0.98 : isNewDayRoom ? 0.85 : preset.lampStrength;
+    TONE.uLampPos1.value.set(isHall ? sim.momX + 1.8 : 4.6, 1.55, -0.95);
+    TONE.uLampPos3.value.set(NEW_X + 4.5, 2.35, -0.95);
+    TONE.uLampPos4.value.set(NEW_X - 0.35, isNewDayRoom ? 2.55 : 1.15, isNewDayRoom ? -1.45 : -3.14);
+    TONE.uLampPos5.value.set(isTruck ? 28.4 : 21.4, isTruck ? 2.55 : 3.0, isTruck ? 2.8 : 2.2);
 
-    // Dynamic phone / nuclear-reactor blanket glow pool
     const activeRoomX = f >= BEATS.setupBed ? NEW_X : 0;
     const isReactor = f >= BEATS.blanketGlow && f < BEATS.sitStraightUp;
+    const isShove = f >= BEATS.shovePhone && f < BEATS.underPillow;
+    const shoveFade = isShove ? 1 - clamp01((f - BEATS.shovePhone) / Math.max(1, BEATS.underPillow - BEATS.shovePhone)) : 1;
     const phoneGlowStr =
       mode === "day"
-        ? 0.05
+        ? 0.08
         : isReactor
-        ? 1.45 + 1.15 * sim.blanketGlow
+        ? 0.75 + 0.65 * sim.blanketGlow
         : sim.phoneVisible
-        ? 1.35
-        : 0.30;
-    TONE.uPhonePos.value.set(activeRoomX - 0.68, 0.94, -2.55);
+        ? 0.52 + 0.45 * shoveFade
+        : 0.25;
+    TONE.uPhonePos.value.set(activeRoomX - 0.62, 0.94, -2.38);
     if (isReactor) {
-      TONE.uPhoneCol.value.set(0.32, 1.75, 0.68); // nuclear reactor green-cyan glow!
-      TONE.uPhoneRad.value = 4.2;
+      TONE.uPhoneCol.value.set(0.28, 1.48, 0.56);
+      TONE.uPhoneRad.value = 3.0;
     } else {
       TONE.uPhoneCol.value.set(0.45, 0.98, 1.55);
-      TONE.uPhoneRad.value = 3.0;
+      TONE.uPhoneRad.value = 2.8;
     }
     TONE.uPhoneStrength.value = phoneGlowStr;
 
@@ -240,36 +283,48 @@ export class Scroll2amWorld {
     CHAR.uCardPhonePos.value.copy(TONE.uPhonePos.value);
     CHAR.uCardPhoneCol.value.copy(TONE.uPhoneCol.value);
     CHAR.uCardPhoneStrength.value = phoneGlowStr;
+    CHAR.uCardHallPos.value.set(isHall ? sim.momX + 0.6 : activeRoomX + 4.5, 1.85, -0.95);
     CHAR.uCardHallStrength.value = f >= BEATS.sellingHouse && f < BEATS.handleTurn ? 0.1 : 0.85;
+
+    // Periodic dust mote drift (seamless every TOTAL_FRAMES - 1!)
+    const dAttr = this.dustPoints.geometry.attributes.position as THREE.BufferAttribute;
+    const phase = (f / 995) * Math.PI * 2;
+    for (let i = 0; i < this.dustBase.length / 3; i++) {
+      dAttr.setXYZ(
+        i,
+        this.dustBase[i * 3] + Math.sin(phase * 2 + i) * 0.08,
+        this.dustBase[i * 3 + 1] + Math.sin(phase + i * 0.7) * 0.10,
+        this.dustBase[i * 3 + 2] + Math.cos(phase * 2 + i) * 0.08
+      );
+    }
+    dAttr.needsUpdate = true;
 
     // ---- ANIMATE OLD BEDROOM PROPS ----
     this.oldRoom.doorPivot.rotation.y = sim.doorYaw;
     this.oldRoom.handlePivot.rotation.x = sim.handleAngle;
     this.oldRoom.fanPivot.rotation.y = sim.fanAngle;
-    this.oldRoom.pillowGroup.position.y = 0.60 + sim.pillowLift;
+    this.oldRoom.pillowGroup.position.y = 0.58 + sim.pillowLift;
     this.oldRoom.pillowGroup.rotation.x = -sim.pillowLift * 1.1;
     this.oldRoom.pillowGroup.scale.set(1, 1 - sim.pillowSquish * 0.4, 1);
     this.oldRoom.blanketMesh.scale.set(1, 1 + sim.blanketBreath * 1.4, 1);
-    this.oldRoom.blanketMesh.position.y = 0.54 + sim.blanketBreath * 0.14;
+    this.oldRoom.blanketMesh.position.y = 0.56 + sim.blanketBreath * 0.14;
     if (isReactor) {
-      this.oldRoom.blanketMat.emissive.setRGB(0.22 * sim.blanketGlow, 1.35 * sim.blanketGlow, 0.45 * sim.blanketGlow);
-      this.oldRoom.blanketMat.emissiveIntensity = 1.0;
-      this.oldRoom.reactorDomeMat.opacity = Math.min(0.65, sim.blanketGlow * 0.60);
-      this.oldRoom.reactorDome.scale.set(1.0 + 0.1 * Math.sin(f * 0.4), 0.35 + sim.blanketGlow * 0.45, 1.15);
+      this.oldRoom.blanketMat.emissive.setRGB(0.18 * sim.blanketGlow, 0.95 * sim.blanketGlow, 0.34 * sim.blanketGlow);
+      this.oldRoom.blanketMat.emissiveIntensity = 0.82;
+      this.oldRoom.reactorDomeMat.opacity = Math.min(0.38, sim.blanketGlow * 0.36);
+      this.oldRoom.reactorDome.scale.set(1.0 + 0.08 * Math.sin(f * 0.4), 0.32 + sim.blanketGlow * 0.35, 1.10);
     } else if (sim.blanketGlow > 0.05) {
-      this.oldRoom.blanketMat.emissive.setRGB(0.18 * sim.blanketGlow, 0.48 * sim.blanketGlow, 0.72 * sim.blanketGlow);
-      this.oldRoom.blanketMat.emissiveIntensity = 1.0;
+      this.oldRoom.blanketMat.emissive.setRGB(0.14 * sim.blanketGlow, 0.38 * sim.blanketGlow, 0.58 * sim.blanketGlow);
+      this.oldRoom.blanketMat.emissiveIntensity = 0.85;
       this.oldRoom.reactorDomeMat.opacity = 0;
     } else {
       this.oldRoom.blanketMat.emissive.setRGB(0, 0, 0);
       this.oldRoom.reactorDomeMat.opacity = 0;
     }
-    this.oldRoom.monsterEyes.visible = f >= BEATS.pointCorner && f < BEATS.momSprint;
-    // Show 3D phone prop ONLY when sliding under the pillow so it never doubles Hero's 2D phone!
     this.oldRoom.phoneGroup.visible = f >= BEATS.shovePhone + 4 && f < BEATS.underPillow + 4;
-    this.oldRoom.phoneGroup.position.set(0, 0.84 - sim.pillowLift * 0.42, -0.45 - (f - BEATS.shovePhone) * 0.012);
+    this.oldRoom.phoneGroup.position.set(0, 0.84 - sim.pillowLift * 0.42, -0.42 - (f - BEATS.shovePhone) * 0.012);
 
-    // ---- ANIMATE NEW BEDROOM PROPS (POP-IN PHYSICS & DAY -> NIGHT) ----
+    // ---- ANIMATE NEW BEDROOM PROPS ----
     const bedS = Math.max(0.001, sim.newBedPop);
     this.newRoom.bedGroup.scale.setScalar(bedS);
     this.newRoom.bedGroup.position.y = 0.06 + (1 - bedS) * 1.2;
@@ -279,7 +334,7 @@ export class Scroll2amWorld {
     this.newRoom.doorPivot.rotation.y = sim.newDoorYaw;
     this.newRoom.handlePivot.rotation.x = sim.newHandleAngle;
     this.newRoom.fanPivot.rotation.y = sim.fanAngle;
-    this.newRoom.phoneGroup.visible = false; // Hero's 2D sprite holds the phone cleanly in bed!
+    this.newRoom.phoneGroup.visible = false;
     this.newRoom.moonBeam.visible = sim.newNightBlend > 0.5;
     const wantNightWin = sim.newNightBlend > 0.5;
     if (wantNightWin !== this.newWinNight) {
@@ -288,21 +343,21 @@ export class Scroll2amWorld {
       this.newRoom.winBgMat.needsUpdate = true;
     }
     this.newRoom.lampBulbMat.color.setRGB(
-      lerp(1.6, 0.35, sim.newNightBlend),
-      lerp(1.3, 0.42, sim.newNightBlend),
-      lerp(0.8, 0.72, sim.newNightBlend)
+      lerp(1.4, 0.45, sim.newNightBlend),
+      lerp(1.05, 0.48, sim.newNightBlend),
+      lerp(0.65, 0.72, sim.newNightBlend)
     );
 
     // ---- SWEAT DROP ----
     this.sweatMesh.visible = sim.sweatVisible;
     if (sim.sweatVisible) {
-      this.sweatMesh.position.set(1.12, sim.sweatY, -0.95);
+      this.sweatMesh.position.set(0.72, sim.sweatY, -1.05);
+      this.sweatMesh.scale.set(0.85, 1.35 + sim.sweatVel * 0.75, 0.85);
     }
 
     // ---- STAGE 2D CARTOON CAST ----
     const actorSpecs: ActorSpec[] = [];
     const fxSpecs: FxSpec[] = [];
-
     const camFwd = camPose.look.clone().sub(camPose.pos).normalize();
     const camRight = new THREE.Vector3().crossVectors(camFwd, new THREE.Vector3(0, 1, 0)).normalize();
 
@@ -311,6 +366,7 @@ export class Scroll2amWorld {
       let expr: Expr = "smug";
       let look = 0, lookY = 0, armPose = 0, tilt = 0, headTilt = 0;
       let sweat = false, phoneGlow = true;
+      const isCeiling = f >= BEATS.crawlCeiling && f < BEATS.sellingHouse;
 
       if (f < BEATS.shovePhone) {
         pose = "bedScroll";
@@ -363,6 +419,7 @@ export class Scroll2amWorld {
       actorSpecs.push({
         role: "hero",
         x: sim.heroX, y: sim.heroY, z: sim.heroZ,
+        scale: isCeiling ? 0.96 : 1.0,
         pose, expr,
         phase: f * 0.05,
         look, lookY,
@@ -370,14 +427,15 @@ export class Scroll2amWorld {
         tilt, headTilt, armPose,
         roll: sim.heroRoll,
         sweat, phoneGlow,
-        contactShadow: f >= BEATS.sellingHouse && f < BEATS.setupBed,
+        contactShadow: false,
+        castShadow: !isCeiling,
       });
     }
 
     if (sim.momVisible) {
       let pose: CharacterPose = "stand";
       let expr: Expr = "stern";
-      let side = false, mirror = false, look = 0, lookY = 0, sweat = false;
+      let side = false, look = 0, lookY = 0, sweat = false;
 
       if (f < BEATS.whisperBehind) {
         pose = "stand";
@@ -392,7 +450,6 @@ export class Scroll2amWorld {
         pose = "sprint";
         expr = "scream";
         side = true;
-        mirror = false;
         sweat = true;
       } else if (f < BEATS.sweatSplat) {
         pose = "stand";
@@ -418,8 +475,7 @@ export class Scroll2amWorld {
       actorSpecs.push({
         role: "mom",
         x: sim.momX, y: sim.momY, z: sim.momZ,
-        side, mirror,
-        pose, expr,
+        side, pose, expr,
         phase: sim.momPhase,
         look, lookY,
         blink: lidAt(f, 5, [BEATS.whisperBehind, BEATS.sweatSplat]),
@@ -455,19 +511,19 @@ export class Scroll2amWorld {
         key: `sleepB_${Math.round(u * 20)}`,
         cw: 300, ch: 300,
         draw: (p) => fxSleepBreath(p, u),
-        x: -0.62, y: 1.38 + u * 0.25, z: -2.70,
+        x: -0.58, y: 1.34 + u * 0.25, z: -2.28,
         w: 0.42, h: 0.42, soft: true,
       });
     }
 
-    if (f >= BEATS.whisperBehind - 4 && f < BEATS.momSprint) {
-      const blinkF = ((f - BEATS.whisperBehind) % 12) < 9;
+    if (f >= BEATS.pointCorner && f < BEATS.momSprint) {
+      const blinkF = ((f - BEATS.pointCorner) % 14) < 11;
       if (blinkF) {
         fxSpecs.push({
           key: "spookyEyes",
           cw: 280, ch: 200,
           draw: (p) => fxSpookyEyes(p),
-          x: 1.30, y: 1.72, z: -3.05,
+          x: 1.26, y: 1.62, z: -3.02,
           w: 0.34, h: 0.24,
         });
       }
@@ -478,7 +534,7 @@ export class Scroll2amWorld {
         key: `sweatSplat_${Math.round(sim.sweatSplatT * 18)}`,
         cw: 320, ch: 280,
         draw: (p) => fxSweatSplat(p, sim.sweatSplatT),
-        x: sim.dadX, y: sim.dadY + 1.66, z: sim.dadZ + 0.05,
+        x: sim.dadX, y: sim.dadY + 1.56, z: sim.dadZ + 0.06,
         w: 0.56, h: 0.48,
       });
     }
@@ -498,11 +554,11 @@ export class Scroll2amWorld {
     return {
       heroHead: new THREE.Vector3(sim.heroX, sim.heroY + 1.05, sim.heroZ),
       momHead: new THREE.Vector3(sim.momX, sim.momY + 1.48, sim.momZ),
-      dadHead: new THREE.Vector3(sim.dadX, sim.dadY + 1.58, sim.dadZ),
-      blanketCenter: new THREE.Vector3(activeX - 0.68, 0.78, -2.08),
-      darkCorner: new THREE.Vector3(1.30, 1.72, -3.22),
+      dadHead: new THREE.Vector3(sim.dadX, sim.dadY + 1.56, sim.dadZ),
+      blanketCenter: new THREE.Vector3(activeX - 0.62, 0.78, -2.08),
+      darkCorner: new THREE.Vector3(1.26, 1.62, -3.22),
       doorHandle: new THREE.Vector3(activeX + 1.65, 1.08, -0.50),
-      sweatDrop: new THREE.Vector3(1.12, sim.sweatY, -0.95),
+      sweatDrop: new THREE.Vector3(0.72, sim.sweatY, -1.05),
       phonePos: new THREE.Vector3(sim.heroX, sim.heroY + 0.82, sim.heroZ + 0.25),
     };
   }

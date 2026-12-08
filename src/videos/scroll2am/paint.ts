@@ -186,27 +186,73 @@ export const rugTex = (key: string, base: string, border: string, accent: string
     }
   });
 
-/** Quilted comforter / blanket pattern */
+/** Rich quilted cosmic comforter pattern (stars/planets/stitch seams — zero text!) */
 export const quiltTex = (key: string, c1: string, c2: string, seam = "rgba(35,40,80,0.22)") =>
-  ctex(`quilt_${key}`, 1024, 1024, (g) => {
+  ctex(`quilt_${key}`, 1024, 1024, (g, r) => {
     g.fillStyle = c1;
     g.fillRect(0, 0, 1024, 1024);
+    // Soft folded top bed sheet cuff
     g.fillStyle = c2;
-    g.fillRect(0, 0, 1024, 140);
+    g.fillRect(0, 0, 1024, 148);
+    g.fillStyle = "rgba(255,255,255,0.28)";
+    g.fillRect(0, 138, 1024, 12);
     g.strokeStyle = seam;
     g.lineWidth = 4;
     for (let k = -1024; k < 2048; k += 128) {
       g.beginPath();
-      g.moveTo(k, 140);
+      g.moveTo(k, 148);
       g.lineTo(k + 1024, 1024);
       g.stroke();
       g.beginPath();
-      g.moveTo(k, 140);
+      g.moveTo(k, 148);
       g.lineTo(k - 1024, 1024);
       g.stroke();
     }
-    g.fillStyle = "rgba(255,255,255,0.25)";
-    g.fillRect(0, 136, 1024, 8);
+    // Cozy crescent moons & stars across comforter (pure iconography!)
+    for (let i = 0; i < 18; i++) {
+      const mx = U(r, 90, 934), my = U(r, 200, 940), rad = U(r, 16, 28);
+      g.fillStyle = "rgba(255,226,130,0.52)";
+      g.beginPath();
+      g.arc(mx, my, rad, 0, TAU);
+      g.fill();
+      g.fillStyle = c1;
+      g.beginPath();
+      g.arc(mx + rad * 0.45, my - rad * 0.2, rad * 0.86, 0, TAU);
+      g.fill();
+    }
+    for (let i = 0; i < 28; i++) {
+      const sx = U(r, 60, 964), sy = U(r, 175, 964);
+      g.fillStyle = "rgba(245,248,255,0.58)";
+      g.beginPath();
+      g.arc(sx, sy, U(r, 4, 8), 0, TAU);
+      g.fill();
+    }
+  });
+
+/** Molded wood wainscoting dado panel texture */
+export const wainscotTex = (key: string, base: string, panelRim: string, rx = 4, ry = 1) =>
+  ctex(`wainscot_${key}`, 512, 512, (g) => {
+    g.fillStyle = base;
+    g.fillRect(0, 0, 512, 512);
+    for (const px of [24, 186, 348]) {
+      g.fillStyle = "rgba(255,255,255,0.22)";
+      g.fillRect(px - 6, 46, 152, 412);
+      g.fillStyle = panelRim;
+      g.fillRect(px, 52, 140, 400);
+      g.fillStyle = base;
+      g.fillRect(px + 14, 66, 112, 372);
+    }
+  }, rx, ry);
+
+/** Woven drapery fabric texture */
+export const curtainTex = (col: string, stripeCol: string) =>
+  ctex(`curt_${col}`, 256, 512, (g) => {
+    g.fillStyle = col;
+    g.fillRect(0, 0, 256, 512);
+    g.fillStyle = stripeCol;
+    for (let x = 0; x < 256; x += 32) g.fillRect(x, 0, 12, 512);
+    g.fillStyle = "rgba(255,255,255,0.14)";
+    for (let y = 0; y < 512; y += 8) g.fillRect(0, y, 256, 2);
   });
 
 /** Pure iconographic wall poster (ZERO text!) */
@@ -411,15 +457,15 @@ export const roofShinglesTex = (col = "#b85c4a", rx = 3, ry = 2) =>
     }
   }, rx, ry);
 
-/** Sunlit suburban grass with broad patches & flowers (textures.md §5.1) */
+/** Sunlit suburban grass with rich film foliage green (textures.md §5.1) */
 export const grassHD = (rx = 6, ry = 6) =>
-  ctex("grassHD", 1024, 1024, (g, r) => {
-    g.fillStyle = "#73b23d";
+  ctex("grassHD_v2", 1024, 1024, (g, r) => {
+    g.fillStyle = "#5c9632";
     g.fillRect(0, 0, 1024, 1024);
     for (let k = 0; k < 18; k++) {
-      blotch(g, U(r, 0, 1024), U(r, 0, 1024), U(r, 110, 260), 1.3, r() > 0.5 ? "145,205,82" : "92,154,48", 0.34);
+      blotch(g, U(r, 0, 1024), U(r, 0, 1024), U(r, 110, 260), 1.3, r() > 0.5 ? "118,175,68" : "74,126,38", 0.34);
     }
-    g.strokeStyle = "#56902c";
+    g.strokeStyle = "#417322";
     g.lineWidth = 3;
     g.lineCap = "round";
     for (let k = 0; k < 650; k++) {
@@ -468,52 +514,56 @@ export const cardboardTex = () =>
     }
   });
 
-/** Pure iconographic House-For-Sale yard sign (ZERO letters/words/digits!) */
+/** Pure iconographic House-For-Sale yard sign (House + Brass Key — ZERO text/symbols!) */
 export const saleSignTex = () =>
-  ctex("saleSignIcon", 512, 384, (g) => {
+  ctex("saleSignIcon_v2", 512, 384, (g) => {
     g.fillStyle = "#fff9ef";
     g.fillRect(0, 0, 512, 384);
     g.strokeStyle = "#d63b3b";
     g.lineWidth = 22;
     g.strokeRect(18, 18, 476, 348);
-    // House silhouette icon
+    // Stylized red roof + blue cottage house silhouette
     g.fillStyle = "#d63b3b";
     g.beginPath();
-    g.moveTo(190, 80); g.lineTo(95, 165); g.lineTo(285, 165); g.closePath();
+    g.moveTo(180, 78); g.lineTo(84, 165); g.lineTo(276, 165); g.closePath();
     g.fill();
     g.fillStyle = "#4c82c9";
-    g.fillRect(118, 165, 144, 118);
+    g.fillRect(108, 165, 144, 120);
     g.fillStyle = "#ffd866";
-    g.fillRect(170, 208, 40, 75);
-    // Gold price tag + "$" icon on right (pure symbol!)
+    g.fillRect(160, 208, 40, 77);
+    // Brass house key badge icon on right (zero glyphs!)
     g.fillStyle = "#f2b838";
     g.beginPath();
-    g.arc(372, 185, 76, 0, TAU);
+    g.arc(365, 175, 68, 0, TAU);
     g.fill();
     g.strokeStyle = "#241726";
     g.lineWidth = 9;
     g.stroke();
-    // Stylized $ emblem
-    g.strokeStyle = "#241726";
-    g.lineWidth = 12;
-    g.lineCap = "round";
+    // Stylized key silhouette inside gold badge
+    g.fillStyle = "#241726";
     g.beginPath();
-    g.moveTo(372, 132); g.lineTo(372, 238);
-    g.stroke();
+    g.arc(342, 175, 18, 0, TAU);
+    g.fill();
+    g.fillStyle = "#f2b838";
     g.beginPath();
-    g.arc(372, 165, 22, Math.PI * 0.2, Math.PI * 1.5, true);
-    g.arc(372, 205, 22, Math.PI * 1.5, Math.PI * 0.65, false);
-    g.stroke();
-    // Diagonal bright red banner ribbon across bottom corner
-    g.save();
-    g.translate(390, 300);
-    g.rotate(-0.28);
-    g.fillStyle = "#e02f3f";
-    g.fillRect(-130, -28, 260, 56);
+    g.arc(342, 175, 7, 0, TAU);
+    g.fill();
+    g.fillStyle = "#241726";
+    g.fillRect(356, 169, 48, 12);
+    g.fillRect(382, 181, 8, 13);
+    g.fillRect(396, 181, 8, 16);
+    // Decorative green checkmark circle in corner
+    g.fillStyle = "#48b566";
+    g.beginPath();
+    g.arc(418, 290, 40, 0, TAU);
+    g.fill();
     g.strokeStyle = "#ffffff";
-    g.lineWidth = 5;
-    g.strokeRect(-124, -22, 248, 44);
-    g.restore();
+    g.lineWidth = 9;
+    g.lineCap = "round";
+    g.lineJoin = "round";
+    g.beginPath();
+    g.moveTo(398, 290); g.lineTo(412, 304); g.lineTo(438, 276);
+    g.stroke();
   });
 
 /** Window night/day backdrop sky texture */

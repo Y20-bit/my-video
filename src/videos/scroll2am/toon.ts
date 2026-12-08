@@ -1,15 +1,13 @@
 // 2D bean-head cartoon characters & effects drawn on Canvas2D (600 x 1000 design space, soles at y = 975).
-// Matches E:\claude-animated-shorts-main\references\reports\characters.md:
-// superellipse bean heads, chin taper, thick-thin dark plum outline (#241726), soft crescent head shading,
-// broad torso gradient, thin stick limbs with ink-dot hands, no blush, no eye catchlights,
-// 4-frame shaped blinks (half / shut / shut / half), zero text/letters anywhere.
+// Upgraded benchmark detail: mitten+thumb hands, expressive sleepy eyes/bangs, hair ornaments, textured robe/pajamas,
+// grained maple bat, rich smartphone UI graphics, ceiling-pressed frog-cling pose, ZERO text/digits anywhere.
 export const INK = "#241726";
 export const SKIN = "#ffe2c2";
 const WHITE = "#ffffff";
 const MOUTH = "#5a1e28";
 const TONGUE = "#e86e78";
 type C3 = [number, number, number];
-const SH_SKIN: C3 = [0.96, 0.86, 0.84];
+const SH_SKIN: C3 = [0.94, 0.84, 0.82];
 const SH_CLOTH: C3 = [0.64, 0.66, 0.74];
 const SH_HAIR: C3 = [0.62, 0.62, 0.70];
 
@@ -69,9 +67,9 @@ const curve = (a: P2, k: P2, b: P2, n = 10): P2[] => {
 export const OUTFITS: Record<Role, Outfit> = {
   hero: {
     role: "hero",
-    jacket: "#3a98ad",
-    stripe: "#266f80",
-    collar: "#f2efe4",
+    jacket: "#3d9fb5",
+    stripe: "#266f82",
+    collar: "#f4f1e6",
     pants: "#2b395c",
     boots: "#f0eee6",
     skin: SKIN,
@@ -93,10 +91,12 @@ export const OUTFITS: Record<Role, Outfit> = {
   dad: {
     role: "dad",
     jacket: "#f4efe4",
+    stripe: "#ddd4c5",
     collar: "#d9cfc2",
     pants: "#3a5482",
     boots: "#5c3b28",
     skin: "#f5c498",
+    hair: "#624b3d",
     bald: true,
     moustache: "#4d3121",
     build: "stout",
@@ -245,7 +245,6 @@ export const headBlob = (seed: number, a = 118, facing = 0): Blob => ({
 export const thickAngle = (light: number) => Math.atan2(-Math.sin(light) + 0.8, -Math.cos(light));
 const DEF_LIGHT = rad(-120);
 
-// ---------------- faces ----------------
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth";
 
@@ -275,15 +274,15 @@ const eye = (p: Pen, kind: EyeK, x: number, ey: number, u: number, side: number,
   const lx = x + look * 3.5 * u, ly = ey + lookY * 3.2 * u, lw = 3.8 * u;
   switch (kind) {
     case "dot": p.ell(lx, ly, 3.8 * u, 5.5 * u, INK, 0); break;
-    case "small": p.ell(lx, ly, 3 * u, 4.4 * u, INK, 0); break;
+    case "small": p.ell(lx, ly, 3.2 * u, 4.6 * u, INK, 0); break;
     case "lid": p.ell(lx, ly - u, 7.2 * u, 6 * u, INK, 0, 0, 180); p.stroke([[x - 9 * u, ey - u], [x + 9 * u, ey - u]], lw); break;
     case "slit": p.ell(lx, ly, 7 * u, 2.6 * u, INK, 0, 0, 180); p.stroke([[x - 9 * u, ey], [x + 9 * u, ey]], lw); break;
     case "happy": p.arc(x, ey + 3 * u, 8 * u, 6 * u, 200, 340, lw); break;
     case "dash": p.stroke([[x - 8.5 * u, ey], [x + 8.5 * u, ey]], lw); break;
     case "squeeze": p.stroke([[x + 6 * u * side, ey - 5 * u], [x - 6 * u * side, ey], [x + 6 * u * side, ey + 5 * u]], lw); break;
     case "shock": case "shockHalf":
-      p.ell(x, ey, 11 * u, 11 * u, WHITE, 2.6 * u);
-      p.dot(lx - side * 1.1 * u, ly + 0.5 * u, 3.2 * u);
+      p.ell(x, ey, 11 * u, 11.4 * u, WHITE, 2.6 * u);
+      p.dot(lx - side * 1.1 * u, ly + 0.5 * u, 3.4 * u);
       if (kind === "shockHalf") { p.ell(x, ey, 11 * u, 11 * u, skin, 0, 180, 360); p.stroke([[x - 11 * u, ey], [x + 11 * u, ey]], 2.6 * u); }
       break;
     default: {
@@ -323,7 +322,7 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1, o
 
 const faceFront = (
   p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lookY: number,
-  lid: number, skin: string, moustache?: string, stout = false, sweat = false
+  lid: number, skin: string, moustache?: string, stout = false, sweat = false, role?: Role
 ) => {
   const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
   const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
@@ -331,6 +330,10 @@ const faceFront = (
     const x = fx + side * ex;
     const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
     eye(p, kind, x, ey, u, side, look, lookY, skin);
+    // Sleep-deprived subtle 2 AM bag curve under Hero/Mom eyes
+    if (role === "hero" || role === "mom") {
+      p.arc(x, ey + 9.5 * u, 5.5 * u, 2.2 * u, 15, 165, 1.4 * u, mix(skin, INK, 0.25));
+    }
     const [dI, dO] = F.brow, by = ey - 20 * u;
     if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
     else taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], stout ? 6 * u : 5 * u, 2.5 * u);
@@ -340,7 +343,7 @@ const faceFront = (
   if (moustache) for (const s of [-1, 1])
     taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * 19 * u, cy + 10.5 * u], 5.5 * u, 1.6 * u, moustache);
   if (expr === "nervous" || sweat) {
-    p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3.5 * u, 5.5 * u, "#9fd4ff", 2 * u);
+    p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3.6 * u, 5.8 * u, "#9fd4ff", 2 * u);
   }
 };
 
@@ -356,27 +359,40 @@ const faceSide = (
   p.stroke([[hx + 44 * u, hy + 4 * u], [hx + 47.5 * u, hy + 9 * u], [hx + 43 * u, hy + 10 * u]], 3 * u);
   mouth(p, F.mouth, hx + 33 * u, hy + 21 * u, u, 0.62);
   if (moustache) taper(p, [hx + 41 * u, hy + 13.5 * u], [hx + 25 * u, hy + 11.5 * u], 5.5 * u, 1.6 * u, moustache);
-  if (expr === "nervous" || sweat) p.ell(hx - 28 * u, hy - 22 * u, 3.5 * u, 5.5 * u, "#9fd4ff", 2 * u);
+  if (expr === "nervous" || sweat) p.ell(hx - 28 * u, hy - 22 * u, 3.6 * u, 5.8 * u, "#9fd4ff", 2 * u);
 };
 
-// ---------------- hair / bald shine ----------------
+// ---------------- hair / bald shine / jewelry ----------------
 const drawHeadTop = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, light: number, thick: number, ow: number, facing: number, side: boolean) => {
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, crown = hc - H.b;
   if (o.bald) {
-    // Classic shiny bald-head specular crescent so sweat drop impact pops
-    p.arc(cx - 14 * u, crown + 16 * u, 20 * u, 7 * u, 195, 295, 4.5 * u, "#fff8ec");
+    // Glossy bare pate highlight + graying side-temple hair tufts on Dad
+    p.arc(cx - 12 * u, crown + 16 * u, 21 * u, 7.5 * u, 195, 295, 4.8 * u, "#fff8ec");
+    if (o.hair) {
+      if (side) {
+        p.ell(cx - 34 * u, hc - 4 * u, 11 * u, 15 * u, o.hair, 2.4 * u);
+      } else {
+        for (const s of [-1, 1]) {
+          p.ell(cx + s * 46 * u, hc - 4 * u, 7.5 * u, 13 * u, o.hair, 2.4 * u);
+        }
+      }
+    }
     return;
   }
   if (!o.hair) return;
   if (o.bun) {
-    // Mom's messy bun behind/top of head
-    const bx = side ? cx - 22 * u : cx - 6 * u * (facing || 1);
+    const bx = side ? cx - 26 * u : cx - 8 * u * (facing || 1);
     const by = crown - 12 * u;
-    const bp = blobPts(bx, by, { a: 22 * u, b: 19 * u, nTop: 2.0, nBot: 2.2, egg: 0, asym: 0, rot: 0, noise: 0.015, seed: H.seed + 19 }, 36);
+    const bp = blobPts(bx, by, { a: 23 * u, b: 20 * u, nTop: 2.0, nBot: 2.2, egg: 0, asym: 0, rot: 0, noise: 0.015, seed: H.seed + 19 }, 36);
     p.shadedFill(bp, o.hair, mul(o.hair, SH_HAIR), light, 22 * u, 0.35);
     p.inkRing(bp, ow * 0.78, thick);
+    // Gold hairclip pearl pin + pearl earrings
+    p.dot(bx + 12 * u, by - 4 * u, 3.6 * u, "#ffe084");
+    if (!side) {
+      for (const s of [-1, 1]) p.ell(cx + s * 45 * u, hc + 12 * u, 3.4 * u, 3.4 * u, "#fff0c2", 1.5 * u);
+    }
   }
-  const cut = crown + 0.38 * HH;
+  const cut = crown + 0.40 * HH;
   const keep = (x: number, y: number) => y < cut || (side && x < cx - 6 * u && y < hc + 0.38 * H.b);
   const n = hp.length;
   const startIdx = Math.max(0, hp.findIndex(([x, y], i) => keep(x, y) && !keep(hp[(i + n - 1) % n][0], hp[(i + n - 1) % n][1])));
@@ -384,12 +400,11 @@ const drawHeadTop = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: numbe
     .map(([x, y]) => [cx + (x - cx) * 1.03, hc + (y - hc) * 1.03] as P2);
   if (arc.length < 3) return;
   const [x0, y0] = arc[arc.length - 1], [x1, y1] = arc[0];
-  for (let i = 1; i < 6; i++) arc.push([x0 + ((x1 - x0) * i) / 6, y0 + ((y1 - y0) * i) / 6 + (i % 2 ? 4.5 * u : 0)]);
+  for (let i = 1; i < 6; i++) arc.push([x0 + ((x1 - x0) * i) / 6, y0 + ((y1 - y0) * i) / 6 + (i % 2 ? 5.5 * u : 0)]);
   p.shadedFill(arc, o.hair, mul(o.hair, SH_HAIR), light, H.a, 0.35);
   p.poly(arc, null, ow * 0.85);
   if (o.role === "hero") {
-    // Messy bedhead cowlick tuft
-    p.poly([[cx - 4 * u, crown + 2 * u], [cx + 12 * u, crown - 18 * u], [cx + 10 * u, crown + 3 * u]], o.hair, ow * 0.65);
+    p.poly([[cx - 6 * u, crown + 2 * u], [cx + 12 * u, crown - 19 * u], [cx + 11 * u, crown + 3 * u]], o.hair, ow * 0.65);
   }
 };
 
@@ -414,7 +429,7 @@ export type FrontOpts = {
   blink?: boolean | number;
   tilt?: number;
   headTilt?: number;
-  armPose?: number; // 0..1 sub-animation parameter
+  armPose?: number;
   light?: number;
   facing?: -1 | 0 | 1;
   seed?: number;
@@ -424,26 +439,44 @@ export type FrontOpts = {
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
-  if (col !== INK) p.stroke([a, b], w + 3, INK);
+  if (col !== INK) p.stroke([a, b], w + 3.2, INK);
   p.stroke([a, b], w, col);
 };
 
+const drawHand = (p: Pen, hx: number, hy: number, u: number, skin: string, thumbSide = 1) => {
+  p.ell(hx + thumbSide * 3.8 * u, hy - 2.6 * u, 2.5 * u, 2.2 * u, skin, 1.8 * u);
+  p.ell(hx, hy, 5.2 * u, 4.6 * u, skin, 2.2 * u);
+};
+
 const drawPhoneProp = (p: Pen, hx: number, hy: number, u: number, glow: boolean, angle = 0) => {
-  const pts = rotPts(rrect(hx - 14 * u, hy - 22 * u, hx + 14 * u, hy + 22 * u, 4 * u), angle, hx, hy);
-  p.poly(pts, "#1c1f2b", 2.4 * u);
-  const scr = rotPts(rrect(hx - 10 * u, hy - 17 * u, hx + 10 * u, hy + 17 * u, 2 * u), angle, hx, hy);
-  p.poly(scr, glow ? "#76f4ff" : "#3a5070", 0);
+  const pts = rotPts(rrect(hx - 15 * u, hy - 24 * u, hx + 15 * u, hy + 24 * u, 4.5 * u), angle, hx, hy);
+  p.poly(pts, "#181c28", 2.6 * u);
+  const scr = rotPts(rrect(hx - 11.5 * u, hy - 19 * u, hx + 11.5 * u, hy + 19 * u, 2.2 * u), angle, hx, hy);
+  p.poly(scr, glow ? "#7ff6ff" : "#3a5070", 0);
+  if (glow) {
+    // Rich vibrant UI cards without any text/numbers!
+    const topCard = rotPts(rrect(hx - 8.5 * u, hy - 14 * u, hx + 8.5 * u, hy - 2 * u, 1.5 * u), angle, hx, hy);
+    p.poly(topCard, "#ff6b94", 0);
+    const botCard = rotPts(rrect(hx - 8.5 * u, hy + 2 * u, hx + 8.5 * u, hy + 14 * u, 1.5 * u), angle, hx, hy);
+    p.poly(botCard, "#5ce09e", 0);
+    p.dot(hx, hy - 8 * u, 3.2 * u, "#ffffff");
+  }
 };
 
 const drawBatProp = (p: Pen, hx: number, hy: number, u: number, angle: number) => {
   const R = (pts: P2[]) => rotPts(pts, angle, hx, hy);
-  p.band(R([[hx, hy + 16 * u], [hx, hy - 42 * u]]), "#8a5632", 5 * u, 1.5 * u, "round");
-  p.band(R([[hx, hy - 42 * u], [hx, hy - 110 * u]]), "#d49452", 11 * u, 1.8 * u, "round");
+  // Knob + dark grip tape
+  p.band(R([[hx, hy + 18 * u], [hx, hy + 12 * u]]), "#3c281b", 7 * u, 1.4 * u, "round");
+  p.band(R([[hx, hy + 14 * u], [hx, hy - 36 * u]]), "#313646", 5.2 * u, 1.5 * u, "round");
+  // Tapered golden maple barrel + highlight grain stripe
+  p.band(R([[hx, hy - 36 * u], [hx, hy - 116 * u]]), "#d49452", 11.5 * u, 1.8 * u, "round");
+  p.stroke(R([[hx - 2.2 * u, hy - 44 * u], [hx - 3.2 * u, hy - 108 * u]]), 2.2 * u, "#f3cb91");
 };
 
 const drawBoxProp = (p: Pen, cx: number, cy: number, u: number) => {
-  p.poly(rrect(cx - 56 * u, cy - 38 * u, cx + 56 * u, cy + 44 * u, 6 * u), "#d9a96e", 3 * u);
-  p.poly(rrect(cx - 56 * u, cy - 38 * u, cx + 56 * u, cy - 22 * u, 3 * u), "#ebd6a7", 2.4 * u);
+  p.poly(rrect(cx - 56 * u, cy - 38 * u, cx + 56 * u, cy + 44 * u, 6 * u), "#d4a064", 3 * u);
+  p.poly(rrect(cx - 56 * u, cy - 38 * u, cx + 56 * u, cy - 22 * u, 3 * u), "#ebd4a2", 2.4 * u);
+  p.poly([[cx - 9 * u, cy - 38 * u], [cx + 9 * u, cy - 38 * u], [cx + 9 * u, cy - 4 * u], [cx - 9 * u, cy - 4 * u]], "#e3cf9d", 1.8 * u);
 };
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
@@ -459,41 +492,53 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
   const legW = 5.8 * u, footW = 7.5 * u;
 
-  // Special pose: ceilingCling (Hero splayed horizontally/inverted clinging to the ceiling!)
+  // Special pose: ceilingCling — pressed flush against ceiling above Dad & Mom!
   if (pose === "ceilingCling") {
-    const cx = 300, cy = 480;
-    const wob = Math.sin(phase * two) * 4 * u;
+    const cx = 300, cy = 328; // high up so bent feet press into ceiling plaster cleanly & full body stays in-frame!
+    const wob = Math.sin(phase * two) * 3.5 * u;
     p.rot = tilt ? [rad(tilt), cx, cy] : null;
-    // Splayed limbs gripping ceiling above
     for (const s of [-1, 1]) {
-      p.stroke(curve([cx + s * 22 * u, cy + 10 * u], [cx + s * 68 * u, cy - 36 * u + wob], [cx + s * 86 * u, cy - 92 * u]), legW, legCol);
-      footStroke(p, [cx + s * 86 * u, cy - 92 * u], [cx + s * 100 * u, cy - 95 * u], footW, footCol);
-      p.stroke(curve([cx + s * 32 * u, cy - 16 * u], [cx + s * 78 * u, cy - 72 * u - wob], [cx + s * 64 * u, cy - 125 * u]), 5.2 * u, armCol);
-      p.dot(cx + s * 64 * u, cy - 125 * u, 5.5 * u);
+      // Bent knees pressed wide against ceiling
+      p.stroke(curve([cx + s * 24 * u, cy - 6 * u], [cx + s * 74 * u, cy - 62 * u + wob], [cx + s * 86 * u, cy - 114 * u]), legW, legCol);
+      footStroke(p, [cx + s * 86 * u, cy - 114 * u], [cx + s * 102 * u, cy - 117 * u], footW, footCol);
+      // Palms bracing flat inside knees against ceiling
+      const hx = cx + s * 46 * u, hy = cy - 120 * u;
+      p.stroke(curve([cx + s * 28 * u, cy + 10 * u], [cx + s * 58 * u, cy - 66 * u - wob], [hx, hy]), 5.2 * u, armCol);
+      drawHand(p, hx, hy, u, skin, s);
     }
-    // Compact clinging torso
-    const T: Blob = { a: 0.38 * W, b: 0.48 * HH, nTop: 2.2, nBot: 2.6, egg: 0.08, asym: 0, rot: 0, noise: 0.006, seed: seed + 7 };
+    const T: Blob = { a: 0.38 * W, b: 0.45 * HH, nTop: 2.2, nBot: 2.6, egg: 0.08, asym: 0, rot: 0, noise: 0.006, seed: seed + 7 };
     const tp = blobPts(cx, cy, T);
     p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
+    p.clip(tp, () => {
+      if (o.stripe) for (let x = cx - T.a; x <= cx + T.a; x += 18 * u) p.stroke([[x, cy - 0.5 * HH], [x, cy + 0.5 * HH]], 5 * u, o.stripe);
+      if (o.collar) {
+        p.poly([[cx - 22 * u, cy + 0.40 * HH], [cx, cy + 0.16 * HH], [cx + 22 * u, cy + 0.40 * HH]], o.collar, 1.8 * u);
+      }
+    });
     p.inkRing(tp, ow, thick);
-    // Head tucked forward looking down at Dad & Mom!
-    const hp = blobPts(cx, cy + 0.54 * HH, H);
+    const hy = cy + 0.48 * HH;
+    const hp = blobPts(cx, hy, H);
     p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
     p.inkRing(hp, ow, thick);
-    drawHeadTop(p, o, hp, H, cx, cy + 0.54 * HH, light, thick, ow, facing, false);
-    faceFront(p, cx, cy + 0.54 * HH, W, expr, facing, look, lookY, lid, skin, o.moustache, false, sweat);
+    drawHeadTop(p, o, hp, H, cx, hy, light, thick, ow, facing, false);
+    faceFront(p, cx, hy, W, expr, facing, look, lookY, lid, skin, o.moustache, false, sweat, o.role);
     p.rot = null;
     return;
   }
 
-  // Special pose: boxPeek (torso + head rising cleanly above cardboard box rim)
   const isBed = pose === "bedScroll" || pose === "shovePhone" || pose === "fakeSleep" || pose === "sitUpPoint";
   const isSleep = pose === "fakeSleep";
   const bob = pose === "walk" ? 0.02 * tall * Math.cos(2 * two * phase) : 0;
-  const torsoBot = isSleep ? sole - 0.34 * HH : isBed || pose === "boxPeek" ? sole - 0.55 * HH : sole - Bd.legs * HH + bob;
-  const chin = torsoBot - (isSleep ? 0.36 : Bd.torso) * HH, hc = chin - H.b, hipY = torsoBot - 0.12 * HH;
+  // Sit high enough in bed & cardboard truck box so torso/hands stay completely clear above rim/blanket!
+  const torsoBot = isSleep
+    ? sole - 0.52 * HH
+    : isBed
+    ? sole - 0.66 * HH
+    : pose === "boxPeek"
+    ? sole - 0.88 * HH
+    : sole - Bd.legs * HH + bob;
+  const chin = torsoBot - (isSleep ? 0.40 : Bd.torso) * HH, hc = chin - H.b, hipY = torsoBot - 0.12 * HH;
 
-  // ---- legs + feet ----
   p.rot = null;
   if (!isBed && pose !== "boxPeek") {
     const L = pose === "walk" ? 50 : 0;
@@ -506,7 +551,6 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     }
   }
 
-  // ---- upper body ----
   const sway = pose === "walk" ? 1.5 * Math.sin(two * phase) : 0;
   const A = tilt + sway;
   p.rot = A ? [rad(A), 300, hipY] : null;
@@ -518,46 +562,45 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const tcx = 300 + 3 * u * facing, tcy = torsoBot - T.b, tp = blobPts(tcx, tcy, T);
   const sh = (side: number): P2 => [tcx + side * 0.85 * T.a, chin + 0.12 * HH];
 
-  type Arm = { pts: [P2, P2, P2]; front: boolean };
+  type Arm = { pts: [P2, P2, P2]; front: boolean; side: number };
   const arms: Arm[] = [];
   if (pose === "bedScroll" || pose === "boxPeek") {
-    // Both arms held forward holding phone
-    arms.push({ pts: [sh(-1), [tcx - 0.9 * T.a, chin + 0.5 * HH], [tcx - 8 * u, chin + 0.44 * HH]], front: true });
-    arms.push({ pts: [sh(1), [tcx + 0.9 * T.a, chin + 0.5 * HH], [tcx + 8 * u, chin + 0.44 * HH]], front: true });
+    arms.push({ pts: [sh(-1), [tcx - 0.9 * T.a, chin + 0.5 * HH], [tcx - 10 * u, chin + 0.44 * HH]], front: true, side: -1 });
+    arms.push({ pts: [sh(1), [tcx + 0.9 * T.a, chin + 0.5 * HH], [tcx + 10 * u, chin + 0.44 * HH]], front: true, side: 1 });
   } else if (pose === "shovePhone") {
-    // One arm plunging phone sideways/downward under the pillow
     const k = clamp(armPose, 0, 1);
     const hx = tcx - (12 + 48 * k) * u, hy = chin + (0.45 + 0.35 * k) * HH;
-    arms.push({ pts: [sh(-1), [tcx - 1.2 * T.a, chin + 0.4 * HH], [hx, hy]], front: true });
-    arms.push({ pts: [sh(1), [tcx + 1.1 * T.a, chin + 0.48 * HH], [tcx + 1.15 * T.a, chin + 0.85 * HH]], front: false });
+    arms.push({ pts: [sh(-1), [tcx - 1.2 * T.a, chin + 0.4 * HH], [hx, hy]], front: true, side: -1 });
+    arms.push({ pts: [sh(1), [tcx + 1.1 * T.a, chin + 0.48 * HH], [tcx + 1.15 * T.a, chin + 0.85 * HH]], front: false, side: 1 });
   } else if (pose === "fakeSleep") {
     for (const s of [-1, 1]) {
-      arms.push({ pts: [sh(s), [tcx + s * 1.0 * T.a, chin + 0.55 * HH], [tcx + s * 0.45 * T.a, chin + 0.65 * HH]], front: false });
+      arms.push({ pts: [sh(s), [tcx + s * 1.0 * T.a, chin + 0.52 * HH], [tcx + s * 0.45 * T.a, chin + 0.62 * HH]], front: false, side: s });
     }
   } else if (pose === "sitUpPoint") {
-    // Right arm pointing stiffly toward dark corner (+X)!
-    arms.push({ pts: [sh(-1), [tcx - 1.1 * T.a, chin + 0.5 * HH], [tcx - 1.15 * T.a, chin + 0.9 * HH]], front: false });
-    arms.push({ pts: [sh(1), [tcx + 1.25 * T.a, chin + 0.08 * HH], [tcx + 1.9 * T.a + 26 * u, chin - 0.04 * HH]], front: true });
+    arms.push({ pts: [sh(-1), [tcx - 1.1 * T.a, chin + 0.5 * HH], [tcx - 1.15 * T.a, chin + 0.85 * HH]], front: false, side: -1 });
+    arms.push({ pts: [sh(1), [tcx + 1.25 * T.a, chin + 0.08 * HH], [tcx + 1.95 * T.a + 28 * u, chin - 0.04 * HH]], front: true, side: 1 });
   } else if (pose === "carryBat") {
-    arms.push({ pts: [sh(-1), [tcx - 1.1 * T.a, chin + 0.48 * HH], [tcx - 1.12 * T.a, chin + 0.9 * HH]], front: false });
+    arms.push({ pts: [sh(-1), [tcx - 1.1 * T.a, chin + 0.48 * HH], [tcx - 1.12 * T.a, chin + 0.9 * HH]], front: false, side: -1 });
     const k = clamp(armPose, 0, 1);
     const hx = tcx + (1.1 + 0.1 * k) * T.a, hy = chin + (0.18 - 0.12 * k) * HH;
-    arms.push({ pts: [sh(1), [tcx + 1.18 * T.a, chin + 0.44 * HH], [hx, hy]], front: true });
+    arms.push({ pts: [sh(1), [tcx + 1.18 * T.a, chin + 0.44 * HH], [hx, hy]], front: true, side: 1 });
   } else if (pose === "carryBox") {
-    arms.push({ pts: [sh(-1), [tcx - 1.05 * T.a, chin + 0.55 * HH], [tcx - 0.72 * T.a, chin + 0.58 * HH]], front: true });
-    arms.push({ pts: [sh(1), [tcx + 1.05 * T.a, chin + 0.55 * HH], [tcx + 0.72 * T.a, chin + 0.58 * HH]], front: true });
+    arms.push({ pts: [sh(-1), [tcx - 1.05 * T.a, chin + 0.55 * HH], [tcx - 0.72 * T.a, chin + 0.58 * HH]], front: true, side: -1 });
+    arms.push({ pts: [sh(1), [tcx + 1.05 * T.a, chin + 0.55 * HH], [tcx + 0.72 * T.a, chin + 0.58 * HH]], front: true, side: 1 });
   } else {
     const sw = pose === "walk" ? Math.sin(two * phase) : 0;
     for (const [s, f] of [[-1, -sw], [1, sw]] as const) {
       const S = sh(s), ex = tcx + s * (1.12 * T.a + 4 * u);
-      arms.push({ pts: [S, [ex, S[1] + 0.48 * HH], [ex + s * 3 * u - s * 5 * u * f, chin + 1.02 * HH]], front: false });
+      arms.push({ pts: [S, [ex, S[1] + 0.48 * HH], [ex + s * 3 * u - s * 5 * u * f, chin + 1.02 * HH]], front: false, side: s });
     }
   }
 
-  const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
+  const drawArm = (a: Arm) => {
+    p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol);
+    drawHand(p, a.pts[2][0], a.pts[2][1], u, skin, -a.side);
+  };
   for (const a of arms) if (!a.front) drawArm(a);
 
-  // Torso fill + clothing detail
   p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
   p.clip(tp, () => {
     if (o.stripe) {
@@ -570,11 +613,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     }
     if (o.sash) {
       p.band([[tcx - 1.3 * T.a, torsoBot - 0.34 * HH], [tcx + 1.3 * T.a, torsoBot - 0.34 * HH]], o.sash, 0.12 * HH, 1.8 * u);
+      p.ell(tcx - 10 * u * (facing || 1), torsoBot - 0.34 * HH, 8 * u, 9 * u, o.sash, 2.2 * u);
     }
   });
   p.inkRing(tp, ow, thick);
 
-  // Front arms & props
   if (pose === "carryBox") drawBoxProp(p, tcx, chin + 0.56 * HH, u);
   for (const a of arms) if (a.front) {
     drawArm(a);
@@ -588,19 +631,18 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     drawPhoneProp(p, hx, hy, u, phoneGlow, rad(-42 * armPose));
   }
 
-  // ---- head ----
   const Ah = A + headTilt, [cpx, cpy] = rotAbout([300, chin], rad(A), [300, hipY]);
   p.rot = Ah ? [rad(Ah), 300, chin, cpx - 300, cpy - chin] : null;
   const hp = blobPts(300, hc, H);
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
   drawHeadTop(p, o, hp, H, 300, hc, light, thick, ow, facing, false);
-  faceFront(p, 300, hc, W, expr, facing, look, lookY, lid, skin, o.moustache, o.build === "stout", sweat);
+  faceFront(p, 300, hc, W, expr, facing, look, lookY, lid, skin, o.moustache, o.build === "stout", sweat, o.role);
   if (splatHead) {
-    // Blue sweat splash crown right on Dad's bald head!
+    // Shiny wet sweat puddle + cartoon bump right on Dad's bald dome
     const sy = hc - H.b - 2 * u;
-    p.poly([[300 - 22 * u, sy], [300 - 12 * u, sy - 18 * u], [300, sy - 6 * u], [300 + 14 * u, sy - 20 * u], [300 + 22 * u, sy]], "#8fe2ff", 2.2 * u);
-    p.ell(300, sy + 2 * u, 24 * u, 6 * u, "#66cfff", 2.0 * u);
+    p.ell(300, sy + 2 * u, 28 * u, 7.5 * u, "#72d4ff", 2.2 * u);
+    p.ell(294, sy + u, 11 * u, 3 * u, "#ffffff", 0);
   }
   p.rot = null;
 };
@@ -678,26 +720,32 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
 
   let near: [P2, P2, P2], far: [P2, P2, P2] | null = null;
   if (pose === "sprint") {
-    // Flailing arms up in panic!
     near = [S, [S[0] + 24 * u, S[1] - 18 * u], [S[0] + 44 * u + nearFwd * 16 * u, S[1] - 46 * u]];
     far = [S, [S[0] - 12 * u, S[1] - 24 * u], [S[0] - 28 * u - nearFwd * 14 * u, S[1] - 54 * u]];
   } else if (pose === "carryBat") {
-    near = [S, [S[0] + 18 * u, S[1] + 22 * u], [S[0] + 34 * u, S[1] - 4 * u]];
+    far = [S, [S[0] + 22 * u, S[1] + 18 * u], [S[0] + 38 * u, S[1] - 8 * u]];
+    near = [S, [S[0] + 18 * u, S[1] + 24 * u], [S[0] + 34 * u, S[1] - 2 * u]];
   } else if (pose === "carryBox") {
+    far = [S, [S[0] + 32 * u, S[1] + 26 * u], [S[0] + 52 * u, S[1] + 12 * u]];
     near = [S, [S[0] + 28 * u, S[1] + 30 * u], [S[0] + 46 * u, S[1] + 20 * u]];
   } else {
     near = swingArm(rad(-32) * nearFwd);
     far = swingArm(rad(32) * nearFwd);
   }
-  if (far) { p.stroke(curve(far[0], far[1], far[2]), 5.2 * u, farArm); p.dot(far[2][0], far[2][1], 5.5 * u); }
+  if (far) {
+    p.stroke(curve(far[0], far[1], far[2]), 5.2 * u, farArm);
+    drawHand(p, far[2][0], far[2][1], u, shade(skin, 0.88), 1);
+  }
 
   p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
   p.clip(tp, () => {
+    if (o.stripe) for (let x = tcx - T.a; x <= tcx + T.a; x += 18 * u) p.stroke([[x, chin - 0.2 * HH], [x, torsoBot + 0.1 * HH]], 5 * u, o.stripe);
     if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.34 * HH], [tcx + 1.3 * T.a, torsoBot - 0.34 * HH]], o.sash, 0.12 * HH, 1.8 * u);
   });
   p.inkRing(tp, ow, thick);
   if (pose === "carryBox") drawBoxProp(p, S[0] + 54 * u, S[1] + 14 * u, u);
-  p.stroke(curve(near[0], near[1], near[2]), 5.2 * u, armCol); p.dot(near[2][0], near[2][1], 5.5 * u);
+  p.stroke(curve(near[0], near[1], near[2]), 5.2 * u, armCol);
+  drawHand(p, near[2][0], near[2][1], u, skin, 1);
   if (pose === "carryBat") drawBatProp(p, near[2][0], near[2][1], u, rad(-35));
 
   const hx = 300 + 4 * u;
@@ -717,11 +765,11 @@ export const fxSweatDrop = (p: Pen) => {
 
 export const fxSweatSplat = (p: Pen, t: number) => {
   const c = 160, u = clamp(t, 0, 1);
-  for (let i = 0; i < 8; i++) {
-    const a = rad(200 + i * 20), d = 30 + 95 * u, y = 200 + d * Math.sin(a) + 120 * u * u, r = 16 * (1 - 0.55 * u);
-    p.ell(c + d * Math.cos(a), y, r, r * 1.2, "#8ce2ff", 4);
+  for (let i = 0; i < 9; i++) {
+    const a = rad(190 + i * 20), d = 26 + 105 * u, y = 210 + d * Math.sin(a) + 125 * u * u, r = 16 * (1 - 0.55 * u);
+    p.ell(c + d * Math.cos(a), y, r, r * 1.25, "#8ce2ff", 4);
   }
-  p.ell(c, 220, 62 * (0.5 + 0.5 * u), 18, "#67ceff", 5);
+  p.ell(c, 224, 68 * (0.55 + 0.45 * u), 18, "#67ceff", 5);
 };
 
 export const fxBurst = (p: Pen, t: number, col = "#ffe45e", rays = 10, r0 = 36, r1 = 220) => {
@@ -734,10 +782,10 @@ export const fxBurst = (p: Pen, t: number, col = "#ffe45e", rays = 10, r0 = 36, 
 };
 
 export const fxSpookyEyes = (p: Pen) => {
-  p.ell(95, 100, 34, 18, "#fff468", 5, 0, 360, -8);
-  p.dot(95, 100, 8, INK);
-  p.ell(185, 100, 34, 18, "#fff468", 5, 0, 360, 8);
-  p.dot(185, 100, 8, INK);
+  p.ell(94, 100, 36, 17, "#fff468", 5, 0, 360, -10);
+  p.ell(94, 100, 6, 13, INK, 0, 0, 360, -10);
+  p.ell(186, 100, 36, 17, "#fff468", 5, 0, 360, 10);
+  p.ell(186, 100, 6, 13, INK, 0, 0, 360, 10);
 };
 
 export const fxSleepBreath = (p: Pen, t: number) => {

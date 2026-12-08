@@ -21,18 +21,20 @@ vec3 outgoingLight = diffuseColor.rgb * tintK;
   float g = mix( uBodyGrad * uGradKB, min( uGrad * uGradK, 0.4 ), head );
   float dark = smoothstep( -0.15, 0.9, -t );
   vec3 sideK = mix( vec3( 1.0 ), uSideTint, dark * clamp( g / max( min( uGrad * uGradK, 0.4 ), 1e-3 ), 0.0, 1.5 ) * 0.5 );
-  float top = 1.0 + 0.05 * clamp( ( vMapUv.y - 0.69 ) / 0.11, -1.0, 1.0 ) * clamp( dot( sunV, upV ) * 2.0, 0.0, 1.0 ) * head;
-  float lift = 1.0 + 0.04 * smoothstep( 0.0, 0.9, t );
+  float top = 1.0 + 0.06 * clamp( ( vMapUv.y - 0.69 ) / 0.11, -1.0, 1.0 ) * clamp( dot( sunV, upV ) * 2.0, 0.0, 1.0 ) * head;
+  float lift = 1.0 + 0.05 * smoothstep( 0.0, 0.9, t );
 
   float dPhone = length( uCardPhonePos - vCardWorldPos );
-  float pAtt = 1.0 - smoothstep( 0.35, 2.8, dPhone );
+  float pAtt = 1.0 - smoothstep( 0.30, 2.5, dPhone );
   pAtt *= pAtt;
-  vec3 phoneMul = mix( vec3( 1.0 ), vec3( 0.85, 1.15, 1.35 ) * uCardPhoneCol, pAtt * uCardPhoneStrength * 0.45 );
+  // Subtle cool under-chin rim without turning face into uniform neon blue
+  float faceFocus = 1.0 - smoothstep( 0.58, 0.78, vMapUv.y );
+  vec3 phoneMul = mix( vec3( 1.0 ), vec3( 0.78, 1.06, 1.24 ) * clamp( uCardPhoneCol, 0.6, 1.25 ), pAtt * min( uCardPhoneStrength, 1.6 ) * mix( 0.16, 0.32, faceFocus ) );
 
   float dHall = length( uCardHallPos - vCardWorldPos );
-  float hAtt = 1.0 - smoothstep( 0.6, 5.5, dHall );
+  float hAtt = 1.0 - smoothstep( 0.5, 5.2, dHall );
   hAtt *= hAtt;
-  vec3 hallMul = mix( vec3( 1.0 ), vec3( 1.18, 1.06, 0.88 ), hAtt * uCardHallStrength );
+  vec3 hallMul = mix( vec3( 1.0 ), vec3( 1.22, 1.07, 0.86 ), hAtt * uCardHallStrength );
 
   outgoingLight *= mix( uCharShade, 1.0, sunVis ) * ( 1.0 - g * dark ) * sideK * top * lift * uGain * phoneMul * hallMul;
   #ifdef USE_MAP
@@ -83,7 +85,7 @@ export function cardShade(m: THREE.MeshLambertMaterial) {
       .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)
       .replace("vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;", CARD);
   };
-  m.customProgramCacheKey = () => "scroll2amCard_v1";
+  m.customProgramCacheKey = () => "scroll2amCard_v2";
   return m;
 }
 

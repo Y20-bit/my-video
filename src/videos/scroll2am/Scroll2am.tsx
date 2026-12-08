@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
 import {
   BloomEffect,
@@ -9,6 +9,7 @@ import {
   ToneMappingEffect,
   ToneMappingMode,
 } from "postprocessing";
+import { loadScroll2amAssets, Scroll2amAssets } from "./assets";
 import { setCardPixelScale } from "./cast";
 import { GradeEffect } from "./grade";
 import { InkPass, NOINK } from "./ink";
@@ -109,7 +110,24 @@ export const Scroll2amShort: React.FC<{ withAudio?: boolean }> = ({ withAudio = 
   const { width, height } = useVideoConfig();
   const outRef = useRef<HTMLCanvasElement>(null);
   const rigRef = useRef<GpuRig | null>(null);
+  const [assets, setAssets] = useState<Scroll2amAssets | null>(null);
   const [tracked, setTracked] = useState<ProjectedFrame | null>(null);
+  const [handle] = useState(() => delayRender("Loading CC0 textures and 3D models"));
+
+  useEffect(() => {
+    let alive = true;
+    loadScroll2amAssets()
+      .then((a) => {
+        if (alive) setAssets(a);
+        continueRender(handle);
+      })
+      .catch(() => {
+        continueRender(handle);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [handle]);
 
   useEffect(() => {
     return () => {
@@ -124,6 +142,7 @@ export const Scroll2amShort: React.FC<{ withAudio?: boolean }> = ({ withAudio = 
   }, []);
 
   useLayoutEffect(() => {
+    if (!assets) return;
     const out = outRef.current;
     if (!out) return;
     if (out.width !== width || out.height !== height) {
@@ -158,23 +177,23 @@ export const Scroll2amShort: React.FC<{ withAudio?: boolean }> = ({ withAudio = 
       cam.layers.enable(2);
       cam.layers.enable(NOINK);
 
-      const world = new Scroll2amWorld();
+      const world = new Scroll2amWorld(assets);
       const ink = new InkPass(world.scene, cam, {
-        strength: 0.94,
-        widthNear: 2.4,
-        widthFar: 1.7,
+        strength: 0.96,
+        widthNear: 3.1,
+        widthFar: 2.0,
         distNear: 2.0,
-        distFar: 24.0,
-        angleLo: 46,
-        angleHi: 68,
-        creaseScale: 0.56,
-        concaveGain: 0.45,
+        distFar: 26.0,
+        angleLo: 38,
+        angleHi: 58,
+        creaseScale: 0.72,
+        concaveGain: 0.58,
       });
       const lens = new LensBlur({ maxCoC: 20, nearScale: 1.15 });
       const bloom = new BloomEffect({
         luminanceThreshold: 1.02,
         luminanceSmoothing: 0.22,
-        intensity: 0.52,
+        intensity: 0.54,
         mipmapBlur: true,
         levels: 6,
         radius: 0.62,
@@ -222,11 +241,10 @@ export const Scroll2amShort: React.FC<{ withAudio?: boolean }> = ({ withAudio = 
     outCtx.drawImage(rig.renderer.domElement, 0, 0, width, height);
 
     setTracked(projectAll(rig.world.getTrackingAnchors(frame), rig.cam, width, height));
-  }, [frame, width, height]);
+  }, [assets, frame, width, height]);
 
   const s = height / 1920;
 
-  // Radial speed lines on high-energy sprint & truck->new-house travel
   const sprintSpeed =
     frame >= BEATS.momSprint && frame < BEATS.step2Start
       ? smootherstep(BEATS.momSprint, BEATS.momSprint + 4, frame) *
@@ -250,7 +268,7 @@ export const Scroll2amShort: React.FC<{ withAudio?: boolean }> = ({ withAudio = 
     frame >= BEATS.sweatForm + 14 && frame < BEATS.sweatSplat && tracked?.sweatDrop.visible;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#14182a" }}>
+    <AbsoluteFill style={{ backgroundColor: "#131938" }}>
       <canvas ref={outRef} style={{ width: "100%", height: "100%", display: "block" }} />
 
       {tracked ? (
@@ -260,7 +278,6 @@ export const Scroll2amShort: React.FC<{ withAudio?: boolean }> = ({ withAudio = 
           viewBox={`0 0 ${width} ${height}`}
           style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
         >
-          {/* Tracked non-text comic shockwaves on key beats */}
           <ShockRingFx pt={tracked.phonePos} frame={frame} triggerF={BEATS.shovePhone} dur={12} color="#6ceeff" s={s} />
           <ShockRingFx pt={tracked.heroHead} frame={frame} triggerF={BEATS.mistakeHit} dur={16} color="#ff4763" s={s} />
           <ShockRingFx pt={tracked.blanketCenter} frame={frame} triggerF={BEATS.nuclearReactor} dur={16} minR={65} color="#5bff8b" s={s} />
@@ -269,10 +286,9 @@ export const Scroll2amShort: React.FC<{ withAudio?: boolean }> = ({ withAudio = 
           <ShockRingFx pt={tracked.dadHead} frame={frame} triggerF={BEATS.sweatSplat} dur={18} minR={36} color="#7ce4ff" s={s} />
           <ShockRingFx pt={tracked.doorHandle} frame={frame} triggerF={BEATS.handleClick} dur={16} minR={32} color="#ffe142" s={s} />
 
-          {/* Acoustic breathing pulses locked to Hero's face ("breathing is way too loud") */}
           {showBreathWaves
             ? [0, 1, 2].map((idx) => {
-                const cyc = ((frame * 0.11 + idx * 0.33) % 1);
+                const cyc = (frame * 0.11 + idx * 0.33) % 1;
                 return (
                   <circle
                     key={idx}
@@ -289,10 +305,9 @@ export const Scroll2amShort: React.FC<{ withAudio?: boolean }> = ({ withAudio = 
               })
             : null}
 
-          {/* Nuclear reactor radiation waves locked to blanket */}
           {showReactorPulse
             ? [0, 1].map((idx) => {
-                const cyc = ((frame * 0.13 + idx * 0.5) % 1);
+                const cyc = (frame * 0.13 + idx * 0.5) % 1;
                 return (
                   <ellipse
                     key={idx}
@@ -310,7 +325,6 @@ export const Scroll2amShort: React.FC<{ withAudio?: boolean }> = ({ withAudio = 
               })
             : null}
 
-          {/* Organic comic shock spikes around Dark Corner when Mom freezes */}
           {showSpookSpikes ? (
             <g opacity={0.85}>
               {[0, 1, 2, 3, 4, 5].map((idx) => {
@@ -333,7 +347,6 @@ export const Scroll2amShort: React.FC<{ withAudio?: boolean }> = ({ withAudio = 
             </g>
           ) : null}
 
-          {/* Brass handle click impact rays (zero text!) */}
           {showHandleClickSparks ? (
             <g opacity={1 - (frame - BEATS.handleClick) / 16}>
               {[0, 1, 2, 3, 4, 5, 6, 7].map((idx) => {
@@ -357,7 +370,6 @@ export const Scroll2amShort: React.FC<{ withAudio?: boolean }> = ({ withAudio = 
             </g>
           ) : null}
 
-          {/* Sweat drop vertical fall motion lines */}
           {showSweatTrail ? (
             <g opacity={0.85}>
               <line
@@ -368,7 +380,6 @@ export const Scroll2amShort: React.FC<{ withAudio?: boolean }> = ({ withAudio = 
             </g>
           ) : null}
 
-          {/* Comic perimeter radial speed lines on Mom sprint & truck-to-house fly-through */}
           {speedAmt > 0.02 ? (
             <g opacity={speedAmt * 0.65}>
               {Array.from({ length: 18 }).map((_, idx) => {
