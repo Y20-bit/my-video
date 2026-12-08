@@ -13,10 +13,20 @@ import {
 import { ShipShort, SHIP_FPS, SHIP_FRAMES } from "./videos/ship/Ship";
 import { TeacherMomShort, TEACHER_FPS, TEACHER_FRAMES } from "./videos/teacher/TeacherMom";
 import { BarberShort, BARBER_FPS, BARBER_FRAMES } from "./videos/barber/Barber";
+import { Scroll2amShort, SCROLL2AM_FPS, SCROLL2AM_FRAMES } from "./videos/scroll2am/Scroll2am";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="Scroll2amShort"
+        component={Scroll2amShort}
+        durationInFrames={SCROLL2AM_FRAMES}
+        fps={SCROLL2AM_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ withAudio: true }}
+      />
       <Composition
         id="BarberShort"
         component={BarberShort}

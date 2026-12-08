@@ -4,13 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       composition:
-        description: "Remotion Composition ID (e.g. BarberShort, TeacherMomShort, ShipShort, ParachuteShort)"
+        description: "Remotion Composition ID (e.g. Scroll2amShort, BarberShort, TeacherMomShort)"
         required: true
-        default: "BarberShort"
+        default: "Scroll2amShort"
       folder:
-        description: "Folder under src/videos/ (e.g. barber, teacher, ship, parachute)"
+        description: "Folder under src/videos/ (e.g. scroll2am, barber, teacher)"
         required: true
-        default: "barber"
+        default: "scroll2am"
       scale:
         description: "Render scale (1 for 1080x1920, 1.3333 for 2K 1440x2560)"
         required: true
