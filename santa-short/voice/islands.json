@@ -1,0 +1,245 @@
+[
+  {
+    "index": 0,
+    "start": 0.0,
+    "end": 1.86,
+    "dur": 1.86,
+    "frameStart": 0,
+    "frameEnd": 56,
+    "text": "If you catch Santa eating your cookies,"
+  },
+  {
+    "index": 1,
+    "start": 1.866,
+    "end": 3.261,
+    "dur": 1.395,
+    "frameStart": 56,
+    "frameEnd": 98,
+    "text": "most people run back to bed."
+  },
+  {
+    "index": 2,
+    "start": 3.273,
+    "end": 4.333,
+    "dur": 1.06,
+    "frameStart": 98,
+    "frameEnd": 130,
+    "text": "That's a mistake."
+  },
+  {
+    "index": 3,
+    "start": 4.345,
+    "end": 4.74,
+    "dur": 0.395,
+    "frameStart": 130,
+    "frameEnd": 142,
+    "text": "You see,"
+  },
+  {
+    "index": 4,
+    "start": 4.746,
+    "end": 6.381,
+    "dur": 1.635,
+    "frameStart": 142,
+    "frameEnd": 191,
+    "text": "he's already holding the milk."
+  },
+  {
+    "index": 5,
+    "start": 6.393,
+    "end": 7.958,
+    "dur": 1.565,
+    "frameStart": 192,
+    "frameEnd": 239,
+    "text": "There are three important steps."
+  },
+  {
+    "index": 6,
+    "start": 7.97,
+    "end": 8.405,
+    "dur": 0.435,
+    "frameStart": 239,
+    "frameEnd": 252,
+    "text": "First,"
+  },
+  {
+    "index": 7,
+    "start": 8.411,
+    "end": 9.271,
+    "dur": 0.86,
+    "frameStart": 252,
+    "frameEnd": 278,
+    "text": "flip on the lights,"
+  },
+  {
+    "index": 8,
+    "start": 9.277,
+    "end": 10.657,
+    "dur": 1.38,
+    "frameStart": 278,
+    "frameEnd": 320,
+    "text": "drop to your knees and cry,"
+  },
+  {
+    "index": 9,
+    "start": 10.663,
+    "end": 11.088,
+    "dur": 0.425,
+    "frameStart": 320,
+    "frameEnd": 333,
+    "text": "'Dad,'"
+  },
+  {
+    "index": 10,
+    "start": 11.094,
+    "end": 12.374,
+    "dur": 1.28,
+    "frameStart": 333,
+    "frameEnd": 371,
+    "text": "'you finally came back.'"
+  },
+  {
+    "index": 11,
+    "start": 12.386,
+    "end": 13.426,
+    "dur": 1.04,
+    "frameStart": 372,
+    "frameEnd": 403,
+    "text": "Watch him panic."
+  },
+  {
+    "index": 12,
+    "start": 13.438,
+    "end": 15.133,
+    "dur": 1.695,
+    "frameStart": 403,
+    "frameEnd": 454,
+    "text": "He's too nice to break your heart twice."
+  },
+  {
+    "index": 13,
+    "start": 15.145,
+    "end": 18.35,
+    "dur": 3.205,
+    "frameStart": 454,
+    "frameEnd": 550,
+    "text": "Make him sit on the couch and apologize for missing six birthdays."
+  },
+  {
+    "index": 14,
+    "start": 18.362,
+    "end": 18.887,
+    "dur": 0.525,
+    "frameStart": 551,
+    "frameEnd": 567,
+    "text": "Second,"
+  },
+  {
+    "index": 15,
+    "start": 18.893,
+    "end": 19.763,
+    "dur": 0.87,
+    "frameStart": 567,
+    "frameEnd": 593,
+    "text": "while he's sweating,"
+  },
+  {
+    "index": 16,
+    "start": 19.769,
+    "end": 22.879,
+    "dur": 3.11,
+    "frameStart": 593,
+    "frameEnd": 686,
+    "text": "sneak onto the roof and hand Rudolph one single carrot."
+  },
+  {
+    "index": 17,
+    "start": 22.891,
+    "end": 26.066,
+    "dur": 3.175,
+    "frameStart": 687,
+    "frameEnd": 782,
+    "text": "That reindeer has worked unpaid overtime for 200 years."
+  },
+  {
+    "index": 18,
+    "start": 26.078,
+    "end": 27.788,
+    "dur": 1.71,
+    "frameStart": 782,
+    "frameEnd": 834,
+    "text": "He'll betray Santa in two seconds."
+  },
+  {
+    "index": 19,
+    "start": 27.8,
+    "end": 28.235,
+    "dur": 0.435,
+    "frameStart": 834,
+    "frameEnd": 847,
+    "text": "Third,"
+  },
+  {
+    "index": 20,
+    "start": 28.241,
+    "end": 31.431,
+    "dur": 3.19,
+    "frameStart": 847,
+    "frameEnd": 943,
+    "text": "steal the sleigh, fly to the North Pole and lock the front door."
+  },
+  {
+    "index": 21,
+    "start": 31.443,
+    "end": 32.748,
+    "dur": 1.305,
+    "frameStart": 943,
+    "frameEnd": 982,
+    "text": "You run Christmas now."
+  },
+  {
+    "index": 22,
+    "start": 32.76,
+    "end": 33.745,
+    "dur": 0.985,
+    "frameStart": 983,
+    "frameEnd": 1012,
+    "text": "Until next December,"
+  },
+  {
+    "index": 23,
+    "start": 33.751,
+    "end": 35.836,
+    "dur": 2.085,
+    "frameStart": 1013,
+    "frameEnd": 1075,
+    "text": "when you grab a glass of milk in some kid's kitchen"
+  },
+  {
+    "index": 24,
+    "start": 35.842,
+    "end": 37.322,
+    "dur": 1.48,
+    "frameStart": 1075,
+    "frameEnd": 1120,
+    "text": "and hear a tiny voice whisper,"
+  },
+  {
+    "index": 25,
+    "start": 37.328,
+    "end": 37.658,
+    "dur": 0.33,
+    "frameStart": 1120,
+    "frameEnd": 1130,
+    "text": "'Dad?'"
+  },
+  {
+    "index": 26,
+    "start": 37.67,
+    "end": 38.285,
+    "dur": 0.615,
+    "frameStart": 1130,
+    "frameEnd": 1149,
+    "text": "Because."
+  }
+]
