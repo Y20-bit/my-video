@@ -1,0 +1,713 @@
+{
+  "fps": 30,
+  "sampleRate": 48000,
+  "totalFrames": 784,
+  "duration": 26.133333,
+  "speedMultiplier": 1.07,
+  "words": [
+    {
+      "word": "A",
+      "raw": "A",
+      "start": 0.035,
+      "end": 0.1387,
+      "frameStart": 1,
+      "frameEnd": 4
+    },
+    {
+      "word": "burglar",
+      "raw": "burglar",
+      "start": 0.1387,
+      "end": 0.3712,
+      "frameStart": 4,
+      "frameEnd": 11
+    },
+    {
+      "word": "broke",
+      "raw": "broke",
+      "start": 0.3712,
+      "end": 0.6814,
+      "frameStart": 11,
+      "frameEnd": 20
+    },
+    {
+      "word": "into",
+      "raw": "into",
+      "start": 0.6814,
+      "end": 0.8852,
+      "frameStart": 20,
+      "frameEnd": 27
+    },
+    {
+      "word": "a",
+      "raw": "a",
+      "start": 0.8852,
+      "end": 1.0107,
+      "frameStart": 27,
+      "frameEnd": 30
+    },
+    {
+      "word": "house",
+      "raw": "house",
+      "start": 1.0107,
+      "end": 1.2648,
+      "frameStart": 30,
+      "frameEnd": 38
+    },
+    {
+      "word": "on",
+      "raw": "on",
+      "start": 1.2648,
+      "end": 1.3965,
+      "frameStart": 38,
+      "frameEnd": 42
+    },
+    {
+      "word": "Christmas",
+      "raw": "Christmas",
+      "start": 1.3965,
+      "end": 1.876,
+      "frameStart": 42,
+      "frameEnd": 56
+    },
+    {
+      "word": "Eve",
+      "raw": "Eve",
+      "start": 1.876,
+      "end": 2.248,
+      "frameStart": 56,
+      "frameEnd": 67
+    },
+    {
+      "word": "and",
+      "raw": "and",
+      "start": 2.3,
+      "end": 2.5194,
+      "frameStart": 69,
+      "frameEnd": 76
+    },
+    {
+      "word": "locked",
+      "raw": "locked",
+      "start": 2.5194,
+      "end": 2.8306,
+      "frameStart": 76,
+      "frameEnd": 85
+    },
+    {
+      "word": "eyes",
+      "raw": "eyes",
+      "start": 2.8306,
+      "end": 2.9753,
+      "frameStart": 85,
+      "frameEnd": 89
+    },
+    {
+      "word": "with",
+      "raw": "with",
+      "start": 2.9753,
+      "end": 3.2577,
+      "frameStart": 89,
+      "frameEnd": 98
+    },
+    {
+      "word": "Santa",
+      "raw": "Santa.",
+      "start": 3.2577,
+      "end": 3.673,
+      "frameStart": 98,
+      "frameEnd": 110
+    },
+    {
+      "word": "Neither",
+      "raw": "Neither",
+      "start": 3.741,
+      "end": 4.2312,
+      "frameStart": 112,
+      "frameEnd": 127
+    },
+    {
+      "word": "ran",
+      "raw": "ran.",
+      "start": 4.2312,
+      "end": 4.574,
+      "frameStart": 127,
+      "frameEnd": 137
+    },
+    {
+      "word": "The",
+      "raw": "The",
+      "start": 4.642,
+      "end": 4.8213,
+      "frameStart": 139,
+      "frameEnd": 145
+    },
+    {
+      "word": "burglar",
+      "raw": "burglar",
+      "start": 4.8213,
+      "end": 5.0164,
+      "frameStart": 145,
+      "frameEnd": 150
+    },
+    {
+      "word": "unplugged",
+      "raw": "unplugged",
+      "start": 5.0164,
+      "end": 5.4702,
+      "frameStart": 150,
+      "frameEnd": 164
+    },
+    {
+      "word": "the",
+      "raw": "the",
+      "start": 5.4702,
+      "end": 5.6256,
+      "frameStart": 164,
+      "frameEnd": 169
+    },
+    {
+      "word": "TV",
+      "raw": "TV.",
+      "start": 5.6256,
+      "end": 6.15,
+      "frameStart": 169,
+      "frameEnd": 184
+    },
+    {
+      "word": "Santa",
+      "raw": "Santa",
+      "start": 6.218,
+      "end": 6.4306,
+      "frameStart": 187,
+      "frameEnd": 193
+    },
+    {
+      "word": "helped",
+      "raw": "helped",
+      "start": 6.4306,
+      "end": 6.6968,
+      "frameStart": 193,
+      "frameEnd": 201
+    },
+    {
+      "word": "him",
+      "raw": "him",
+      "start": 6.6968,
+      "end": 6.9395,
+      "frameStart": 201,
+      "frameEnd": 208
+    },
+    {
+      "word": "carry",
+      "raw": "carry",
+      "start": 6.9395,
+      "end": 7.1395,
+      "frameStart": 208,
+      "frameEnd": 214
+    },
+    {
+      "word": "it",
+      "raw": "it.",
+      "start": 7.1395,
+      "end": 7.341,
+      "frameStart": 214,
+      "frameEnd": 220
+    },
+    {
+      "word": "Then",
+      "raw": "Then",
+      "start": 7.409,
+      "end": 7.6267,
+      "frameStart": 222,
+      "frameEnd": 229
+    },
+    {
+      "word": "a",
+      "raw": "a",
+      "start": 7.6267,
+      "end": 7.6987,
+      "frameStart": 229,
+      "frameEnd": 231
+    },
+    {
+      "word": "kid",
+      "raw": "kid",
+      "start": 7.6987,
+      "end": 7.9202,
+      "frameStart": 231,
+      "frameEnd": 238
+    },
+    {
+      "word": "walked",
+      "raw": "walked",
+      "start": 7.9202,
+      "end": 8.1236,
+      "frameStart": 238,
+      "frameEnd": 244
+    },
+    {
+      "word": "out",
+      "raw": "out",
+      "start": 8.1236,
+      "end": 8.3204,
+      "frameStart": 244,
+      "frameEnd": 250
+    },
+    {
+      "word": "and",
+      "raw": "and",
+      "start": 8.3204,
+      "end": 8.4417,
+      "frameStart": 250,
+      "frameEnd": 253
+    },
+    {
+      "word": "whispered",
+      "raw": "whispered,",
+      "start": 8.4417,
+      "end": 9.007,
+      "frameStart": 253,
+      "frameEnd": 270
+    },
+    {
+      "word": "Santa",
+      "raw": "Santa?",
+      "start": 9.059,
+      "end": 9.662,
+      "frameStart": 272,
+      "frameEnd": 290
+    },
+    {
+      "word": "The",
+      "raw": "The",
+      "start": 9.73,
+      "end": 9.8987,
+      "frameStart": 292,
+      "frameEnd": 297
+    },
+    {
+      "word": "burglar",
+      "raw": "burglar",
+      "start": 9.8987,
+      "end": 10.0964,
+      "frameStart": 297,
+      "frameEnd": 303
+    },
+    {
+      "word": "panicked",
+      "raw": "panicked,",
+      "start": 10.0964,
+      "end": 10.718,
+      "frameStart": 303,
+      "frameEnd": 322
+    },
+    {
+      "word": "yelled",
+      "raw": "yelled",
+      "start": 10.77,
+      "end": 11.4224,
+      "frameStart": 323,
+      "frameEnd": 343
+    },
+    {
+      "word": "Ho",
+      "raw": "Ho",
+      "start": 11.4224,
+      "end": 11.6324,
+      "frameStart": 343,
+      "frameEnd": 349
+    },
+    {
+      "word": "ho",
+      "raw": "ho",
+      "start": 11.6324,
+      "end": 11.7816,
+      "frameStart": 349,
+      "frameEnd": 353
+    },
+    {
+      "word": "ho",
+      "raw": "ho!",
+      "start": 11.7816,
+      "end": 12.028,
+      "frameStart": 353,
+      "frameEnd": 361
+    },
+    {
+      "word": "and",
+      "raw": "and",
+      "start": 12.08,
+      "end": 12.3982,
+      "frameStart": 362,
+      "frameEnd": 372
+    },
+    {
+      "word": "handed",
+      "raw": "handed",
+      "start": 12.3982,
+      "end": 12.6674,
+      "frameStart": 372,
+      "frameEnd": 380
+    },
+    {
+      "word": "him",
+      "raw": "him",
+      "start": 12.6674,
+      "end": 12.9479,
+      "frameStart": 380,
+      "frameEnd": 388
+    },
+    {
+      "word": "a",
+      "raw": "a",
+      "start": 12.9479,
+      "end": 13.0067,
+      "frameStart": 388,
+      "frameEnd": 390
+    },
+    {
+      "word": "crowbar",
+      "raw": "crowbar.",
+      "start": 13.0067,
+      "end": 13.388,
+      "frameStart": 390,
+      "frameEnd": 402
+    },
+    {
+      "word": "Santa",
+      "raw": "Santa",
+      "start": 13.456,
+      "end": 13.787,
+      "frameStart": 404,
+      "frameEnd": 414
+    },
+    {
+      "word": "got",
+      "raw": "got",
+      "start": 13.787,
+      "end": 14.0636,
+      "frameStart": 414,
+      "frameEnd": 422
+    },
+    {
+      "word": "jealous",
+      "raw": "jealous,",
+      "start": 14.0636,
+      "end": 14.524,
+      "frameStart": 422,
+      "frameEnd": 436
+    },
+    {
+      "word": "put",
+      "raw": "put",
+      "start": 14.576,
+      "end": 14.8114,
+      "frameStart": 437,
+      "frameEnd": 444
+    },
+    {
+      "word": "on",
+      "raw": "on",
+      "start": 14.8114,
+      "end": 14.9316,
+      "frameStart": 444,
+      "frameEnd": 448
+    },
+    {
+      "word": "a",
+      "raw": "a",
+      "start": 14.9316,
+      "end": 15.0884,
+      "frameStart": 448,
+      "frameEnd": 453
+    },
+    {
+      "word": "ski",
+      "raw": "ski",
+      "start": 15.0884,
+      "end": 15.3105,
+      "frameStart": 453,
+      "frameEnd": 459
+    },
+    {
+      "word": "mask",
+      "raw": "mask,",
+      "start": 15.3105,
+      "end": 15.679,
+      "frameStart": 459,
+      "frameEnd": 470
+    },
+    {
+      "word": "stole",
+      "raw": "stole",
+      "start": 15.731,
+      "end": 16.0697,
+      "frameStart": 472,
+      "frameEnd": 482
+    },
+    {
+      "word": "the",
+      "raw": "the",
+      "start": 16.0697,
+      "end": 16.3245,
+      "frameStart": 482,
+      "frameEnd": 490
+    },
+    {
+      "word": "kid's",
+      "raw": "kid's",
+      "start": 16.3245,
+      "end": 16.5673,
+      "frameStart": 490,
+      "frameEnd": 497
+    },
+    {
+      "word": "shoes",
+      "raw": "shoes.",
+      "start": 16.5673,
+      "end": 16.964,
+      "frameStart": 497,
+      "frameEnd": 509
+    },
+    {
+      "word": "The",
+      "raw": "The",
+      "start": 17.032,
+      "end": 17.2341,
+      "frameStart": 511,
+      "frameEnd": 517
+    },
+    {
+      "word": "parents",
+      "raw": "parents",
+      "start": 17.2341,
+      "end": 17.539,
+      "frameStart": 517,
+      "frameEnd": 526
+    },
+    {
+      "word": "walked",
+      "raw": "walked",
+      "start": 17.539,
+      "end": 17.8078,
+      "frameStart": 526,
+      "frameEnd": 534
+    },
+    {
+      "word": "in",
+      "raw": "in.",
+      "start": 17.8078,
+      "end": 18.015,
+      "frameStart": 534,
+      "frameEnd": 540
+    },
+    {
+      "word": "Santa",
+      "raw": "Santa",
+      "start": 18.083,
+      "end": 18.4289,
+      "frameStart": 542,
+      "frameEnd": 553
+    },
+    {
+      "word": "grabbed",
+      "raw": "grabbed",
+      "start": 18.4289,
+      "end": 18.7591,
+      "frameStart": 553,
+      "frameEnd": 563
+    },
+    {
+      "word": "the",
+      "raw": "the",
+      "start": 18.7591,
+      "end": 18.9129,
+      "frameStart": 563,
+      "frameEnd": 567
+    },
+    {
+      "word": "burglar's",
+      "raw": "burglar's",
+      "start": 18.9129,
+      "end": 19.2229,
+      "frameStart": 567,
+      "frameEnd": 577
+    },
+    {
+      "word": "hand",
+      "raw": "hand",
+      "start": 19.2229,
+      "end": 19.4261,
+      "frameStart": 577,
+      "frameEnd": 583
+    },
+    {
+      "word": "and",
+      "raw": "and",
+      "start": 19.4261,
+      "end": 19.5798,
+      "frameStart": 583,
+      "frameEnd": 587
+    },
+    {
+      "word": "whispered",
+      "raw": "whispered,",
+      "start": 19.5798,
+      "end": 20.126,
+      "frameStart": 587,
+      "frameEnd": 604
+    },
+    {
+      "word": "We're",
+      "raw": "We're",
+      "start": 20.178,
+      "end": 20.5897,
+      "frameStart": 605,
+      "frameEnd": 618
+    },
+    {
+      "word": "engaged",
+      "raw": "engaged.",
+      "start": 20.5897,
+      "end": 21.131,
+      "frameStart": 618,
+      "frameEnd": 634
+    },
+    {
+      "word": "The",
+      "raw": "The",
+      "start": 21.199,
+      "end": 21.4499,
+      "frameStart": 636,
+      "frameEnd": 643
+    },
+    {
+      "word": "parents",
+      "raw": "parents",
+      "start": 21.4499,
+      "end": 21.9095,
+      "frameStart": 643,
+      "frameEnd": 657
+    },
+    {
+      "word": "cried",
+      "raw": "cried",
+      "start": 21.9095,
+      "end": 22.092,
+      "frameStart": 657,
+      "frameEnd": 663
+    },
+    {
+      "word": "happy",
+      "raw": "happy",
+      "start": 22.092,
+      "end": 22.6033,
+      "frameStart": 663,
+      "frameEnd": 678
+    },
+    {
+      "word": "tears",
+      "raw": "tears.",
+      "start": 22.6033,
+      "end": 22.932,
+      "frameStart": 678,
+      "frameEnd": 688
+    },
+    {
+      "word": "They",
+      "raw": "They",
+      "start": 23.0,
+      "end": 23.3068,
+      "frameStart": 690,
+      "frameEnd": 699
+    },
+    {
+      "word": "flew",
+      "raw": "flew",
+      "start": 23.3068,
+      "end": 23.4816,
+      "frameStart": 699,
+      "frameEnd": 704
+    },
+    {
+      "word": "off",
+      "raw": "off",
+      "start": 23.4816,
+      "end": 23.5603,
+      "frameStart": 704,
+      "frameEnd": 707
+    },
+    {
+      "word": "to",
+      "raw": "to",
+      "start": 23.5603,
+      "end": 23.6239,
+      "frameStart": 707,
+      "frameEnd": 709
+    },
+    {
+      "word": "their",
+      "raw": "their",
+      "start": 23.6239,
+      "end": 23.846,
+      "frameStart": 709,
+      "frameEnd": 715
+    },
+    {
+      "word": "honeymoon",
+      "raw": "honeymoon.",
+      "start": 23.846,
+      "end": 24.443,
+      "frameStart": 715,
+      "frameEnd": 733
+    },
+    {
+      "word": "The",
+      "raw": "The",
+      "start": 24.511,
+      "end": 24.7027,
+      "frameStart": 735,
+      "frameEnd": 741
+    },
+    {
+      "word": "house",
+      "raw": "house",
+      "start": 24.7027,
+      "end": 24.9319,
+      "frameStart": 741,
+      "frameEnd": 748
+    },
+    {
+      "word": "alarm",
+      "raw": "alarm",
+      "start": 24.9319,
+      "end": 25.2846,
+      "frameStart": 748,
+      "frameEnd": 759
+    },
+    {
+      "word": "was",
+      "raw": "was",
+      "start": 25.2846,
+      "end": 25.4418,
+      "frameStart": 759,
+      "frameEnd": 763
+    },
+    {
+      "word": "still",
+      "raw": "still",
+      "start": 25.4418,
+      "end": 25.6171,
+      "frameStart": 763,
+      "frameEnd": 769
+    },
+    {
+      "word": "ringing",
+      "raw": "ringing.",
+      "start": 25.6171,
+      "end": 26.064,
+      "frameStart": 769,
+      "frameEnd": 782
+    }
+  ]
+}

@@ -15,10 +15,24 @@ import { TeacherMomShort, TEACHER_FPS, TEACHER_FRAMES } from "./videos/teacher/T
 import { BarberShort, BARBER_FPS, BARBER_FRAMES } from "./videos/barber/Barber";
 import { Scroll2amShort, SCROLL2AM_FPS, SCROLL2AM_FRAMES } from "./videos/scroll2am/Scroll2am";
 import { SantaShort, SANTA_FPS, SANTA_FRAMES } from "./videos/santa/SantaShort";
+import {
+  SantaBurglarShort,
+  SANTABURGLAR_FPS,
+  SANTABURGLAR_FRAMES,
+} from "./videos/santaburglar/SantaBurglarShort";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="SantaBurglarShort"
+        component={SantaBurglarShort}
+        durationInFrames={SANTABURGLAR_FRAMES}
+        fps={SANTABURGLAR_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ withAudio: true }}
+      />
       <Composition
         id="SantaShort"
         component={SantaShort}
