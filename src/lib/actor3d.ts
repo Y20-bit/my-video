@@ -661,8 +661,8 @@ function makeSuperellipseBeanGeometry(
   return geo;
 }
 
-/** Smooth variable-width dark plum `#241726` backface outline weighted 3:1 toward bottom/shadow side! */
-function makePlumOutlineMaterial(baseWidth: number, colorHex = "#241726"): THREE.ShaderMaterial {
+/** Smooth variable-width crisp black-plum `#0d0912` backface outline weighted 3:1 toward bottom/shadow side! */
+function makePlumOutlineMaterial(baseWidth: number, colorHex = "#0d0912"): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     side: THREE.BackSide,
     depthWrite: true,
@@ -940,7 +940,7 @@ export function createActor3D(opts: ActorOptions): ActorRig {
   if (isYogi) {
     torso.userData.noInk = true;
     torso.layers.set(noInkLayer);
-    const torsoOut = new THREE.Mesh(torsoGeo, makePlumOutlineMaterial(0.022));
+    const torsoOut = new THREE.Mesh(torsoGeo, makePlumOutlineMaterial(0.030));
     torsoOut.userData.noInk = true;
     torsoOut.layers.set(noInkLayer);
     torso.add(torsoOut);
@@ -974,8 +974,8 @@ export function createActor3D(opts: ActorOptions): ActorRig {
   if (isYogi) {
     headMesh.userData.noInk = true;
     headMesh.layers.set(noInkLayer);
-    // Single smooth variable-width dark plum backface outline (~5% W, 3:1 bottom/shadow weighted!)
-    const headOutline = new THREE.Mesh(headGeo, makePlumOutlineMaterial(headR * 2.0 * 0.048));
+    // Single bold variable-width black-plum backface outline (~6.4% W, 3:1 bottom/shadow weighted!)
+    const headOutline = new THREE.Mesh(headGeo, makePlumOutlineMaterial(headR * 2.0 * 0.064));
     headOutline.userData.noInk = true;
     headOutline.layers.set(noInkLayer);
     headGroup.add(headOutline);

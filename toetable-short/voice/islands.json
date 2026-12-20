@@ -1,177 +1,170 @@
 [
   {
     "index": 0,
-    "start": 0.055,
-    "end": 5.569,
-    "dur": 5.514,
-    "text": "I challenged a wooden coffee table to a fight to the death because it clipped my pinky toe at 2 a.m."
+    "start": 0.04,
+    "end": 2.67,
+    "dur": 2.63,
+    "text": "I challenged a wooden coffee table to a fight to the death"
   },
   {
     "index": 1,
-    "start": 5.644,
-    "end": 8.278,
-    "dur": 2.634,
-    "text": "Normal people hop around and whisper a bad word."
+    "start": 2.718,
+    "end": 4.608,
+    "dur": 1.89,
+    "text": "because it clipped my pinky toe at 2 a.m."
   },
   {
     "index": 2,
-    "start": 8.356,
-    "end": 10.09,
-    "dur": 1.734,
-    "text": "I set my coffee down gently."
+    "start": 4.666,
+    "end": 6.9709,
+    "dur": 2.305,
+    "text": "Normal people hop around and whisper a bad word."
   },
   {
     "index": 3,
-    "start": 10.168,
-    "end": 11.582,
-    "dur": 1.414,
-    "text": "It didn't even apologize."
+    "start": 7.0259,
+    "end": 8.3859,
+    "dur": 1.36,
+    "text": "I set my coffee down gently."
   },
   {
     "index": 4,
-    "start": 11.647,
-    "end": 12.576,
-    "dur": 0.929,
-    "text": "It just sat there,"
+    "start": 8.4409,
+    "end": 9.5859,
+    "dur": 1.145,
+    "text": "It didn't even apologize."
   },
   {
     "index": 5,
-    "start": 12.716,
-    "end": 13.445,
-    "dur": 0.729,
-    "text": "mocking me."
+    "start": 9.6409,
+    "end": 11.2159,
+    "dur": 1.575,
+    "text": "It just sat there, mocking me."
   },
   {
     "index": 6,
-    "start": 14.095,
-    "end": 16.274,
-    "dur": 2.179,
+    "start": 11.5759,
+    "end": 13.3609,
+    "dur": 1.785,
     "text": "So I powered up to 300%."
   },
   {
     "index": 7,
-    "start": 16.854,
-    "end": 18.383,
-    "dur": 1.529,
-    "text": "My goggles flared gold,"
+    "start": 13.8009,
+    "end": 16.3958,
+    "dur": 2.595,
+    "text": "My goggles flared gold, the floor shattered,"
   },
   {
     "index": 8,
-    "start": 18.448,
-    "end": 21.217,
-    "dur": 2.769,
-    "text": "the floor shattered, and I vanished at light speed."
+    "start": 16.4408,
+    "end": 17.8058,
+    "dur": 1.365,
+    "text": "and I vanished at light speed."
   },
   {
     "index": 9,
-    "start": 21.777,
-    "end": 23.651,
-    "dur": 1.874,
+    "start": 18.1458,
+    "end": 19.7258,
+    "dur": 1.58,
     "text": "50 punches in one second."
   },
   {
     "index": 10,
-    "start": 24.311,
-    "end": 26.355,
-    "dur": 2.044,
+    "start": 20.2058,
+    "end": 22.1208,
+    "dur": 1.915,
     "text": "Every window on the block exploded."
   },
   {
     "index": 11,
-    "start": 26.433,
-    "end": 27.352,
-    "dur": 0.919,
+    "start": 22.1788,
+    "end": 23.0237,
+    "dur": 0.845,
     "text": "When the smoke cleared,"
   },
   {
     "index": 12,
-    "start": 27.42,
-    "end": 29.034,
-    "dur": 1.614,
+    "start": 23.0738,
+    "end": 24.3837,
+    "dur": 1.31,
     "text": "the table didn't have a scratch."
   },
   {
     "index": 13,
-    "start": 29.614,
-    "end": 31.028,
-    "dur": 1.414,
+    "start": 24.7437,
+    "end": 25.8087,
+    "dur": 1.065,
     "text": "Now it was personal."
   },
   {
     "index": 14,
-    "start": 31.106,
-    "end": 32.255,
-    "dur": 1.149,
-    "text": "I jumped above the roof,"
+    "start": 25.8637,
+    "end": 30.5287,
+    "dur": 4.665,
+    "text": "I jumped above the roof, summoned a glowing energy sword, and sliced the entire house in half."
   },
   {
     "index": 15,
-    "start": 32.32,
-    "end": 36.204,
-    "dur": 3.884,
-    "text": "summoned a glowing energy sword, and sliced the entire house in half."
-  },
-  {
-    "index": 16,
-    "start": 37.284,
-    "end": 38.173,
-    "dur": 0.889,
+    "start": 31.2487,
+    "end": 32.0737,
+    "dur": 0.825,
     "text": "The house is gone."
   },
   {
-    "index": 17,
-    "start": 38.251,
-    "end": 39.93,
-    "dur": 1.679,
+    "index": 16,
+    "start": 32.1317,
+    "end": 33.4816,
+    "dur": 1.35,
     "text": "My coffee didn't spill a drop."
   },
   {
-    "index": 18,
-    "start": 40.008,
-    "end": 41.847,
-    "dur": 1.839,
+    "index": 17,
+    "start": 33.5396,
+    "end": 35.0846,
+    "dur": 1.545,
     "text": "And right in the crater sits the table,"
   },
   {
-    "index": 19,
-    "start": 41.912,
-    "end": 43.216,
-    "dur": 1.304,
+    "index": 18,
+    "start": 35.1326,
+    "end": 36.3376,
+    "dur": 1.205,
     "text": "completely untouched."
   },
   {
-    "index": 20,
-    "start": 43.776,
-    "end": 44.715,
-    "dur": 0.939,
+    "index": 19,
+    "start": 36.6576,
+    "end": 37.4126,
+    "dur": 0.755,
     "text": "I stepped forward,"
   },
   {
-    "index": 21,
-    "start": 44.78,
-    "end": 45.769,
-    "dur": 0.989,
+    "index": 20,
+    "start": 37.4606,
+    "end": 38.2906,
+    "dur": 0.83,
     "text": "clipped my other toe."
   },
   {
-    "index": 22,
-    "start": 46.449,
-    "end": 47.043,
-    "dur": 0.594,
+    "index": 21,
+    "start": 38.7306,
+    "end": 39.2455,
+    "dur": 0.515,
     "text": "So tell me,"
   },
   {
-    "index": 23,
-    "start": 47.111,
-    "end": 47.975,
-    "dur": 0.864,
+    "index": 22,
+    "start": 39.2955,
+    "end": 39.9805,
+    "dur": 0.685,
     "text": "am I crazy,"
   },
   {
-    "index": 24,
-    "start": 48.043,
-    "end": 49.362,
-    "dur": 1.319,
+    "index": 23,
+    "start": 40.0305,
+    "end": 41.1855,
+    "dur": 1.155,
     "text": "or does it make sense why?"
   }
 ]

@@ -69,7 +69,7 @@ function makeBloom() {
 
 const SWAP_FRAMES = [
   F.clippedToe - 2,
-  189,
+  F.normalPeople,
   F.setCoffee,
   F.noApology,
   F.goggleGleam - 2,
@@ -94,8 +94,8 @@ function updateSceneSync(rig: Rig, frame: number): void {
   w.zoneStreet.visible = st.zone === "street";
   w.zoneCrater.visible = st.zone === "crater";
 
-  // 2. Dynamic InkPass concave contact lines: 0 indoors / 0.6 outdoors!
-  ink.setConcaveGain(st.zone === "living" ? 0.0 : 0.6);
+  // 2. Bold crisp BLACK borders everywhere (0.50 indoors / 0.90 outdoors!)
+  ink.setConcaveGain(st.zone === "living" ? 0.50 : 0.90);
 
   // 3. Camera (strictly synchronous matrix updates every frame!)
   cam.position.set(...st.cam.pos);
@@ -134,9 +134,10 @@ function updateSceneSync(rig: Rig, frame: number): void {
       TONE.uShadeLift.value.set(0.06, 0.04, 0.07);
       grade.setGrade(GRADE_POWER_GOLD, 1.0);
     } else if (st.mood === "cyan") {
-      TONE.uLitCol.value.set(0.95, 1.42, 1.62);
-      TONE.uShadeCol.value.set(0.18, 0.26, 0.56);
-      TONE.uShadeLift.value.set(0.04, 0.06, 0.12);
+      // Moody Demon Slayer deep crimson-indigo fight contrast so cyan + crimson ribbons EXPLODE!
+      TONE.uLitCol.value.set(1.22, 0.85, 1.38);
+      TONE.uShadeCol.value.set(0.18, 0.14, 0.36);
+      TONE.uShadeLift.value.set(0.05, 0.02, 0.08);
       grade.setGrade(GRADE_POWER_CYAN, 1.0);
     } else {
       TONE.uLitCol.value.set(1.12, 1.18, 1.44);
@@ -304,7 +305,7 @@ function updateSceneSync(rig: Rig, frame: number): void {
     });
   }
 
-  // Hero house intact <-> sliced & splitting apart!
+  // Hero house intact <-> sliced by JJK curved anime slash burst!
   w.houseIntact.visible = !st.houseSliced;
   w.houseSplitGroup.visible = st.houseSliced;
   if (st.houseSliced) {
@@ -313,8 +314,9 @@ function updateSceneSync(rig: Rig, frame: number): void {
     w.houseHalfL.rotation.z = sp * 0.11;
     w.houseHalfR.position.set(sp * 1.45, 0, 0);
     w.houseHalfR.rotation.z = -sp * 0.11;
-    w.splitGlowCore.scale.set(0.4 + sp * 2.2, 1.0, 1.0);
-    (w.splitGlowCore.material as THREE.MeshBasicMaterial).opacity = Math.max(0.25, 1.0 - sp * 0.55);
+    w.slashBurst.update(frame / FPS, sp);
+  } else {
+    w.slashBurst.update(frame / FPS, 0);
   }
 
   // Exploding block windows!
@@ -418,13 +420,13 @@ export const ToeTableShort: React.FC<{ withAudio?: boolean }> = ({ withAudio = t
       frameBufferType: THREE.HalfFloatType,
     });
     const ink = new InkPass(scene, cam, {
-      color: "#0b0a0c",
-      widthNear: 3.0,
-      widthFar: 2.0,
-      creaseScale: 0.64,
-      angleLo: 50,
-      angleHi: 65,
-      concaveGain: 0.0,
+      color: "#040406",
+      widthNear: 4.5,
+      widthFar: 3.1,
+      creaseScale: 0.88,
+      angleLo: 36,
+      angleHi: 52,
+      concaveGain: 0.50,
     });
     const lens = new LensBlurEffect({ maxCoC: 22, nearScale: 1.25 });
     const bloom = makeBloom();

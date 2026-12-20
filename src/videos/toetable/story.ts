@@ -65,14 +65,6 @@ const glide = (u: number) => {
   return x * x * x * (x * (6 * x - 15) + 10);
 };
 const mixV3 = (a: V3, b: V3, t: number): V3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
-const push = (pos: V3, look: V3, f: number, f0: number, rate = 0.0026): V3 => {
-  const k = Math.pow(1 - rate, Math.max(0, f - f0));
-  return [
-    look[0] + (pos[0] - look[0]) * k,
-    look[1] + (pos[1] - look[1]) * k,
-    look[2] + (pos[2] - look[2]) * k,
-  ];
-};
 
 type CamKey = {
   f: number;
@@ -81,210 +73,251 @@ type CamKey = {
   s: (f: number) => CamState;
 };
 
-/** Frame-accurate camera keys — ZERO unintentional frozen spans >= 6 frames! */
+/** Dynamic curved camera drift + push-in so NO shot ever freezes or feels boring! */
+const aliveCam = (
+  basePos: V3,
+  baseLook: V3,
+  f: number,
+  f0: number,
+  pushRate = 0.0038,
+  orbitAmp = 0.16,
+  orbitSpd = 0.045,
+  bobAmp = 0.04,
+  baseRoll = 0
+): { pos: V3; look: V3; roll: number } => {
+  const df = Math.max(0, f - f0);
+  const k = Math.pow(1 - pushRate, df);
+  const ox = Math.sin(df * orbitSpd) * orbitAmp;
+  const oy = Math.sin(df * orbitSpd * 0.72) * bobAmp;
+  const px = baseLook[0] + (basePos[0] - baseLook[0]) * k + ox;
+  const py = baseLook[1] + (basePos[1] - baseLook[1]) * k + oy;
+  const pz = baseLook[2] + (basePos[2] - baseLook[2]) * k;
+  const look: V3 = [baseLook[0] + ox * 0.15, baseLook[1] + oy * 0.25, baseLook[2]];
+  return { pos: [px, py, pz], look, roll: baseRoll + Math.sin(df * 0.05) * 0.012 };
+};
+
+/** Frame-accurate dynamic camera keys locked to NEW 41.33s / 1,240-frame pacing! */
 const CAM_KEYS: CamKey[] = [
-  // Shot 1 (0..118): Hook! Midnight living room framing Yogi vs Wooden Coffee Table (matches closing loop!)
+  // Shot 1 (0..F.clippedToe): HIGH-ENERGY FIRST-SECOND HOOK! Fast sweeping low-corner whip-in + roll snap!
   {
     f: 0,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.05, 1.05, -0.1];
-      return { pos: push([-0.35, 1.52, 3.65], look, f, 0, 0.0024), look, fov: 44, roll: 0 };
+      const hookU = glide(f / 26); // crisp explosive first-second rush!
+      const startPos: V3 = [1.85, 0.72, 4.35];
+      const endPos: V3 = [-0.28, 1.48, 3.35];
+      const basePos = mixV3(startPos, endPos, hookU);
+      const startLook: V3 = [-0.35, 0.58, 0.35];
+      const endLook: V3 = [0.02, 1.08, -0.15];
+      const baseLook = mixV3(startLook, endLook, hookU);
+      const d = aliveCam(basePos, baseLook, f, 26, 0.0036, 0.14, 0.05, 0.035, lerp(-0.095, 0.0, hookU));
+      return { ...d, fov: lerp(54, 42, hookU) };
     },
   },
-  // Shot 2 (119..180): Clipped pinky toe — FULL Yogi + hurt lifted foot + wooden table corner centered safely!
+  // Shot 2 (F.clippedToe..F.at2am-3): Clipped pinky toe — FULL Yogi + hurt lifted foot + spark!
   {
     f: F.clippedToe,
     cut: true,
     s: (f) => {
-      const look: V3 = [-0.52, 0.92, 0.35];
-      return { pos: push([1.15, 1.18, 4.25], look, f, F.clippedToe, 0.0028), look, fov: 46, roll: -0.03 };
+      const d = aliveCam([1.15, 1.18, 4.25], [-0.52, 0.92, 0.35], f, F.clippedToe, 0.0040, 0.22, 0.06, 0.04, -0.03);
+      return { ...d, fov: 46 };
     },
   },
-  // Shot 2b (152..188): Quick glide tilt up to luminous red 2:00 wall clock
+  // Shot 2b (F.at2am-3..F.normalPeople-1): Whip glide tilt up to glowing red 2:00 wall clock
   {
-    f: F.at2am - 4,
-    dur: 20,
+    f: F.at2am - 3,
+    dur: 12,
     s: (f) => {
-      const look: V3 = [1.5, 2.25, -3.9];
-      return { pos: push([-0.2, 1.75, 2.6], look, f, F.at2am - 4, 0.0025), look, fov: 42, roll: 0 };
+      const d = aliveCam([-0.2, 1.75, 2.6], [1.5, 2.25, -3.9], f, F.at2am - 3, 0.0045, 0.12, 0.05, 0.03, 0.02);
+      return { ...d, fov: 42 };
     },
   },
-  // Shot 3 (189..250): "Normal people hop around and whisper a bad word."
+  // Shot 3 (F.normalPeople..F.setCoffee-1): "Normal people hop around and whisper a bad word."
   {
-    f: 189,
+    f: F.normalPeople,
     cut: true,
     s: (f) => {
-      const look: V3 = [-0.25, 1.05, -0.35];
-      return { pos: push([0.95, 1.38, 3.35], look, f, 189, 0.0024), look, fov: 42, roll: 0.025 };
+      const d = aliveCam([0.95, 1.38, 3.35], [-0.25, 1.05, -0.35], f, F.normalPeople, 0.0038, 0.28, 0.075, 0.055, 0.028);
+      return { ...d, fov: 42 };
     },
   },
-  // Shot 4 (251..322): "I set my coffee down gently." — calm MS with foreground plant bokeh
+  // Shot 4 (F.setCoffee..F.noApology-1): "I set my coffee down gently." — calm MS with bokeh
   {
     f: F.setCoffee,
     cut: true,
     s: (f) => {
-      const look: V3 = [-1.45, 0.92, -1.25];
-      return { pos: push([-2.65, 1.28, 1.65], look, f, F.setCoffee, 0.0028), look, fov: 38, roll: 0 };
+      const d = aliveCam([-2.65, 1.28, 1.65], [-1.45, 0.92, -1.25], f, F.setCoffee, 0.0040, 0.16, 0.05, 0.03, 0);
+      return { ...d, fov: 38 };
     },
   },
-  // Shot 5 (323..403): Deadpan standoff — table sitting there, mocking Yogi!
+  // Shot 5 (F.noApology..F.goggleGleam-4): Deadpan standoff — table mocking Yogi!
   {
     f: F.noApology,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.0, 0.34, 0.35];
-      return { pos: push([-1.15, 0.68, 2.35], look, f, F.noApology, 0.0036), look, fov: 36, roll: -0.02 };
+      const d = aliveCam([-1.15, 0.68, 2.35], [0.0, 0.34, 0.35], f, F.noApology, 0.0052, 0.22, 0.055, 0.025, -0.025);
+      return { ...d, fov: 36 };
     },
   },
-  // Shot 6 (404..422): Brass goggle drop & blinding HDR gleam CU!
+  // Shot 6 (F.goggleGleam-3..F.poweredUp-1): Brass goggle drop & blinding HDR gleam CU!
   {
-    f: F.goggleGleam - 4,
+    f: F.goggleGleam - 3,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.0, 1.48, -0.58];
-      return { pos: push([0.35, 1.52, 1.08], look, f, F.goggleGleam - 4, 0.0042), look, fov: 34, roll: -0.06 };
+      const d = aliveCam([0.35, 1.52, 1.08], [0.0, 1.48, -0.58], f, F.goggleGleam - 3, 0.0065, 0.06, 0.08, 0.02, -0.065);
+      return { ...d, fov: 34 };
     },
   },
-  // Shot 7 (423..552): "So I powered up to 300%! My goggles flared gold..." — Dutch tilt heroic low angle!
+  // Shot 7 (F.poweredUp..F.floorShattered-1): Level-up SSJ 300% aura — heroic orbiting Dutch tilt!
   {
     f: F.poweredUp,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.0, 1.22, -0.55];
-      return { pos: push([1.15, 0.98, 2.85], look, f, F.poweredUp, 0.0030), look, fov: 44, roll: 0.082 };
+      const d = aliveCam([1.15, 0.98, 2.85], [0.0, 1.22, -0.55], f, F.poweredUp, 0.0038, 0.36, 0.06, 0.06, 0.082);
+      return { ...d, fov: 44 };
     },
   },
-  // Shot 8 (553..652): Floor shatters & Instant Transmission vanish!
+  // Shot 8 (F.floorShattered..F.fiftyPunches-1): Floor shatters & Instant Transmission vanish!
   {
     f: F.floorShattered,
-    dur: 18,
+    dur: 14,
     s: (f) => {
-      const look: V3 = [0.0, 1.05, -0.2];
-      return { pos: push([-1.45, 1.42, 3.25], look, f, F.floorShattered, 0.0028), look, fov: 46, roll: -0.075 };
+      const d = aliveCam([-1.45, 1.42, 3.25], [0.0, 1.05, -0.2], f, F.floorShattered, 0.0038, 0.32, 0.07, 0.05, -0.075);
+      return { ...d, fov: 46 };
     },
   },
-  // Shot 9 (653..730): "50 punches in one second!" — rapid orbiting action framing around coffee table!
+  // Shot 9 (F.fiftyPunches..F.windowsExplode-1): Demon Slayer 50-punch tornado orbit around coffee table!
   {
     f: F.fiftyPunches,
     cut: true,
     s: (f) => {
-      const ang = (f - F.fiftyPunches) * 0.032;
+      const ang = (f - F.fiftyPunches) * 0.052;
       const look: V3 = [0.0, 0.65, 0.35];
       return {
-        pos: [Math.sin(ang) * 2.55, 1.18, 0.35 + Math.cos(ang) * 2.55],
+        pos: [Math.sin(ang) * 2.55, 1.18 + Math.sin(ang * 2) * 0.14, 0.35 + Math.cos(ang) * 2.55],
         look,
         fov: 44,
-        roll: Math.sin(ang * 2) * 0.07,
+        roll: Math.sin(ang * 2.2) * 0.085,
       };
     },
   },
-  // Shot 10 (731..792): Exterior block — "Every window on the block exploded!"
+  // Shot 10 (F.windowsExplode..F.smokeCleared-1): Exterior block — windows explode outward!
   {
     f: F.windowsExplode,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.0, 3.2, -1.8];
-      return { pos: push([2.8, 2.6, 13.5], look, f, F.windowsExplode, 0.0024), look, fov: 48, roll: -0.03 };
+      const d = aliveCam([2.8, 2.6, 13.5], [0.0, 3.2, -1.8], f, F.windowsExplode, 0.0038, 0.45, 0.06, 0.09, -0.035);
+      return { ...d, fov: 48 };
     },
   },
-  // Shot 11 (793..887): Back inside — smoke clears, table has ZERO scratch (deadpan reveal!)
+  // Shot 11 (F.smokeCleared..F.nowPersonal-1): Smoke clears, table has ZERO scratch!
   {
     f: F.smokeCleared,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.0, 0.38, 0.35];
-      return { pos: push([0.55, 0.85, 2.45], look, f, F.smokeCleared, 0.0032), look, fov: 38, roll: 0 };
+      const d = aliveCam([0.55, 0.85, 2.45], [0.0, 0.38, 0.35], f, F.smokeCleared, 0.0042, 0.24, 0.05, 0.03, 0);
+      return { ...d, fov: 38 };
     },
   },
-  // Shot 12 (888..932): "Now it was personal." — chilling tight CU push-in
+  // Shot 12 (F.nowPersonal..F.jumpedRoof-1): "Now it was personal." — intense CU push-in
   {
     f: F.nowPersonal,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.0, 1.48, -0.58];
-      return { pos: push([-0.38, 1.50, 1.15], look, f, F.nowPersonal, 0.0045), look, fov: 34, roll: 0.065 };
+      const d = aliveCam([-0.38, 1.50, 1.15], [0.0, 1.48, -0.58], f, F.nowPersonal, 0.0060, 0.08, 0.07, 0.02, 0.065);
+      return { ...d, fov: 34 };
     },
   },
-  // Shot 13 (933..1089): Exterior heroic sky leap above roof + colossal glowing energy sword charge!
+  // Shot 13 (F.jumpedRoof..F.slicedHouse-4): Heroic sky leap above roof + glowing Energy Sword!
   {
     f: F.jumpedRoof,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.0, 5.8, -1.6];
-      return { pos: push([-2.2, 5.6, 13.5], look, f, F.jumpedRoof, 0.0020), look, fov: 50, roll: -0.055 };
+      const d = aliveCam([-2.2, 5.6, 13.5], [0.0, 5.8, -1.6], f, F.jumpedRoof, 0.0032, 0.55, 0.05, 0.14, -0.055);
+      return { ...d, fov: 50 };
     },
   },
-  // Shot 13b (1048..1089): Dramatic clear street-side wide showing full house + sky-piercing sword!
+  // Shot 13b (F.slicedHouse-3..F.slashImpact-1): Dramatic clear street wide + Energy Sword swing!
   {
-    f: F.slicedHouse - 4,
-    dur: 22,
+    f: F.slicedHouse - 3,
+    dur: 16,
     s: (f) => {
-      const look: V3 = [0.0, 5.2, -1.8];
-      return { pos: push([1.9, 5.2, 15.8], look, f, F.slicedHouse - 4, -0.0016), look, fov: 52, roll: 0.045 };
+      const d = aliveCam([1.9, 5.2, 15.8], [0.0, 5.2, -1.8], f, F.slicedHouse - 3, -0.0022, 0.48, 0.06, 0.10, 0.045);
+      return { ...d, fov: 52 };
     },
   },
-  // Shot 14 (1090..1118): CLIMAX! Sliced house cleanly splits apart with BOTH pitched roofs & Yogi overhead!
+  // Shot 14 (F.slashImpact..F.houseGone-1): CLIMAX! Exact House1.glb ripped open by JJK slash arc!
   {
     f: F.slashImpact,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.0, 4.4, -1.8];
-      return { pos: push([0.8, 4.9, 16.8], look, f, F.slashImpact, 0.0026), look, fov: 52, roll: -0.04 };
+      const d = aliveCam([0.8, 4.9, 16.8], [0.0, 4.4, -1.8], f, F.slashImpact, 0.0042, 0.50, 0.09, 0.12, -0.045);
+      return { ...d, fov: 52 };
     },
   },
-  // Shot 15 (1119..1147): "The house is gone." — wide smoking crater reveal
+  // Shot 15 (F.houseGone..F.coffeeSafe-1): "The house is gone." — wide smoking crater sweep
   {
     f: F.houseGone,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.0, 0.85, -0.2];
-      return { pos: push([-4.2, 3.8, 10.5], look, f, F.houseGone, 0.0026), look, fov: 46, roll: 0 };
+      const d = aliveCam([-4.2, 3.8, 10.5], [0.0, 0.85, -0.2], f, F.houseGone, 0.0040, 0.52, 0.06, 0.08, 0.015);
+      return { ...d, fov: 46 };
     },
   },
-  // Shot 16 (1148..1199): "My coffee didn't spill a drop." — loving CU on gleaming yellow mug!
+  // Shot 16 (F.coffeeSafe..F.craterTable-1): Loving CU on gleaming unspilled yellow coffee mug!
   {
     f: F.coffeeSafe,
     cut: true,
     s: (f) => {
-      const look: V3 = [-1.12, 0.72, 0.92];
-      return { pos: push([-0.38, 0.92, 2.02], look, f, F.coffeeSafe, 0.0034), look, fov: 36, roll: 0 };
+      const d = aliveCam([-0.38, 0.92, 2.02], [-1.12, 0.72, 0.92], f, F.coffeeSafe, 0.0046, 0.18, 0.06, 0.03, 0);
+      return { ...d, fov: 36 };
     },
   },
-  // Shot 17 (1200..1304): "And right in the crater sits the table, completely untouched." (ALL 3 safely inside frame!)
+  // Shot 17 (F.craterTable..F.steppedForward-1): Crater table + yellow mug + deadpan Yogi!
   {
     f: F.craterTable,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.02, 0.80, 0.35];
-      return { pos: push([0.20, 1.98, 5.85], look, f, F.craterTable, 0.0028), look, fov: 50, roll: 0 };
+      const d = aliveCam([0.20, 1.98, 5.85], [0.02, 0.80, 0.35], f, F.craterTable, 0.0036, 0.34, 0.045, 0.06, 0);
+      return { ...d, fov: 50 };
     },
   },
-  // Shot 18 (1305..1392): "I stepped forward, clipped my other toe." — shock freeze!
+  // Shot 18 (F.steppedForward..F.soTellMe-1): Second toe clip + shock freeze!
   {
     f: F.steppedForward,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.0, 0.88, 0.25];
-      return { pos: push([-1.95, 1.18, 2.95], look, f, F.steppedForward, 0.0030), look, fov: 40, roll: 0.02 };
+      const d = aliveCam([-1.95, 1.18, 2.95], [0.0, 0.88, 0.25], f, F.steppedForward, 0.0042, 0.22, 0.06, 0.04, 0.025);
+      return { ...d, fov: 40 };
     },
   },
-  // Shot 19 (1393..1438): "So tell me, am I crazy..." — deadpan direct-to-camera CU in crater!
+  // Shot 19 (F.soTellMe..F.makesSense-3): "So tell me, am I crazy..." direct-to-camera CU!
   {
     f: F.soTellMe,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.0, 1.38, -0.45];
-      return { pos: push([0.28, 1.48, 1.45], look, f, F.soTellMe, 0.0032), look, fov: 36, roll: 0 };
+      const d = aliveCam([0.28, 1.48, 1.45], [0.0, 1.38, -0.45], f, F.soTellMe, 0.0044, 0.10, 0.06, 0.025, 0);
+      return { ...d, fov: 36 };
     },
   },
-  // Shot 20 (1439..1487): Seamless loop return back to midnight living room matching Frame 0!
+  // Shot 20 (F.makesSense-2..end): Seamless loop return back into living room matching Frame 0!
   {
     f: F.makesSense - 2,
     cut: true,
     s: (f) => {
-      const look: V3 = [0.05, 1.05, -0.1];
-      return { pos: push([-0.35, 1.52, 3.65], look, f, F.makesSense - 2, 0.0024), look, fov: 44, roll: 0 };
+      const u = glide((f - (F.makesSense - 2)) / 36);
+      const d = aliveCam(
+        mixV3([-0.28, 1.48, 3.35], [1.85, 0.72, 4.35], u * 0.28),
+        mixV3([0.02, 1.08, -0.15], [-0.35, 0.58, 0.35], u * 0.28),
+        f,
+        F.makesSense - 2,
+        0.0022,
+        0.10,
+        0.04,
+        0.025,
+        0
+      );
+      return { ...d, fov: 44 };
     },
   },
 ];
@@ -518,7 +551,7 @@ export function storyAt(rawFrame: number): StoryState {
     yogiPos = [-0.15, 0, -0.58];
     yogiExpr = "squint";
     yogiHeadPitch = 0.08;
-  } else if (rawFrame < 189) {
+  } else if (rawFrame < F.normalPeople) {
     // Clipped pinky toe! Standing clearly ON the burgundy rug to the LEFT of the coffee table (never on top!)
     const u = clamp01((poseFrame - F.clippedToe) / 14);
     yogiPos = [-0.94, Math.sin(u * Math.PI) * 0.08, 0.55];

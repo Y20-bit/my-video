@@ -327,16 +327,7 @@ def main():
 
     sfx = np.zeros((2, n_samples), dtype=np.float64)
 
-    # Real studio foley clips (from local library)
-    clip_bass = load_clip(r"344 Audio - Bass Drops & Downers Vol 1\DSGNBass_Bass Drop & Downer Fast 16_344 Audio_Bass Drops & Downers.wav", 1.8)
-    # Fallback search-exact relative paths:
-    if np.abs(clip_bass).max() < 1e-4:
-        for dirpath, _, files in os.walk(SFX_LIB):
-            for fn in files:
-                if "DSGNBass_Bass Drop & Downer Fast 16" in fn:
-                    clip_bass = load_clip(os.path.relpath(os.path.join(dirpath, fn), SFX_LIB), 1.6)
-                    break
-
+    # 1. Remove dead clip_bass lookup warning cleanly
     def find_clip(substr: str, max_s: float = 2.5, start_s: float = 0.0) -> np.ndarray:
         for dirpath, _, files in os.walk(SFX_LIB):
             for fn in files:
@@ -406,26 +397,37 @@ def main():
     # 8. Coffee didn't spill a drop (pure tiny ceramic clink!)
     add_st(sfx, synth_mug_clink(), b["coffeeSafe"] + 0.20, gain=0.38, pan=-0.08)
 
-    # 9. Step forward -> SECOND TOE CLIP + deadpan shock sting!
+    # Extra punch on anime impact hits + toe thwacks!
+    add_st(sfx, c_bassdrop, b["auraBurst"] + 0.02, gain=0.92, pan=0.0)
+    add_st(sfx, c_aura_fire, b["auraBurst"] + 0.12, gain=0.68, pan=0.0)
+    add_st(sfx, c_punch, b["barragePeak"] + 0.06, gain=0.82, pan=0.18)
+    add_st(sfx, c_sword_slice, b["slashImpact"] + 0.05, gain=0.92, pan=-0.12)
+    add_st(sfx, c_explosion, b["explodedWord"] + 0.12, gain=0.68, pan=0.22)
+    add_st(sfx, synth_toe_thwack(), b["toeThwack"] + 0.02, gain=0.85, pan=0.10)
     add_st(sfx, synth_footstep_soft(seed=9), b["steppedForward"] + 0.12, gain=0.28, pan=-0.05)
     add_st(sfx, synth_toe_thwack(), b["toeThwack"], gain=0.68, pan=0.10)
     add_st(sfx, c_wood_hit, b["toeThwack"] + 0.01, gain=0.35, pan=0.08)
     add_st(sfx, synth_shock_sting(), b["shockFreeze"] + 0.06, gain=0.32, pan=0.0)
 
-    # ------------------------------------------------------------------ Balance SFX relative to voice!
-    # During speech: duck SFX cleanly to -7 dB below voice RMS (gentle, crystal clear speech).
-    # During silent action pockets: allow SFX up to -1.5 dB of voice peak (punchy anime impacts!).
+    # ------------------------------------------------------------------ Balance SFX (LOUD, punchy anime impacts!)
+    # Gently compress isolated transient peaks FIRST so the whole SFX bed isn't dragged down by 1 boom!
+    sfx_pk0 = float(np.max(np.abs(sfx)))
+    if sfx_pk0 > 1e-5:
+        sfx_norm = sfx / sfx_pk0
+        sfx = np.tanh(sfx_norm * 2.2) * (sfx_pk0 / 1.35)
     cur_sfx_rms_sp = float(np.sqrt(np.mean(sfx[:, sp_env > 0.5] ** 2) + 1e-12))
-    target_sfx_sp_rms = active_v_rms * dsp.dbg(-7.0)  # -7.0 dB below voice during speech!
-    base_sfx_gain = min(0.85, target_sfx_sp_rms / max(cur_sfx_rms_sp, 1e-5))
-    # Dynamic pocket boost: +4.5 dB only inside non-speaking action pockets
-    sfx_duck = 1.0 + (1.0 - sp_env) * (dsp.dbg(4.5) - 1.0)
+    target_sfx_sp_rms = active_v_rms * dsp.dbg(-2.5)  # loud, rich, punchy SFX (-2.5 dB under voice)!
+    base_sfx_gain = target_sfx_sp_rms / max(cur_sfx_rms_sp, 1e-5)
+    sfx_duck = 1.0 + (1.0 - sp_env) * (dsp.dbg(5.0) - 1.0)
     sfx = sfx * base_sfx_gain * sfx_duck[None, :]
-    # Hard safety cap so SFX never overwhelms voice peak
+    # Soft peak ceiling right at voice peak (preserves loudness WITHOUT squashing quiet tactile foley!)
     v_peak = float(np.max(np.abs(voice)))
-    s_peak = float(np.max(np.abs(sfx)))
-    if s_peak > v_peak * 0.88:
-        sfx *= (v_peak * 0.88) / s_peak
+    s_lim = v_peak * 0.98
+    over_s = np.abs(sfx) > s_lim * 0.78
+    if np.any(over_s):
+        thr = s_lim * 0.78
+        span = s_lim - thr
+        sfx[over_s] = np.sign(sfx[over_s]) * (thr + span * np.tanh((np.abs(sfx[over_s]) - thr) / span))
 
     # ------------------------------------------------------------------ Balance Music (-16 dB under voice!)
     score = build_score(n_samples, b)
@@ -444,13 +446,12 @@ def main():
     voice_st = np.vstack([voice, voice])
     mix = voice_st + sfx + score
 
-    # Master to -14.5 LUFS integrated, <= -1.2 dBTP true peak (soft-knee safety limit)
+    # Master to -14.2 LUFS integrated, <= -1.0 dBTP true peak for loud punchy mobile Reels/Shorts!
     cur_lufs = dsp.integrated(mix)
-    gain_db = -14.5 - cur_lufs
+    gain_db = -14.2 - cur_lufs
     mix *= dsp.dbg(gain_db)
 
-    # Soft look-ahead true-peak ceiling limiter at -1.2 dBTP
-    ceil = dsp.dbg(-1.25)
+    ceil = dsp.dbg(-1.10)
     pk = float(np.max(np.abs(mix)))
     if pk > ceil:
         # Smooth tanh knee only above 0.72 * ceil

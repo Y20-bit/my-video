@@ -13,8 +13,8 @@ process.env.REMOTION_TMP = tmpRoot;
 
 const compId = "ToeTableShort";
 const folder = "toetable";
-const previewFrames = [0, 126, 278, 414, 512, 668, 711, 780, 1060, 1100, 1220, 1487];
-const consistFrames = [508, 509, 510, 511, 512, 513];
+const previewFrames = [0, 15, 106, 342, 420, 564, 593, 652, 896, 926, 1024, 1239];
+const consistFrames = [418, 419, 420, 421, 422, 423];
 
 const outBase = path.resolve("out", folder);
 const prevDir = path.join(outBase, "previews");
@@ -90,7 +90,7 @@ const renderOne = async (f, file) => {
 };
 
 const patchOnly = process.argv.includes("--patch");
-const patchTargets = new Set([1100]);
+const patchTargets = new Set([420, 564]);
 
 console.log(`4/5 Rendering ${patchOnly ? "patched Round 3 stills" : `${previewFrames.length} key stills + ${consistFrames.length} consecutive frames`}...`);
 const prevFiles = [];

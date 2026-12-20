@@ -23,21 +23,21 @@ export type InkOptions = {
 };
 
 const DEF: Required<InkOptions> = {
-  color: "#0b0a0c", // Exact measured reference near-black ink
-  strength: 0.96,
-  widthNear: 3.0,
-  widthFar: 2.0,
+  color: "#040406", // Bold crisp comic/anime pure near-black border on everything!
+  strength: 1.0,
+  widthNear: 4.5,
+  widthFar: 3.1,
   distNear: 4,
   distFar: 75,
-  creaseScale: 0.64,
-  depthLo: 0.020,
-  depthHi: 0.048,
-  angleLo: 50,
-  angleHi: 65,
-  concaveGain: 0.0, // Set dynamically: 0 indoors, 0.6 outdoors!
-  farOpacity: 0.78,
-  fadeNear: 95,
-  fadeFar: 260,
+  creaseScale: 0.88,
+  depthLo: 0.015,
+  depthHi: 0.036,
+  angleLo: 36,
+  angleHi: 52,
+  concaveGain: 0.50, // Set dynamically: 0.50 indoors, 0.90 outdoors for bold black borders!
+  farOpacity: 0.86,
+  fadeNear: 110,
+  fadeFar: 280,
 };
 
 const FS_VERT = /* glsl */ `

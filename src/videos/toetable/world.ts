@@ -1,9 +1,11 @@
 import * as THREE from "three";
 import { ActorRig, createActor3D, createYellowMug } from "../../lib/actor3d";
 import {
+  AnimeSlashHandle,
   AuraHandle,
   BarrageHandle,
   createAfterimageClone,
+  createAnimeSlashBurst,
   createEnergySword,
   createGlintSprite,
   createLevitatingDebris,
@@ -51,7 +53,7 @@ export interface WorldHandles {
   houseSplitGroup: THREE.Group;
   houseHalfL: THREE.Group;
   houseHalfR: THREE.Group;
-  splitGlowCore: THREE.Mesh;
+  slashBurst: AnimeSlashHandle;
   windowShards: THREE.Group;
   toeImpactStars: THREE.Sprite;
   // Lighting rig
@@ -847,23 +849,9 @@ export function buildToeTableWorld(scene: THREE.Scene, lib: GlbLibrary): WorldHa
   const houseSplitGroup = new THREE.Group();
   houseSplitGroup.visible = false;
   houseSplitGroup.position.set(0, 0, -2.0);
-  const splitGlowCore = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.26, 6.2),
-    new THREE.MeshBasicMaterial({
-      color: new THREE.Color(1.0, 2.35, 3.1),
-      transparent: true,
-      opacity: 0.85,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-      blending: THREE.AdditiveBlending,
-      toneMapped: false,
-    })
-  );
-  // Tucked cleanly inside the split height below Yogi (y = 7.65) so Yogi + sword stay crisp!
-  splitGlowCore.position.set(0, 3.15, 0.4);
-  splitGlowCore.userData.noInk = true;
-  splitGlowCore.layers.set(NOINK);
-  houseSplitGroup.add(houseHalfL, houseHalfR, splitGlowCore);
+  // Theatrical JJK Reversal-Red / Hollow-Purple / Cyan curved anime slash burst (NO straight glowing bar!)
+  const slashBurst = createAnimeSlashBurst(NOINK);
+  houseSplitGroup.add(houseHalfL, houseHalfR, slashBurst.group);
   zoneStreet.add(houseSplitGroup);
 
   // Exploding window glass shard bursts along the block!
@@ -1052,7 +1040,7 @@ export function buildToeTableWorld(scene: THREE.Scene, lib: GlbLibrary): WorldHa
     houseSplitGroup,
     houseHalfL,
     houseHalfR,
-    splitGlowCore,
+    slashBurst,
     windowShards,
     toeImpactStars,
     skyMat,
