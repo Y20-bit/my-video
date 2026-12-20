@@ -20,10 +20,24 @@ import {
   SANTABURGLAR_FPS,
   SANTABURGLAR_FRAMES,
 } from "./videos/santaburglar/SantaBurglarShort";
+import {
+  ToeTableShort,
+  TOETABLE_FPS,
+  TOETABLE_FRAMES,
+} from "./videos/toetable/ToeTableShort";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="ToeTableShort"
+        component={ToeTableShort}
+        durationInFrames={TOETABLE_FRAMES}
+        fps={TOETABLE_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ withAudio: true }}
+      />
       <Composition
         id="SantaBurglarShort"
         component={SantaBurglarShort}

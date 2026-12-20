@@ -1,0 +1,878 @@
+[
+  {
+    "word": "I",
+    "start": 0.069,
+    "end": 0.2059,
+    "island": 0
+  },
+  {
+    "word": "challenged",
+    "start": 0.2059,
+    "end": 0.7204,
+    "island": 0
+  },
+  {
+    "word": "a",
+    "start": 0.7204,
+    "end": 0.8573,
+    "island": 0
+  },
+  {
+    "word": "wooden",
+    "start": 0.8573,
+    "end": 1.3125,
+    "island": 0
+  },
+  {
+    "word": "coffee",
+    "start": 1.3125,
+    "end": 1.7676,
+    "island": 0
+  },
+  {
+    "word": "table",
+    "start": 1.7676,
+    "end": 2.0859,
+    "island": 0
+  },
+  {
+    "word": "to",
+    "start": 2.0859,
+    "end": 2.2377,
+    "island": 0
+  },
+  {
+    "word": "a",
+    "start": 2.2377,
+    "end": 2.3745,
+    "island": 0
+  },
+  {
+    "word": "fight",
+    "start": 2.3745,
+    "end": 2.5708,
+    "island": 0
+  },
+  {
+    "word": "to",
+    "start": 2.5708,
+    "end": 2.7225,
+    "island": 0
+  },
+  {
+    "word": "the",
+    "start": 2.7225,
+    "end": 2.8891,
+    "island": 0
+  },
+  {
+    "word": "death",
+    "start": 2.8891,
+    "end": 3.2074,
+    "island": 0
+  },
+  {
+    "word": "because",
+    "start": 3.2074,
+    "end": 3.7994,
+    "island": 0
+  },
+  {
+    "word": "it",
+    "start": 3.7994,
+    "end": 3.9512,
+    "island": 0
+  },
+  {
+    "word": "clipped",
+    "start": 3.9512,
+    "end": 4.2992,
+    "island": 0
+  },
+  {
+    "word": "my",
+    "start": 4.2992,
+    "end": 4.4509,
+    "island": 0
+  },
+  {
+    "word": "pinky",
+    "start": 4.4509,
+    "end": 4.7692,
+    "island": 0
+  },
+  {
+    "word": "toe",
+    "start": 4.7692,
+    "end": 5.0578,
+    "island": 0
+  },
+  {
+    "word": "at",
+    "start": 5.0578,
+    "end": 5.2095,
+    "island": 0
+  },
+  {
+    "word": "2",
+    "start": 5.2095,
+    "end": 5.3792,
+    "island": 0
+  },
+  {
+    "word": "a.m.",
+    "start": 5.3792,
+    "end": 5.549,
+    "island": 0
+  },
+  {
+    "word": "Normal",
+    "start": 5.658,
+    "end": 6.0175,
+    "island": 1
+  },
+  {
+    "word": "people",
+    "start": 6.0175,
+    "end": 6.5086,
+    "island": 1
+  },
+  {
+    "word": "hop",
+    "start": 6.5086,
+    "end": 6.6884,
+    "island": 1
+  },
+  {
+    "word": "around",
+    "start": 6.6884,
+    "end": 7.1795,
+    "island": 1
+  },
+  {
+    "word": "and",
+    "start": 7.1795,
+    "end": 7.3593,
+    "island": 1
+  },
+  {
+    "word": "whisper",
+    "start": 7.3593,
+    "end": 7.7348,
+    "island": 1
+  },
+  {
+    "word": "a",
+    "start": 7.7348,
+    "end": 7.8825,
+    "island": 1
+  },
+  {
+    "word": "bad",
+    "start": 7.8825,
+    "end": 8.0622,
+    "island": 1
+  },
+  {
+    "word": "word.",
+    "start": 8.0622,
+    "end": 8.258,
+    "island": 1
+  },
+  {
+    "word": "I",
+    "start": 8.37,
+    "end": 8.5333,
+    "island": 2
+  },
+  {
+    "word": "set",
+    "start": 8.5333,
+    "end": 8.732,
+    "island": 2
+  },
+  {
+    "word": "my",
+    "start": 8.732,
+    "end": 8.913,
+    "island": 2
+  },
+  {
+    "word": "coffee",
+    "start": 8.913,
+    "end": 9.4561,
+    "island": 2
+  },
+  {
+    "word": "down",
+    "start": 9.4561,
+    "end": 9.6725,
+    "island": 2
+  },
+  {
+    "word": "gently.",
+    "start": 9.6725,
+    "end": 10.07,
+    "island": 2
+  },
+  {
+    "word": "It",
+    "start": 10.182,
+    "end": 10.3321,
+    "island": 3
+  },
+  {
+    "word": "didn't",
+    "start": 10.3321,
+    "end": 10.5262,
+    "island": 3
+  },
+  {
+    "word": "even",
+    "start": 10.5262,
+    "end": 10.8263,
+    "island": 3
+  },
+  {
+    "word": "apologize.",
+    "start": 10.8263,
+    "end": 11.562,
+    "island": 3
+  },
+  {
+    "word": "It",
+    "start": 11.661,
+    "end": 11.827,
+    "island": 4
+  },
+  {
+    "word": "just",
+    "start": 11.827,
+    "end": 12.0255,
+    "island": 4
+  },
+  {
+    "word": "sat",
+    "start": 12.0255,
+    "end": 12.2078,
+    "island": 4
+  },
+  {
+    "word": "there,",
+    "start": 12.2078,
+    "end": 12.556,
+    "island": 4
+  },
+  {
+    "word": "mocking",
+    "start": 12.73,
+    "end": 13.214,
+    "island": 5
+  },
+  {
+    "word": "me.",
+    "start": 13.214,
+    "end": 13.425,
+    "island": 5
+  },
+  {
+    "word": "So",
+    "start": 14.109,
+    "end": 14.3279,
+    "island": 6
+  },
+  {
+    "word": "I",
+    "start": 14.3279,
+    "end": 14.5254,
+    "island": 6
+  },
+  {
+    "word": "powered",
+    "start": 14.5254,
+    "end": 15.2037,
+    "island": 6
+  },
+  {
+    "word": "up",
+    "start": 15.2037,
+    "end": 15.4226,
+    "island": 6
+  },
+  {
+    "word": "to",
+    "start": 15.4226,
+    "end": 15.6416,
+    "island": 6
+  },
+  {
+    "word": "300%.",
+    "start": 15.6416,
+    "end": 16.254,
+    "island": 6
+  },
+  {
+    "word": "My",
+    "start": 16.868,
+    "end": 17.0916,
+    "island": 7
+  },
+  {
+    "word": "goggles",
+    "start": 17.0916,
+    "end": 17.6046,
+    "island": 7
+  },
+  {
+    "word": "flared",
+    "start": 17.6046,
+    "end": 18.0956,
+    "island": 7
+  },
+  {
+    "word": "gold,",
+    "start": 18.0956,
+    "end": 18.363,
+    "island": 7
+  },
+  {
+    "word": "the",
+    "start": 18.462,
+    "end": 18.6488,
+    "island": 8
+  },
+  {
+    "word": "floor",
+    "start": 18.6488,
+    "end": 19.0057,
+    "island": 8
+  },
+  {
+    "word": "shattered,",
+    "start": 19.0057,
+    "end": 19.566,
+    "island": 8
+  },
+  {
+    "word": "and",
+    "start": 19.566,
+    "end": 19.7528,
+    "island": 8
+  },
+  {
+    "word": "I",
+    "start": 19.7528,
+    "end": 19.9062,
+    "island": 8
+  },
+  {
+    "word": "vanished",
+    "start": 19.9062,
+    "end": 20.4499,
+    "island": 8
+  },
+  {
+    "word": "at",
+    "start": 20.4499,
+    "end": 20.62,
+    "island": 8
+  },
+  {
+    "word": "light",
+    "start": 20.62,
+    "end": 20.8401,
+    "island": 8
+  },
+  {
+    "word": "speed.",
+    "start": 20.8401,
+    "end": 21.197,
+    "island": 8
+  },
+  {
+    "word": "50",
+    "start": 21.791,
+    "end": 22.0838,
+    "island": 9
+  },
+  {
+    "word": "punches",
+    "start": 22.0838,
+    "end": 22.5639,
+    "island": 9
+  },
+  {
+    "word": "in",
+    "start": 22.5639,
+    "end": 22.7732,
+    "island": 9
+  },
+  {
+    "word": "one",
+    "start": 22.7732,
+    "end": 23.1714,
+    "island": 9
+  },
+  {
+    "word": "second.",
+    "start": 23.1714,
+    "end": 23.631,
+    "island": 9
+  },
+  {
+    "word": "Every",
+    "start": 24.325,
+    "end": 24.8242,
+    "island": 10
+  },
+  {
+    "word": "window",
+    "start": 24.8242,
+    "end": 25.2019,
+    "island": 10
+  },
+  {
+    "word": "on",
+    "start": 25.2019,
+    "end": 25.3739,
+    "island": 10
+  },
+  {
+    "word": "the",
+    "start": 25.3739,
+    "end": 25.5628,
+    "island": 10
+  },
+  {
+    "word": "block",
+    "start": 25.5628,
+    "end": 25.7853,
+    "island": 10
+  },
+  {
+    "word": "exploded.",
+    "start": 25.7853,
+    "end": 26.335,
+    "island": 10
+  },
+  {
+    "word": "When",
+    "start": 26.447,
+    "end": 26.5883,
+    "island": 11
+  },
+  {
+    "word": "the",
+    "start": 26.5883,
+    "end": 26.718,
+    "island": 11
+  },
+  {
+    "word": "smoke",
+    "start": 26.718,
+    "end": 26.9659,
+    "island": 11
+  },
+  {
+    "word": "cleared,",
+    "start": 26.9659,
+    "end": 27.332,
+    "island": 11
+  },
+  {
+    "word": "the",
+    "start": 27.434,
+    "end": 27.6293,
+    "island": 12
+  },
+  {
+    "word": "table",
+    "start": 27.6293,
+    "end": 28.0026,
+    "island": 12
+  },
+  {
+    "word": "didn't",
+    "start": 28.0026,
+    "end": 28.2327,
+    "island": 12
+  },
+  {
+    "word": "have",
+    "start": 28.2327,
+    "end": 28.5885,
+    "island": 12
+  },
+  {
+    "word": "a",
+    "start": 28.5885,
+    "end": 28.749,
+    "island": 12
+  },
+  {
+    "word": "scratch.",
+    "start": 28.749,
+    "end": 29.014,
+    "island": 12
+  },
+  {
+    "word": "Now",
+    "start": 29.628,
+    "end": 29.865,
+    "island": 13
+  },
+  {
+    "word": "it",
+    "start": 29.865,
+    "end": 30.081,
+    "island": 13
+  },
+  {
+    "word": "was",
+    "start": 30.081,
+    "end": 30.318,
+    "island": 13
+  },
+  {
+    "word": "personal.",
+    "start": 30.318,
+    "end": 31.008,
+    "island": 13
+  },
+  {
+    "word": "I",
+    "start": 31.12,
+    "end": 31.2306,
+    "island": 14
+  },
+  {
+    "word": "jumped",
+    "start": 31.2306,
+    "end": 31.4997,
+    "island": 14
+  },
+  {
+    "word": "above",
+    "start": 31.4997,
+    "end": 31.8553,
+    "island": 14
+  },
+  {
+    "word": "the",
+    "start": 31.8553,
+    "end": 31.9899,
+    "island": 14
+  },
+  {
+    "word": "roof,",
+    "start": 31.9899,
+    "end": 32.235,
+    "island": 14
+  },
+  {
+    "word": "summoned",
+    "start": 32.334,
+    "end": 32.8649,
+    "island": 15
+  },
+  {
+    "word": "a",
+    "start": 32.8649,
+    "end": 33.0148,
+    "island": 15
+  },
+  {
+    "word": "glowing",
+    "start": 33.0148,
+    "end": 33.3958,
+    "island": 15
+  },
+  {
+    "word": "energy",
+    "start": 33.3958,
+    "end": 33.8942,
+    "island": 15
+  },
+  {
+    "word": "sword,",
+    "start": 33.8942,
+    "end": 34.1091,
+    "island": 15
+  },
+  {
+    "word": "and",
+    "start": 34.1091,
+    "end": 34.2915,
+    "island": 15
+  },
+  {
+    "word": "sliced",
+    "start": 34.2915,
+    "end": 34.6563,
+    "island": 15
+  },
+  {
+    "word": "the",
+    "start": 34.6563,
+    "end": 34.8387,
+    "island": 15
+  },
+  {
+    "word": "entire",
+    "start": 34.8387,
+    "end": 35.3371,
+    "island": 15
+  },
+  {
+    "word": "house",
+    "start": 35.3371,
+    "end": 35.8192,
+    "island": 15
+  },
+  {
+    "word": "in",
+    "start": 35.8192,
+    "end": 35.9853,
+    "island": 15
+  },
+  {
+    "word": "half.",
+    "start": 35.9853,
+    "end": 36.184,
+    "island": 15
+  },
+  {
+    "word": "The",
+    "start": 37.298,
+    "end": 37.4321,
+    "island": 16
+  },
+  {
+    "word": "house",
+    "start": 37.4321,
+    "end": 37.7866,
+    "island": 16
+  },
+  {
+    "word": "is",
+    "start": 37.7866,
+    "end": 37.9087,
+    "island": 16
+  },
+  {
+    "word": "gone.",
+    "start": 37.9087,
+    "end": 38.153,
+    "island": 16
+  },
+  {
+    "word": "My",
+    "start": 38.265,
+    "end": 38.4544,
+    "island": 17
+  },
+  {
+    "word": "coffee",
+    "start": 38.4544,
+    "end": 39.0226,
+    "island": 17
+  },
+  {
+    "word": "didn't",
+    "start": 39.0226,
+    "end": 39.2676,
+    "island": 17
+  },
+  {
+    "word": "spill",
+    "start": 39.2676,
+    "end": 39.5127,
+    "island": 17
+  },
+  {
+    "word": "a",
+    "start": 39.5127,
+    "end": 39.6835,
+    "island": 17
+  },
+  {
+    "word": "drop.",
+    "start": 39.6835,
+    "end": 39.91,
+    "island": 17
+  },
+  {
+    "word": "And",
+    "start": 40.022,
+    "end": 40.2009,
+    "island": 18
+  },
+  {
+    "word": "right",
+    "start": 40.2009,
+    "end": 40.4117,
+    "island": 18
+  },
+  {
+    "word": "in",
+    "start": 40.4117,
+    "end": 40.5747,
+    "island": 18
+  },
+  {
+    "word": "the",
+    "start": 40.5747,
+    "end": 40.7536,
+    "island": 18
+  },
+  {
+    "word": "crater",
+    "start": 40.7536,
+    "end": 41.1114,
+    "island": 18
+  },
+  {
+    "word": "sits",
+    "start": 41.1114,
+    "end": 41.3062,
+    "island": 18
+  },
+  {
+    "word": "the",
+    "start": 41.3062,
+    "end": 41.4851,
+    "island": 18
+  },
+  {
+    "word": "table,",
+    "start": 41.4851,
+    "end": 41.827,
+    "island": 18
+  },
+  {
+    "word": "completely",
+    "start": 41.926,
+    "end": 42.5685,
+    "island": 19
+  },
+  {
+    "word": "untouched.",
+    "start": 42.5685,
+    "end": 43.196,
+    "island": 19
+  },
+  {
+    "word": "I",
+    "start": 43.79,
+    "end": 43.9387,
+    "island": 20
+  },
+  {
+    "word": "stepped",
+    "start": 43.9387,
+    "end": 44.3169,
+    "island": 20
+  },
+  {
+    "word": "forward,",
+    "start": 44.3169,
+    "end": 44.695,
+    "island": 20
+  },
+  {
+    "word": "clipped",
+    "start": 44.794,
+    "end": 45.0943,
+    "island": 21
+  },
+  {
+    "word": "my",
+    "start": 45.0943,
+    "end": 45.2253,
+    "island": 21
+  },
+  {
+    "word": "other",
+    "start": 45.2253,
+    "end": 45.4999,
+    "island": 21
+  },
+  {
+    "word": "toe.",
+    "start": 45.4999,
+    "end": 45.749,
+    "island": 21
+  },
+  {
+    "word": "So",
+    "start": 46.463,
+    "end": 46.6382,
+    "island": 22
+  },
+  {
+    "word": "tell",
+    "start": 46.6382,
+    "end": 46.8478,
+    "island": 22
+  },
+  {
+    "word": "me,",
+    "start": 46.8478,
+    "end": 47.023,
+    "island": 22
+  },
+  {
+    "word": "am",
+    "start": 47.125,
+    "end": 47.3505,
+    "island": 23
+  },
+  {
+    "word": "I",
+    "start": 47.3505,
+    "end": 47.5322,
+    "island": 23
+  },
+  {
+    "word": "crazy,",
+    "start": 47.5322,
+    "end": 47.955,
+    "island": 23
+  },
+  {
+    "word": "or",
+    "start": 48.057,
+    "end": 48.1967,
+    "island": 24
+  },
+  {
+    "word": "does",
+    "start": 48.1967,
+    "end": 48.4762,
+    "island": 24
+  },
+  {
+    "word": "it",
+    "start": 48.4762,
+    "end": 48.616,
+    "island": 24
+  },
+  {
+    "word": "make",
+    "start": 48.616,
+    "end": 48.8954,
+    "island": 24
+  },
+  {
+    "word": "sense",
+    "start": 48.8954,
+    "end": 49.1886,
+    "island": 24
+  },
+  {
+    "word": "why?",
+    "start": 49.1886,
+    "end": 49.342,
+    "island": 24
+  }
+]

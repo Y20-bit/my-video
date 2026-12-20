@@ -11,9 +11,12 @@ export type FaceExpr =
   | "cry"
   | "whisper"
   | "yell"
-  | "love";
+  | "love"
+  | "squint"
+  | "grit"
+  | "goggleRage";
 
-export type ActorRole = "burglar" | "santa" | "kid" | "mom" | "dad";
+export type ActorRole = "burglar" | "santa" | "kid" | "mom" | "dad" | "yogi";
 
 export type ActorOptions = {
   role: ActorRole;
@@ -52,6 +55,9 @@ export interface ActorRig {
   skiMask?: THREE.Group;
   santaHat?: THREE.Group;
   beard?: THREE.Group;
+  goggles?: THREE.Group;
+  goggleLensMats?: THREE.MeshStandardMaterial[];
+  goggleGlintAnchor?: THREE.Object3D;
   leftShoe?: THREE.Mesh;
   rightShoe?: THREE.Mesh;
   leftSock?: THREE.Mesh;
@@ -59,6 +65,8 @@ export interface ActorRig {
   tearLeft?: THREE.Group;
   tearRight?: THREE.Group;
   sweatGroup?: THREE.Group;
+  headSeed?: number;
+  headBaseY?: number;
   // Internal caches
   lastFaceKey: string;
   torsoY: number;
@@ -91,7 +99,7 @@ export function drawFaceCanvas(
   blink: number, // 0 open, 0.5 half, 1 shut
   lookX = 0, // -1..1
   lookY = 0, // -1..1
-  opts?: { dominoMask?: boolean; glasses?: boolean; skiMask?: boolean; whiteMask?: boolean }
+  opts?: { dominoMask?: boolean; glasses?: boolean; skiMask?: boolean; whiteMask?: boolean; shiftX?: number }
 ): void {
   const g = c.getContext("2d")!;
   const W = c.width;
@@ -150,28 +158,31 @@ export function drawFaceCanvas(
     }
   }
 
-  // Eye placement: 0.26 W apart (measured reference ratio)
+  // Eye placement: 0.26 W apart (measured reference ratio), shifted +0.07 W toward facing side on Yogi
   const isShock = expr === "shock" || expr === "panic";
-  const exOff = (isShock ? 12.2 : 13.0) * u;
+  const faceShift = opts?.shiftX ?? 0;
+  const exOff = (isShock ? 11.2 : 13.0) * u;
   const ey = cy - 1 * u;
   const lx = lookX * 3.0 * u;
   const ly = lookY * 2.0 * u;
+  const fcx = cx + faceShift * u;
 
   const drawBrow = (side: number, dI: number, dO: number, extraY = 0) => {
-    const x0 = cx + side * exOff - side * 8.5 * u;
-    const x1 = cx + side * exOff + side * 8.5 * u;
-    const by = ey - 18.5 * u + extraY * u;
+    const x0 = fcx + side * exOff - side * 8.6 * u;
+    const x1 = fcx + side * exOff + side * 8.6 * u;
+    const by = ey - 19.5 * u + extraY * u;
+    // Tapered reference brow (thick inner -> thinner outer)
     g.strokeStyle = INK;
     g.lineCap = "round";
-    g.lineWidth = 4.5 * u;
     g.beginPath();
     g.moveTo(x0, by + dI * u);
     g.lineTo(x1, by + dO * u);
+    g.lineWidth = 4.9 * u;
     g.stroke();
   };
 
   for (const side of [-1, 1]) {
-    const x = cx + side * exOff;
+    const x = fcx + side * exOff;
 
     if (blink >= 0.85) {
       g.strokeStyle = INK;
@@ -193,6 +204,29 @@ export function drawFaceCanvas(
       g.moveTo(x - 9 * u, ey + 1 * u);
       g.lineTo(x + 9 * u, ey + 1 * u);
       g.stroke();
+    } else if (expr === "goggleRage") {
+      // Blazing fierce gold/white slit eyes behind goggles (no catchlights, pure fury)
+      g.fillStyle = "#fff5b0";
+      g.beginPath();
+      g.moveTo(x - 8.5 * u, ey + (side > 0 ? -3.0 : 2.0) * u);
+      g.lineTo(x + 8.5 * u, ey + (side > 0 ? 2.0 : -3.0) * u);
+      g.lineTo(x + 7.2 * u, ey + 5.5 * u);
+      g.lineTo(x - 7.2 * u, ey + 5.5 * u);
+      g.closePath();
+      g.fill();
+    } else if (expr === "squint") {
+      // Narrow annoyed deadpan squint (classic Yogi staring at furniture)
+      g.strokeStyle = INK;
+      g.lineWidth = 4.2 * u;
+      g.lineCap = "round";
+      g.beginPath();
+      g.moveTo(x - 9.0 * u, ey + 0.5 * u);
+      g.lineTo(x + 9.0 * u, ey + 0.5 * u);
+      g.stroke();
+      g.fillStyle = INK;
+      g.beginPath();
+      g.ellipse(x + lx, ey + 2.2 * u, 5.2 * u, 2.2 * u, 0, 0, Math.PI);
+      g.fill();
     } else if (expr === "shock" || expr === "panic") {
       // Giant nearly-touching sclera circles, tiny pupils, zero catchlights
       const rad = expr === "shock" ? 10.6 * u : 9.4 * u;
@@ -205,7 +239,7 @@ export function drawFaceCanvas(
       g.stroke();
       g.fillStyle = INK;
       g.beginPath();
-      g.arc(x + lx * 0.8 - side * 0.8 * u, ey + ly * 0.8 + 0.8 * u, 3.1 * u, 0, Math.PI * 2);
+      g.arc(x + lx * 0.8 - side * 0.8 * u, ey + ly * 0.8 + 0.8 * u, 3.0 * u, 0, Math.PI * 2);
       g.fill();
     } else if (expr === "happy" || expr === "love" || expr === "cry") {
       g.strokeStyle = INK;
@@ -232,11 +266,11 @@ export function drawFaceCanvas(
       g.stroke();
       g.fillStyle = INK;
       g.beginPath();
-      g.arc(x + lx * 0.6, ey + ly * 0.6, 3.2 * u, 0, Math.PI * 2);
+      g.arc(x + lx * 0.6, ey + ly * 0.6, 3.1 * u, 0, Math.PI * 2);
       g.fill();
     } else {
-      // Measured deadpan lidded half-disc default (neutral, smirk, anger, jealous, whisper)
-      const drop = expr === "anger" || expr === "jealous" ? 1.5 * u : 0;
+      // Measured deadpan lidded half-disc default (neutral, smirk, anger, jealous, whisper, grit)
+      const drop = expr === "anger" || expr === "jealous" || expr === "grit" ? 1.8 * u : 0;
       g.fillStyle = INK;
       g.beginPath();
       g.ellipse(x + lx, ey - 0.5 * u + drop, 7.2 * u, 6.0 * u, 0, 0, Math.PI);
@@ -253,7 +287,8 @@ export function drawFaceCanvas(
     // Brows
     if (expr === "shock") drawBrow(side, -5.5, -4.5, -3.5);
     else if (expr === "panic") drawBrow(side, -5.0, 2.5, -1.5);
-    else if (expr === "anger" || expr === "jealous") drawBrow(side, 5.5, -3.0, 2.0);
+    else if (expr === "anger" || expr === "jealous" || expr === "grit" || expr === "goggleRage") drawBrow(side, 6.2, -3.4, 2.0);
+    else if (expr === "squint") drawBrow(side, 3.2, -1.6, 2.5);
     else if (expr === "smirk") drawBrow(side, side > 0 ? -4.5 : 1.0, side > 0 ? -5.0 : -0.5, 0);
     else if (expr === "happy" || expr === "love") drawBrow(side, -2.5, -2.5, 0);
     else if (expr === "cry") drawBrow(side, -4.0, 2.5, 0);
@@ -277,8 +312,8 @@ export function drawFaceCanvas(
     g.stroke();
   }
 
-  // Mouths (y + 20u)
-  const mx = cx + lookX * 3.0 * u;
+  // Mouths (y + 20u, shifted toward facing side!)
+  const mx = fcx + lookX * 3.0 * u;
   const my = cy + 20.5 * u;
   g.lineCap = "round";
   g.lineJoin = "round";
@@ -368,19 +403,29 @@ export function drawFaceCanvas(
       break;
     case "anger":
     case "jealous":
+    case "grit":
+    case "goggleRage":
       g.fillStyle = "#ffffff";
       g.strokeStyle = INK;
       g.lineWidth = 3.2 * u;
       g.beginPath();
-      g.roundRect(mx - 11.5 * u, my - 3.5 * u, 23 * u, 8.2 * u, 2.5 * u);
+      g.roundRect(mx - 11.8 * u, my - 3.6 * u, 23.6 * u, 8.6 * u, 2.5 * u);
       g.fill();
       g.stroke();
       for (const k of [-6, 0, 6]) {
         g.beginPath();
-        g.moveTo(mx + k * u, my - 3.5 * u);
-        g.lineTo(mx + k * u, my + 4.7 * u);
+        g.moveTo(mx + k * u, my - 3.6 * u);
+        g.lineTo(mx + k * u, my + 5.0 * u);
         g.stroke();
       }
+      break;
+    case "squint":
+      g.strokeStyle = INK;
+      g.lineWidth = 3.8 * u;
+      g.beginPath();
+      g.moveTo(mx - 7.0 * u, my + 0.5 * u);
+      g.lineTo(mx + 6.5 * u, my - 0.8 * u);
+      g.stroke();
       break;
   }
 
@@ -449,6 +494,22 @@ function makeTorsoTexture(role: ActorRole): THREE.CanvasTexture {
     g.fillRect(236, 0, 40, 512);
     g.fillStyle = "#6c3078";
     g.fillRect(0, 295, 512, 42);
+  } else if (role === "yogi") {
+    // Minimal iconic white-bean lounge silhouette with crisp subtle midnight belt trim
+    g.fillStyle = "#f2eef2";
+    g.fillRect(0, 0, 512, 512);
+    // Subtle dark slate shorts/lounge bottom band + tiny plum collar trim
+    g.fillStyle = "#2d354d";
+    g.fillRect(0, 365, 512, 147);
+    g.fillStyle = "#241726";
+    g.fillRect(0, 355, 512, 14);
+    // Softer clean white-bean torso shading + dark plum waist band (crisp white belly!)
+    const gr = g.createLinearGradient(0, 0, 512, 0);
+    gr.addColorStop(0, "rgba(232,226,242,0.22)");
+    gr.addColorStop(0.55, "rgba(255,255,255,0)");
+    gr.addColorStop(1, "rgba(218,210,234,0.18)");
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 512, 355);
   } else {
     g.fillStyle = "#356e54"; // Forest-green cozy cardigan
     g.fillRect(0, 0, 512, 512);
@@ -530,6 +591,231 @@ function createLimb(
   return { hipOrShoulder, upper, joint, elbowOrKnee, lower, end };
 }
 
+/** Deterministic seeded pseudo-random helper in [-1, 1]. */
+function hashSigned(n: number): number {
+  const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+  return (s - Math.floor(s)) * 2.0 - 1.0;
+}
+
+/**
+ * Deform a unit-ish sphere continuously using measured `characters.md` superellipse bean contour:
+ *   H/W ≈ 0.94, nTop ≈ 1.75 (slightly pointed crown), nBot ≈ 2.30 (fuller jaw),
+ *   egg ≈ -0.12 (narrower chin), asym ≈ +0.08 (facing cheek bulge), subtle ±3° tilt + seed wobble.
+ */
+function makeSuperellipseBeanGeometry(
+  rx: number,
+  seed = 1,
+  facing = 1,
+  thetaStart = 0,
+  thetaLength = Math.PI
+): THREE.SphereGeometry {
+  const geo = new THREE.SphereGeometry(1.0, 48, 36, 0, Math.PI * 2, thetaStart, thetaLength);
+  const bRatio = 0.94 + hashSigned(seed + 1) * 0.03;
+  const egg = -0.12 + hashSigned(seed + 2) * 0.02;
+  const nTop = 1.75 + hashSigned(seed + 3) * 0.12;
+  const nBot = 2.30 + hashSigned(seed + 4) * 0.12;
+  const asym = (0.08 + Math.abs(hashSigned(seed + 5)) * 0.02) * (facing >= 0 ? 1 : -1);
+  const rotZ = hashSigned(seed + 6) * (3.0 * Math.PI / 180);
+  const cosR = Math.cos(rotZ);
+  const sinR = Math.sin(rotZ);
+  const p2 = hashSigned(seed + 7) * Math.PI;
+  const p3 = hashSigned(seed + 8) * Math.PI;
+
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const ux = pos.getX(i);
+    const uy = pos.getY(i);
+    const uz = pos.getZ(i);
+    // Superellipse exponent blending smoothly across equator
+    const n = uy >= 0 ? nTop : nBot;
+    const p = 2.0 / n;
+    const rHoriz = Math.hypot(ux, uz);
+    const sx = rHoriz > 1e-5 ? Math.pow(rHoriz, p) / rHoriz : 1.0;
+    let x = ux * sx;
+    let z = uz * sx;
+    let y = Math.sign(uy) * Math.pow(Math.abs(uy), p);
+
+    // Egg chin taper (narrower at bottom y=-1 when egg < 0 -> scale by 1 - egg*y? Wait: in canvas y+ is down!
+    // In 3D Y+ is UP: negative chin at y=-1 means multiply by (1 + (-egg)*y) = (1 + 0.12*y)!)
+    const taper = 1.0 + (-egg) * y * 0.88;
+    x *= taper;
+    z *= taper;
+
+    // Facing cheek bulge (+X side when facing > 0)
+    const bulge = 1.0 + asym * (x > 0 ? Math.min(1, x) : 0.25 * x);
+    x *= bulge;
+
+    // Subtle organic 0.8% contour wobble
+    const ang = Math.atan2(y, x);
+    const wob = 1.0 + 0.008 * (Math.sin(ang * 2 + p2) * 0.6 + Math.sin(ang * 3 + p3) * 0.4);
+    x *= wob * rx;
+    y *= wob * rx * bRatio;
+    z *= wob * rx * 0.94;
+
+    // Apply subtle ±3° head tilt
+    const rxOut = x * cosR - y * sinR;
+    const ryOut = x * sinR + y * cosR;
+    pos.setXYZ(i, rxOut, ryOut, z);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/** Smooth variable-width dark plum `#241726` backface outline weighted 3:1 toward bottom/shadow side! */
+function makePlumOutlineMaterial(baseWidth: number, colorHex = "#241726"): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: true,
+    uniforms: {
+      uWidth: { value: baseWidth },
+      uColor: { value: new THREE.Color(colorHex) },
+    },
+    vertexShader: /* glsl */ `
+      uniform float uWidth;
+      void main() {
+        vec3 n = normalize(normal);
+        // 3:1 thick/thin ratio weighted toward bottom-right shadow side (matching characters.md 64 deg!)
+        float bias = clamp(dot(n, normalize(vec3(0.38, -0.88, -0.26))), -1.0, 1.0);
+        float w = uWidth * mix(0.50, 1.50, bias * 0.5 + 0.5);
+        vec3 extruded = position + n * w;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(extruded, 1.0);
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uColor;
+      void main() {
+        gl_FragColor = vec4(uColor, 1.0);
+      }
+    `,
+  });
+}
+
+/** Sculpted bright white crescent-shaded head material (soft lavender shadow [0.92, 0.90, 0.96], zero mud). */
+function makeYogiHeadMaterial(): THREE.MeshLambertMaterial {
+  const m = new THREE.MeshLambertMaterial({ color: HEAD_COL });
+  m.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace(
+      "#include <lights_fragment_end>",
+      /* glsl */ `
+      #include <lights_fragment_end>
+      {
+        vec3 shTint = vec3(0.92, 0.90, 0.96);
+        float upDot = dot(normalize(geometryNormal), normalize(vec3(-0.35, 0.65, 0.65)));
+        float crescent = smoothstep(-0.35, 0.48, upDot);
+        vec3 base = diffuseColor.rgb * mix(shTint * 0.92, vec3(1.04), crescent);
+        // Blend cleanly with scene lights (captures blazing gold aura & cool moonlight without turning grey!)
+        vec3 sceneTint = clamp(reflectedLight.directDiffuse + reflectedLight.indirectDiffuse, vec3(0.58, 0.62, 0.78), vec3(1.65, 1.52, 1.38));
+        reflectedLight.directDiffuse = base * mix(vec3(0.88, 0.87, 0.96), sceneTint, 0.52);
+        reflectedLight.indirectDiffuse = vec3(0.0);
+      }
+      `
+    );
+  };
+  m.customProgramCacheKey = () => "yogi_crescent_head_v1";
+  return m;
+}
+
+/** Yogi's indestructible bright yellow ceramic coffee mug (with dark coffee + animated white steam wisps!). */
+export function createYellowMug(scale = 1.0, layer = 0): { group: THREE.Group; updateSteam: (phase: number) => void } {
+  const group = new THREE.Group();
+  const yellowMat = new THREE.MeshPhongMaterial({
+    color: "#ffd11a",
+    specular: "#fffbe0",
+    shininess: 95,
+  });
+  const innerMat = new THREE.MeshPhongMaterial({
+    color: "#f4edd4",
+    specular: "#ffffff",
+    shininess: 65,
+    side: THREE.DoubleSide,
+  });
+  const coffeeMat = new THREE.MeshPhongMaterial({
+    color: "#2b160c",
+    specular: "#bfa48c",
+    shininess: 110,
+  });
+
+  // Outer mug lathe profile (bottom flush at y=0)
+  const pts: THREE.Vector2[] = [
+    new THREE.Vector2(0.001, 0.0),
+    new THREE.Vector2(0.068, 0.0),
+    new THREE.Vector2(0.074, 0.012),
+    new THREE.Vector2(0.076, 0.145),
+    new THREE.Vector2(0.072, 0.158),
+    new THREE.Vector2(0.062, 0.158),
+  ];
+  const body = new THREE.Mesh(new THREE.LatheGeometry(pts, 24), yellowMat);
+  body.castShadow = true;
+  body.receiveShadow = true;
+  group.add(body);
+
+  // Subtle cream rim inner wall
+  const rimWall = new THREE.Mesh(new THREE.CylinderGeometry(0.063, 0.061, 0.036, 20, 1, true), innerMat);
+  rimWall.position.y = 0.14;
+  group.add(rimWall);
+
+  // Glossy hot coffee disc (stays perfectly flat & unspilled!)
+  const coffee = new THREE.Mesh(new THREE.CircleGeometry(0.062, 20), coffeeMat);
+  coffee.rotation.x = -Math.PI * 0.5;
+  coffee.position.y = 0.132;
+  group.add(coffee);
+
+  // Classic yellow curved C-handle
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.044, 0.011, 8, 18, Math.PI * 1.15), yellowMat);
+  handle.position.set(0.073, 0.082, 0);
+  handle.rotation.z = -Math.PI * 0.58;
+  handle.castShadow = true;
+  group.add(handle);
+
+  // Cute bold ink stripe band near base for instant silhouette recognition
+  const bandMat = new THREE.MeshBasicMaterial({ color: "#241726" });
+  const band = new THREE.Mesh(new THREE.TorusGeometry(0.0745, 0.0045, 6, 24), bandMat);
+  band.rotation.x = Math.PI * 0.5;
+  band.position.y = 0.025;
+  band.userData.noInk = true;
+  band.layers.set(3);
+  group.add(band);
+
+  // 3 gentle animated white steam wisps (on NOINK layer!)
+  const steamGroup = new THREE.Group();
+  const steamMat = new THREE.MeshBasicMaterial({
+    color: "#ffffff",
+    transparent: true,
+    opacity: 0.48,
+    depthWrite: false,
+  });
+  const wisps: THREE.Mesh[] = [];
+  for (let i = 0; i < 3; i++) {
+    const w = new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 8), steamMat.clone());
+    w.userData.noInk = true;
+    w.layers.set(3);
+    wisps.push(w);
+    steamGroup.add(w);
+  }
+  group.add(steamGroup);
+
+  group.traverse((o) => {
+    if ((o as THREE.Mesh).isMesh && !o.userData.noInk) {
+      o.layers.set(layer);
+    }
+  });
+  group.scale.setScalar(scale);
+
+  const updateSteam = (phase: number) => {
+    wisps.forEach((w, i) => {
+      const u = (phase * 0.65 + i / wisps.length) % 1;
+      w.position.set(
+        Math.sin(phase * 2.4 + i * 2.1) * 0.018 * (0.5 + u),
+        0.165 + u * 0.16,
+        Math.cos(phase * 1.9 + i * 1.7) * 0.012
+      );
+      w.scale.setScalar(0.55 + u * 0.95);
+      (w.material as THREE.MeshBasicMaterial).opacity = Math.sin(u * Math.PI) * 0.42;
+    });
+  };
+  return { group, updateSteam };
+}
+
 /** Build sculpted slightly egg-tapered 3D bean head (or cap slice sharing exact deformation!). */
 function makeBeanHeadGeometry(
   radius: number,
@@ -573,23 +859,24 @@ function makeBeanTorsoGeometry(radW: number, height: number): THREE.LatheGeometr
 }
 
 export function createActor3D(opts: ActorOptions): ActorRig {
-  const { role, materialAdapter, noInkLayer = 3 } = opts;
+  const { role, materialAdapter, noInkLayer = 3, seed = 7 } = opts;
+  const isYogi = role === "yogi";
   const wrap = (m: THREE.Material) => (materialAdapter ? materialAdapter(m) : m);
 
   const isKid = role === "kid";
   const isSanta = role === "santa";
   const baseScale = isKid ? 0.76 : isSanta ? 1.08 : role === "mom" ? 0.96 : 1.0;
 
-  const headR = isKid ? 0.255 : 0.248;
-  const torsoH = isKid ? 0.48 : isSanta ? 0.68 : 0.62;
-  const torsoR = isKid ? 0.205 : isSanta ? 0.29 : 0.225;
-  const thighLen = isKid ? 0.22 : 0.34;
-  const shinLen = isKid ? 0.21 : 0.34;
+  const headR = isKid ? 0.255 : isYogi ? 0.268 : 0.248;
+  const torsoH = isKid ? 0.48 : isSanta ? 0.68 : isYogi ? 0.58 : 0.62;
+  const torsoR = isKid ? 0.205 : isSanta ? 0.29 : isYogi ? 0.215 : 0.225;
+  const thighLen = isKid ? 0.22 : isYogi ? 0.35 : 0.34;
+  const shinLen = isKid ? 0.21 : isYogi ? 0.35 : 0.34;
   const upperArmLen = isKid ? 0.20 : 0.27;
   const foreArmLen = isKid ? 0.19 : 0.26;
   const hipY = thighLen + shinLen + 0.04;
   const torsoY = hipY + torsoH * 0.46;
-  const headY = torsoY + torsoH * 0.46 + headR * 0.80;
+  const headY = torsoY + torsoH * 0.46 + headR * 0.78;
 
   const root = new THREE.Group();
   root.scale.setScalar(baseScale);
@@ -597,9 +884,16 @@ export function createActor3D(opts: ActorOptions): ActorRig {
   root.add(body);
 
   // Materials
-  const headMat = wrap(new THREE.MeshLambertMaterial({ color: HEAD_COL }));
+  const headMat = isYogi ? makeYogiHeadMaterial() : wrap(new THREE.MeshLambertMaterial({ color: HEAD_COL }));
   const torsoTex = makeTorsoTexture(role);
-  const torsoMat = wrap(new THREE.MeshLambertMaterial({ map: torsoTex, color: "#ffffff" }));
+  const torsoMat = isYogi
+    ? (() => {
+        const m = makeYogiHeadMaterial();
+        m.map = torsoTex;
+        m.color.set("#ffffff");
+        return m;
+      })()
+    : wrap(new THREE.MeshLambertMaterial({ map: torsoTex, color: "#ffffff" }));
 
   const limbCol =
     role === "burglar"
@@ -610,7 +904,9 @@ export function createActor3D(opts: ActorOptions): ActorRig {
           ? "#34649c"
           : role === "mom"
             ? "#703c7a"
-            : "#2e5946";
+            : role === "yogi"
+              ? "#241726"
+              : "#2e5946";
   const pantsCol =
     role === "burglar"
       ? "#1d202d"
@@ -620,18 +916,35 @@ export function createActor3D(opts: ActorOptions): ActorRig {
           ? "#2c4c7c"
           : role === "mom"
             ? "#5a3266"
-            : "#363c48";
+            : role === "yogi"
+              ? "#241726"
+              : "#363c48";
   const handCol = role === "santa" ? "#261d24" : INK;
-  const armMat = wrap(new THREE.MeshLambertMaterial({ color: limbCol }));
-  const legMat = wrap(new THREE.MeshLambertMaterial({ color: pantsCol }));
-  const handMat = wrap(new THREE.MeshLambertMaterial({ color: handCol }));
+  const armMat = isYogi
+    ? new THREE.MeshLambertMaterial({ color: limbCol })
+    : wrap(new THREE.MeshLambertMaterial({ color: limbCol }));
+  const legMat = isYogi
+    ? new THREE.MeshLambertMaterial({ color: pantsCol })
+    : wrap(new THREE.MeshLambertMaterial({ color: pantsCol }));
+  const handMat = isYogi
+    ? new THREE.MeshLambertMaterial({ color: handCol })
+    : wrap(new THREE.MeshLambertMaterial({ color: handCol }));
 
   // Torso (rotated so texture seam stays at back -Z)
-  const torso = new THREE.Mesh(makeBeanTorsoGeometry(torsoR, torsoH), torsoMat);
+  const torsoGeo = makeBeanTorsoGeometry(torsoR, torsoH);
+  const torso = new THREE.Mesh(torsoGeo, torsoMat);
   torso.position.y = torsoY;
   torso.rotation.y = Math.PI * 0.5;
   torso.castShadow = true;
   torso.receiveShadow = true;
+  if (isYogi) {
+    torso.userData.noInk = true;
+    torso.layers.set(noInkLayer);
+    const torsoOut = new THREE.Mesh(torsoGeo, makePlumOutlineMaterial(0.022));
+    torsoOut.userData.noInk = true;
+    torsoOut.layers.set(noInkLayer);
+    torso.add(torsoOut);
+  }
   body.add(torso);
 
   // Real 3D brass belt buckle & subtle flush fur collar on Santa (+Z front!)
@@ -652,9 +965,21 @@ export function createActor3D(opts: ActorOptions): ActorRig {
   headGroup.position.set(0, headY, 0);
   body.add(headGroup);
 
-  const headMesh = new THREE.Mesh(makeBeanHeadGeometry(headR), headMat);
+  const headGeo = isYogi
+    ? makeSuperellipseBeanGeometry(headR, seed, 1)
+    : makeBeanHeadGeometry(headR);
+  const headMesh = new THREE.Mesh(headGeo, headMat);
   headMesh.castShadow = true;
   headMesh.receiveShadow = true;
+  if (isYogi) {
+    headMesh.userData.noInk = true;
+    headMesh.layers.set(noInkLayer);
+    // Single smooth variable-width dark plum backface outline (~5% W, 3:1 bottom/shadow weighted!)
+    const headOutline = new THREE.Mesh(headGeo, makePlumOutlineMaterial(headR * 2.0 * 0.048));
+    headOutline.userData.noInk = true;
+    headOutline.layers.set(noInkLayer);
+    headGroup.add(headOutline);
+  }
   headGroup.add(headMesh);
 
   // Front curved Canvas2D face decal shell (slightly proud of front hemisphere, zero clipping)
@@ -665,26 +990,78 @@ export function createActor3D(opts: ActorOptions): ActorRig {
   drawFaceCanvas(faceCanvas, "neutral", 0, 0, 0, {
     dominoMask: role === "burglar",
     glasses: role === "dad",
+    shiftX: isYogi ? 7.0 : 0,
   });
   faceTex.needsUpdate = true;
 
-  const faceGeo = new THREE.SphereGeometry(headR + 0.008, 28, 20, -Math.PI * 0.34 + Math.PI * 0.5, Math.PI * 0.68, Math.PI * 0.14, Math.PI * 0.72);
-  // Align decal straight along +Z
-  faceGeo.rotateY(0);
-  const fpos = faceGeo.attributes.position;
-  for (let i = 0; i < fpos.count; i++) {
-    const x = fpos.getX(i);
-    const y = fpos.getY(i);
-    const z = fpos.getZ(i);
-    const yn = y / (headR + 0.008);
-    const egg = 1.0 - 0.11 * Math.max(-1, Math.min(1, -yn));
-    fpos.setXYZ(i, x * egg * 1.05, y * 0.94, z * egg * 0.96);
+  let faceGeo: THREE.SphereGeometry;
+  if (isYogi) {
+    // Share EXACT superellipse deformation shifted cleanly outward by +0.008 so zero clipping!
+    faceGeo = makeSuperellipseBeanGeometry(headR + 0.009, seed, 1);
+    // Subset front-facing UV window cleanly by building a patch directly with matching vertex formula
+    const patch = new THREE.SphereGeometry(
+      1.0,
+      28,
+      22,
+      Math.PI * 0.5 - Math.PI * 0.34,
+      Math.PI * 0.68,
+      Math.PI * 0.16,
+      Math.PI * 0.68
+    );
+    const fullRef = makeSuperellipseBeanGeometry(headR + 0.0095, seed, 1);
+    // Copy superellipse math onto patch vertices
+    const bRatio = 0.94 + hashSigned(seed + 1) * 0.03;
+    const egg = -0.12 + hashSigned(seed + 2) * 0.02;
+    const nTop = 1.75 + hashSigned(seed + 3) * 0.12;
+    const nBot = 2.30 + hashSigned(seed + 4) * 0.12;
+    const asym = 0.08 + Math.abs(hashSigned(seed + 5)) * 0.02;
+    const rotZ = hashSigned(seed + 6) * (3.0 * Math.PI / 180);
+    const cosR = Math.cos(rotZ);
+    const sinR = Math.sin(rotZ);
+    const p2 = hashSigned(seed + 7) * Math.PI;
+    const p3 = hashSigned(seed + 8) * Math.PI;
+    const fpos = patch.attributes.position;
+    for (let i = 0; i < fpos.count; i++) {
+      const ux = fpos.getX(i);
+      const uy = fpos.getY(i);
+      const uz = fpos.getZ(i);
+      const n = uy >= 0 ? nTop : nBot;
+      const p = 2.0 / n;
+      const rH = Math.hypot(ux, uz);
+      const sx = rH > 1e-5 ? Math.pow(rH, p) / rH : 1.0;
+      let x = ux * sx;
+      let z = uz * sx;
+      let y = Math.sign(uy) * Math.pow(Math.abs(uy), p);
+      const taper = 1.0 + (-egg) * y * 0.88;
+      x *= taper;
+      z *= taper;
+      const bulge = 1.0 + asym * (x > 0 ? Math.min(1, x) : 0.25 * x);
+      x *= bulge;
+      const ang = Math.atan2(y, x);
+      const wob = 1.0 + 0.008 * (Math.sin(ang * 2 + p2) * 0.6 + Math.sin(ang * 3 + p3) * 0.4);
+      const rOut = headR + 0.011;
+      x *= wob * rOut;
+      y *= wob * rOut * bRatio;
+      z *= wob * rOut * 0.94;
+      fpos.setXYZ(i, x * cosR - y * sinR, x * sinR + y * cosR, z);
+    }
+    patch.computeVertexNormals();
+    fullRef.dispose();
+    faceGeo.dispose();
+    faceGeo = patch;
+  } else {
+    faceGeo = new THREE.SphereGeometry(headR + 0.008, 28, 20, -Math.PI * 0.34 + Math.PI * 0.5, Math.PI * 0.68, Math.PI * 0.14, Math.PI * 0.72);
+    const fpos = faceGeo.attributes.position;
+    for (let i = 0; i < fpos.count; i++) {
+      const x = fpos.getX(i);
+      const y = fpos.getY(i);
+      const z = fpos.getZ(i);
+      const yn = y / (headR + 0.008);
+      const egg = 1.0 - 0.11 * Math.max(-1, Math.min(1, -yn));
+      fpos.setXYZ(i, x * egg * 1.05, y * 0.94, z * egg * 0.96);
+    }
+    faceGeo.computeVertexNormals();
   }
-  // Re-orient spherical patch center to face +Z
-  faceGeo.rotateY(Math.PI * 0.5);
-  // Oops: phiStart 0.5*PI - 0.34*PI centers at phi=0.5*PI (which is +Z in Three SphereGeometry? Let's verify: x = -r cos(phi) sin(theta), z = r sin(phi) sin(theta) -> phi=PI/2 is +Z!)
-  faceGeo.rotateY(-Math.PI * 0.5);
-  faceGeo.computeVertexNormals();
 
   const faceMat = new THREE.MeshLambertMaterial({
     map: faceTex,
@@ -703,7 +1080,7 @@ export function createActor3D(opts: ActorOptions): ActorRig {
   // Arms (tucked slightly inward so shoulders blend seamlessly into rounded bean torso)
   const shY = torsoY + torsoH * 0.25;
   const shX = torsoR * 0.76;
-  const limbR = isKid ? 0.036 : 0.038;
+  const limbR = isKid ? 0.036 : isYogi ? 0.025 : 0.038; // slender reference stick-bean arms on Yogi
   const leftArm = createLimb(limbR, upperArmLen, limbR * 0.92, foreArmLen, armMat, armMat, armMat);
   leftArm.hipOrShoulder.position.set(-shX, shY, 0);
   body.add(leftArm.hipOrShoulder);
@@ -713,7 +1090,7 @@ export function createActor3D(opts: ActorOptions): ActorRig {
   body.add(rightArm.hipOrShoulder);
 
   // Ink-dot rounded hands (bone anchors for props!)
-  const handR = isKid ? 0.052 : 0.056;
+  const handR = isKid ? 0.052 : isYogi ? 0.044 : 0.056;
   const lhMesh = new THREE.Mesh(new THREE.SphereGeometry(handR, 14, 12), handMat);
   lhMesh.castShadow = true;
   leftArm.end.add(lhMesh);
@@ -728,7 +1105,7 @@ export function createActor3D(opts: ActorOptions): ActorRig {
 
   // Legs (embedded cleanly into plump bottom of bean torso — zero gap!)
   const hipX = torsoR * 0.34;
-  const legR = isKid ? 0.039 : 0.042;
+  const legR = isKid ? 0.039 : isYogi ? 0.028 : 0.042;
   const leftLeg = createLimb(legR, thighLen, legR * 0.94, shinLen, legMat, legMat, legMat);
   leftLeg.hipOrShoulder.position.set(-hipX, hipY + 0.08, 0);
   body.add(leftLeg.hipOrShoulder);
@@ -736,6 +1113,16 @@ export function createActor3D(opts: ActorOptions): ActorRig {
   const rightLeg = createLimb(legR, thighLen, legR * 0.94, shinLen, legMat, legMat, legMat);
   rightLeg.hipOrShoulder.position.set(hipX, hipY + 0.08, 0);
   body.add(rightLeg.hipOrShoulder);
+
+  if (isYogi) {
+    // Exclude Yogi limbs from world InkPass so zero double borders!
+    for (const grp of [leftArm.hipOrShoulder, rightArm.hipOrShoulder, leftLeg.hipOrShoulder, rightLeg.hipOrShoulder]) {
+      grp.traverse((o) => {
+        o.userData.noInk = true;
+        o.layers.set(noInkLayer);
+      });
+    }
+  }
 
   // Feet / Shoes
   const shoeMat = wrap(
@@ -759,11 +1146,90 @@ export function createActor3D(opts: ActorOptions): ActorRig {
   let skiMask: THREE.Group | undefined;
   let santaHat: THREE.Group | undefined;
   let beard: THREE.Group | undefined;
+  let goggles: THREE.Group | undefined;
+  let goggleLensMats: THREE.MeshStandardMaterial[] | undefined;
+  let goggleGlintAnchor: THREE.Object3D | undefined;
   let leftSock: THREE.Mesh | undefined;
   let rightSock: THREE.Mesh | undefined;
   let tearLeft: THREE.Group | undefined;
   let tearRight: THREE.Group | undefined;
   let sweatGroup: THREE.Group | undefined;
+
+  if (isYogi) {
+    // Feet on NOINK too so zero double outline
+    leftShoe.userData.noInk = true;
+    leftShoe.layers.set(noInkLayer);
+    rightShoe.userData.noInk = true;
+    rightShoe.layers.set(noInkLayer);
+
+    // SIGNATURE YOGI BRASS GOGGLES (leather strap + dual brass bezels + bridge + rivets + HDR flare lenses!)
+    goggles = new THREE.Group();
+    const leatherMat = new THREE.MeshLambertMaterial({ color: "#4d2f22" });
+    const brassMat = new THREE.MeshPhongMaterial({
+      color: "#d9a23c",
+      specular: "#fff0b0",
+      shininess: 110,
+    });
+    const lensLMat = new THREE.MeshStandardMaterial({
+      color: "#223446",
+      roughness: 0.14,
+      metalness: 0.72,
+      emissive: new THREE.Color("#ffd447"),
+      emissiveIntensity: 0.0,
+      toneMapped: false,
+    });
+    const lensRMat = lensLMat.clone();
+    goggleLensMats = [lensLMat, lensRMat];
+
+    // Leather headband hugging head circumference
+    const strap = new THREE.Mesh(new THREE.TorusGeometry(headR * 0.99, 0.022, 10, 36), leatherMat);
+    strap.rotation.x = Math.PI * 0.5;
+    strap.scale.set(1.03, 0.95, 1.0);
+    goggles.add(strap);
+
+    // Dual sculpted brass eye bezels + lenses positioned forward on +Z (shifted slight facing +X!)
+    for (const [side, lMat] of [[-1, lensLMat], [1, lensRMat]] as const) {
+      const pod = new THREE.Group();
+      pod.position.set(0.018 + side * 0.095, 0.0, headR * 0.89);
+      pod.rotation.y = side * 0.24;
+
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.018, 12, 24), brassMat);
+      rim.castShadow = true;
+      pod.add(rim);
+
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.072, 0.055, 22, 1, true), brassMat);
+      cup.rotation.x = Math.PI * 0.5;
+      cup.position.z = -0.02;
+      pod.add(cup);
+
+      const lens = new THREE.Mesh(new THREE.SphereGeometry(0.066, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.42), lMat);
+      lens.rotation.x = Math.PI * 0.5;
+      lens.position.z = -0.015;
+      pod.add(lens);
+
+      goggles.add(pod);
+    }
+
+    // Center brass bridge bar
+    const bridge = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.065, 10), brassMat);
+    bridge.rotation.z = Math.PI * 0.5;
+    bridge.position.set(0.018, 0.0, headR * 0.94);
+    goggles.add(bridge);
+
+    // Glint anchor right on the left-center lens for blinding cross-star flare!
+    goggleGlintAnchor = new THREE.Object3D();
+    goggleGlintAnchor.position.set(0.018 + 0.095, 0.01, headR * 0.99);
+    goggles.add(goggleGlintAnchor);
+
+    // Default calm forehead resting angle
+    goggles.position.set(0, headR * 0.50, 0.01);
+    goggles.rotation.x = -0.44;
+    goggles.traverse((o) => {
+      o.userData.noInk = true;
+      o.layers.set(noInkLayer);
+    });
+    headGroup.add(goggles);
+  }
 
   if (role === "burglar") {
     // Knit bandit beanie (shares EXACT bean head contour — zero clipping!)
@@ -968,6 +1434,9 @@ export function createActor3D(opts: ActorOptions): ActorRig {
     skiMask,
     santaHat,
     beard,
+    goggles,
+    goggleLensMats,
+    goggleGlintAnchor,
     leftShoe,
     rightShoe,
     leftSock,
@@ -975,6 +1444,8 @@ export function createActor3D(opts: ActorOptions): ActorRig {
     tearLeft,
     tearRight,
     sweatGroup,
+    headSeed: seed,
+    headBaseY: headY,
     lastFaceKey: "neutral_0_0_0_0",
     torsoY,
     hipY,
@@ -1029,6 +1500,9 @@ export interface ActorPose {
   rLeg?: [number, number, number];
   skiMaskOn?: boolean;
   shoesOff?: boolean;
+  gogglesDown?: number; // 0 = forehead calm, 1 = pulled down over eyes!
+  gogglesFlare?: number; // 0 = tinted dark glass, 1 = blinding HDR gold (emissiveIntensity 4.0)
+  gogglesColor?: "gold" | "cyan";
   cryPhase?: number; // >= 0 triggers cascading tears
   sweatPhase?: number; // >= 0 triggers ballistic sweat droplets
   visible?: boolean;
@@ -1098,6 +1572,23 @@ export function poseActor(rig: ActorRig, p: ActorPose): void {
     rig.rightSock.visible = !!p.shoesOff;
   }
 
+  // Yogi signature brass goggles drop + blinding HDR flare!
+  if (rig.goggles && rig.goggleLensMats) {
+    const down = Math.max(0, Math.min(1, p.gogglesDown ?? 0));
+    const headR = 0.268;
+    // Slide cleanly from forehead down onto eyes
+    rig.goggles.position.set(0, headR * 0.50 * (1 - down) + (-0.015) * down, 0.01 + 0.018 * down);
+    rig.goggles.rotation.x = -0.44 * (1 - down);
+
+    const flare = Math.max(0, Math.min(1, p.gogglesFlare ?? 0));
+    const isCyan = p.gogglesColor === "cyan";
+    for (const mat of rig.goggleLensMats) {
+      mat.emissive.set(isCyan ? "#3ce8ff" : "#ffd238");
+      mat.emissiveIntensity = flare * 4.2; // triggers crisp bloom only on lenses!
+      mat.color.set(flare > 0.25 ? (isCyan ? "#aef8ff" : "#fff2a8") : "#223446");
+    }
+  }
+
   // Animated happy tears
   if (rig.tearLeft && rig.tearRight) {
     const active = p.cryPhase !== undefined && p.cryPhase >= 0;
@@ -1141,6 +1632,7 @@ export function poseActor(rig: ActorRig, p: ActorPose): void {
       dominoMask: rig.role === "burglar",
       glasses: rig.role === "dad",
       skiMask: skiOn,
+      shiftX: rig.role === "yogi" ? 7.0 : 0,
     });
     rig.faceTex.needsUpdate = true;
   }
