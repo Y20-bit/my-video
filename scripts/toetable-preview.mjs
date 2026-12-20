@@ -90,7 +90,7 @@ const renderOne = async (f, file) => {
 };
 
 const patchOnly = process.argv.includes("--patch");
-const patchTargets = new Set([126, 1220]);
+const patchTargets = new Set([1100]);
 
 console.log(`4/5 Rendering ${patchOnly ? "patched Round 3 stills" : `${previewFrames.length} key stills + ${consistFrames.length} consecutive frames`}...`);
 const prevFiles = [];

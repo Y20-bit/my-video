@@ -21,9 +21,7 @@ import {
   makeLawnTexture,
   makePaintingTexture,
   makeRoadTexture,
-  makeRoofShingleTexture,
   makeRugTexture,
-  makeSidingTexture,
   makeWainscotTexture,
   makeWallpaperTexture,
   makeWoodFloorTexture,
@@ -128,108 +126,264 @@ function makeStarfield(count = 260): THREE.Points {
   return pts;
 }
 
-/** Build one enclosed beveled multi-part half-house for the clean Dragon Ball sword slice! */
-function buildHouseHalf(side: -1 | 1, sidingTex: THREE.CanvasTexture, roofTex: THREE.CanvasTexture): THREE.Group {
+interface ClipVert {
+  p: THREE.Vector3;
+  n: THREE.Vector3;
+  uv: THREE.Vector2;
+}
+
+function lerpVert(a: ClipVert, b: ClipVert, t: number): ClipVert {
+  return {
+    p: new THREE.Vector3().lerpVectors(a.p, b.p, t),
+    n: new THREE.Vector3().lerpVectors(a.n, b.n, t).normalize(),
+    uv: new THREE.Vector2().lerpVectors(a.uv, b.uv, t),
+  };
+}
+
+/**
+ * Exact Sutherland-Hodgman polygon clipper against plane x = 0.
+ * keepSign = -1 keeps x <= 0 (left half); keepSign = +1 keeps x >= 0 (right half).
+ */
+function clipTriByX0(
+  v0: ClipVert,
+  v1: ClipVert,
+  v2: ClipVert,
+  keepSign: -1 | 1,
+  cutPts?: THREE.Vector3[]
+): ClipVert[] {
+  const input = [v0, v1, v2];
+  const inside = (v: ClipVert) => (keepSign < 0 ? v.p.x <= 1e-6 : v.p.x >= -1e-6);
+  const out: ClipVert[] = [];
+  for (let i = 0; i < input.length; i++) {
+    const cur = input[i];
+    const nxt = input[(i + 1) % input.length];
+    const curIn = inside(cur);
+    const nxtIn = inside(nxt);
+    if (curIn) {
+      out.push(cur);
+      if (!nxtIn) {
+        const dx = nxt.p.x - cur.p.x;
+        const t = Math.abs(dx) > 1e-8 ? -cur.p.x / dx : 0;
+        const ip = lerpVert(cur, nxt, Math.max(0, Math.min(1, t)));
+        ip.p.x = 0;
+        out.push(ip);
+        if (cutPts) cutPts.push(ip.p.clone());
+      }
+    } else if (nxtIn) {
+      const dx = nxt.p.x - cur.p.x;
+      const t = Math.abs(dx) > 1e-8 ? -cur.p.x / dx : 0;
+      const ip = lerpVert(cur, nxt, Math.max(0, Math.min(1, t)));
+      ip.p.x = 0;
+      out.push(ip);
+      if (cutPts) cutPts.push(ip.p.clone());
+    }
+  }
+  return out;
+}
+
+/** Build a silhouette-fitted glowing interior wall on x = 0 directly from the real cut vertices! */
+function buildSilhouetteCutCap(
+  allCutPts: THREE.Vector3[],
+  side: -1 | 1,
+  glowMat: THREE.Material,
+  charMat: THREE.Material
+): THREE.Group {
   const g = new THREE.Group();
-  const sidingMat = twoTone(new THREE.MeshLambertMaterial({ map: sidingTex, color: "#c2c6cf" }));
-  const roofMat = twoTone(new THREE.MeshLambertMaterial({ map: roofTex, color: "#4c5875", side: THREE.DoubleSide }));
-  const trimMat = twoTone(new THREE.MeshLambertMaterial({ color: "#ece6dc" }));
-  const winMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.28, 0.38, 0.62) });
-  // Glowing molten cyan-gold slice cut cross-section!
-  const cutMat = new THREE.MeshBasicMaterial({
-    color: new THREE.Color(1.45, 2.35, 2.95),
-    toneMapped: false,
-    side: THREE.DoubleSide,
-  });
+  if (allCutPts.length < 4) return g;
 
-  const w = 3.2; // half-width
-  const h = 4.4;
-  const d = 5.4;
-  const cx = side * (w * 0.5);
+  let zMin = Infinity;
+  let zMax = -Infinity;
+  for (const p of allCutPts) {
+    if (p.z < zMin) zMin = p.z;
+    if (p.z > zMax) zMax = p.z;
+  }
+  const bins = 24;
+  const dz = (zMax - zMin) / bins;
+  if (dz <= 1e-4) return g;
 
-  // Main enclosed solid box body
-  const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), sidingMat);
-  body.position.set(cx, h * 0.5, 0);
-  body.castShadow = true;
-  body.receiveShadow = true;
-  g.add(body);
-
-  // Glowing inner cut seam panel right on X=0 (shifted slightly so zero z-fighting!)
-  const cutWall = new THREE.Mesh(new THREE.PlaneGeometry(d - 0.14, h - 0.14), cutMat);
-  cutWall.rotation.y = side < 0 ? Math.PI * 0.5 : -Math.PI * 0.5;
-  cutWall.position.set(side * 0.008, h * 0.5, 0);
-  cutWall.userData.noInk = true;
-  cutWall.layers.set(NOINK);
-  g.add(cutWall);
-
-  // Corner vertical trim boards
-  const cornerTrim = new THREE.Mesh(new THREE.BoxGeometry(0.18, h + 0.05, 0.18), trimMat);
-  cornerTrim.position.set(side * (w - 0.02), h * 0.5, d * 0.5 - 0.02);
-  g.add(cornerTrim);
-  const cornerTrimB = cornerTrim.clone();
-  cornerTrimB.position.z = -d * 0.5 + 0.02;
-  g.add(cornerTrimB);
-
-  // Recessed front window + cross mullions + sill
-  for (const wy of [1.65, 3.3]) {
-    const wf = new THREE.Mesh(new THREE.BoxGeometry(0.96, 1.05, 0.16), trimMat);
-    wf.position.set(side * 1.65, wy, d * 0.5 + 0.02);
-    g.add(wf);
-    const glass = new THREE.Mesh(new THREE.PlaneGeometry(0.76, 0.85), winMat);
-    glass.position.set(side * 1.65, wy, d * 0.5 + 0.11);
-    g.add(glass);
-    const sill = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.10, 0.24), trimMat);
-    sill.position.set(side * 1.65, wy - 0.54, d * 0.5 + 0.08);
-    g.add(sill);
+  const yLo = new Float32Array(bins).fill(Infinity);
+  const yHi = new Float32Array(bins).fill(-Infinity);
+  for (const p of allCutPts) {
+    const b = Math.min(bins - 1, Math.max(0, Math.floor((p.z - zMin) / dz)));
+    if (p.y < yLo[b]) yLo[b] = p.y;
+    if (p.y > yHi[b]) yHi[b] = p.y;
   }
 
-  // Pitched gable roof half (extruded triangular prism — proper CCW winding on both sides!)
-  const shape = new THREE.Shape();
-  if (side > 0) {
-    shape.moveTo(0, 0);
-    shape.lineTo(w + 0.48, 0);
-    shape.lineTo(0, 2.45);
-  } else {
-    shape.moveTo(-(w + 0.48), 0);
-    shape.lineTo(0, 0);
-    shape.lineTo(0, 2.45);
+  // Build clean glowing cut strip matching the exact House1.glb gable roof + porch silhouette!
+  const pos: number[] = [];
+  const xOff = side * 0.015;
+  for (let i = 0; i < bins; i++) {
+    if (!Number.isFinite(yHi[i]) || yHi[i] - yLo[i] < 0.08) continue;
+    const za = zMin + i * dz;
+    const zb = za + dz;
+    const b0 = Math.max(0, yLo[i]);
+    const t0 = yHi[i];
+    // Two triangles per z bin on x = xOff plane
+    pos.push(xOff, b0, za, xOff, b0, zb, xOff, t0, zb);
+    pos.push(xOff, b0, za, xOff, t0, zb, xOff, t0, za);
   }
-  shape.closePath();
-  const rGeo = new THREE.ExtrudeGeometry(shape, { depth: d + 0.55, bevelEnabled: false });
-  rGeo.translate(0, h, -(d + 0.55) * 0.5);
-  const roof = new THREE.Mesh(rGeo, roofMat);
-  roof.castShadow = true;
-  roof.receiveShadow = true;
-  g.add(roof);
+  if (pos.length > 0) {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    geo.computeVertexNormals();
+    const cap = new THREE.Mesh(geo, glowMat);
+    cap.userData.noInk = true;
+    cap.layers.set(NOINK);
+    g.add(cap);
+  }
 
-  // Dark charred edge rim framing the cut seam so the split reads with graphic anime punch!
-  const charMat = new THREE.MeshBasicMaterial({ color: "#141016" });
-  const charStrip = new THREE.Mesh(new THREE.BoxGeometry(0.10, h + 0.05, 0.14), charMat);
-  charStrip.position.set(side * 0.04, h * 0.5, d * 0.5 + 0.02);
-  g.add(charStrip);
-
-  // Roof glowing cut triangle cap on X=0
-  const tri = new THREE.Shape();
-  tri.moveTo(-(d * 0.5 - 0.08), 0);
-  tri.lineTo(d * 0.5 - 0.08, 0);
-  tri.lineTo(0, 2.25);
-  // Actually cut plane lies in YZ plane at x=0 -> width d, height 2.3
-  const rCut = new THREE.Mesh(new THREE.PlaneGeometry(d - 0.16, 2.25), cutMat);
-  rCut.rotation.y = side < 0 ? Math.PI * 0.5 : -Math.PI * 0.5;
-  rCut.position.set(side * 0.012, h + 1.05, 0);
-  rCut.userData.noInk = true;
-  rCut.layers.set(NOINK);
-  g.add(rCut);
-
-  // Chimney on right half
-  if (side > 0) {
-    const chim = new THREE.Mesh(new THREE.BoxGeometry(0.62, 1.8, 0.62), twoTone(new THREE.MeshLambertMaterial({ color: "#8f4536" })));
-    chim.position.set(1.5, h + 1.75, -0.8);
-    chim.castShadow = true;
-    g.add(chim);
+  // Crisp dark charred edge strip strictly along the cut silhouette segments (paired per triangle)
+  const rimPos: number[] = [];
+  const rimT = 0.075;
+  for (let i = 0; i + 1 < allCutPts.length; i += 2) {
+    const a = allCutPts[i];
+    const b = allCutPts[i + 1];
+    const len = a.distanceTo(b);
+    if (len < 0.04) continue;
+    const rx = side * 0.022;
+    const seg = new THREE.Vector3().subVectors(b, a).normalize();
+    // Tiny perpendicular ribbon in YZ plane (normal along X)
+    const perp = new THREE.Vector3(0, -seg.z, seg.y).multiplyScalar(rimT * 0.5);
+    const a0 = new THREE.Vector3(rx, a.y + perp.y, a.z + perp.z);
+    const a1 = new THREE.Vector3(rx, a.y - perp.y, a.z - perp.z);
+    const b0 = new THREE.Vector3(rx, b.y + perp.y, b.z + perp.z);
+    const b1 = new THREE.Vector3(rx, b.y - perp.y, b.z - perp.z);
+    rimPos.push(a0.x, a0.y, a0.z, b0.x, b0.y, b0.z, b1.x, b1.y, b1.z);
+    rimPos.push(a0.x, a0.y, a0.z, b1.x, b1.y, b1.z, a1.x, a1.y, a1.z);
+  }
+  if (rimPos.length > 0) {
+    const rGeo = new THREE.BufferGeometry();
+    rGeo.setAttribute("position", new THREE.Float32BufferAttribute(rimPos, 3));
+    rGeo.computeVertexNormals();
+    const rim = new THREE.Mesh(rGeo, charMat);
+    rim.userData.noInk = true;
+    rim.layers.set(NOINK);
+    g.add(rim);
   }
 
   return g;
+}
+
+/**
+ * Slice the EXACT normalized House1.glb group cleanly down x = 0 into two matching halves!
+ * Preserves 100% of original porch, awning, columns, windows, door, shingles, colors, and UVs.
+ */
+function sliceHouseAtX0(source: THREE.Group): { left: THREE.Group; right: THREE.Group } {
+  source.updateMatrixWorld(true);
+  const invRoot = new THREE.Matrix4().copy(source.matrixWorld).invert();
+
+  const left = new THREE.Group();
+  const right = new THREE.Group();
+  const cutPtsShared: THREE.Vector3[] = [];
+
+  const glowMat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color(1.05, 2.05, 2.65),
+    transparent: true,
+    opacity: 0.88,
+    side: THREE.DoubleSide,
+    toneMapped: false,
+  });
+  const charMat = new THREE.MeshBasicMaterial({
+    color: "#141016",
+    side: THREE.DoubleSide,
+  });
+
+  const tmpM = new THREE.Matrix4();
+  const tmpN = new THREE.Matrix3();
+
+  source.traverse((obj) => {
+    const mesh = obj as THREE.Mesh;
+    if (!mesh.isMesh || !mesh.geometry) return;
+    const geom = mesh.geometry;
+    const posAttr = geom.attributes.position;
+    if (!posAttr) return;
+    const normAttr = geom.attributes.normal;
+    const uvAttr = geom.attributes.uv;
+    const index = geom.index;
+
+    tmpM.multiplyMatrices(invRoot, mesh.matrixWorld);
+    tmpN.getNormalMatrix(tmpM);
+
+    const readV = (idx: number): ClipVert => {
+      const p = new THREE.Vector3(posAttr.getX(idx), posAttr.getY(idx), posAttr.getZ(idx)).applyMatrix4(tmpM);
+      const n = normAttr
+        ? new THREE.Vector3(normAttr.getX(idx), normAttr.getY(idx), normAttr.getZ(idx)).applyMatrix3(tmpN).normalize()
+        : new THREE.Vector3(0, 1, 0);
+      const uv = uvAttr ? new THREE.Vector2(uvAttr.getX(idx), uvAttr.getY(idx)) : new THREE.Vector2(0, 0);
+      return { p, n, uv };
+    };
+
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    const groups =
+      geom.groups && geom.groups.length > 0
+        ? geom.groups
+        : [{ start: 0, count: index ? index.count : posAttr.count, materialIndex: 0 }];
+
+    for (const grp of groups) {
+      const matIdx = grp.materialIndex ?? 0;
+      const baseMat = mats[matIdx] ?? mats[0];
+      if (!baseMat) continue;
+      // DoubleSide ensures glimpsing inside the hollow sliced house never back-face culls a wall!
+      const halfMat = baseMat.clone();
+      halfMat.side = THREE.DoubleSide;
+
+      const makeBuilder = () => ({ pos: [] as number[], norm: [] as number[], uv: [] as number[] });
+      const bL = makeBuilder();
+      const bR = makeBuilder();
+
+      const pushPoly = (b: ReturnType<typeof makeBuilder>, poly: ClipVert[]) => {
+        for (let k = 1; k + 1 < poly.length; k++) {
+          for (const v of [poly[0], poly[k], poly[k + 1]]) {
+            b.pos.push(v.p.x, v.p.y, v.p.z);
+            b.norm.push(v.n.x, v.n.y, v.n.z);
+            b.uv.push(v.uv.x, v.uv.y);
+          }
+        }
+      };
+
+      const end = grp.start + grp.count;
+      for (let i = grp.start; i + 2 < end; i += 3) {
+        const i0 = index ? index.getX(i) : i;
+        const i1 = index ? index.getX(i + 1) : i + 1;
+        const i2 = index ? index.getX(i + 2) : i + 2;
+        const v0 = readV(i0);
+        const v1 = readV(i1);
+        const v2 = readV(i2);
+
+        const segBefore = cutPtsShared.length;
+        const polyL = clipTriByX0(v0, v1, v2, -1, cutPtsShared);
+        // Only keep exact pair segments (2 intersections per crossing triangle!)
+        if (cutPtsShared.length - segBefore !== 2) {
+          cutPtsShared.length = segBefore;
+        }
+        const polyR = clipTriByX0(v0, v1, v2, +1);
+
+        if (polyL.length >= 3) pushPoly(bL, polyL);
+        if (polyR.length >= 3) pushPoly(bR, polyR);
+      }
+
+      const finalize = (b: ReturnType<typeof makeBuilder>, parent: THREE.Group) => {
+        if (b.pos.length === 0) return;
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.Float32BufferAttribute(b.pos, 3));
+        g.setAttribute("normal", new THREE.Float32BufferAttribute(b.norm, 3));
+        g.setAttribute("uv", new THREE.Float32BufferAttribute(b.uv, 2));
+        const m = new THREE.Mesh(g, halfMat);
+        m.castShadow = true;
+        m.receiveShadow = true;
+        m.layers.set(0);
+        parent.add(m);
+      };
+      finalize(bL, left);
+      finalize(bR, right);
+    }
+  });
+
+  // Add exact silhouette-fitted glowing cut cap + charred trim along the real sliced seam!
+  left.add(buildSilhouetteCutCap(cutPtsShared, -1, glowMat, charMat));
+  right.add(buildSilhouetteCutCap(cutPtsShared, +1, glowMat, charMat));
+
+  return { left, right };
 }
 
 /** Shared neighbor block layout used identically by BOTH zoneStreet and zoneCrater! */
@@ -683,23 +837,20 @@ export function buildToeTableWorld(scene: THREE.Scene, lib: GlbLibrary): WorldHa
   scene.add(zoneStreet);
   populateSuburbanNeighbors(zoneStreet, lib);
 
-  // Intact hero house (swaps cleanly at slashImpact to two enclosed beveled halves!)
+  // Intact hero house (sliced directly from its own real House1.glb triangles at x = 0!)
   const houseIntact = spawnGlb(lib, "house1", 7.4);
   houseIntact.position.set(0, 0, -2.0);
   zoneStreet.add(houseIntact);
 
-  // Glowing split house halves
-  const sidingTex = makeSidingTexture("#dcd4c8", "#8f8578");
-  const roofTex = makeRoofShingleTexture();
+  // Exact sliced left/right halves of House1.glb (100% identical porch, roof, windows, colors!)
+  const { left: houseHalfL, right: houseHalfR } = sliceHouseAtX0(houseIntact);
   const houseSplitGroup = new THREE.Group();
   houseSplitGroup.visible = false;
   houseSplitGroup.position.set(0, 0, -2.0);
-  const houseHalfL = buildHouseHalf(-1, sidingTex, roofTex);
-  const houseHalfR = buildHouseHalf(1, sidingTex, roofTex);
   const splitGlowCore = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.28, 10.5),
+    new THREE.PlaneGeometry(0.26, 6.2),
     new THREE.MeshBasicMaterial({
-      color: new THREE.Color(1.0, 2.45, 3.2),
+      color: new THREE.Color(1.0, 2.35, 3.1),
       transparent: true,
       opacity: 0.85,
       depthWrite: false,
@@ -708,7 +859,8 @@ export function buildToeTableWorld(scene: THREE.Scene, lib: GlbLibrary): WorldHa
       toneMapped: false,
     })
   );
-  splitGlowCore.position.set(0, 4.1, 0.3);
+  // Tucked cleanly inside the split height below Yogi (y = 7.65) so Yogi + sword stay crisp!
+  splitGlowCore.position.set(0, 3.15, 0.4);
   splitGlowCore.userData.noInk = true;
   splitGlowCore.layers.set(NOINK);
   houseSplitGroup.add(houseHalfL, houseHalfR, splitGlowCore);
