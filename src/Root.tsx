@@ -25,10 +25,20 @@ import {
   TOETABLE_FPS,
   TOETABLE_FRAMES,
 } from "./videos/toetable/ToeTableShort";
+import { SuezShort, SUEZ_FPS, SUEZ_FRAMES } from "./videos/suez/SuezShort";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="SuezShort"
+        component={SuezShort}
+        durationInFrames={SUEZ_FRAMES}
+        fps={SUEZ_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ withAudio: true }}
+      />
       <Composition
         id="ToeTableShort"
         component={ToeTableShort}
