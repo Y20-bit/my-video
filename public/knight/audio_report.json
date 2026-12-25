@@ -1,0 +1,30 @@
+{
+  "slug": "knight",
+  "passed": true,
+  "sourceAudio": "C:/Users/yoges/.gemini/antigravity/brain/7b4c99b7-55ae-460f-a9cf-5330185c61cd/.user_uploaded/uploaded_media_1798206881262.mp3",
+  "sourceDurationSec": 55.3274,
+  "sourceChunkCount": 27,
+  "sourcePauseCount": 26,
+  "mixPath": "public/knight\\mix.wav",
+  "voTightPath": "knight-short/audio\\stem_voice_tight.wav",
+  "mixProbe": {
+    "durationSec": 49.423625,
+    "sampleRate": 48000,
+    "channels": 2,
+    "codec": "pcm_s16le"
+  },
+  "mixEbur128": {
+    "integratedLufs": -16.0,
+    "lraLu": 2.3,
+    "truePeakDbfs": -1.5
+  },
+  "voTightEbur128": {
+    "integratedLufs": -18.4,
+    "lraLu": 1.4,
+    "truePeakDbfs": -2.6
+  },
+  "mixSilencesOver250ms": [],
+  "voTightSilencesOver250ms": [],
+  "totalFrames": 2966,
+  "fps": 60
+}

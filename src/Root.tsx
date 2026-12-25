@@ -27,10 +27,21 @@ import {
 } from "./videos/toetable/ToeTableShort";
 import { SuezShort, SUEZ_FPS, SUEZ_FRAMES } from "./videos/suez/SuezShort";
 import { SuezDocTest, SUEZDOC_FPS, SUEZDOC_FRAMES } from "./videos/suezdoc/SuezDocTest";
+import { KnightCapitalDoc } from "./videos/knight/KnightCapitalDoc";
+import { KNIGHT_FPS, KNIGHT_TOTAL_FRAMES } from "./videos/knight/timeline";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="KnightCapitalDoc"
+        component={KnightCapitalDoc}
+        durationInFrames={KNIGHT_TOTAL_FRAMES}
+        fps={KNIGHT_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ withAudio: true }}
+      />
       <Composition
         id="SuezDocTest"
         component={SuezDocTest}

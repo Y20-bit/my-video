@@ -1,0 +1,161 @@
+{
+  "slug": "knight",
+  "fps": 60,
+  "silenceDb": -40.0,
+  "minPauseSec": 0.14,
+  "leadSec": 0.06,
+  "tailSec": 0.08,
+  "beats": [
+    {
+      "id": "cold_open",
+      "label": "Cold Open Hook",
+      "transcript": "August 1st, 2012. 9:30 in the morning.",
+      "transitionIn": "cut",
+      "chunkIndices": [0, 1, 2],
+      "cueTexts": [
+        "August 1st,",
+        "2012.",
+        "9:30 in the morning."
+      ],
+      "gapAfterSec": 0.15,
+      "sfx": [
+        { "kind": "boom", "offsetSec": 0.0, "amp": 0.95 },
+        { "kind": "whoosh", "atChunkEndIndex": 2, "offsetSec": -0.08, "amp": 0.85, "seed": 11 }
+      ]
+    },
+    {
+      "id": "across_river",
+      "label": "Across the River",
+      "transcript": "Just across the river from Wall Street, inside a quiet New Jersey server room, the opening bell rings.",
+      "transitionIn": "whip-slide",
+      "chunkIndices": [3, 4, 5],
+      "cueTexts": [
+        "Just across the river from Wall Street,",
+        "inside a quiet New Jersey server room,",
+        "the opening bell rings."
+      ],
+      "gapAfterSec": 0.15,
+      "sfx": [
+        { "kind": "whoosh", "offsetSec": -0.04, "amp": 0.65, "seed": 22 },
+        { "kind": "bell_ring", "atChunkIndex": 5, "offsetSec": 0.22, "amp": 1.0 },
+        { "kind": "boom", "atChunkIndex": 5, "offsetSec": 0.26, "amp": 0.72 }
+      ]
+    },
+    {
+      "id": "eight_servers",
+      "label": "Eight High-Speed Servers",
+      "transcript": "Minutes earlier, a technician at America's largest stock trading firm updated a critical piece of code across eight high-speed servers. Server one, updated. Server two through seven, updated. He accidentally skipped server eight.",
+      "transitionIn": "zoom-punch",
+      "chunkIndices": [6, 7, 8, 9, 10, 11, 12, 13, 14],
+      "cueTexts": [
+        "Minutes earlier,",
+        "a technician at America's largest stock trading firm",
+        "updated a critical piece of code",
+        "across eight high-speed servers.",
+        "Server one,",
+        "updated.",
+        "Server two through seven,",
+        "updated.",
+        "He accidentally skipped server eight."
+      ],
+      "gapAfterSec": 0.15,
+      "sfx": [
+        { "kind": "server_ok", "atChunkIndex": 11, "offsetSec": 0.0, "amp": 0.95 },
+        { "kind": "server_ok", "atChunkIndex": 12, "offsetSec": 0.12, "amp": 0.70 },
+        { "kind": "server_ok", "atChunkIndex": 12, "offsetSec": 0.36, "amp": 0.78 },
+        { "kind": "server_ok", "atChunkIndex": 12, "offsetSec": 0.62, "amp": 0.85 },
+        { "kind": "server_ok", "atChunkIndex": 13, "offsetSec": 0.0, "amp": 0.95 },
+        { "kind": "server_err", "atChunkIndex": 14, "offsetSec": 0.76, "amp": 1.0 },
+        { "kind": "sub_drop", "atChunkIndex": 14, "offsetSec": 0.78, "amp": 0.88 },
+        { "kind": "whoosh", "atChunkEndIndex": 14, "offsetSec": -0.05, "amp": 0.75, "seed": 33 }
+      ]
+    },
+    {
+      "id": "buried_code",
+      "label": "Buried 2003 Test Code",
+      "transcript": "At 9:30 sharp, a forgotten piece of test code buried on that single machine since 2003 suddenly woke up and hijacked live markets.",
+      "transitionIn": "crimson-wipe",
+      "chunkIndices": [15, 16, 17, 18],
+      "cueTexts": [
+        "At 9:30 sharp,",
+        "a forgotten piece of test code buried on that single machine since 2003",
+        "suddenly woke up",
+        "and hijacked live markets."
+      ],
+      "gapAfterSec": 0.15,
+      "sfx": [
+        { "kind": "paper_rip", "offsetSec": 0.02, "amp": 0.85 },
+        { "kind": "marker_swipe", "atChunkIndex": 16, "offsetSec": 1.65, "amp": 0.95 },
+        { "kind": "ink_draw", "atChunkIndex": 16, "offsetSec": 3.25, "amp": 0.95 },
+        { "kind": "sub_drop", "atChunkIndex": 17, "offsetSec": 0.05, "amp": 0.78 },
+        { "kind": "marker_swipe", "atChunkIndex": 18, "offsetSec": 0.30, "amp": 0.90 }
+      ]
+    },
+    {
+      "id": "rogue_trades",
+      "label": "Rogue Trades Explosion",
+      "transcript": "Over the next 45 minutes, it fired off 4 million rogue trades across 154 stocks, burning $10 million every single minute.",
+      "transitionIn": "flash-cut",
+      "chunkIndices": [19, 20, 21, 22],
+      "cueTexts": [
+        "Over the next 45 minutes,",
+        "it fired off 4 million rogue trades across 154 stocks,",
+        "burning $10 million",
+        "every single minute."
+      ],
+      "gapAfterSec": 0.15,
+      "sfx": [
+        { "kind": "ticker_burst", "atChunkIndex": 20, "offsetSec": 0.30, "amp": 1.0 },
+        { "kind": "alarm_pulse", "atChunkIndex": 21, "offsetSec": 0.15, "amp": 0.95 },
+        { "kind": "boom", "atChunkIndex": 22, "offsetSec": 0.0, "amp": 0.82 },
+        { "kind": "whoosh", "atChunkEndIndex": 22, "offsetSec": -0.06, "amp": 0.80, "seed": 44 }
+      ]
+    },
+    {
+      "id": "vanished_440m",
+      "label": "$440M Vanished",
+      "transcript": "$440 million vanished before engineers could even figure out which plug to pull.",
+      "transitionIn": "whip-slide",
+      "chunkIndices": [23, 24],
+      "cueTexts": [
+        "$440 million vanished",
+        "before engineers could even figure out which plug to pull."
+      ],
+      "gapAfterSec": 0.15,
+      "sfx": [
+        { "kind": "sub_drop", "atChunkIndex": 23, "offsetSec": 0.06, "amp": 1.0 },
+        { "kind": "alarm_pulse", "atChunkIndex": 24, "offsetSec": 0.68, "amp": 0.72 }
+      ]
+    },
+    {
+      "id": "titan_collapse",
+      "label": "Wall Street Titan Collapse",
+      "transcript": "A billion-dollar Wall Street titan collapsed in under an hour.",
+      "transitionIn": "paper-tear",
+      "chunkIndices": [25],
+      "cueTexts": [
+        "A billion-dollar Wall Street titan collapsed in under an hour."
+      ],
+      "gapAfterSec": 0.15,
+      "sfx": [
+        { "kind": "paper_rip", "offsetSec": -0.04, "amp": 1.0 },
+        { "kind": "boom", "offsetSec": 0.02, "amp": 1.0 },
+        { "kind": "marker_swipe", "atChunkIndex": 25, "offsetSec": 1.70, "amp": 0.95 }
+      ]
+    },
+    {
+      "id": "one_missed_click",
+      "label": "One Missed Click",
+      "transcript": "All because of one missed click.",
+      "transitionIn": "crimson-wipe",
+      "chunkIndices": [26],
+      "cueTexts": [
+        "All because of one missed click."
+      ],
+      "gapAfterSec": 0.0,
+      "sfx": [
+        { "kind": "mouse_click", "atChunkEndIndex": 26, "offsetSec": -0.22, "amp": 1.15 }
+      ]
+    }
+  ]
+}

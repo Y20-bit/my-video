@@ -1,0 +1,495 @@
+{
+  "slug": "knight",
+  "fps": 60,
+  "durationSec": 49.423625,
+  "totalFrames": 2966,
+  "sampleRate": 48000,
+  "beats": [
+    {
+      "id": "cold_open",
+      "label": "Cold Open Hook",
+      "startSec": 0.0,
+      "endSec": 3.05,
+      "startFrame": 0,
+      "endFrame": 183,
+      "voiceStartSec": 0.07,
+      "voiceEndSec": 3.0445,
+      "voiceStartFrame": 4,
+      "voiceEndFrame": 183,
+      "transcript": "August 1st, 2012. 9:30 in the morning.",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 0,
+          "text": "August 1st,",
+          "startSec": 0.07,
+          "endSec": 0.9,
+          "startFrame": 4,
+          "endFrame": 54
+        },
+        {
+          "index": 1,
+          "text": "2012.",
+          "startSec": 0.9955,
+          "endSec": 1.7055,
+          "startFrame": 60,
+          "endFrame": 102
+        },
+        {
+          "index": 2,
+          "text": "9:30 in the morning.",
+          "startSec": 1.8245,
+          "endSec": 2.9045,
+          "startFrame": 109,
+          "endFrame": 174
+        }
+      ]
+    },
+    {
+      "id": "across_river",
+      "label": "Across the River",
+      "startSec": 3.05,
+      "endSec": 8.3833,
+      "startFrame": 183,
+      "endFrame": 503,
+      "voiceStartSec": 3.0645,
+      "voiceEndSec": 8.3673,
+      "voiceStartFrame": 184,
+      "voiceEndFrame": 502,
+      "transcript": "Just across the river from Wall Street, inside a quiet New Jersey server room, the opening bell rings.",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 3,
+          "text": "Just across the river from Wall Street,",
+          "startSec": 3.0645,
+          "endSec": 4.6445,
+          "startFrame": 184,
+          "endFrame": 279
+        },
+        {
+          "index": 4,
+          "text": "inside a quiet New Jersey server room,",
+          "startSec": 4.7455,
+          "endSec": 6.7155,
+          "startFrame": 285,
+          "endFrame": 403
+        },
+        {
+          "index": 5,
+          "text": "the opening bell rings.",
+          "startSec": 6.8273,
+          "endSec": 8.2273,
+          "startFrame": 410,
+          "endFrame": 494
+        }
+      ]
+    },
+    {
+      "id": "eight_servers",
+      "label": "Eight High-Speed Servers",
+      "startSec": 8.3833,
+      "endSec": 20.65,
+      "startFrame": 503,
+      "endFrame": 1239,
+      "voiceStartSec": 8.3873,
+      "voiceEndSec": 20.6445,
+      "voiceStartFrame": 503,
+      "voiceEndFrame": 1239,
+      "transcript": "Minutes earlier, a technician at America's largest stock trading firm updated a critical piece of code across eight high-speed servers. Server one, updated. Server two through seven, updated. He accidentally skipped server eight.",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 6,
+          "text": "Minutes earlier,",
+          "startSec": 8.3873,
+          "endSec": 9.1073,
+          "startFrame": 503,
+          "endFrame": 546
+        },
+        {
+          "index": 7,
+          "text": "a technician at America's largest stock trading firm",
+          "startSec": 9.2064,
+          "endSec": 11.7864,
+          "startFrame": 552,
+          "endFrame": 707
+        },
+        {
+          "index": 8,
+          "text": "updated a critical piece of code",
+          "startSec": 11.8864,
+          "endSec": 13.8764,
+          "startFrame": 713,
+          "endFrame": 833
+        },
+        {
+          "index": 9,
+          "text": "across eight high-speed servers.",
+          "startSec": 13.97,
+          "endSec": 15.25,
+          "startFrame": 838,
+          "endFrame": 915
+        },
+        {
+          "index": 10,
+          "text": "Server one,",
+          "startSec": 15.3791,
+          "endSec": 16.0491,
+          "startFrame": 923,
+          "endFrame": 963
+        },
+        {
+          "index": 11,
+          "text": "updated.",
+          "startSec": 16.1545,
+          "endSec": 16.6345,
+          "startFrame": 969,
+          "endFrame": 998
+        },
+        {
+          "index": 12,
+          "text": "Server two through seven,",
+          "startSec": 16.7518,
+          "endSec": 17.8518,
+          "startFrame": 1005,
+          "endFrame": 1071
+        },
+        {
+          "index": 13,
+          "text": "updated.",
+          "startSec": 17.9545,
+          "endSec": 18.4545,
+          "startFrame": 1077,
+          "endFrame": 1107
+        },
+        {
+          "index": 14,
+          "text": "He accidentally skipped server eight.",
+          "startSec": 18.5845,
+          "endSec": 20.5045,
+          "startFrame": 1115,
+          "endFrame": 1230
+        }
+      ]
+    },
+    {
+      "id": "buried_code",
+      "label": "Buried 2003 Test Code",
+      "startSec": 20.65,
+      "endSec": 29.2333,
+      "startFrame": 1239,
+      "endFrame": 1754,
+      "voiceStartSec": 20.6645,
+      "voiceEndSec": 29.2309,
+      "voiceStartFrame": 1240,
+      "voiceEndFrame": 1754,
+      "transcript": "At 9:30 sharp, a forgotten piece of test code buried on that single machine since 2003 suddenly woke up and hijacked live markets.",
+      "transitionIn": "crimson-wipe",
+      "cues": [
+        {
+          "index": 15,
+          "text": "At 9:30 sharp,",
+          "startSec": 20.6645,
+          "endSec": 21.8345,
+          "startFrame": 1240,
+          "endFrame": 1310
+        },
+        {
+          "index": 16,
+          "text": "a forgotten piece of test code buried on that single machine since 2003",
+          "startSec": 21.9427,
+          "endSec": 26.2627,
+          "startFrame": 1317,
+          "endFrame": 1576
+        },
+        {
+          "index": 17,
+          "text": "suddenly woke up",
+          "startSec": 26.3618,
+          "endSec": 27.3918,
+          "startFrame": 1582,
+          "endFrame": 1644
+        },
+        {
+          "index": 18,
+          "text": "and hijacked live markets.",
+          "startSec": 27.5109,
+          "endSec": 29.0909,
+          "startFrame": 1651,
+          "endFrame": 1745
+        }
+      ]
+    },
+    {
+      "id": "rogue_trades",
+      "label": "Rogue Trades Explosion",
+      "startSec": 29.2333,
+      "endSec": 38.35,
+      "startFrame": 1754,
+      "endFrame": 2301,
+      "voiceStartSec": 29.2509,
+      "voiceEndSec": 38.3364,
+      "voiceStartFrame": 1755,
+      "voiceEndFrame": 2300,
+      "transcript": "Over the next 45 minutes, it fired off 4 million rogue trades across 154 stocks, burning $10 million every single minute.",
+      "transitionIn": "flash-cut",
+      "cues": [
+        {
+          "index": 19,
+          "text": "Over the next 45 minutes,",
+          "startSec": 29.2509,
+          "endSec": 31.7509,
+          "startFrame": 1755,
+          "endFrame": 1905
+        },
+        {
+          "index": 20,
+          "text": "it fired off 4 million rogue trades across 154 stocks,",
+          "startSec": 31.8436,
+          "endSec": 35.2536,
+          "startFrame": 1911,
+          "endFrame": 2115
+        },
+        {
+          "index": 21,
+          "text": "burning $10 million",
+          "startSec": 35.3527,
+          "endSec": 37.0127,
+          "startFrame": 2121,
+          "endFrame": 2221
+        },
+        {
+          "index": 22,
+          "text": "every single minute.",
+          "startSec": 37.1064,
+          "endSec": 38.1964,
+          "startFrame": 2226,
+          "endFrame": 2292
+        }
+      ]
+    },
+    {
+      "id": "vanished_440m",
+      "label": "$440M Vanished",
+      "startSec": 38.35,
+      "endSec": 43.6,
+      "startFrame": 2301,
+      "endFrame": 2616,
+      "voiceStartSec": 38.3564,
+      "voiceEndSec": 43.5936,
+      "voiceStartFrame": 2301,
+      "voiceEndFrame": 2616,
+      "transcript": "$440 million vanished before engineers could even figure out which plug to pull.",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 23,
+          "text": "$440 million vanished",
+          "startSec": 38.3564,
+          "endSec": 40.9764,
+          "startFrame": 2301,
+          "endFrame": 2459
+        },
+        {
+          "index": 24,
+          "text": "before engineers could even figure out which plug to pull.",
+          "startSec": 41.0736,
+          "endSec": 43.4536,
+          "startFrame": 2464,
+          "endFrame": 2607
+        }
+      ]
+    },
+    {
+      "id": "titan_collapse",
+      "label": "Wall Street Titan Collapse",
+      "startSec": 43.6,
+      "endSec": 47.4167,
+      "startFrame": 2616,
+      "endFrame": 2845,
+      "voiceStartSec": 43.6136,
+      "voiceEndSec": 47.4036,
+      "voiceStartFrame": 2617,
+      "voiceEndFrame": 2844,
+      "transcript": "A billion-dollar Wall Street titan collapsed in under an hour.",
+      "transitionIn": "paper-tear",
+      "cues": [
+        {
+          "index": 25,
+          "text": "A billion-dollar Wall Street titan collapsed in under an hour.",
+          "startSec": 43.6136,
+          "endSec": 47.2636,
+          "startFrame": 2617,
+          "endFrame": 2836
+        }
+      ]
+    },
+    {
+      "id": "one_missed_click",
+      "label": "One Missed Click",
+      "startSec": 47.4167,
+      "endSec": 49.4236,
+      "startFrame": 2845,
+      "endFrame": 2966,
+      "voiceStartSec": 47.4236,
+      "voiceEndSec": 49.1936,
+      "voiceStartFrame": 2845,
+      "voiceEndFrame": 2952,
+      "transcript": "All because of one missed click.",
+      "transitionIn": "crimson-wipe",
+      "cues": [
+        {
+          "index": 26,
+          "text": "All because of one missed click.",
+          "startSec": 47.4236,
+          "endSec": 49.1936,
+          "startFrame": 2845,
+          "endFrame": 2952
+        }
+      ]
+    }
+  ],
+  "sfxEvents": [
+    {
+      "frame": 4,
+      "sec": 0.07,
+      "kind": "boom"
+    },
+    {
+      "frame": 169,
+      "sec": 2.8245,
+      "kind": "whoosh"
+    },
+    {
+      "frame": 181,
+      "sec": 3.0245,
+      "kind": "whoosh"
+    },
+    {
+      "frame": 423,
+      "sec": 7.0473,
+      "kind": "bell_ring"
+    },
+    {
+      "frame": 425,
+      "sec": 7.0873,
+      "kind": "boom"
+    },
+    {
+      "frame": 969,
+      "sec": 16.1545,
+      "kind": "server_ok"
+    },
+    {
+      "frame": 1012,
+      "sec": 16.8718,
+      "kind": "server_ok"
+    },
+    {
+      "frame": 1027,
+      "sec": 17.1118,
+      "kind": "server_ok"
+    },
+    {
+      "frame": 1042,
+      "sec": 17.3718,
+      "kind": "server_ok"
+    },
+    {
+      "frame": 1077,
+      "sec": 17.9545,
+      "kind": "server_ok"
+    },
+    {
+      "frame": 1161,
+      "sec": 19.3445,
+      "kind": "server_err"
+    },
+    {
+      "frame": 1162,
+      "sec": 19.3645,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 1227,
+      "sec": 20.4545,
+      "kind": "whoosh"
+    },
+    {
+      "frame": 1241,
+      "sec": 20.6845,
+      "kind": "paper_rip"
+    },
+    {
+      "frame": 1416,
+      "sec": 23.5927,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 1512,
+      "sec": 25.1927,
+      "kind": "ink_draw"
+    },
+    {
+      "frame": 1585,
+      "sec": 26.4118,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 1669,
+      "sec": 27.8109,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 1929,
+      "sec": 32.1436,
+      "kind": "ticker_burst"
+    },
+    {
+      "frame": 2130,
+      "sec": 35.5027,
+      "kind": "alarm_pulse"
+    },
+    {
+      "frame": 2226,
+      "sec": 37.1064,
+      "kind": "boom"
+    },
+    {
+      "frame": 2288,
+      "sec": 38.1364,
+      "kind": "whoosh"
+    },
+    {
+      "frame": 2305,
+      "sec": 38.4164,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 2505,
+      "sec": 41.7536,
+      "kind": "alarm_pulse"
+    },
+    {
+      "frame": 2614,
+      "sec": 43.5736,
+      "kind": "paper_rip"
+    },
+    {
+      "frame": 2618,
+      "sec": 43.6336,
+      "kind": "boom"
+    },
+    {
+      "frame": 2719,
+      "sec": 45.3136,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 2938,
+      "sec": 48.9736,
+      "kind": "mouse_click"
+    }
+  ]
+}

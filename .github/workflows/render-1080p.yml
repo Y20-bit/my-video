@@ -1,16 +1,18 @@
 name: Render Short (1080p / 2K High Quality)
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       composition:
-        description: "Remotion Composition ID (e.g. SuezDocTest, SuezShort, ToeTableShort, SantaBurglarShort, SantaShort)"
+        description: "Remotion Composition ID (e.g. KnightCapitalDoc, SuezDocTest, SuezShort, ToeTableShort, SantaBurglarShort, SantaShort)"
         required: true
-        default: "SuezDocTest"
+        default: "KnightCapitalDoc"
       folder:
-        description: "Folder under src/videos/ (e.g. suezdoc, suez, toetable, santaburglar, santa)"
+        description: "Folder under src/videos/ (e.g. knight, suezdoc, suez, toetable, santaburglar, santa)"
         required: true
-        default: "suezdoc"
+        default: "knight"
       scale:
         description: "Render scale (1 for native 1920x1080 / 1080x1920)"
         required: true
@@ -19,6 +21,10 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
+    env:
+      COMP: ${{ inputs.composition || 'KnightCapitalDoc' }}
+      FOLDER: ${{ inputs.folder || 'knight' }}
+      SCALE: ${{ inputs.scale || '1' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,16 +48,16 @@ jobs:
 
       - name: Build procedural SFX + Music + Voice mix.wav (if not already committed)
         run: |
-          if [ -f "public/${{ inputs.folder }}/mix.wav" ]; then
-            echo "Using committed public/${{ inputs.folder }}/mix.wav"
-          elif [ "${{ inputs.folder }}" = "parachute" ] && [ -f "public/audio/mix.wav" ]; then
+          if [ -f "public/${{ env.FOLDER }}/mix.wav" ]; then
+            echo "Using committed public/${{ env.FOLDER }}/mix.wav"
+          elif [ "${{ env.FOLDER }}" = "parachute" ] && [ -f "public/audio/mix.wav" ]; then
             echo "Using committed public/audio/mix.wav"
           else
-            if [ -f "${{ inputs.folder }}-short/audio/prep_voice.py" ]; then
-              python "${{ inputs.folder }}-short/audio/prep_voice.py"
+            if [ -f "${{ env.FOLDER }}-short/audio/prep_voice.py" ]; then
+              python "${{ env.FOLDER }}-short/audio/prep_voice.py"
             fi
-            if [ -f "${{ inputs.folder }}-short/audio/build_audio.py" ]; then
-              python "${{ inputs.folder }}-short/audio/build_audio.py"
+            if [ -f "${{ env.FOLDER }}-short/audio/build_audio.py" ]; then
+              python "${{ env.FOLDER }}-short/audio/build_audio.py"
             elif [ -f "window-short/audio/build_audio.py" ]; then
               python window-short/audio/build_audio.py
             fi
@@ -66,32 +72,32 @@ jobs:
           TMP: /tmp/remotion-tmp
           REMOTION_TMP: /tmp/remotion-tmp
         run: |
-          mkdir -p "out/${{ inputs.folder }}"
-          npx remotion render src/index.ts "${{ inputs.composition }}" "out/${{ inputs.folder }}/video.mp4" \
+          mkdir -p "out/${{ env.FOLDER }}"
+          npx remotion render src/index.ts "${{ env.COMP }}" "out/${{ env.FOLDER }}/video.mp4" \
             --image-format=png \
             --codec=h264 \
             --crf=15 \
             --pixel-format=yuv420p \
-            --scale=${{ inputs.scale }} \
+            --scale=${{ env.SCALE }} \
             --gl=swangle \
             --concurrency=2 \
             --timeout=600000
 
       - name: Mux audio cleanly
         run: |
-          MIX="public/${{ inputs.folder }}/mix.wav"
-          if [ ! -f "$MIX" ] && [ "${{ inputs.folder }}" = "parachute" ] && [ -f "public/audio/mix.wav" ]; then
+          MIX="public/${{ env.FOLDER }}/mix.wav"
+          if [ ! -f "$MIX" ] && [ "${{ env.FOLDER }}" = "parachute" ] && [ -f "public/audio/mix.wav" ]; then
             MIX="public/audio/mix.wav"
           fi
-          OUT="out/${{ inputs.folder }}/final.mp4"
+          OUT="out/${{ env.FOLDER }}/final.mp4"
           if [ -f "$MIX" ]; then
-            ffmpeg -y -i "out/${{ inputs.folder }}/video.mp4" -i "$MIX" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k "$OUT"
+            ffmpeg -y -i "out/${{ env.FOLDER }}/video.mp4" -i "$MIX" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k "$OUT"
           else
-            cp "out/${{ inputs.folder }}/video.mp4" "$OUT"
+            cp "out/${{ env.FOLDER }}/video.mp4" "$OUT"
           fi
 
       - name: Upload video artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.composition }}-render
-          path: out/${{ inputs.folder }}/final.mp4
+          name: ${{ env.COMP }}-render
+          path: out/${{ env.FOLDER }}/final.mp4
