@@ -89,15 +89,15 @@ export const PlaybookCard2D: React.FC<PlaybookCard2DProps> = ({
 
   if (isWatchNextCta) {
     const pulse = 0.5 + 0.5 * Math.sin((localFrame / Math.max(1, fps)) * Math.PI * 3.0);
-    const ctaSnap = springSnap(localFrame, Math.round(durationFrames * 0.45), fps, {
+    const ctaSnap = springSnap(localFrame, Math.round(durationFrames * 0.25), fps, {
       damping: 16,
       stiffness: 220,
     });
 
     return (
       <AbsoluteFill style={{ backgroundColor: "#0A0C12", overflow: "hidden" }} data-beat-id={beat.id}>
-        {/* Full-bleed semiconductor/ASML B-roll */}
-        <AbsoluteFill style={{ opacity: 0.44 }}>
+        {/* Full-bleed EUV cleanroom / semiconductor background */}
+        <AbsoluteFill style={{ opacity: 0.62 }}>
           <div
             style={{
               position: "absolute",
@@ -123,82 +123,89 @@ export const PlaybookCard2D: React.FC<PlaybookCard2DProps> = ({
         <AbsoluteFill
           style={{
             background:
-              "radial-gradient(ellipse 85% 80% at 50% 45%, rgba(64, 12, 16, 0.36) 0%, rgba(8, 10, 16, 0.92) 100%)",
+              "radial-gradient(ellipse 80% 75% at 50% 46%, rgba(16, 12, 16, 0.34) 0%, rgba(6, 8, 12, 0.86) 100%)",
           }}
         />
 
-        {/* Top spotlight header */}
-        <div
+        {/* Center-Stage Animated WATCH NEXT End-Card */}
+        <AbsoluteFill
           style={{
-            position: "absolute",
-            left: 72,
-            top: 88,
-            padding: "12px 26px",
-            borderRadius: 10,
-            backgroundColor: "rgba(62, 10, 16, 0.92)",
-            border: `2px solid ${COLORS.crimsonInk}`,
-            fontFamily: FONT_MONO,
-            fontSize: 22,
-            fontWeight: 900,
-            letterSpacing: "0.12em",
-            color: "#FFFFFF",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 24,
+            padding: "64px 96px 190px",
           }}
         >
-          $380 MILLION · 1 FACTORY ON EARTH · HIDDEN PHYSICAL BOTTLENECK
-        </div>
+          <div
+            style={{
+              padding: "10px 26px",
+              borderRadius: 999,
+              backgroundColor: "rgba(62, 10, 16, 0.90)",
+              border: `2px solid ${COLORS.crimsonInk}`,
+              fontFamily: FONT_MONO,
+              fontSize: 20,
+              fontWeight: 900,
+              letterSpacing: "0.16em",
+              color: "#FFFFFF",
+              boxShadow: "0 12px 32px rgba(0,0,0,0.65)",
+            }}
+          >
+            $380 MILLION · 1 FACTORY ON EARTH
+          </div>
 
-        {/* Center-Right Animated WATCH NEXT End-Card */}
-        <div
-          style={{
-            position: "absolute",
-            right: 84,
-            top: 180,
-            width: 720,
-            borderRadius: 18,
-            overflow: "hidden",
-            backgroundColor: "rgba(12, 16, 26, 0.94)",
-            border: `4px solid ${COLORS.tungstenBright}`,
-            boxShadow: `0 28px 80px rgba(0,0,0,0.9), 0 0 ${(24 + 20 * pulse).toFixed(0)}px rgba(240, 192, 96, 0.45)`,
-            transform: `scale(${(0.92 + 0.08 * clamp01(0.4 + ctaSnap * 0.6)).toFixed(4)})`,
-          }}
-        >
-          <div style={{ height: 390, position: "relative", overflow: "hidden" }}>
-            <Img
-              src={staticFile("ai2027/img/asml_hq.jpg")}
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                transform: `scale(${drift.scale.toFixed(4)})`,
-              }}
-            />
-            <div
-              style={{
-                position: "absolute",
-                left: 24,
-                top: 24,
-                padding: "10px 22px",
-                borderRadius: 8,
-                backgroundColor: COLORS.crimsonInk,
-                fontFamily: FONT_CONDENSED,
-                fontSize: 30,
-                fontWeight: 900,
-                letterSpacing: "0.08em",
-                color: "#FFFFFF",
-              }}
-            >
-              WATCH NEXT →
+          <div
+            style={{
+              width: 820,
+              borderRadius: 18,
+              overflow: "hidden",
+              backgroundColor: "rgba(12, 16, 26, 0.92)",
+              border: `4px solid ${COLORS.tungstenBright}`,
+              boxShadow: `0 28px 80px rgba(0,0,0,0.9), 0 0 ${(26 + 22 * pulse).toFixed(0)}px rgba(240, 192, 96, 0.45)`,
+              transform: `scale(${(0.92 + 0.08 * clamp01(0.4 + ctaSnap * 0.6)).toFixed(4)})`,
+            }}
+          >
+            <div style={{ height: 420, position: "relative", overflow: "hidden" }}>
+              <Img
+                src={staticFile("ai2027/img/metaphor_euv_lab.jpg")}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  transform: `scale(${drift.scale.toFixed(4)})`,
+                }}
+              />
+              <div
+                style={{
+                  position: "absolute",
+                  left: "50%",
+                  top: 26,
+                  transform: "translateX(-50%)",
+                  padding: "10px 28px",
+                  borderRadius: 999,
+                  backgroundColor: COLORS.crimsonInk,
+                  fontFamily: FONT_CONDENSED,
+                  fontSize: 28,
+                  fontWeight: 900,
+                  letterSpacing: "0.1em",
+                  color: "#FFFFFF",
+                  boxShadow: "0 10px 28px rgba(0,0,0,0.65)",
+                }}
+              >
+                WATCH NEXT →
+              </div>
+            </div>
+            <div style={{ padding: "22px 30px", textAlign: "center" }}>
+              <div style={{ fontFamily: FONT_CONDENSED, fontSize: 40, fontWeight: 900, color: "#FFFFFF" }}>
+                THE $380M EUV LITHOGRAPHY MONOPOLY
+              </div>
+              <div style={{ fontFamily: FONT_BODY, fontSize: 22, color: COLORS.tungstenBright, marginTop: 6 }}>
+                How one machine controls the entire trillion-dollar AI race.
+              </div>
             </div>
           </div>
-          <div style={{ padding: "22px 28px" }}>
-            <div style={{ fontFamily: FONT_CONDENSED, fontSize: 42, fontWeight: 900, color: "#FFFFFF" }}>
-              THE $380M EUV LITHOGRAPHY MONOPOLY
-            </div>
-            <div style={{ fontFamily: FONT_BODY, fontSize: 22, color: COLORS.tungstenBright, marginTop: 6 }}>
-              How one machine controls the entire trillion-dollar AI race.
-            </div>
-          </div>
-        </div>
+        </AbsoluteFill>
 
         <EditorialHeadlinePlate
           kicker={groupLabel}
@@ -206,8 +213,9 @@ export const PlaybookCard2D: React.FC<PlaybookCard2DProps> = ({
           subtitle="Click the video on screen right now."
           localFrame={localFrame}
           accentColor={COLORS.crimsonInk}
-          position="bottom-left"
-          maxWidth={900}
+          position="bottom-center"
+          variant="minimal-type"
+          maxWidth={1360}
         />
       </AbsoluteFill>
     );
@@ -215,22 +223,41 @@ export const PlaybookCard2D: React.FC<PlaybookCard2DProps> = ({
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#0C1018", overflow: "hidden" }} data-beat-id={beat.id}>
-      {/* Textured backdrop */}
-      <AbsoluteFill style={{ opacity: 0.28 }}>
-        <Img
-          src={staticFile("ai2027/img/dark_grid_bg.jpg")}
+      {/* Full-bleed edge-to-edge B-roll switching at cue splits (NO corner-trapped clip box!) */}
+      <AbsoluteFill>
+        <div
           style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            transform: `scale(${drift.scale.toFixed(4)})`,
+            position: "absolute",
+            inset: -36,
+            transform: `scale(${mediaDrift.scale.toFixed(4)}) translateX(${mediaDrift.x.toFixed(1)}px)`,
           }}
-        />
+        >
+          {activeCut.type === "video" ? (
+            <LoopingVideoClip
+              key={`${beat.id}-media-${cutIdx}`}
+              src={activeCut.src}
+              startLocal={cutStart}
+              durationFrames={cutDur}
+              style={{ filter: "brightness(0.72) contrast(1.06) saturate(1.04)" }}
+            />
+          ) : (
+            <Img
+              src={staticFile(activeCut.src)}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                filter: "brightness(0.72) contrast(1.06) saturate(1.04)",
+              }}
+            />
+          )}
+        </div>
       </AbsoluteFill>
+      {/* Balanced vignette darkening center softly while letting full-bleed footage breathe */}
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(ellipse 90% 85% at 50% 45%, rgba(16, 26, 44, 0.45) 0%, rgba(8, 10, 16, 0.92) 100%)",
+            "radial-gradient(ellipse 84% 78% at 50% 50%, rgba(8, 12, 20, 0.72) 0%, rgba(8, 12, 20, 0.44) 68%, rgba(6, 8, 14, 0.68) 100%)",
         }}
       />
 
@@ -238,150 +265,133 @@ export const PlaybookCard2D: React.FC<PlaybookCard2DProps> = ({
         <MultiStepProgressBar steps={progressSteps} activeStep={activeStep} accentColor={COLORS.tungstenBright} />
       )}
 
-      {/* Two-column stage: Left Playbook Action Cards + Right Live Media Cutaway */}
+      {/* Center-stage floating playbook cards (zero corner-trapped boxes!) */}
       <AbsoluteFill
         style={{
-          padding: progressSteps ? "140px 68px 64px" : "92px 68px 64px",
-          display: "grid",
-          gridTemplateColumns: "1.15fr 0.85fr",
-          gap: 38,
-          alignItems: "stretch",
-          transform: `translate3d(${drift.x.toFixed(1)}px, ${drift.y.toFixed(1)}px, 0)`,
+          padding: progressSteps ? "148px 140px 80px" : "96px 140px 80px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 30,
+          transform: `translate3d(${(drift.x * 0.5).toFixed(1)}px, ${(drift.y * 0.5).toFixed(1)}px, 0)`,
         }}
       >
-        {/* Left Action Column */}
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 18 }}>
-          <div>
-            <div
-              style={{
-                fontFamily: FONT_MONO,
-                fontSize: 20,
-                fontWeight: 900,
-                letterSpacing: "0.14em",
-                color: COLORS.tungstenBright,
-                textTransform: "uppercase",
-                marginBottom: 8,
-              }}
-            >
-              {groupLabel}
-            </div>
-            <div
-              style={{
-                fontFamily: FONT_CONDENSED,
-                fontSize: 58,
-                fontWeight: 900,
-                lineHeight: 1.05,
-                color: "#FFFFFF",
-              }}
-            >
-              {headline}
-            </div>
-          </div>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: 16, flex: 1, justifyContent: "center" }}>
-            {items.map((item, idx) => {
-              const appearAt = Math.round(durationFrames * (idx * 0.22));
-              const snap = springSnap(localFrame, appearAt, fps, { damping: 18, stiffness: 220 });
-              const tx = interpolate(snap, [0, 1], [-28, 0], {
-                extrapolateLeft: "clamp",
-                extrapolateRight: "clamp",
-              });
-              const accent = item.accent ?? COLORS.cyanTrace;
-              const activeHighlight =
-                easeOutCubic(seg(localFrame, appearAt, appearAt + 28)) * 0.14;
-
-              return (
-                <div
-                  key={idx}
-                  style={{
-                    padding: "20px 26px",
-                    borderRadius: 12,
-                    backgroundColor: `rgba(16, 22, 34, ${(0.84 + activeHighlight).toFixed(2)})`,
-                    borderLeft: `6px solid ${accent}`,
-                    borderTop: "1px solid rgba(255,255,255,0.12)",
-                    boxShadow: "0 16px 42px rgba(0,0,0,0.68)",
-                    opacity: clamp01(0.2 + snap * 0.8),
-                    transform: `translateX(${tx.toFixed(1)}px)`,
-                  }}
-                >
-                  <div
-                    style={{
-                      fontFamily: FONT_MONO,
-                      fontSize: 16,
-                      fontWeight: 800,
-                      letterSpacing: "0.08em",
-                      color: accent,
-                      textTransform: "uppercase",
-                      marginBottom: 4,
-                    }}
-                  >
-                    {item.tag}
-                  </div>
-                  <div style={{ fontFamily: FONT_CONDENSED, fontSize: 36, fontWeight: 900, color: "#FFFFFF" }}>
-                    {item.title}
-                  </div>
-                  <div style={{ fontFamily: FONT_BODY, fontSize: 21, color: "rgba(225, 234, 246, 0.88)", marginTop: 4 }}>
-                    {item.detail}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Right Live Media Cutaway Panel (switches at cue splits!) */}
-        <div
-          style={{
-            borderRadius: 16,
-            overflow: "hidden",
-            backgroundColor: "#0D1119",
-            border: `2.5px solid ${COLORS.tungstenBright}`,
-            boxShadow: "0 26px 70px rgba(0,0,0,0.85)",
-            display: "flex",
-            flexDirection: "column",
-          }}
-        >
-          <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
-            <div
-              style={{
-                position: "absolute",
-                inset: -30,
-                transform: `scale(${mediaDrift.scale.toFixed(4)}) translateX(${mediaDrift.x.toFixed(1)}px)`,
-              }}
-            >
-              {activeCut.type === "video" ? (
-                <LoopingVideoClip
-                  key={`${beat.id}-media-${cutIdx}`}
-                  src={activeCut.src}
-                  startLocal={cutStart}
-                  durationFrames={cutDur}
-                />
-              ) : (
-                <Img
-                  src={staticFile(activeCut.src)}
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                />
-              )}
-            </div>
+        <div style={{ textAlign: "center", maxWidth: 1260 }}>
+          <div
+            style={{
+              fontFamily: FONT_MONO,
+              fontSize: 20,
+              fontWeight: 900,
+              letterSpacing: "0.20em",
+              color: COLORS.tungstenBright,
+              textTransform: "uppercase",
+              textShadow: "0 2px 14px rgba(0,0,0,0.95)",
+              marginBottom: 10,
+            }}
+          >
+            {groupLabel}
           </div>
           <div
             style={{
-              height: 68,
-              padding: "0 24px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              backgroundColor: "rgba(10, 14, 22, 0.96)",
-              borderTop: `1.5px solid ${COLORS.tungstenBright}55`,
+              fontFamily: FONT_CONDENSED,
+              fontSize: 64,
+              fontWeight: 900,
+              lineHeight: 1.04,
+              color: "#FFFFFF",
+              textShadow:
+                "0 2px 8px rgba(0,0,0,0.95), 0 8px 24px rgba(0,0,0,0.85), 0 18px 42px rgba(0,0,0,0.7)",
             }}
           >
-            <span style={{ fontFamily: FONT_MONO, fontSize: 18, fontWeight: 800, color: "#FFFFFF" }}>
-              {activeCut.caption}
-            </span>
-            <span style={{ fontFamily: FONT_MONO, fontSize: 15, fontWeight: 800, color: COLORS.tungstenBright }}>
-              2027 ACTION PLAN
-            </span>
+            {headline}
           </div>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            alignItems: "stretch",
+            gap: 26,
+            width: "100%",
+            maxWidth: 1480,
+          }}
+        >
+          {items.map((item, idx) => {
+            const appearAt = Math.round(durationFrames * (idx * 0.22));
+            const snap = springSnap(localFrame, appearAt, fps, { damping: 18, stiffness: 220 });
+            const ty = interpolate(snap, [0, 1], [28, 0], {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            });
+            const accent = item.accent ?? COLORS.cyanTrace;
+            const activeHighlight =
+              easeOutCubic(seg(localFrame, appearAt, appearAt + 28)) * 0.10;
+            const cardBasis =
+              items.length >= 3 ? "calc(33.3% - 18px)" : items.length === 2 ? "calc(50% - 13px)" : "760px";
+
+            return (
+              <div
+                key={idx}
+                style={{
+                  flex: `0 1 ${cardBasis}`,
+                  minWidth: 340,
+                  padding: "30px 32px",
+                  borderRadius: 16,
+                  backgroundColor: `rgba(12, 16, 26, ${(0.80 + activeHighlight).toFixed(2)})`,
+                  backdropFilter: "blur(8px)",
+                  borderTop: `5px solid ${accent}`,
+                  borderLeft: "1px solid rgba(255,255,255,0.14)",
+                  borderRight: "1px solid rgba(255,255,255,0.14)",
+                  borderBottom: "1px solid rgba(255,255,255,0.12)",
+                  boxShadow: `0 22px 60px rgba(0,0,0,0.78), 0 0 28px ${accent}22`,
+                  opacity: clamp01(0.24 + snap * 0.76),
+                  transform: `translateY(${ty.toFixed(1)}px) scale(${(0.95 + 0.05 * snap).toFixed(4)})`,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  textAlign: "center",
+                  gap: 10,
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: FONT_MONO,
+                    fontSize: 17,
+                    fontWeight: 900,
+                    letterSpacing: "0.14em",
+                    color: accent,
+                    textTransform: "uppercase",
+                  }}
+                >
+                  {item.tag}
+                </div>
+                <div style={{ fontFamily: FONT_CONDENSED, fontSize: 38, fontWeight: 900, color: "#FFFFFF", lineHeight: 1.08 }}>
+                  {item.title}
+                </div>
+                <div style={{ fontFamily: FONT_BODY, fontSize: 22, color: "rgba(232, 238, 248, 0.92)", lineHeight: 1.38 }}>
+                  {item.detail}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Subtle centered footage caption */}
+        <div
+          style={{
+            fontFamily: FONT_MONO,
+            fontSize: 15,
+            fontWeight: 800,
+            letterSpacing: "0.16em",
+            color: "rgba(240, 244, 252, 0.76)",
+            textShadow: "0 2px 10px rgba(0,0,0,0.95)",
+            textTransform: "uppercase",
+          }}
+        >
+          {activeCut.caption}
         </div>
       </AbsoluteFill>
 
@@ -389,10 +399,10 @@ export const PlaybookCard2D: React.FC<PlaybookCard2DProps> = ({
         <StampSlam
           text={stamp.text}
           localFrame={localFrame}
-          appearAt={Math.round(durationFrames * 0.54)}
+          appearAt={Math.round(durationFrames * 0.50)}
           variant={stamp.variant ?? "emerald"}
           rotateDeg={-4}
-          position={{ right: 86, top: progressSteps ? 140 : 92 }}
+          position={{ left: "50%", bottom: 64, transform: "translateX(-50%)" }}
         />
       )}
     </AbsoluteFill>

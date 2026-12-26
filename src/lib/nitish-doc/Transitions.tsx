@@ -368,11 +368,13 @@ const renderTransitionPair = ({
   }
 
   if (kind === "zoom-punch") {
-    // Full-energy cross-zoom dissolve with zero dark midpoint dip
-    const outOpacity = 1 - easeInOutCubic(clamp01((p - 0.12) / 0.65));
-    const inOpacity = easeOutCubic(clamp01(p / 0.62));
-    const outScale = 1 + 0.16 * easeOutCubic(clamp01(p / 0.77));
-    const inScale = 0.92 + 0.08 * easeOutCubic(p);
+    // Signature zoom-out + brief blur settle with zero dark midpoint dip
+    const outOpacity = 1 - easeInOutCubic(clamp01((p - 0.10) / 0.62));
+    const inOpacity = easeOutCubic(clamp01(p / 0.58));
+    const outScale = 1 + 0.14 * easeOutCubic(clamp01(p / 0.72));
+    const inScale = 1.12 - 0.12 * easeOutCubic(p);
+    const inBlur = (1 - easeOutCubic(clamp01(p / 0.75))) * 5.5;
+    const outBlur = easeOutCubic(clamp01(p / 0.70)) * 3.5;
 
     return (
       <>
@@ -381,6 +383,7 @@ const renderTransitionPair = ({
             style={{
               opacity: outOpacity,
               transform: `scale(${outScale.toFixed(4)})`,
+              filter: outBlur > 0.2 ? `blur(${outBlur.toFixed(1)}px)` : undefined,
             }}
           >
             {outgoingNode}
@@ -391,6 +394,7 @@ const renderTransitionPair = ({
             style={{
               opacity: inOpacity,
               transform: `scale(${inScale.toFixed(4)})`,
+              filter: inBlur > 0.2 ? `blur(${inBlur.toFixed(1)}px)` : undefined,
             }}
           >
             {incomingNode}
@@ -401,19 +405,29 @@ const renderTransitionPair = ({
   }
 
   if (kind === "flash-cut") {
-    // Crisp 2-3f warm light-leak exposure pulse capped strictly <= 0.42 overlay opacity
+    // Warm golden-yellow Film Burn sweep aligned peak-on-cut (overlay strictly <= 0.42)
     const showIncoming = p >= 0.48;
-    const bell = Math.exp(-Math.pow((p - 0.48) / 0.18, 2));
+    const bell = Math.exp(-Math.pow((p - 0.48) / 0.20, 2));
     const overlayOpacity = Math.min(0.42, 0.42 * bell);
+    const sweepX = -15 + p * 130;
+    const inScale = showIncoming ? 1.07 - 0.07 * easeOutCubic(clamp01((p - 0.48) / 0.52)) : 1.0;
 
     return (
       <>
-        <AbsoluteFill>{showIncoming ? incomingNode : outgoingNode}</AbsoluteFill>
+        <AbsoluteFill
+          style={{
+            transform: `scale(${inScale.toFixed(4)})`,
+          }}
+        >
+          {showIncoming ? incomingNode : outgoingNode}
+        </AbsoluteFill>
         {overlayOpacity > 0.01 && (
           <AbsoluteFill
             style={{
-              background:
-                "radial-gradient(ellipse 95% 85% at 52% 48%, rgba(255, 232, 184, 0.95) 0%, rgba(217, 164, 65, 0.65) 48%, rgba(168, 28, 28, 0.4) 100%)",
+              background: [
+                `radial-gradient(ellipse 68% 92% at ${sweepX.toFixed(1)}% 48%, rgba(255, 250, 214, 0.98) 0%, rgba(252, 206, 82, 0.85) 32%, rgba(232, 118, 28, 0.55) 64%, rgba(152, 26, 18, 0.0) 100%)`,
+                "linear-gradient(112deg, rgba(255, 232, 146, 0.30) 0%, rgba(255, 198, 66, 0.52) 48%, rgba(212, 62, 20, 0.24) 100%)",
+              ].join(", "),
               opacity: overlayOpacity,
               mixBlendMode: "screen",
               pointerEvents: "none",

@@ -97,8 +97,6 @@ export const renderAct6Beat = (
           title="+48% IN PRACTICE → -17% ON THE REAL EXAM"
           subtitle="When AI was removed for the real test, students scored 17% worse than kids who never touched AI."
           backdropVideoSrc="ai2027/video/math_symposium.mp4"
-          pipVideoSrc="ai2027/video/stanford_lecture_hall.mp4"
-          pipCaption="EXAM WITHOUT AI ACCESS"
         />
       );
 
@@ -133,8 +131,6 @@ export const renderAct6Beat = (
           title="COACH MODE: +127% PRACTICE & ZERO EXAM DROP"
           subtitle="Guided hints built lasting problem-solving ability that survived when AI was turned off."
           backdropVideoSrc="ai2027/video/classroom_students.mp4"
-          pipImageSrc="ai2027/img/classroom_photo.jpg"
-          pipCaption="0% EXAM PERFORMANCE DROP"
         />
       );
 
@@ -265,7 +261,7 @@ export const renderAct6Beat = (
             },
           ]}
           mediaCuts={[
-            { type: "video", src: "ai2027/video/factory_assembly_line.mp4", caption: "AUTOMATE YOUR OWN ROUTINES" },
+            { type: "video", src: "ai2027/video/robot_package_handling.mp4", caption: "AUTOMATE YOUR OWN ROUTINES" },
             { type: "image", src: "ai2027/img/code_monitor_screen.jpg", caption: "REINVEST HOURS UPSTREAM" },
           ]}
         />
@@ -318,9 +314,7 @@ export const renderAct6Beat = (
           kicker="GROUP 3 · BUSINESS OWNERS & OPERATORS"
           title="77% OF CORPORATE AI FAILURES AREN'T MODEL FLAWS"
           subtitle="Stop chasing flashy demos — Stanford business research points directly to messy data & broken workflows."
-          backdropVideoSrc="ai2027/video/financial_briefing.mp4"
-          pipImageSrc="ai2027/img/business_conference.jpg"
-          pipCaption="DATA & WORKFLOW BOTTLENECK"
+          backdropImageSrc="ai2027/img/metaphor_wall_street_floor.jpg"
         />
       );
 
@@ -425,12 +419,12 @@ export const renderAct6Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           kicker="YOUR CHOICE IN 2027"
-          headline="GET FLATTENED BY THIS WAVE —"
-          highlightPhrase="OR LEARN TO RIDE IT"
-          subtitle="You cannot control when the next model drops. You completely control how you prepare."
+          headline="RIDE"
+          highlightPhrase="THE WAVE"
           accentColor={COLORS.tungstenBright}
+          headlineVariant="hero-center"
           cuts={[
-            { type: "video", src: "ai2027/video/solar_array_cleanroom.mp4" },
+            { type: "image", src: "ai2027/img/metaphor_window_future.jpg" },
             { type: "video", src: "ai2027/video/earth_orbit_4k.mp4" },
             { type: "video", src: "ai2027/video/moorburg_power_plant.mp4" },
           ]}
@@ -446,12 +440,12 @@ export const renderAct6Beat = (
           durationFrames={durationFrames}
           isWatchNextCta
           groupLabel="THE HIDDEN PHYSICAL BOTTLENECK"
-          headline="THE $380 MILLION MACHINE CONTROLLING THE ENTIRE AI RACE"
+          headline="THE $380M MACHINE CONTROLLING AI"
           items={[]}
           mediaCuts={[
-            { type: "video", src: "ai2027/video/semiconductor_silicon.mp4", caption: "EUV LITHOGRAPHY" },
-            { type: "image", src: "ai2027/img/wafer_removal.jpg", caption: "ONE FACTORY ON EARTH" },
-            { type: "image", src: "ai2027/img/semiconductor_fab.jpg", caption: "TRILLION-DOLLAR BOTTLENECK" },
+            { type: "image", src: "ai2027/img/metaphor_euv_lab.jpg", caption: "EUV LITHOGRAPHY" },
+            { type: "video", src: "ai2027/video/semiconductor_silicon.mp4", caption: "ONE FACTORY ON EARTH" },
+            { type: "image", src: "ai2027/img/wafer_removal.jpg", caption: "TRILLION-DOLLAR BOTTLENECK" },
           ]}
         />
       );

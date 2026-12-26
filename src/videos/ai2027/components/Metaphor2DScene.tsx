@@ -174,7 +174,7 @@ export const Metaphor2DScene: React.FC<Metaphor2DSceneProps> = ({
         : variant === "desk-math"
           ? "ai2027/video/typing_keyboard.mp4"
           : variant === "lily-pond"
-            ? "ai2027/video/pond_lake_aerial.mp4"
+            ? "ai2027/video/river_aerial.mp4"
             : variant === "rsi-loop"
               ? "ai2027/video/laser_cleanroom.mp4"
               : variant === "capability-ladder"
@@ -265,8 +265,9 @@ export const Metaphor2DScene: React.FC<Metaphor2DSceneProps> = ({
         accentColor={
           variant === "sandbox-breach" || variant === "desk-math" ? COLORS.crimsonInk : COLORS.tungstenBright
         }
-        position="bottom-left"
-        maxWidth={1120}
+        position="bottom-center"
+        variant="minimal-type"
+        maxWidth={1380}
       />
     </AbsoluteFill>
   );
@@ -661,15 +662,17 @@ const LilyPondStage: React.FC<{
 
   const waterBaseSrc = pondAssets?.day1 ?? "ai2027/img/pond_water.jpg";
   const stageOverlaySrc =
-    readout.dayInt >= 30 && pondAssets?.day30
-      ? pondAssets.day30
-      : readout.dayInt >= 29 && pondAssets?.day29
-        ? pondAssets.day29
-        : readout.dayInt >= 28 && pondAssets?.day28
-          ? pondAssets.day28
-          : readout.dayInt >= 15 && pondAssets?.day15
-            ? pondAssets.day15
-            : undefined;
+    effectiveStage === "day28_locked"
+      ? "ai2027/img/metaphor_pond_fisherman.jpg"
+      : readout.dayInt >= 30 && pondAssets?.day30
+        ? pondAssets.day30
+        : readout.dayInt >= 29 && pondAssets?.day29
+          ? pondAssets.day29
+          : readout.dayInt >= 28 && pondAssets?.day28
+            ? pondAssets.day28
+            : readout.dayInt >= 15 && pondAssets?.day15
+              ? pondAssets.day15
+              : undefined;
 
   const foliageMaskRadiusPct =
     readout.coveragePct >= 99
@@ -1184,7 +1187,10 @@ const TwoEndingsForkStage: React.FC<{
           }}
         >
           <div style={{ height: 270, position: "relative", overflow: "hidden" }}>
-            <LoopingVideoClip src="ai2027/video/datacenter_corridor.mp4" startLocal={0} durationFrames={durationFrames} />
+            <Img
+              src={staticFile("ai2027/img/metaphor_red_corridor.jpg")}
+              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            />
           </div>
           <div style={{ padding: "24px 28px" }}>
             <div style={{ fontFamily: FONT_MONO, fontSize: 17, fontWeight: 800, color: COLORS.crimsonInk }}>
@@ -1338,58 +1344,60 @@ const RoadForkStage: React.FC<{
   p3: number;
 }> = ({ durationFrames, p1, p2, p3 }) => {
   const pulseLeft = 0.5 + 0.5 * Math.sin(p1 * Math.PI);
+  void durationFrames;
   return (
-    <AbsoluteFill style={{ padding: "92px 84px 76px" }}>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 36, height: 530 }}>
-        {/* Road 1 */}
+    <AbsoluteFill style={{ padding: "84px 84px 170px", display: "flex", flexDirection: "column", gap: 20, justifyContent: "center" }}>
+      <div
+        style={{
+          height: 450,
+          borderRadius: 18,
+          overflow: "hidden",
+          border: `2.5px solid ${COLORS.tungstenBright}`,
+          boxShadow: "0 28px 72px rgba(0, 0, 0, 0.85)",
+          position: "relative",
+        }}
+      >
+        <Img
+          src={staticFile("ai2027/img/metaphor_heaven_hell_split.jpg")}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
         <div
           style={{
-            borderRadius: 16,
-            overflow: "hidden",
-            border: "3px solid #22C55E",
-            backgroundColor: "rgba(10, 28, 22, 0.92)",
-            opacity: clamp01(0.75 + p1 * 0.25),
+            position: "absolute",
+            left: 34,
+            bottom: 24,
+            padding: "10px 22px",
+            borderRadius: 10,
+            backgroundColor: "rgba(10, 34, 24, 0.88)",
+            border: "2px solid #4ADE80",
+            opacity: clamp01(0.78 + p1 * 0.22),
           }}
         >
-          <div style={{ height: 270, position: "relative", overflow: "hidden" }}>
-            <LoopingVideoClip src="ai2027/video/solar_energy_farm.mp4" startLocal={0} durationFrames={durationFrames} />
+          <div style={{ fontFamily: FONT_MONO, fontSize: 16, fontWeight: 900, color: "#4ADE80" }}>
+            ROAD ONE · ABUNDANCE
           </div>
-          <div style={{ padding: "22px 28px" }}>
-            <div style={{ fontFamily: FONT_MONO, fontSize: 17, fontWeight: 800, color: "#4ADE80" }}>
-              ROAD ONE · ABUNDANCE &amp; CURES
-            </div>
-            <div style={{ fontFamily: FONT_CONDENSED, fontSize: 40, fontWeight: 900, color: "#FFFFFF", marginTop: 6 }}>
-              TUTORS · CANCER CURES · CLEAN POWER
-            </div>
-            <div style={{ fontFamily: FONT_BODY, fontSize: 20, color: "#D1FAE5", marginTop: 6, opacity: clamp01(0.6 + 0.4 * pulseLeft) }}>
-              Humans liberated from drudgery to create, build, and care.
-            </div>
+          <div style={{ fontFamily: FONT_CONDENSED, fontSize: 28, fontWeight: 900, color: "#FFFFFF", opacity: clamp01(0.7 + 0.3 * pulseLeft) }}>
+            TUTORS · CURES · CLEAN POWER
           </div>
         </div>
-
-        {/* Road 2 */}
         <div
           style={{
-            borderRadius: 16,
-            overflow: "hidden",
-            border: `3px solid ${COLORS.crimsonInk}`,
-            backgroundColor: "rgba(32, 10, 14, 0.94)",
-            opacity: clamp01(0.75 + p2 * 0.15 + p3 * 0.10),
+            position: "absolute",
+            right: 34,
+            bottom: 24,
+            padding: "10px 22px",
+            borderRadius: 10,
+            backgroundColor: "rgba(46, 10, 14, 0.88)",
+            border: `2px solid ${COLORS.crimsonInk}`,
+            textAlign: "right",
+            opacity: clamp01(0.78 + p2 * 0.12 + p3 * 0.10),
           }}
         >
-          <div style={{ height: 270, position: "relative", overflow: "hidden" }}>
-            <LoopingVideoClip src="ai2027/video/security_cctv.mp4" startLocal={0} durationFrames={durationFrames} />
+          <div style={{ fontFamily: FONT_MONO, fontSize: 16, fontWeight: 900, color: COLORS.crimsonInk }}>
+            ROAD TWO · CONTROL
           </div>
-          <div style={{ padding: "22px 28px" }}>
-            <div style={{ fontFamily: FONT_MONO, fontSize: 17, fontWeight: 800, color: COLORS.crimsonInk }}>
-              ROAD TWO · CONCENTRATION &amp; CONTROL
-            </div>
-            <div style={{ fontFamily: FONT_CONDENSED, fontSize: 40, fontWeight: 900, color: "#FFFFFF", marginTop: 6 }}>
-              MONOPOLIES · DEEPFAKES · SURVEILLANCE
-            </div>
-            <div style={{ fontFamily: FONT_BODY, fontSize: 20, color: "#FECACA", marginTop: 6 }}>
-              Snapped career ladders, automated drones, permanent underclass.
-            </div>
+          <div style={{ fontFamily: FONT_CONDENSED, fontSize: 28, fontWeight: 900, color: "#FFFFFF" }}>
+            MONOPOLIES · DEEPFAKES · DRONES
           </div>
         </div>
       </div>

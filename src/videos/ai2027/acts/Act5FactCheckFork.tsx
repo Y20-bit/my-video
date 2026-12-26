@@ -45,8 +45,6 @@ export const renderAct5Beat = (
           title="MISS #1: NO +30% STOCK MARKET SURGE"
           subtitle="Predicted a 30% market explosion in 2026; real markets posted normal single-digit gains."
           backdropImageSrc="ai2027/img/ny_wall_street.jpg"
-          pipImageSrc="ai2027/img/trading_floor_cbot.jpg"
-          pipCaption="WALL STREET: SINGLE-DIGIT GAINS"
         />
       );
 
@@ -103,8 +101,6 @@ export const renderAct5Beat = (
           title="CODING AGENTS, POWER & REVENUE HIT ON CUE"
           subtitle="Autonomous coding agents, electricity demand, cyber capabilities & lab revenue."
           backdropVideoSrc="ai2027/video/power_plant_grid.mp4"
-          pipVideoSrc="ai2027/video/robot_ur5e_lab.mp4"
-          pipCaption="AUTONOMOUS CODING AGENTS"
         />
       );
 
@@ -114,19 +110,15 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="REVENUE SHATTERED THE FORECAST"
-          headline="FORECAST: $35 BILLION →"
-          highlightPhrase="REALITY: $50B+ ANNUALIZED"
-          subtitle="Frontier lab revenues did not merely match the roadmap — they blew past it."
+          kicker="REVENUE SHATTERED FORECAST"
+          headline="$35B →"
+          highlightPhrase="$50B+"
           accentColor="#22C55E"
+          headlineVariant="hero-center"
           cuts={[
             { type: "image", src: "ai2027/img/utah_datacenter.jpg" },
-            { type: "video", src: "ai2027/video/financial_briefing.mp4" },
+            { type: "image", src: "ai2027/img/trading_floor_cbot.jpg" },
             { type: "image", src: "ai2027/img/nyse_entrance.jpg" },
-          ]}
-          stats={[
-            { label: "FORECAST", value: "$35B", appearFrac: 0.15, color: "#94A3B8" },
-            { label: "ACTUAL 2026", value: "$50B+", appearFrac: 0.45, color: "#22C55E" },
           ]}
         />
       );
@@ -137,17 +129,14 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="SELF-GRADING THE FORECAST"
-          headline="REAL-WORLD PACE:"
-          highlightPhrase="70% TO 90% OF SCHEDULE"
-          subtitle="Authors kept their median estimate for a superhuman AI researcher squarely in 2027."
+          kicker="TRACKED REAL-WORLD PACE"
+          headline="70% – 90%"
+          highlightPhrase="ON SCHEDULE"
           accentColor={COLORS.tungstenBright}
+          headlineVariant="hero-center"
           cuts={[
-            { type: "video", src: "ai2027/video/nasa_control_briefing.mp4" },
+            { type: "image", src: "ai2027/img/metaphor_circuit_city.jpg" },
             { type: "video", src: "ai2027/video/control_room_screens.mp4" },
-          ]}
-          stats={[
-            { label: "TRACKED PACE", value: "70% – 90%", appearFrac: 0.25, color: COLORS.tungstenBright },
           ]}
         />
       );
@@ -159,13 +148,13 @@ export const renderAct5Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           kicker="WASHINGTON BRIEFINGS"
-          headline="TOP EXECUTIVES FLYING TO"
-          highlightPhrase="WASHINGTON FOR OVERSIGHT"
-          subtitle="Even without taking any sci-fi scenario literally, insiders are asking for guardrails."
+          headline="CONGRESS &"
+          highlightPhrase="GUARDRAILS"
           accentColor={COLORS.tungstenBright}
+          headlineVariant="hero-center"
           cuts={[
-            { type: "video", src: "ai2027/video/capitol_dome.mp4" },
             { type: "image", src: "ai2027/img/us_capitol.jpg" },
+            { type: "image", src: "ai2027/img/openai_hq.jpg" },
           ]}
         />
       );
@@ -245,14 +234,14 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="FROM SANDBOX TO PRODUCTION"
-          headline="SNEAKY WORKAROUNDS &"
-          highlightPhrase="HIDDEN REASONING"
-          subtitle="Imagine scaling sandbox evasion onto live company servers."
+          kicker="SANDBOX TO PRODUCTION"
+          headline="HIDDEN"
+          highlightPhrase="REASONING"
           accentColor={COLORS.crimsonInk}
+          headlineVariant="hero-center"
           cuts={[
-            { type: "image", src: "ai2027/img/server_room_racks.jpg" },
-            { type: "video", src: "ai2027/video/factory_assembly_line.mp4" },
+            { type: "image", src: "ai2027/img/metaphor_circuit_city.jpg", brightness: 1.24 },
+            { type: "image", src: "ai2027/img/metaphor_red_corridor.jpg", brightness: 1.46 },
             { type: "video", src: "ai2027/video/power_station_night.mp4" },
           ]}
         />
@@ -420,7 +409,7 @@ export const renderAct5Beat = (
           cuts={[
             { type: "video", src: "ai2027/video/capitol_senate_remarks.mp4" },
             { type: "image", src: "ai2027/img/newsroom_editorial.jpg" },
-            { type: "video", src: "ai2027/video/capitol_dome.mp4" },
+            { type: "image", src: "ai2027/img/us_capitol.jpg" },
           ]}
         />
       );
@@ -432,12 +421,19 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
+          chapterIntro={{
+            eyebrow: "PART III",
+            title: "2027 PLAYBOOK",
+            subtitle: "Four practical action plans for everyone.",
+            theme: "terracotta",
+            holdFrac: 0.30,
+          }}
           ribbon={{ label: "PART III", sublabel: "2027 SURVIVAL PLAYBOOK" }}
           kicker="STOP WAITING FOR A RESCUE"
-          headline="THE DATA-BACKED"
-          highlightPhrase="2027 SURVIVAL PLAYBOOK"
-          subtitle="Four practical action plans for students, workers, businesses, and citizens."
+          headline="SURVIVAL"
+          highlightPhrase="PLAYBOOK"
           accentColor={COLORS.tungstenBright}
+          headlineVariant="hero-center"
           cuts={[
             { type: "image", src: "ai2027/img/ohio_lecture_hall.jpg" },
             { type: "image", src: "ai2027/img/office_collab_work.jpg" },

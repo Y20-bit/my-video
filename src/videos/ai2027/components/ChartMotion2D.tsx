@@ -138,6 +138,7 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
               lineHeight: 1.04,
               color: "#FFFFFF",
               textShadow: "0 4px 18px rgba(0,0,0,0.8)",
+              paddingRight: !hasPip && (variant === "factcheck-miss" || variant === "factcheck-hit") ? 530 : undefined,
             }}
           >
             {title}
@@ -242,8 +243,8 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
           localFrame={localFrame}
           appearAt={s1}
           variant="crimson"
-          rotateDeg={-5}
-          position={hasPip ? { right: 64, top: 444 } : { right: 92, top: 92 }}
+          rotateDeg={-4}
+          position={hasPip ? { right: 64, top: 444 } : { right: 72, top: 96 }}
         />
       )}
       {variant === "factcheck-hit" && (
@@ -253,7 +254,7 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
           appearAt={s1}
           variant="emerald"
           rotateDeg={-4}
-          position={hasPip ? { right: 64, top: 444 } : { right: 92, top: 92 }}
+          position={hasPip ? { right: 64, top: 444 } : { right: 72, top: 96 }}
         />
       )}
     </AbsoluteFill>

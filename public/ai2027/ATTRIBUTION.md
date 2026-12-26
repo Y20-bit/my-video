@@ -130,3 +130,9 @@ All external video and photography assets below are sourced from unauthenticated
 | `ai2027/video/sb_04_sam_altman.mp4` | Sam Altman · OpenAI CEO — COURTESY: C-SPAN / U.S. SENATE HEARING | Sam Altman · OpenAI CEO | U.S. Senate Judiciary Subcommittee testimony (public C-SPAN archive / editorial commentary) | https://www.youtube.com/watch?v=Pn-W41hC764 |
 | `ai2027/video/sb_05_donald_trump.mp4` | Donald Trump · U.S. President — COURTESY: WHITE HOUSE ARCHIVE | Donald Trump · U.S. President | White House official public remarks (U.S. Federal Government work / public archive) | https://www.youtube.com/watch?v=ebICSW2yVww |
 | `ai2027/video/sb_06_control_hearing.mp4` | Sen. Josh Hawley · U.S. Senate AI Hearing — COURTESY: C-SPAN / U.S. SENATE HEARING | Sen. Josh Hawley · U.S. Senate AI Hearing | U.S. Senate Judiciary AI hearing remarks (public C-SPAN archive / editorial commentary) | https://www.youtube.com/watch?v=Qa5nJwmmQpc |
+
+## V3 Visual Overhaul Additions
+
+- `ai2027/video/willsmith_2023.mp4` & `ai2027/img/willsmith_2023_poster.jpg` — Iconic viral 2023 ModelScope Will Smith Eating Spaghetti benchmark clip (cropped 768x720, zero commentary/host face).
+- `ai2027/video/willsmith_2026.mp4` & `ai2027/img/willsmith_2026_poster.jpg` — 2026 photorealistic Will Smith Eating Spaghetti AI video benchmark clip (1280x720, zero commentary/host face).
+- `ai2027/img/metaphor_*.jpg` (11 plates) — Original custom editorial illustrations generated for this documentary (`black_spire`, `circuit_city`, `datacenter_aisle`, `euv_lab`, `heaven_hell_split`, `living_room_drama`, `nesting_dolls`, `pond_fisherman`, `red_corridor`, `wall_street_floor`, `window_future`).

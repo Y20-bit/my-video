@@ -14,6 +14,7 @@ import {
   FONT_BODY,
   FONT_CONDENSED,
   FONT_MONO,
+  FONT_SERIF,
   clamp01,
   continuousDrift,
   easeOutCubic,
@@ -174,8 +175,120 @@ export interface EditorialHeadlinePlateProps {
   align?: "left" | "center" | "right";
   position?: "top-left" | "bottom-left" | "center" | "bottom-center";
   maxWidth?: number;
-  variant?: "minimal-type" | "editorial-bar" | "hidden";
+  variant?: "minimal-type" | "hero-center" | "editorial-bar" | "hidden";
 }
+
+const FIVE_LAYER_SHADOW =
+  "0 2px 6px rgba(0, 0, 0, 0.96), 0 6px 16px rgba(0, 0, 0, 0.88), 0 14px 32px rgba(0, 0, 0, 0.72), 0 24px 48px rgba(0, 0, 0, 0.56), 0 0 80px rgba(0, 0, 0, 0.42)";
+
+export const ChapterTitleCard: React.FC<{
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  theme?: "terracotta" | "slate" | "crimson";
+  localFrame: number;
+  durationFrames: number;
+}> = ({
+  eyebrow,
+  title,
+  subtitle,
+  theme = "terracotta",
+  localFrame,
+  durationFrames,
+}) => {
+  const drift = continuousDrift(localFrame, Math.max(1, durationFrames), {
+    scaleFrom: 1.0,
+    scaleTo: 1.05,
+  });
+  const reveal = easeOutCubic(seg(localFrame, 0, 18));
+  const bg =
+    theme === "slate"
+      ? "radial-gradient(ellipse 90% 85% at 50% 48%, #2B394B 0%, #1C2532 58%, #0E131B 100%)"
+      : theme === "crimson"
+        ? "radial-gradient(ellipse 90% 85% at 50% 48%, #632326 0%, #3E1517 58%, #1C080A 100%)"
+        : "radial-gradient(ellipse 90% 85% at 50% 48%, #8E5641 0%, #683B2C 58%, #341D16 100%)";
+
+  return (
+    <AbsoluteFill style={{ background: bg, overflow: "hidden" }}>
+      <Img
+        src={staticFile("ai2027/img/paper_tex.jpg")}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          opacity: 0.20,
+          mixBlendMode: "overlay",
+          transform: `scale(${drift.scale.toFixed(4)})`,
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 18,
+          opacity: reveal,
+          transform: `scale(${(1.06 - 0.06 * reveal).toFixed(4)})`,
+          padding: "0 120px",
+          textAlign: "center",
+        }}
+      >
+        {eyebrow && (
+          <div
+            style={{
+              fontFamily: FONT_MONO,
+              fontSize: 22,
+              fontWeight: 700,
+              letterSpacing: "0.28em",
+              textTransform: "uppercase",
+              color: "#F3DFBA",
+            }}
+          >
+            {eyebrow}
+          </div>
+        )}
+        <div
+          style={{
+            width: 110,
+            height: 2,
+            backgroundColor: "rgba(243, 223, 186, 0.72)",
+          }}
+        />
+        <div
+          style={{
+            fontFamily: FONT_SERIF,
+            fontSize: 108,
+            fontWeight: 700,
+            letterSpacing: "0.06em",
+            textTransform: "uppercase",
+            color: "#FFF8EC",
+            lineHeight: 1.04,
+            textShadow: "0 8px 34px rgba(0, 0, 0, 0.45)",
+          }}
+        >
+          {title}
+        </div>
+        {subtitle && (
+          <div
+            style={{
+              fontFamily: FONT_BODY,
+              fontSize: 30,
+              fontWeight: 500,
+              color: "rgba(255, 244, 226, 0.88)",
+              maxWidth: 980,
+              marginTop: 4,
+            }}
+          >
+            {subtitle}
+          </div>
+        )}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
 
 export const EditorialHeadlinePlate: React.FC<EditorialHeadlinePlateProps> = ({
   kicker,
@@ -183,20 +296,108 @@ export const EditorialHeadlinePlate: React.FC<EditorialHeadlinePlateProps> = ({
   subtitle,
   localFrame,
   accentColor = COLORS.crimsonInk,
-  align = "left",
-  position = "bottom-left",
-  maxWidth = 1240,
-  variant = "editorial-bar",
+  align = "center",
+  position = "bottom-center",
+  maxWidth = 1480,
+  variant = "hero-center",
 }) => {
   const { fps } = useVideoConfig();
   if (variant === "hidden") return null;
 
-  const snap = springSnap(localFrame, 0, fps, { damping: 16, stiffness: 260 });
-  const tx = interpolate(snap, [0, 1], [align === "right" ? 40 : -40, 0], {
+  const snap = springSnap(localFrame, 0, fps, { damping: 16, stiffness: 240 });
+  const tx = interpolate(snap, [0, 1], [align === "right" ? 36 : align === "left" ? -36 : 0, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
   const op = clamp01(0.76 + snap * 0.24);
+  const settleScale = 1.08 - 0.08 * easeOutCubic(seg(localFrame, 0, 16));
+
+  if (variant === "hero-center") {
+    const isMid = position === "center";
+    return (
+      <>
+        {!isMid && (
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 300,
+              background:
+                "linear-gradient(180deg, rgba(6, 8, 12, 0) 0%, rgba(6, 8, 12, 0.44) 55%, rgba(6, 8, 12, 0.72) 100%)",
+              pointerEvents: "none",
+              zIndex: 28,
+            }}
+          />
+        )}
+        <div
+          style={{
+            position: "absolute",
+            left: "50%",
+            ...(isMid ? { top: "50%" } : { bottom: 68 }),
+            maxWidth,
+            width: "88%",
+            zIndex: 30,
+            opacity: op,
+            transform: isMid
+              ? `translate(-50%, -50%) scale(${settleScale.toFixed(4)})`
+              : `translateX(-50%) translateY(${((1 - snap) * 18).toFixed(1)}px) scale(${settleScale.toFixed(4)})`,
+            textAlign: "center",
+            pointerEvents: "none",
+          }}
+        >
+          {kicker && (
+            <div
+              style={{
+                fontFamily: FONT_MONO,
+                fontSize: 20,
+                fontWeight: 800,
+                letterSpacing: "0.22em",
+                textTransform: "uppercase",
+                color: COLORS.tungstenBright,
+                textShadow: FIVE_LAYER_SHADOW,
+                marginBottom: 8,
+              }}
+            >
+              {kicker}
+            </div>
+          )}
+          <div
+            style={{
+              fontFamily: isMid ? FONT_SERIF : FONT_CONDENSED,
+              fontSize: isMid ? 88 : 60,
+              fontWeight: 900,
+              lineHeight: 1.04,
+              letterSpacing: isMid ? "0.02em" : "-0.01em",
+              color: "#FFFFFF",
+              textShadow: FIVE_LAYER_SHADOW,
+            }}
+          >
+            {title}
+          </div>
+          {subtitle && (
+            <div
+              style={{
+                fontFamily: FONT_BODY,
+                fontSize: 26,
+                fontWeight: 600,
+                lineHeight: 1.32,
+                color: "rgba(246, 248, 252, 0.94)",
+                textShadow: FIVE_LAYER_SHADOW,
+                marginTop: 10,
+                maxWidth: 1120,
+                marginLeft: "auto",
+                marginRight: "auto",
+              }}
+            >
+              {subtitle}
+            </div>
+          )}
+        </div>
+      </>
+    );
+  }
 
   const posStyle: React.CSSProperties =
     position === "top-left"
@@ -204,8 +405,8 @@ export const EditorialHeadlinePlate: React.FC<EditorialHeadlinePlateProps> = ({
       : position === "center"
         ? { left: "50%", top: "50%", transform: `translate(-50%, -50%) translateX(${tx.toFixed(1)}px)` }
         : position === "bottom-center"
-          ? { left: "50%", bottom: 72, transform: `translateX(-50%) translateY(${((1 - snap) * 26).toFixed(1)}px)` }
-          : { left: 68, bottom: 76 };
+          ? { left: "50%", bottom: 68, transform: `translateX(-50%) translateY(${((1 - snap) * 20).toFixed(1)}px)` }
+          : { left: 68, bottom: 72 };
 
   if (variant === "minimal-type") {
     const isBottom = position === "bottom-left" || position === "bottom-center";
@@ -218,9 +419,9 @@ export const EditorialHeadlinePlate: React.FC<EditorialHeadlinePlateProps> = ({
               left: 0,
               right: 0,
               bottom: 0,
-              height: 310,
+              height: 300,
               background:
-                "linear-gradient(180deg, rgba(8, 10, 14, 0) 0%, rgba(8, 10, 14, 0.42) 60%, rgba(8, 10, 14, 0.68) 100%)",
+                "linear-gradient(180deg, rgba(6, 8, 12, 0) 0%, rgba(6, 8, 12, 0.44) 58%, rgba(6, 8, 12, 0.72) 100%)",
               pointerEvents: "none",
               zIndex: 28,
             }}
@@ -231,6 +432,7 @@ export const EditorialHeadlinePlate: React.FC<EditorialHeadlinePlateProps> = ({
             position: "absolute",
             ...posStyle,
             maxWidth,
+            width: position === "bottom-center" || position === "center" ? "86%" : undefined,
             zIndex: 30,
             opacity: op,
             transform:
@@ -240,17 +442,17 @@ export const EditorialHeadlinePlate: React.FC<EditorialHeadlinePlateProps> = ({
             pointerEvents: "none",
           }}
         >
-          <div style={{ textAlign: align }}>
+          <div style={{ textAlign: position === "bottom-center" || position === "center" ? "center" : align }}>
             {kicker && (
               <div
                 style={{
                   fontFamily: FONT_MONO,
                   fontSize: 19,
                   fontWeight: 800,
-                  letterSpacing: "0.14em",
+                  letterSpacing: "0.18em",
                   textTransform: "uppercase",
                   color: COLORS.tungstenBright,
-                  textShadow: "0 2px 10px rgba(0, 0, 0, 0.92)",
+                  textShadow: FIVE_LAYER_SHADOW,
                   marginBottom: 8,
                 }}
               >
@@ -265,8 +467,7 @@ export const EditorialHeadlinePlate: React.FC<EditorialHeadlinePlateProps> = ({
                 lineHeight: 1.05,
                 letterSpacing: "-0.01em",
                 color: "#FFFFFF",
-                textShadow:
-                  "0 4px 18px rgba(0, 0, 0, 0.92), 0 1px 4px rgba(0, 0, 0, 0.88)",
+                textShadow: FIVE_LAYER_SHADOW,
               }}
             >
               {title}
@@ -275,12 +476,15 @@ export const EditorialHeadlinePlate: React.FC<EditorialHeadlinePlateProps> = ({
               <div
                 style={{
                   fontFamily: FONT_BODY,
-                  fontSize: 27,
+                  fontSize: 25,
                   fontWeight: 600,
-                  lineHeight: 1.35,
+                  lineHeight: 1.32,
                   color: "rgba(244, 247, 252, 0.94)",
-                  textShadow: "0 2px 12px rgba(0, 0, 0, 0.92)",
-                  marginTop: 10,
+                  textShadow: FIVE_LAYER_SHADOW,
+                  marginTop: 8,
+                  maxWidth: 1120,
+                  marginLeft: position === "bottom-center" || position === "center" ? "auto" : undefined,
+                  marginRight: position === "bottom-center" || position === "center" ? "auto" : undefined,
                 }}
               >
                 {subtitle}
@@ -374,6 +578,7 @@ export interface StampSlamProps {
   variant?: "crimson" | "emerald" | "amber";
   rotateDeg?: number;
   position?: React.CSSProperties;
+  shape?: "rect" | "circle";
 }
 
 export const StampSlam: React.FC<StampSlamProps> = ({
@@ -383,12 +588,13 @@ export const StampSlam: React.FC<StampSlamProps> = ({
   variant = "crimson",
   rotateDeg = -6,
   position = { right: 86, top: 92 },
+  shape = "rect",
 }) => {
   const { fps } = useVideoConfig();
   if (localFrame < appearAt) return null;
 
   const snap = springSnap(localFrame, appearAt, fps, { damping: 14, stiffness: 280 });
-  const scale = interpolate(snap, [0, 1], [1.65, 1.0], {
+  const scale = interpolate(snap, [0, 1], [1.75, 1.0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -402,10 +608,51 @@ export const StampSlam: React.FC<StampSlamProps> = ({
         : COLORS.crimsonInk;
   const bgColor =
     variant === "emerald"
-      ? "rgba(8, 42, 24, 0.92)"
+      ? "rgba(8, 42, 24, 0.90)"
       : variant === "amber"
-        ? "rgba(44, 30, 8, 0.92)"
-        : "rgba(56, 8, 12, 0.92)";
+        ? "rgba(44, 30, 8, 0.90)"
+        : "rgba(72, 8, 14, 0.88)";
+
+  if (shape === "circle") {
+    return (
+      <div
+        style={{
+          position: "absolute",
+          ...position,
+          zIndex: 44,
+          opacity: op,
+          transform: `${position.transform ?? ""} rotate(${rotateDeg}deg) scale(${scale.toFixed(4)})`.trim(),
+          width: 248,
+          height: 248,
+          borderRadius: "50%",
+          backgroundColor: "rgba(180, 16, 22, 0.24)",
+          border: `7px solid ${borderColor}`,
+          boxShadow: `0 20px 54px rgba(0, 0, 0, 0.72), 0 0 36px ${borderColor}66, inset 0 0 0 8px rgba(10, 8, 10, 0.45), inset 0 0 0 11px ${borderColor}`,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          textAlign: "center",
+          padding: 24,
+          pointerEvents: "none",
+        }}
+      >
+        <div
+          style={{
+            fontFamily: FONT_CONDENSED,
+            fontSize: 34,
+            fontWeight: 900,
+            lineHeight: 1.05,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            color: "#FFFFFF",
+            textShadow: "0 3px 12px rgba(0, 0, 0, 0.92)",
+          }}
+        >
+          {text}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -414,7 +661,7 @@ export const StampSlam: React.FC<StampSlamProps> = ({
         ...position,
         zIndex: 42,
         opacity: op,
-        transform: `rotate(${rotateDeg}deg) scale(${scale.toFixed(4)})`,
+        transform: `${position.transform ?? ""} rotate(${rotateDeg}deg) scale(${scale.toFixed(4)})`.trim(),
         padding: "12px 28px",
         borderRadius: 8,
         backgroundColor: bgColor,

@@ -22,16 +22,15 @@ export const renderAct1Beat = (
           durationFrames={durationFrames}
           ribbon={{ label: "COMING UP NEXT", sublabel: "2027 DISRUPTION" }}
           kicker="SPECIAL INVESTIGATION"
-          headline="2027: THE WILDEST YEAR IN"
-          highlightPhrase="MODERN HISTORY"
-          subtitle="Not a new war. Not a sudden market crash — something far faster."
+          headline="2027:"
+          highlightPhrase="THE WILDEST YEAR"
           accentColor={COLORS.crimsonInk}
+          headlineVariant="hero-center"
           cuts={[
+            { type: "image", src: "ai2027/img/metaphor_black_spire.jpg" },
             { type: "video", src: "ai2027/video/supercomputer_hall.mp4", courtesy: "COURTESY: NASA AMES COMPUTE" },
-            { type: "image", src: "ai2027/img/nyse_entrance.jpg" },
             { type: "video", src: "ai2027/video/earth_night_lights.mp4", courtesy: "COURTESY: NASA ARCHIVE" },
           ]}
-          stats={[{ label: "INFLECTION", value: "2027", appearFrac: 0.15, color: COLORS.tungstenBright }]}
         />
       );
 
@@ -44,19 +43,13 @@ export const renderAct1Beat = (
           kicker="PARADIGM CROSSING"
           headline="FROM CHAT TOOL TO"
           highlightPhrase="DIGITAL WORKER"
-          subtitle="Autonomous agents now operate screens, files, and workflows directly."
           accentColor={COLORS.cyanTrace}
+          headlineVariant="hero-center"
           cuts={[
             { type: "video", src: "ai2027/video/control_room_screens.mp4" },
             { type: "video", src: "ai2027/video/innovation_desk.mp4" },
-            { type: "video", src: "ai2027/video/vscode_ai_agent.mp4" },
+            { type: "image", src: "ai2027/img/code_monitor_screen.jpg" },
           ]}
-          pip={{
-            imageSrc: "ai2027/img/code_monitor_screen.jpg",
-            caption: "AGENTIC SCREEN EXECUTION",
-            appearFrac: 0.42,
-            side: "right",
-          }}
         />
       );
 
@@ -67,17 +60,14 @@ export const renderAct1Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           kicker="EXPONENTIAL SCIENCE"
-          headline="10 YEARS PACKING"
-          highlightPhrase="A CENTURY OF PROGRESS"
-          subtitle="Self-improving code finishing hours of expert work without a human lifting a finger."
+          headline="100 YEARS IN"
+          highlightPhrase="10 YEARS"
           accentColor={COLORS.tungstenBright}
+          headlineVariant="hero-center"
           cuts={[
+            { type: "image", src: "ai2027/img/metaphor_nesting_dolls.jpg" },
             { type: "video", src: "ai2027/video/laser_cleanroom.mp4" },
-            { type: "video", src: "ai2027/video/cleanroom_satellite_tech.mp4" },
-            { type: "video", src: "ai2027/video/datacenter_power_tour.mp4" },
-          ]}
-          stats={[
-            { label: "COMPRESSION", value: "100 YRS / 10 YRS", appearFrac: 0.35, color: COLORS.tungstenBright },
+            { type: "image", src: "ai2027/img/metaphor_window_future.jpg" },
           ]}
         />
       );
@@ -92,9 +82,7 @@ export const renderAct1Beat = (
           kicker="INTERNATIONAL MONETARY FUND WARNING"
           title="THE GLOBAL JOB MARKET TSUNAMI"
           subtitle="40% of jobs worldwide and 60% in advanced economies sit directly in its path."
-          backdropVideoSrc="ai2027/video/stock_exchange_floor.mp4"
-          pipImageSrc="ai2027/img/trading_floor_cbot.jpg"
-          pipCaption="ADVANCED ECONOMIES AT 60%"
+          backdropImageSrc="ai2027/img/metaphor_wall_street_floor.jpg"
         />
       );
 
@@ -171,16 +159,14 @@ export const renderAct1Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           mode="single-left"
-          kicker="VIRAL CLIP #1 · WEEKEND STORY"
-          headline="A CASUAL REEL EXPLODES HIS INBOX"
-          subtitle="Scooter through sunlit streets, laughing at dinner — friends rush to congratulate him."
-          backdropVideoSrc="ai2027/video/tbilisi_street_life.mp4"
+          kicker="VIRAL CLIP #1"
+          headline="WEEKEND STORY EXPLODES HIS INBOX"
+          backdropVideoSrc="ai2027/video/cityscape_dusk.mp4"
           phones={[
             {
               label: "STORY · LIVE",
               handle: "@weekend_vibes",
               videoSrc: "ai2027/video/scooter_street.mp4",
-              cutVideoSrc: "ai2027/video/tbilisi_street_life.mp4",
               caption: "Sunday rides & cafe laughs ☀️🛵",
               likesText: "18.4K VIEWS · 247 REPLIES",
               dmNotifications: [
@@ -199,16 +185,14 @@ export const renderAct1Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           mode="single-left"
-          kicker="VIRAL CLIP #2 · LIVING ROOM DRAMA"
-          headline="MOTHER SHOUTING, TEARS, WALKING OUT"
-          subtitle="Shared millions of times as raw real-life family conflict caught on camera."
+          kicker="VIRAL CLIP #2"
+          headline="LIVING ROOM FAMILY DRAMA"
           backdropVideoSrc="ai2027/video/night_aerial_city.mp4"
           phones={[
             {
               label: "TRENDING",
               handle: "@daily_drama_clips",
-              videoSrc: "ai2027/video/living_room_home.mp4",
-              cutVideoSrc: "ai2027/video/cityscape_dusk.mp4",
+              imageSrc: "ai2027/img/metaphor_living_room_drama.jpg",
               caption: "Nobody stepped in when she started crying...",
               likesText: "1.9M VIEWS · 41K SHARES",
               dmNotifications: [
@@ -227,9 +211,8 @@ export const renderAct1Beat = (
           durationFrames={durationFrames}
           mode="twist-reveal"
           kicker="THE PLOT TWIST"
-          headline="NEITHER OF THOSE PEOPLE EXISTS"
-          subtitle="Every tear, every shadow, every blink looks completely real."
-          stamp={{ text: "0 REAL HUMANS", appearFrac: 0.42 }}
+          headline="NEITHER PERSON EXISTS"
+          stamp={{ text: "0 REAL HUMANS", appearFrac: 0.36 }}
           backdropVideoSrc="ai2027/video/night_aerial_city.mp4"
           phones={[
             {
@@ -242,7 +225,7 @@ export const renderAct1Beat = (
             {
               label: "CLIP #2",
               handle: "@daily_drama_clips",
-              videoSrc: "ai2027/video/living_room_home.mp4",
+              imageSrc: "ai2027/img/metaphor_living_room_drama.jpg",
               caption: "Synthetic micro-expressions",
               likesText: "SYNTHETIC · 100%",
             },
@@ -257,10 +240,9 @@ export const renderAct1Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           mode="dual"
-          kicker="VERIFICATION THRESHOLD CROSSED"
-          headline="TYPED INTO A MACHINE 10 SECONDS AGO"
-          subtitle="Average viewers scrolling online can no longer separate reality from synthesis."
-          stamp={{ text: "100% AI GENERATED", appearFrac: 0.2 }}
+          kicker="10 SECONDS AGO"
+          headline="REAL OR 100% GENERATED?"
+          stamp={{ text: "100% AI GENERATED", appearFrac: 0.18 }}
           backdropVideoSrc="ai2027/video/cityscape_dusk.mp4"
           phones={[
             {
@@ -273,7 +255,7 @@ export const renderAct1Beat = (
             {
               label: "10s PROMPT",
               handle: "GENERATOR B",
-              videoSrc: "ai2027/video/airport_crowd.mp4",
+              imageSrc: "ai2027/img/metaphor_living_room_drama.jpg",
               caption: "Prompt -> emotional drama",
               likesText: "INDISTINGUISHABLE",
             },
@@ -287,17 +269,14 @@ export const renderAct1Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="REWIND TO 2023"
-          headline="MELTED FACES &"
-          highlightPhrase="NIGHTMARE HANDS"
-          subtitle="Remember the famous 2023 AI video of Will Smith eating spaghetti?"
+          kicker="REWIND · 2023"
+          headline="WILL SMITH"
+          highlightPhrase="2023"
           accentColor={COLORS.crimsonInk}
+          headlineVariant="hero-center"
           cuts={[
-            { type: "image", src: "ai2027/img/glitched_spaghetti_2023.jpg", courtesy: "ARCHIVE: 2023 AI VIDEO BENCHMARK" },
-            { type: "image", src: "ai2027/img/cinema_camera_studio.jpg" },
-            { type: "image", src: "ai2027/img/glitched_spaghetti_2023.jpg" },
+            { type: "video", src: "ai2027/video/willsmith_2023.mp4", courtesy: "ARCHIVE: 2023 MODELSCOPE AI BENCHMARK" },
           ]}
-          stamp={{ text: "2023 · LAUGHABLE GLITCH", variant: "crimson", appearFrac: 0.36 }}
         />
       );
 
@@ -307,18 +286,18 @@ export const renderAct1Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="SAME PROMPT · 2026"
-          headline="CRISP LIGHTING &"
-          highlightPhrase="CINEMA REALISM"
-          subtitle="Everyone said Hollywood was safe for 20 years. Then 2026 arrived."
+          kicker="SAME PROMPT"
+          headline="2023 → 2026"
           accentColor={COLORS.cyanTrace}
-          cuts={[{ type: "video", src: "ai2027/video/spaghetti_cooking.mp4" }]}
+          headlineVariant="hero-center"
+          cuts={[{ type: "video", src: "ai2027/video/willsmith_2026.mp4" }]}
           splitCompare={{
-            leftLabel: "2023 GLITCH",
-            leftSrc: "ai2027/img/glitched_spaghetti_2023.jpg",
-            leftType: "image",
-            rightLabel: "2026 REALISM",
-            rightSrc: "ai2027/video/spaghetti_cooking.mp4",
+            mode: "side-by-side",
+            leftLabel: "2023",
+            leftSrc: "ai2027/video/willsmith_2023.mp4",
+            leftType: "video",
+            rightLabel: "2026",
+            rightSrc: "ai2027/video/willsmith_2026.mp4",
             rightType: "video",
           }}
         />
@@ -349,15 +328,14 @@ export const renderAct1Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           kicker="JUST THE APPETIZER"
-          headline="BARELY 3 YEARS SEPARATED"
-          highlightPhrase="GLITCH FROM CINEMA"
-          subtitle="And synthetic video is only the surface layer."
+          headline="36 MONTHS"
+          highlightPhrase="TOTAL LEAP"
           accentColor={COLORS.tungstenBright}
+          headlineVariant="hero-center"
           cuts={[
-            { type: "image", src: "ai2027/img/spaghetti_real.jpg" },
-            { type: "video", src: "ai2027/video/tbilisi_street_life.mp4" },
+            { type: "video", src: "ai2027/video/willsmith_2026.mp4", courtesy: "2026 AI VIDEO BENCHMARK" },
+            { type: "image", src: "ai2027/img/cinema_camera_studio.jpg" },
           ]}
-          stats={[{ label: "ELAPSED TIME", value: "36 MONTHS", appearFrac: 0.25, color: COLORS.tungstenBright }]}
         />
       );
 
@@ -369,13 +347,13 @@ export const renderAct1Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           kicker="THE REAL EARTHQUAKE"
-          headline="THE MOMENT THE"
-          highlightPhrase="RULES OF THE ECONOMY BROKE"
-          subtitle="Inside real computers and real labor markets, everything quietly shifted."
+          headline="THE RULES"
+          highlightPhrase="BROKE"
           accentColor={COLORS.crimsonInk}
+          headlineVariant="hero-center"
           cuts={[
-            { type: "video", src: "ai2027/video/stock_exchange_floor.mp4" },
-            { type: "video", src: "ai2027/video/datacenter_corridor.mp4" },
+            { type: "image", src: "ai2027/img/metaphor_wall_street_floor.jpg" },
+            { type: "image", src: "ai2027/img/metaphor_datacenter_aisle.jpg" },
             { type: "video", src: "ai2027/video/office_collab_india.mp4" },
           ]}
         />

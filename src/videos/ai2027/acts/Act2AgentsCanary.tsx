@@ -28,7 +28,7 @@ export const renderAct2Beat = (
           accentColor={COLORS.crimsonInk}
           cuts={[
             { type: "video", src: "ai2027/video/typing_keyboard.mp4" },
-            { type: "video", src: "ai2027/video/vscode_ai_agent.mp4" },
+            { type: "image", src: "ai2027/img/hackathon_devs.jpg" },
           ]}
           stamp={{ text: "WALL BROKEN", variant: "crimson", appearFrac: 0.52 }}
         />
@@ -135,7 +135,6 @@ export const renderAct2Beat = (
           kicker="THE BRUTAL ARITHMETIC"
           headline="1 PERSON = 10 PEOPLE'S OUTPUT"
           subtitle="What happens to the other nine desks moving information between apps?"
-          backdropVideoSrc="ai2027/video/office_meeting_team.mp4"
         />
       );
 
@@ -170,7 +169,7 @@ export const renderAct2Beat = (
               lon: -74.29,
               zoom: 2.75,
               color: COLORS.crimsonInk,
-              photoSrc: "ai2027/img/office_meeting_team.jpg",
+              photoSrc: "ai2027/img/ny_fed.jpg",
             },
           ]}
         />
@@ -192,8 +191,6 @@ export const renderAct2Beat = (
           portraitSrc="ai2027/img/erik_brynjolfsson.jpg"
           portraitName="Erik Brynjolfsson"
           portraitRole="Director, Stanford Digital Economy Lab"
-          cutawayVideoSrc="ai2027/video/office_meeting_team.mp4"
-          cutawayCaption="EXPERIENCED TIER (30s–40s)"
         />
       );
 
@@ -211,7 +208,7 @@ export const renderAct2Beat = (
           cuts={[
             { type: "image", src: "ai2027/img/hackathon_devs.jpg" },
             { type: "video", src: "ai2027/video/fast_typing.mp4" },
-            { type: "video", src: "ai2027/video/airport_crowd.mp4" },
+            { type: "image", src: "ai2027/img/silicon_valley_aerial.jpg" },
           ]}
           stats={[{ label: "AGE COHORT", value: "22 – 25 YRS", appearFrac: 0.25, color: COLORS.crimsonInk }]}
         />
@@ -228,8 +225,6 @@ export const renderAct2Beat = (
           title="19% EMPLOYMENT DROP FOR 22–25 YEAR OLDS"
           subtitle="Widening sharply from a 15% gap just one year earlier vs non-exposed peers."
           backdropImageSrc="ai2027/img/dark_grid_bg.jpg"
-          pipImageSrc="ai2027/img/stanford_hoover.jpg"
-          pipCaption="STANFORD DIGITAL ECONOMY LAB"
         />
       );
 

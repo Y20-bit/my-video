@@ -88,13 +88,15 @@ export const EditorialPaperScene: React.FC<EditorialPaperSceneProps> = ({
   const hlProg = easeOutCubic(seg(localFrame, s1 - 8, s1 + 36));
   const circleProg = easeOutCubic(seg(localFrame, s1 + 18, s1 + 54));
 
-  // Cutaway inset slides in cleanly at s2
-  const hasCutaway = Boolean(cutawayVideoSrc || cutawayImageSrc);
-  const cutawaySnap = hasCutaway ? springSnap(localFrame, s2 - 12, fps, { damping: 17, stiffness: 220 }) : 0;
+  // Cutaway thumbnail intentionally removed from tight corner column in V3 — article gets full ~88% center stage!
+  const hasCutaway = false;
+  const cutawaySnap = cutawayVideoSrc || cutawayImageSrc ? springSnap(localFrame, s2 - 12, fps, { damping: 17, stiffness: 220 }) : 0;
   const cutawayTx = interpolate(cutawaySnap, [0, 1], [110, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
+  void cutawayCaption;
+  void cutawayTx;
 
   const portraitSnap = springSnap(localFrame, 10, fps, { damping: 18, stiffness: 210 });
 
@@ -147,13 +149,13 @@ export const EditorialPaperScene: React.FC<EditorialPaperSceneProps> = ({
       >
         <div
           style={{
-            width: 1620,
-            height: 890,
-            backgroundColor: COLORS.newsprint,
+            width: 1720,
+            height: 910,
+            backgroundColor: "#F6F2E9",
             borderRadius: 6,
-            border: "1px solid rgba(25, 22, 18, 0.35)",
-            boxShadow: "0 38px 96px rgba(0, 0, 0, 0.88), inset 0 0 80px rgba(70, 52, 32, 0.14)",
-            padding: "42px 62px",
+            border: "1px solid rgba(25, 22, 18, 0.28)",
+            boxShadow: "0 38px 96px rgba(0, 0, 0, 0.84), inset 0 0 60px rgba(70, 52, 32, 0.10)",
+            padding: "44px 68px",
             position: "relative",
             overflow: "hidden",
             transform: `translate3d(${(drift.x + panShiftX).toFixed(1)}px, ${(drift.y + panShiftY).toFixed(1)}px, 0) rotate(${drift.rotateDeg.toFixed(2)}deg) scale(${(drift.scale + zoomBoost).toFixed(4)})`,
@@ -347,7 +349,7 @@ export const EditorialPaperScene: React.FC<EditorialPaperSceneProps> = ({
                             height: "100%",
                             objectFit: "cover",
                             objectPosition: "center top",
-                            filter: "contrast(1.06) saturate(0.94)",
+                            filter: "grayscale(100%) contrast(1.14) brightness(1.02)",
                           }}
                         />
                       </div>
@@ -469,7 +471,7 @@ export const EditorialPaperScene: React.FC<EditorialPaperSceneProps> = ({
           appearAt={Math.round(durationFrames * 0.52)}
           variant={stamp.variant ?? "crimson"}
           rotateDeg={-6}
-          position={portraitSrc ? { left: 118, bottom: 138 } : { right: 148, top: 206 }}
+          position={{ left: "50%", bottom: 92, transform: "translateX(-50%)" }}
         />
       )}
     </AbsoluteFill>

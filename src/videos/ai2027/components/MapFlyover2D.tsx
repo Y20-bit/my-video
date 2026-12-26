@@ -57,6 +57,8 @@ export interface MapFlyover2DProps {
   subtitle?: string;
   accentColor?: string;
   statBadge?: { label: string; value: string };
+  showCornerPhoto?: boolean;
+  showStatBadge?: boolean;
 }
 
 export const projectLonLat = (
@@ -335,6 +337,8 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
   subtitle,
   accentColor = COLORS.tungstenBright,
   statBadge,
+  showCornerPhoto = false,
+  showStatBadge = false,
 }) => {
   const { fps } = useVideoConfig();
   const safeDur = Math.max(1, durationFrames);
@@ -578,8 +582,8 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
         })}
       </div>
 
-      {/* Top-Right Active Hub Location Cutaway Photo Card (>= 88px top clearance) */}
-      {activeStop.photoSrc && stage4CardFade > 0.02 && (
+      {/* Optional Top-Right Active Hub Location Cutaway Photo Card (disabled by default in V3 for full-bleed center-stage map!) */}
+      {showCornerPhoto && activeStop.photoSrc && stage4CardFade > 0.02 && (
         <div
           style={{
             position: "absolute",
@@ -639,8 +643,8 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
         </div>
       )}
 
-      {/* Optional Stat Badge on Top-Left (>= 88px top clearance) */}
-      {statBadge && (
+      {/* Optional Stat Badge on Top-Left (disabled by default in V3 for clean full-bleed map!) */}
+      {showStatBadge && statBadge && (
         <div
           style={{
             position: "absolute",
@@ -686,8 +690,9 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
         subtitle={subtitle}
         localFrame={localFrame}
         accentColor={accentColor}
-        position="bottom-left"
-        maxWidth={1020}
+        position="bottom-center"
+        variant="minimal-type"
+        maxWidth={1380}
       />
     </AbsoluteFill>
   );

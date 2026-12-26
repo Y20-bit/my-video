@@ -315,6 +315,179 @@
       "act5"
     ]
   },
+  "ai2027/img/metaphor_black_spire.jpg": {
+    "type": "image",
+    "width": 1344,
+    "height": 756,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 606571,
+    "tags": [
+      "metaphor",
+      "hook",
+      "2027",
+      "act1"
+    ]
+  },
+  "ai2027/img/metaphor_circuit_city.jpg": {
+    "type": "image",
+    "width": 1344,
+    "height": 756,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 705068,
+    "tags": [
+      "metaphor",
+      "sandbox",
+      "servers",
+      "act5"
+    ]
+  },
+  "ai2027/img/metaphor_datacenter_aisle.jpg": {
+    "type": "image",
+    "width": 1344,
+    "height": 756,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 949916,
+    "tags": [
+      "metaphor",
+      "datacenter",
+      "compute",
+      "act3",
+      "act4",
+      "act6"
+    ]
+  },
+  "ai2027/img/metaphor_euv_lab.jpg": {
+    "type": "image",
+    "width": 1344,
+    "height": 756,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 758383,
+    "tags": [
+      "metaphor",
+      "euv",
+      "chips",
+      "act3",
+      "act6"
+    ]
+  },
+  "ai2027/img/metaphor_heaven_hell_split.jpg": {
+    "type": "image",
+    "width": 1344,
+    "height": 756,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 827423,
+    "tags": [
+      "metaphor",
+      "fork",
+      "two_roads",
+      "act5"
+    ]
+  },
+  "ai2027/img/metaphor_living_room_drama.jpg": {
+    "type": "image",
+    "width": 1344,
+    "height": 756,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 689876,
+    "tags": [
+      "metaphor",
+      "drama",
+      "phone_reel",
+      "act1"
+    ]
+  },
+  "ai2027/img/metaphor_nesting_dolls.jpg": {
+    "type": "image",
+    "width": 1344,
+    "height": 756,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 710410,
+    "tags": [
+      "metaphor",
+      "rsi",
+      "recursive",
+      "act1",
+      "act3"
+    ]
+  },
+  "ai2027/img/metaphor_pond_fisherman.jpg": {
+    "type": "image",
+    "width": 1344,
+    "height": 756,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 880439,
+    "tags": [
+      "metaphor",
+      "pond",
+      "day28",
+      "act3"
+    ]
+  },
+  "ai2027/img/metaphor_red_corridor.jpg": {
+    "type": "image",
+    "width": 1344,
+    "height": 756,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 703658,
+    "tags": [
+      "metaphor",
+      "control",
+      "datacenter",
+      "act4",
+      "act5"
+    ]
+  },
+  "ai2027/img/metaphor_wall_street_floor.jpg": {
+    "type": "image",
+    "width": 1344,
+    "height": 756,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 929495,
+    "tags": [
+      "metaphor",
+      "finance",
+      "markets",
+      "act1",
+      "act5",
+      "act6"
+    ]
+  },
+  "ai2027/img/metaphor_window_future.jpg": {
+    "type": "image",
+    "width": 1344,
+    "height": 756,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 603509,
+    "tags": [
+      "metaphor",
+      "future",
+      "horizon",
+      "act1",
+      "act6"
+    ]
+  },
   "ai2027/img/natural_lily_pond_photo.jpg": {
     "type": "image",
     "width": 1920,
@@ -1000,6 +1173,36 @@
       "lily",
       "pond",
       "act3"
+    ]
+  },
+  "ai2027/img/willsmith_2023_poster.jpg": {
+    "type": "image",
+    "width": 768,
+    "height": 720,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 48306,
+    "tags": [
+      "willsmith",
+      "spaghetti",
+      "2023",
+      "poster"
+    ]
+  },
+  "ai2027/img/willsmith_2026_poster.jpg": {
+    "type": "image",
+    "width": 1280,
+    "height": 720,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 38191,
+    "tags": [
+      "willsmith",
+      "spaghetti",
+      "2026",
+      "poster"
     ]
   },
   "ai2027/img/wind_farm_photo.jpg": {
@@ -2169,6 +2372,38 @@
       "software",
       "act1",
       "act2"
+    ]
+  },
+  "ai2027/video/willsmith_2023.mp4": {
+    "type": "video",
+    "width": 768,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 5.6,
+    "frames": 168,
+    "bytes": 1672450,
+    "tags": [
+      "willsmith",
+      "spaghetti",
+      "2023",
+      "ai_video",
+      "act1"
+    ]
+  },
+  "ai2027/video/willsmith_2026.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 2.866,
+    "frames": 86,
+    "bytes": 556571,
+    "tags": [
+      "willsmith",
+      "spaghetti",
+      "2026",
+      "ai_video",
+      "act1"
     ]
   },
   "ai2027/video/wind_turbine.mp4": {

@@ -36,13 +36,13 @@ export const renderAct4Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           kicker="ENGINEERING CONSENSUS"
-          headline="STANDING RIGHT AT"
-          highlightPhrase="THE AGI DOORSTEP"
-          subtitle="Many frontier engineers believe the threshold is no longer hypothetical."
+          headline="THE AGI"
+          highlightPhrase="DOORSTEP"
           accentColor={COLORS.tungstenBright}
+          headlineVariant="hero-center"
           cuts={[
             { type: "image", src: "ai2027/img/openai_hq.jpg" },
-            { type: "video", src: "ai2027/video/nasa_control_briefing.mp4" },
+            { type: "image", src: "ai2027/img/metaphor_black_spire.jpg" },
             { type: "image", src: "ai2027/img/supercomputer_ibm.jpg" },
           ]}
         />
@@ -164,17 +164,23 @@ export const renderAct4Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="INSIDE THE SCENARIO · LATE 2026 – EARLY 2027"
-          headline="WHITE-COLLAR ANXIETY &"
-          highlightPhrase="MODELS KEPT PRIVATE"
-          subtitle="OpenBrain builds a continually learning model behind closed doors."
+          chapterIntro={{
+            eyebrow: "AI 2027 SCENARIO",
+            title: "JANUARY 2027",
+            subtitle: "Closed doors. Private capability leaps.",
+            theme: "crimson",
+            holdFrac: 0.28,
+          }}
+          kicker="LATE 2026 – EARLY 2027"
+          headline="KEPT BEHIND"
+          highlightPhrase="CLOSED DOORS"
           accentColor={COLORS.crimsonInk}
+          headlineVariant="hero-center"
           cuts={[
+            { type: "image", src: "ai2027/img/metaphor_red_corridor.jpg", brightness: 1.42 },
+            { type: "image", src: "ai2027/img/metaphor_datacenter_aisle.jpg", brightness: 1.08 },
             { type: "image", src: "ai2027/img/utah_datacenter.jpg" },
-            { type: "video", src: "ai2027/video/datacenter_racks_deep.mp4" },
-            { type: "image", src: "ai2027/img/silicon_valley_aerial.jpg" },
           ]}
-          stamp={{ text: "INTERNAL ONLY · 2027", variant: "crimson", appearFrac: 0.45 }}
         />
       );
 
@@ -189,7 +195,6 @@ export const renderAct4Beat = (
           kicker="SPRING 2027 · IN THE SCENARIO"
           headline="HUNDREDS OF THOUSANDS OF CODING AGENTS"
           subtitle="Human researchers sleep at night and wake up to a full week of breakthroughs."
-          backdropVideoSrc="ai2027/video/terminal_count_sim.mp4"
           secondaryVideoSrc="ai2027/video/cimon_ai_assistant.mp4"
         />
       );

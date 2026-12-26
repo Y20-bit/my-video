@@ -16,6 +16,7 @@ import {
 import type { Ai2027Beat } from "../timeline";
 import { getSubBeatSplits } from "../timeline";
 import {
+  ChapterTitleCard,
   CutawayPipCard,
   EditorialHeadlinePlate,
   KineticStatPill,
@@ -31,6 +32,7 @@ export interface BrollCutItem {
   tag?: string;
   courtesy?: string;
   wash?: "none" | "subtle-bottom" | "crimson" | "teal" | "amber" | "dark" | "neutral";
+  brightness?: number;
   scaleFrom?: number;
   scaleTo?: number;
   xFrom?: number;
@@ -46,8 +48,18 @@ export interface BrollSplitComparison {
   rightLabel: string;
   rightSrc: string;
   rightType: "video" | "image";
+  mode?: "side-by-side" | "slider";
   swipeStartFrac?: number;
   swipeEndFrac?: number;
+}
+
+export interface BrollChapterIntro {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  theme?: "terracotta" | "slate" | "crimson";
+  /** Fraction of beat duration to hold full chapter card before dissolving into footage (default 0.34) */
+  holdFrac?: number;
 }
 
 export interface BrollMotionSceneProps {
@@ -56,6 +68,7 @@ export interface BrollMotionSceneProps {
   durationFrames: number;
   cuts: BrollCutItem[];
   ribbon?: { label: string; sublabel?: string };
+  chapterIntro?: BrollChapterIntro;
   kicker?: string;
   headline?: React.ReactNode;
   highlightPhrase?: string;
@@ -72,7 +85,7 @@ export interface BrollMotionSceneProps {
   };
   splitCompare?: BrollSplitComparison;
   headlinePosition?: "bottom-left" | "top-left" | "center" | "bottom-center";
-  headlineVariant?: "minimal-type" | "editorial-bar" | "hidden";
+  headlineVariant?: "minimal-type" | "hero-center" | "editorial-bar" | "hidden";
   courtesy?: string;
   isSoundbite?: boolean;
   soundbiteSpeaker?: string;
@@ -104,6 +117,7 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
   durationFrames,
   cuts,
   ribbon,
+  chapterIntro,
   kicker,
   headline,
   highlightPhrase,
@@ -113,7 +127,7 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
   stamp,
   pip,
   splitCompare,
-  headlinePosition = "bottom-left",
+  headlinePosition = "bottom-center",
   headlineVariant,
   courtesy,
   isSoundbite = false,
@@ -123,7 +137,7 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
   const safeCuts = cuts.length > 0 ? cuts : [{ type: "image" as const, src: "ai2027/img/dark_grid_bg.jpg" }];
   const soundbiteMode = Boolean(isSoundbite);
   const effectiveHeadlineVariant =
-    headlineVariant ?? (soundbiteMode ? "hidden" : "minimal-type");
+    headlineVariant ?? (soundbiteMode ? "hidden" : "hero-center");
   const splits = getSubBeatSplits(beat, durationFrames, Math.min(3, safeCuts.length));
 
   let activeIdx = 0;
@@ -140,21 +154,31 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
   const segLocal = Math.max(0, localFrame - segStart);
   const activeCut = safeCuts[activeIdx];
 
+  // Signature Dhruv Rathee zoom-out + brief blur entry on incoming B-roll cuts
+  const entryZoomBoost = !soundbiteMode ? (1 - easeOutCubic(seg(segLocal, 0, 14))) * 0.10 : 0;
+  const entryBlurPx = !soundbiteMode && activeIdx > 0 ? (1 - easeOutCubic(seg(segLocal, 0, 12))) * 5.0 : 0;
+
   const cutDrift = continuousDrift(segLocal, segDur, {
-    scaleFrom: activeCut.scaleFrom ?? (soundbiteMode ? 1.0 : activeIdx % 2 === 0 ? 1.01 : 1.11),
-    scaleTo: activeCut.scaleTo ?? (soundbiteMode ? 1.025 : activeIdx % 2 === 0 ? 1.11 : 1.01),
-    xFrom: activeCut.xFrom ?? (soundbiteMode ? 0 : activeIdx % 2 === 0 ? -18 : 18),
-    xTo: activeCut.xTo ?? (soundbiteMode ? 0 : activeIdx % 2 === 0 ? 18 : -18),
-    yFrom: activeCut.yFrom ?? (soundbiteMode ? 0 : activeIdx % 2 === 0 ? 8 : -8),
-    yTo: activeCut.yTo ?? (soundbiteMode ? 0 : activeIdx % 2 === 0 ? -8 : 8),
+    scaleFrom: activeCut.scaleFrom ?? (soundbiteMode ? 1.0 : activeIdx % 2 === 0 ? 1.02 : 1.09),
+    scaleTo: activeCut.scaleTo ?? (soundbiteMode ? 1.025 : activeIdx % 2 === 0 ? 1.09 : 1.01),
+    xFrom: activeCut.xFrom ?? (soundbiteMode ? 0 : activeIdx % 2 === 0 ? -14 : 14),
+    xTo: activeCut.xTo ?? (soundbiteMode ? 0 : activeIdx % 2 === 0 ? 14 : -14),
+    yFrom: activeCut.yFrom ?? (soundbiteMode ? 0 : activeIdx % 2 === 0 ? 6 : -6),
+    yTo: activeCut.yTo ?? (soundbiteMode ? 0 : activeIdx % 2 === 0 ? -6 : 6),
   });
 
   // Subtle flash/crossfade settle on internal sub-cut transitions
-  const cutFlash = !soundbiteMode && activeIdx > 0 ? clamp01(1 - seg(segLocal, 0, 12)) * 0.24 : 0;
+  const cutFlash = !soundbiteMode && activeIdx > 0 ? clamp01(1 - seg(segLocal, 0, 10)) * 0.22 : 0;
 
-  // Split comparison slider progress
+  // Chapter intertitle fade envelope (optional beat lead-in)
+  const chapterEnd = chapterIntro ? Math.round(durationFrames * (chapterIntro.holdFrac ?? 0.34)) : 0;
+  const chapterFadeOut = chapterIntro ? clamp01(1 - seg(localFrame, Math.max(12, chapterEnd - 14), chapterEnd)) : 0;
+  const showChapter = Boolean(chapterIntro) && chapterFadeOut > 0.01;
+
+  // Split comparison slider progress (only used when mode === "slider")
   const swipeStart = Math.round(durationFrames * (splitCompare?.swipeStartFrac ?? 0.14));
   const swipeEnd = Math.round(durationFrames * (splitCompare?.swipeEndFrac ?? 0.86));
+  const isSideBySide = (splitCompare?.mode ?? "side-by-side") === "side-by-side";
   const sliderPct = splitCompare
     ? interpolate(
         easeInOutCubic(seg(localFrame, swipeStart, swipeEnd)),
@@ -174,7 +198,106 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#0E1016", overflow: "hidden" }}>
-      {splitCompare ? (
+      {splitCompare && isSideBySide ? (
+        <AbsoluteFill style={{ display: "flex", flexDirection: "row" }}>
+          {/* Left 50% Full-Height Panel */}
+          <div style={{ flex: 1, position: "relative", overflow: "hidden", backgroundColor: "#090B10" }}>
+            <div
+              style={{
+                position: "absolute",
+                inset: -16,
+                transform: `scale(${(1.03 + 0.04 * (localFrame / Math.max(1, durationFrames))).toFixed(4)})`,
+              }}
+            >
+              {splitCompare.leftType === "video" ? (
+                <LoopingVideoClip
+                  src={splitCompare.leftSrc}
+                  startLocal={0}
+                  durationFrames={durationFrames}
+                  style={{ filter: "brightness(1.02) contrast(1.05)" }}
+                />
+              ) : (
+                <MotionPhotoLayer src={splitCompare.leftSrc} localFrame={localFrame} durationFrames={durationFrames} />
+              )}
+            </div>
+            <div
+              style={{
+                position: "absolute",
+                left: "50%",
+                top: 66,
+                transform: "translateX(-50%)",
+                padding: "8px 24px",
+                borderRadius: 999,
+                backgroundColor: "rgba(92, 12, 18, 0.88)",
+                border: `2px solid ${COLORS.crimsonInk}`,
+                fontFamily: FONT_MONO,
+                fontSize: 22,
+                fontWeight: 900,
+                color: "#FFFFFF",
+                letterSpacing: "0.14em",
+                zIndex: 26,
+                boxShadow: "0 10px 28px rgba(0,0,0,0.6)",
+              }}
+            >
+              {splitCompare.leftLabel}
+            </div>
+          </div>
+
+          {/* Center Glowing Hairline Divider */}
+          <div
+            style={{
+              width: 6,
+              backgroundColor: COLORS.tungstenBright,
+              boxShadow: "0 0 26px rgba(240, 192, 96, 0.85)",
+              zIndex: 28,
+              flexShrink: 0,
+            }}
+          />
+
+          {/* Right 50% Full-Height Panel */}
+          <div style={{ flex: 1, position: "relative", overflow: "hidden", backgroundColor: "#090B10" }}>
+            <div
+              style={{
+                position: "absolute",
+                inset: -16,
+                transform: `scale(${(1.02 + 0.05 * (localFrame / Math.max(1, durationFrames))).toFixed(4)})`,
+              }}
+            >
+              {splitCompare.rightType === "video" ? (
+                <LoopingVideoClip
+                  src={splitCompare.rightSrc}
+                  startLocal={0}
+                  durationFrames={durationFrames}
+                  style={{ filter: "brightness(1.04) contrast(1.04)" }}
+                />
+              ) : (
+                <MotionPhotoLayer src={splitCompare.rightSrc} localFrame={localFrame} durationFrames={durationFrames} />
+              )}
+            </div>
+            <div
+              style={{
+                position: "absolute",
+                left: "50%",
+                top: 66,
+                transform: "translateX(-50%)",
+                padding: "8px 24px",
+                borderRadius: 999,
+                backgroundColor: "rgba(8, 56, 46, 0.88)",
+                border: `2px solid ${COLORS.cyanTrace}`,
+                fontFamily: FONT_MONO,
+                fontSize: 22,
+                fontWeight: 900,
+                color: "#FFFFFF",
+                letterSpacing: "0.14em",
+                zIndex: 26,
+                boxShadow: "0 10px 28px rgba(0,0,0,0.6)",
+              }}
+            >
+              {splitCompare.rightLabel}
+            </div>
+          </div>
+        </AbsoluteFill>
+      ) : splitCompare ? (
         <AbsoluteFill>
           {/* Right / After layer */}
           <AbsoluteFill>
@@ -280,9 +403,10 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
           <div
             style={{
               position: "absolute",
-              inset: soundbiteMode ? 0 : -40,
-              transform: `translate3d(${cutDrift.x.toFixed(1)}px, ${cutDrift.y.toFixed(1)}px, 0) scale(${cutDrift.scale.toFixed(4)})`,
+              inset: soundbiteMode ? 0 : -44,
+              transform: `translate3d(${cutDrift.x.toFixed(1)}px, ${cutDrift.y.toFixed(1)}px, 0) scale(${(cutDrift.scale + entryZoomBoost).toFixed(4)})`,
               transformOrigin: "center center",
+              filter: entryBlurPx > 0.2 ? `blur(${entryBlurPx.toFixed(1)}px)` : undefined,
             }}
           >
             {soundbiteMode ? (
@@ -306,7 +430,7 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
                   width: "100%",
                   height: "100%",
                   objectFit: "cover",
-                  filter: "brightness(1.02) contrast(1.04)",
+                  filter: `brightness(${(activeCut.brightness ?? 1.02).toFixed(2)}) contrast(1.06)`,
                 }}
               />
             )}
@@ -369,13 +493,15 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
         <div
           style={{
             position: "absolute",
-            right: 64,
-            bottom: 84,
+            left: "50%",
+            top: 72,
+            transform: "translateX(-50%)",
             zIndex: 34,
             display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-end",
-            gap: 12,
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 18,
           }}
         >
           {stats.map((st, idx) => (
@@ -397,6 +523,8 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
           localFrame={localFrame}
           appearAt={Math.round(durationFrames * (stamp.appearFrac ?? 0.45))}
           variant={stamp.variant ?? "crimson"}
+          position={{ left: "50%", top: 88, transform: "translateX(-50%)" }}
+          rotateDeg={-3}
         />
       )}
 
@@ -470,7 +598,7 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
         </div>
       )}
 
-      {headline !== undefined && headline !== "" && (
+      {headline !== undefined && headline !== "" && !showChapter && (
         <EditorialHeadlinePlate
           kicker={kicker}
           title={
@@ -478,7 +606,13 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
               <span>
                 {headline}{" "}
                 <HighlightMark progress={hlProg} color={COLORS.highlightYellow}>
-                  <span style={{ color: hlProg >= 0.94 ? "#111418" : "#FFFFFF" }}>
+                  <span
+                    style={{
+                      color: hlProg >= 0.35 ? "#111418" : "#FFFFFF",
+                      textShadow: hlProg >= 0.35 ? "none" : undefined,
+                      padding: "0 4px",
+                    }}
+                  >
                     {highlightPhrase}
                   </span>
                 </HighlightMark>
@@ -492,8 +626,21 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
           accentColor={accentColor}
           position={headlinePosition}
           variant={effectiveHeadlineVariant}
-          maxWidth={stats && stats.length > 0 ? 1020 : 1240}
+          maxWidth={1480}
         />
+      )}
+
+      {showChapter && chapterIntro && (
+        <AbsoluteFill style={{ opacity: chapterFadeOut, zIndex: 55, pointerEvents: "none" }}>
+          <ChapterTitleCard
+            eyebrow={chapterIntro.eyebrow}
+            title={chapterIntro.title}
+            subtitle={chapterIntro.subtitle}
+            theme={chapterIntro.theme}
+            localFrame={localFrame}
+            durationFrames={Math.max(24, chapterEnd)}
+          />
+        </AbsoluteFill>
       )}
     </AbsoluteFill>
   );

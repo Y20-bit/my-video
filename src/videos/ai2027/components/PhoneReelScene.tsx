@@ -3,7 +3,6 @@ import { AbsoluteFill, Img, interpolate, staticFile, useVideoConfig } from "remo
 import {
   COLORS,
   FONT_BODY,
-  FONT_CONDENSED,
   FONT_MONO,
   clamp01,
   continuousDrift,
@@ -22,7 +21,8 @@ import {
 export interface PhoneMockupConfig {
   label: string;
   handle: string;
-  videoSrc: string;
+  videoSrc?: string;
+  imageSrc?: string;
   cutVideoSrc?: string;
   caption: string;
   likesText: string;
@@ -55,7 +55,6 @@ const PhoneDeviceFrame: React.FC<{
   const { fps } = useVideoConfig();
   const midSwitch = splits[1] ?? Math.round(durationFrames * 0.45);
   const useSecondClip = Boolean(phone.cutVideoSrc) && localFrame >= midSwitch;
-  const activeVideo = useSecondClip && phone.cutVideoSrc ? phone.cutVideoSrc : phone.videoSrc;
   const clipStart = useSecondClip ? midSwitch : 0;
   const clipDur = useSecondClip ? Math.max(30, durationFrames - midSwitch) : Math.max(30, phone.cutVideoSrc ? midSwitch : durationFrames);
 
@@ -84,12 +83,32 @@ const PhoneDeviceFrame: React.FC<{
           boxShadow: "0 34px 80px rgba(0, 0, 0, 0.88)",
         }}
       >
-        <LoopingVideoClip
-          key={`${phone.handle}-${useSecondClip ? "b" : "a"}`}
-          src={activeVideo}
-          startLocal={clipStart}
-          durationFrames={clipDur}
-        />
+        {useSecondClip && phone.cutVideoSrc ? (
+          <LoopingVideoClip
+            key={`${phone.handle}-b`}
+            src={phone.cutVideoSrc}
+            startLocal={clipStart}
+            durationFrames={clipDur}
+          />
+        ) : phone.videoSrc ? (
+          <LoopingVideoClip
+            key={`${phone.handle}-a`}
+            src={phone.videoSrc}
+            startLocal={clipStart}
+            durationFrames={clipDur}
+          />
+        ) : phone.imageSrc ? (
+          <Img
+            src={staticFile(phone.imageSrc)}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              transform: `translateX(${interpolate(localFrame / Math.max(1, durationFrames), [0, 1], [-12, 12]).toFixed(1)}px) scale(${(1.06 + 0.14 * (localFrame / Math.max(1, durationFrames))).toFixed(4)})`,
+              transformOrigin: "center 32%",
+            }}
+          />
+        ) : null}
 
         {/* Top story progress bar + handle */}
         <div
@@ -322,30 +341,29 @@ export const PhoneReelScene: React.FC<PhoneReelSceneProps> = ({
         }}
       />
 
-      {/* Phones Stage */}
+      {/* Phones Stage — centered hero framing (zero corner crowding!) */}
       <AbsoluteFill
         style={{
           display: "flex",
           flexDirection: "row",
           alignItems: "center",
-          justifyContent: mode === "single-left" ? "flex-end" : "center",
-          paddingRight: mode === "single-left" ? 190 : 0,
-          paddingTop: mode === "twist-reveal" ? 34 : 0,
-          paddingBottom: mode === "twist-reveal" ? 96 : 0,
-          gap: mode === "dual" ? 96 : 64,
+          justifyContent: "center",
+          paddingTop: 22,
+          paddingBottom: 156,
+          gap: mode === "dual" || mode === "twist-reveal" ? 88 : 0,
         }}
       >
         {phones.slice(0, 2).map((phone, idx) => {
-          const baseTilt = idx === 0 ? -4.2 : 3.6;
-          const tilt = baseTilt + (idx === 0 ? 2.4 : -2.2) * revealPhase;
-          const yShift = (idx === 0 ? -12 : 12) + (idx === 0 ? 14 : -14) * (localFrame / Math.max(1, durationFrames));
-          const xShift = drift.x * (idx === 0 ? 0.6 : -0.6);
+          const baseTilt = phones.length === 1 ? -1.8 : idx === 0 ? -3.8 : 3.2;
+          const tilt = baseTilt + (idx === 0 ? 1.8 : -1.8) * revealPhase;
+          const yShift = (idx === 0 ? -8 : 8) + (idx === 0 ? 10 : -10) * (localFrame / Math.max(1, durationFrames));
+          const xShift = drift.x * (idx === 0 ? 0.5 : -0.5);
           const phoneScale =
-            mode === "twist-reveal"
-              ? 0.74 + 0.04 * revealPhase
-              : mode === "dual"
-                ? 0.84
-                : 0.96;
+            phones.length === 1
+              ? 0.90
+              : mode === "twist-reveal"
+                ? 0.80 + 0.03 * revealPhase
+                : 0.84;
 
           return (
             <PhoneDeviceFrame
@@ -363,22 +381,23 @@ export const PhoneReelScene: React.FC<PhoneReelSceneProps> = ({
         })}
       </AbsoluteFill>
 
-      {/* Optional Twist Synthetic Diagnostics Ribbon at top-left */}
+      {/* Optional Twist Synthetic Diagnostics Ribbon centered at top */}
       {mode === "twist-reveal" && (
         <div
           style={{
             position: "absolute",
-            left: 68,
-            top: 88,
-            maxWidth: 660,
+            left: "50%",
+            top: 48,
+            transform: "translateX(-50%)",
             zIndex: 35,
-            padding: "11px 20px",
-            borderRadius: 10,
-            backgroundColor: "rgba(38, 10, 14, 0.92)",
+            padding: "10px 26px",
+            borderRadius: 999,
+            backgroundColor: "rgba(56, 8, 14, 0.90)",
             border: `2px solid ${COLORS.crimsonInk}`,
             display: "flex",
             alignItems: "center",
-            gap: 14,
+            gap: 12,
+            boxShadow: "0 12px 32px rgba(0,0,0,0.65)",
           }}
         >
           <span
@@ -392,10 +411,10 @@ export const PhoneReelScene: React.FC<PhoneReelSceneProps> = ({
           />
           <span
             style={{
-              fontFamily: FONT_CONDENSED,
-              fontSize: 24,
+              fontFamily: FONT_MONO,
+              fontSize: 19,
               fontWeight: 900,
-              letterSpacing: "0.06em",
+              letterSpacing: "0.14em",
               color: "#FFFFFF",
               whiteSpace: "nowrap",
             }}
@@ -409,10 +428,11 @@ export const PhoneReelScene: React.FC<PhoneReelSceneProps> = ({
         <StampSlam
           text={stamp.text}
           localFrame={localFrame}
-          appearAt={Math.round(durationFrames * (stamp.appearFrac ?? 0.38))}
+          appearAt={Math.round(durationFrames * (stamp.appearFrac ?? 0.36))}
           variant="crimson"
-          rotateDeg={-6}
-          position={{ right: 72, top: 88 }}
+          shape="circle"
+          rotateDeg={-10}
+          position={{ left: "50%", top: "40%", transform: "translate(-50%, -50%)" }}
         />
       )}
 
@@ -422,8 +442,9 @@ export const PhoneReelScene: React.FC<PhoneReelSceneProps> = ({
         subtitle={subtitle}
         localFrame={localFrame}
         accentColor={COLORS.crimsonInk}
-        position="bottom-left"
-        maxWidth={mode === "single-left" ? 840 : 960}
+        position="bottom-center"
+        variant="minimal-type"
+        maxWidth={1380}
       />
     </AbsoluteFill>
   );

@@ -36,7 +36,7 @@ export const renderAct3Beat = (
           kicker="THE EXPONENTIAL PARADOX"
           headline="ONE LILY PAD DOUBLES EVERY DAY"
           subtitle="1 -> 2 -> 4 -> 8 ... By Day 30, the entire pond is completely covered."
-          backdropVideoSrc="ai2027/video/pond_lake_aerial.mp4"
+          backdropVideoSrc="ai2027/video/river_aerial.mp4"
         />
       );
 
@@ -71,7 +71,6 @@ export const renderAct3Beat = (
           kicker="THE ILLUSION OF TIME"
           headline="DAY 28: 75% WIDE OPEN WATER"
           subtitle="Standing at the edge on Day 28, you would laugh at anyone ringing alarm bells."
-          backdropVideoSrc="ai2027/video/river_aerial.mp4"
         />
       );
 
@@ -87,7 +86,6 @@ export const renderAct3Beat = (
           kicker="48 HOURS LATER: ZERO WATER LEFT"
           headline="HUMAN BRAINS THINK IN STRAIGHT LINES"
           subtitle="We barely notice an exponential curve until Day 29 hits us in the face."
-          backdropVideoSrc="ai2027/video/pond_lake_aerial.mp4"
         />
       );
 
@@ -105,7 +103,7 @@ export const renderAct3Beat = (
           cuts={[
             { type: "image", src: "ai2027/img/supercomputer_ibm.jpg" },
             { type: "video", src: "ai2027/video/code_conference.mp4" },
-            { type: "video", src: "ai2027/video/terminal_count_sim.mp4" },
+            { type: "image", src: "ai2027/img/programmers_coding.jpg" },
           ]}
         />
       );
@@ -156,7 +154,7 @@ export const renderAct3Beat = (
           kicker="ACCELERATING DOUBLING RATE"
           title="DOUBLING TIME SHRANK FROM 7 MONTHS TO 89 DAYS"
           subtitle="Since 2024, autonomous capability has been doubling roughly every 3 months."
-          backdropVideoSrc="ai2027/video/datacenter_racks_deep.mp4"
+          backdropImageSrc="ai2027/img/metaphor_datacenter_aisle.jpg"
         />
       );
 
@@ -201,17 +199,16 @@ export const renderAct3Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="EARLY SPARKS ALREADY VISIBLE"
-          headline="AI SYSTEMS IMPROVING"
-          highlightPhrase="THEIR OWN WORKFLOWS & CHIPS"
-          subtitle="Experimental models drafting chip layouts that outperformed older human designs."
+          kicker="EARLY SPARKS"
+          headline="SELF-DESIGNING"
+          highlightPhrase="CHIPS"
           accentColor={COLORS.tungstenBright}
+          headlineVariant="hero-center"
           cuts={[
-            { type: "video", src: "ai2027/video/cleanroom_aerospace.mp4" },
-            { type: "video", src: "ai2027/video/cleanroom_satellite_tech.mp4" },
+            { type: "image", src: "ai2027/img/metaphor_euv_lab.jpg" },
+            { type: "image", src: "ai2027/img/metaphor_nesting_dolls.jpg" },
             { type: "image", src: "ai2027/img/wafer_cleanroom.jpg" },
           ]}
-          stats={[{ label: "STATUS", value: "EARLY RSI SPARKS", appearFrac: 0.3, color: COLORS.tungstenBright }]}
         />
       );
 
@@ -228,7 +225,7 @@ export const renderAct3Beat = (
           headline="A SNOWBALL TEARING DOWN A MOUNTAIN"
           subtitle="Smarter AI builds even smarter AI — which builds even smarter AI."
           backdropVideoSrc="ai2027/video/snow_forest_aerial.mp4"
-          secondaryVideoSrc="ai2027/video/datacenter_power_tour.mp4"
+          secondaryVideoSrc="ai2027/video/datacenter_corridor.mp4"
         />
       );
   }
