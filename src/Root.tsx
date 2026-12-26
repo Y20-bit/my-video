@@ -29,10 +29,21 @@ import { SuezShort, SUEZ_FPS, SUEZ_FRAMES } from "./videos/suez/SuezShort";
 import { SuezDocTest, SUEZDOC_FPS, SUEZDOC_FRAMES } from "./videos/suezdoc/SuezDocTest";
 import { KnightCapitalDoc } from "./videos/knight/KnightCapitalDoc";
 import { KNIGHT_FPS, KNIGHT_TOTAL_FRAMES } from "./videos/knight/timeline";
+import { Ai2027Doc } from "./videos/ai2027/Ai2027Doc";
+import { AI2027_FPS, AI2027_TOTAL_FRAMES } from "./videos/ai2027/timeline";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="Ai2027Doc"
+        component={Ai2027Doc}
+        durationInFrames={AI2027_TOTAL_FRAMES}
+        fps={AI2027_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ withAudio: true }}
+      />
       <Composition
         id="KnightCapitalDoc"
         component={KnightCapitalDoc}

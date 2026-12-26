@@ -4,7 +4,9 @@ Deterministic regression & boundary tests for scripts/doc_pipeline/ and KnightCa
 Run: python scripts/doc_pipeline/test_pipeline.py
 """
 
+import glob
 import json
+import math
 import os
 import re
 import subprocess
@@ -13,6 +15,7 @@ import tempfile
 import unittest
 import wave
 import numpy as np
+from PIL import Image
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PIPELINE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -479,6 +482,291 @@ class TestDocPipeline(unittest.TestCase):
         for p, code in status_map.items():
             if p.startswith(preexisting_dirs):
                 self.assertEqual(code, "??", f"Pre-existing path {p} modified or staged ({code})")
+
+    def test_05_split_flac_reconstruction_and_parity(self) -> None:
+        sr = 48000
+        total_samples = 120000  # 2.5 s stereo
+        t = np.arange(total_samples, dtype=np.float32) / sr
+        left = (0.30 * np.sin(2 * np.pi * 220.0 * t) * 32767.0).astype(np.int16)
+        right = (0.25 * np.sin(2 * np.pi * 330.0 * t) * 32767.0).astype(np.int16)
+        pcm = np.column_stack([left, right])
+        raw_bytes = pcm.tobytes()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            pub_dir = os.path.join(tmp, "public", "synth_flac")
+            os.makedirs(pub_dir, exist_ok=True)
+            boundaries = [0, 40000, 80000, 120000]
+            for i in range(3):
+                part_path = os.path.join(pub_dir, f"mix_p{i + 1}.flac")
+                subprocess.run(
+                    [
+                        "ffmpeg",
+                        "-y",
+                        "-hide_banner",
+                        "-loglevel",
+                        "error",
+                        "-f",
+                        "s16le",
+                        "-ar",
+                        str(sr),
+                        "-ac",
+                        "2",
+                        "-i",
+                        "pipe:0",
+                        "-c:a",
+                        "flac",
+                        part_path,
+                    ],
+                    input=pcm[boundaries[i] : boundaries[i + 1]].tobytes(),
+                    check=True,
+                )
+
+            rep_path = os.path.join(pub_dir, "audio_report.json")
+            with open(rep_path, "w", encoding="utf-8") as f:
+                json.dump({"slug": "synth_flac", "passed": True, "mixSampleCount": total_samples}, f)
+
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(tmp)
+                reconstructed, errs = validate_doc.reconstruct_mix_from_flacs("synth_flac")
+                self.assertTrue(reconstructed)
+                self.assertEqual(errs, [])
+                mix_wav = os.path.join(pub_dir, "mix.wav")
+                self.assertTrue(os.path.isfile(mix_wav))
+                with wave.open(mix_wav, "rb") as w:
+                    self.assertEqual(w.getnchannels(), 2)
+                    self.assertEqual(w.getsampwidth(), 2)
+                    self.assertEqual(w.getframerate(), sr)
+                    self.assertEqual(w.getnframes(), total_samples)
+                    self.assertEqual(w.readframes(total_samples), raw_bytes)
+
+                # Negative check: mismatched mixSampleCount must fail cleanly without writing mix.wav
+                os.remove(mix_wav)
+                with open(rep_path, "w", encoding="utf-8") as f:
+                    json.dump({"slug": "synth_flac", "passed": True, "mixSampleCount": total_samples - 1}, f)
+                ok2, errs2 = validate_doc.reconstruct_mix_from_flacs("synth_flac")
+                self.assertFalse(ok2)
+                self.assertTrue(any("mixSampleCount" in e for e in errs2))
+                self.assertFalse(os.path.isfile(mix_wav))
+            finally:
+                os.chdir(old_cwd)
+
+        # Read-only parity verification on committed public/ai2027/mix_p*.flac if present
+        ai_flacs = glob.glob(os.path.join(REPO_ROOT, "public", "ai2027", "mix_p*.flac"))
+        if ai_flacs:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(REPO_ROOT)
+                ok_ai, errs_ai = validate_doc.reconstruct_mix_from_flacs("ai2027", verify_only=True)
+                self.assertTrue(ok_ai)
+                self.assertEqual(errs_ai, [])
+            finally:
+                os.chdir(old_cwd)
+
+    def test_06_render_stills_max_stills_and_motion_pairs(self) -> None:
+        render_stills = os.path.join(PIPELINE_DIR, "render_stills.mjs")
+
+        # 1) Default omitted --max-stills preserves KnightCapitalDoc 18..26 stills
+        knight_plan = json.loads(
+            subprocess.check_output(
+                ["node", render_stills, "--slug", "knight", "--plan-only"],
+                cwd=REPO_ROOT,
+                text=True,
+            )
+        )
+        self.assertGreaterEqual(knight_plan["count"], 18)
+        self.assertLessEqual(knight_plan["count"], 26)
+        self.assertEqual(knight_plan["count"], 23)
+
+        # 2) Synthetic 90-beat, 9-act, 59303-frame timeline with --max-stills 48
+        total_frames = 59303
+        n_beats = 90
+        transitions_cycle = ["whip-slide", "zoom-punch", "crimson-wipe", "flash-cut", "paper-tear", "cut"]
+        beats = []
+        for i in range(n_beats):
+            sf = round(i * total_frames / n_beats)
+            ef = round((i + 1) * total_frames / n_beats)
+            beats.append(
+                {
+                    "id": f"b_{i:02d}",
+                    "act": (i // 10) + 1,
+                    "startFrame": sf,
+                    "endFrame": ef,
+                    "transitionIn": "cut" if i == 0 else transitions_cycle[i % len(transitions_cycle)],
+                }
+            )
+        synth_tl = {"slug": "synth90", "fps": 60, "totalFrames": total_frames, "beats": beats}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tl_path = os.path.join(tmp, "timeline.json")
+            with open(tl_path, "w", encoding="utf-8") as f:
+                json.dump(synth_tl, f)
+
+            out_a = subprocess.check_output(
+                ["node", render_stills, "--timeline", tl_path, "--max-stills", "48", "--plan-only"],
+                cwd=REPO_ROOT,
+                text=True,
+            )
+            out_b = subprocess.check_output(
+                ["node", render_stills, "--timeline", tl_path, "--max-stills", "48", "--plan-only"],
+                cwd=REPO_ROOT,
+                text=True,
+            )
+            self.assertEqual(out_a, out_b, "--max-stills planning must be deterministic")
+
+            plan = json.loads(out_a)
+            stills = plan["stills"]
+            self.assertGreaterEqual(len(stills), 40)
+            self.assertLessEqual(len(stills), 48)
+            frames = [s["frame"] for s in stills]
+            self.assertEqual(frames, sorted(set(frames)), "Frames must be strictly ascending and unique")
+            self.assertEqual(stills[0]["beatId"], "b_00")
+            self.assertEqual(stills[-1]["beatId"], "b_89")
+            self.assertTrue(any(s["kind"] == "keyframe" for s in stills))
+            self.assertTrue(any(s["kind"].startswith("transition:") for s in stills))
+
+            beat_to_act = {b["id"]: b["act"] for b in beats}
+            covered_acts = {beat_to_act[s["beatId"]] for s in stills}
+            self.assertEqual(covered_acts, set(range(1, 10)), "Downsampled stills must span all acts")
+
+            # 3) Motion pair selection & RGB L1 diff math
+            pairs = validate_doc.select_motion_pairs(synth_tl, num_pairs=14, delta_frames=30)
+            self.assertGreaterEqual(len(pairs), 12)
+            self.assertLessEqual(len(pairs), 16)
+            self.assertEqual({p["act"] for p in pairs}, set(range(1, 10)))
+            for p in pairs:
+                self.assertEqual(p["frameB"] - p["frameA"], 30)
+                self.assertGreaterEqual(p["frameA"], 0)
+                self.assertLess(p["frameB"], total_frames)
+
+            img_a = os.path.join(tmp, "a.png")
+            img_b = os.path.join(tmp, "b.png")
+            arr_a = np.zeros((180, 320, 3), dtype=np.uint8)
+            arr_a[:, :160, :] = 220
+            arr_b = np.zeros((180, 320, 3), dtype=np.uint8)
+            arr_b[:, 160:, :] = 220
+            Image.fromarray(arr_a).save(img_a)
+            Image.fromarray(arr_b).save(img_b)
+            self.assertAlmostEqual(validate_doc.compute_rgb_l1_mean_diff(img_a, img_a), 0.0, places=5)
+            self.assertGreater(validate_doc.compute_rgb_l1_mean_diff(img_a, img_b), 0.5)
+
+    def test_07_workflow_chunked_render_invariants(self) -> None:
+        wf_path = os.path.join(REPO_ROOT, ".github", "workflows", "render-1080p.yml")
+        with open(wf_path, encoding="utf-8") as f:
+            wf_txt = f.read()
+
+        # Triggers & zero inputs.* outside 4-space job-level env:
+        self.assertIn("push:", wf_txt)
+        self.assertIn("workflow_dispatch:", wf_txt)
+        in_env = False
+        bad_inputs = []
+        for idx, ln in enumerate(wf_txt.splitlines(), 1):
+            if re.match(r"^\s{4}env:\s*$", ln):
+                in_env = True
+                continue
+            if in_env and re.match(r"^\s{4}\S", ln):
+                in_env = False
+            if "inputs." in ln and not in_env:
+                bad_inputs.append((idx, ln))
+        self.assertEqual(bad_inputs, [])
+
+        # Legacy + new composition targets preserved
+        for comp in (
+            "Ai2027Doc",
+            "KnightCapitalDoc",
+            "SuezDocTest",
+            "SuezShort",
+            "ToeTableShort",
+            "SantaBurglarShort",
+            "SantaShort",
+        ):
+            self.assertIn(comp, wf_txt, f"Workflow missing target {comp}")
+
+        # 3-job chunked architecture markers
+        for marker in (
+            "  prepare:",
+            "  render_chunk:",
+            "  assemble:",
+            "--concurrency=2",
+            "--gl=swangle",
+            "h264_mp4toannexb",
+            "nb_read_frames",
+        ):
+            self.assertIn(marker, wf_txt, f"Workflow missing required marker: {marker}")
+
+        # Verify contiguous inclusive chunk range math for Ai2027Doc (59303 frames)
+        total_frames = 59303
+        for n_chunks in (12, 16):
+            ranges = [
+                (math.floor(i * total_frames / n_chunks), math.floor((i + 1) * total_frames / n_chunks) - 1)
+                for i in range(n_chunks)
+            ]
+            self.assertEqual(ranges[0][0], 0)
+            self.assertEqual(ranges[-1][1], total_frames - 1)
+            covered = 0
+            for idx, (s, e) in enumerate(ranges):
+                self.assertGreaterEqual(e, s)
+                covered += e - s + 1
+                if idx > 0:
+                    self.assertEqual(s, ranges[idx - 1][1] + 1)
+            self.assertEqual(covered, total_frames)
+
+    def test_08_ai2027_act_metadata_and_layout_guards(self) -> None:
+        beats_path = os.path.join(REPO_ROOT, "ai2027-short", "audio", "beats.json")
+        tl_path = os.path.join(REPO_ROOT, "public", "ai2027", "timeline.json")
+        self.assertTrue(os.path.isfile(beats_path), f"Missing {beats_path}")
+        self.assertTrue(os.path.isfile(tl_path), f"Missing {tl_path}")
+
+        with open(beats_path, encoding="utf-8") as f:
+            beats_src = json.load(f).get("beats", [])
+        with open(tl_path, encoding="utf-8") as f:
+            beats_tl = json.load(f).get("beats", [])
+
+        self.assertGreater(len(beats_tl), 0)
+        self.assertEqual([b["id"] for b in beats_src], [b["id"] for b in beats_tl])
+
+        for label, beat_list in (("beats.json", beats_src), ("timeline.json", beats_tl)):
+            prev_act = 0
+            seen_acts = set()
+            for b in beat_list:
+                bid = b["id"]
+                m = re.match(r"^a([1-6])_", bid)
+                self.assertIsNotNone(m, f"{label}: unexpected beat id {bid!r}")
+                expected_act = int(m.group(1))
+                act = b.get("act")
+                self.assertIsInstance(act, int, f"{label}: beat {bid} missing integer act")
+                self.assertEqual(act, expected_act, f"{label}: beat {bid} act={act} != {expected_act}")
+                self.assertGreaterEqual(act, prev_act, f"{label}: non-monotonic act before {bid}")
+                prev_act = act
+                seen_acts.add(act)
+            self.assertEqual(seen_acts, {1, 2, 3, 4, 5, 6}, f"{label}: missing acts")
+
+        chart_path = os.path.join(REPO_ROOT, "src", "videos", "ai2027", "components", "ChartMotion2D.tsx")
+        with open(chart_path, encoding="utf-8") as f:
+            chart_txt = f.read()
+
+        self.assertRegex(
+            chart_txt,
+            r'hasPip\s*\?[^:\n]*(?:padding|marginRight)[^\n]*590px|padding:\s*hasPip\s*\?\s*"[^"]*590px',
+            "ChartMotion2D must reserve right-column space (590px) when hasPip is true",
+        )
+        pip_top_m = re.search(r"<CutawayPipCard[\s\S]*?top=\{(\d+)\}[\s\S]*?height=\{(\d+)\}", chart_txt)
+        self.assertIsNotNone(pip_top_m, "ChartMotion2D must define explicit CutawayPipCard top and height")
+        pip_bottom = int(pip_top_m.group(1)) + int(pip_top_m.group(2))
+        stamp_tops = [int(v) for v in re.findall(r"hasPip\s*\?\s*\{\s*right:\s*\d+,\s*top:\s*(\d+)\s*\}", chart_txt)]
+        self.assertGreaterEqual(len(stamp_tops), 2, "ChartMotion2D StampSlam positions for hasPip missing")
+        for st in stamp_tops:
+            self.assertGreater(st, pip_bottom, f"StampSlam top={st} must clear CutawayPipCard bottom={pip_bottom}")
+
+        ai_src_dir = os.path.join(REPO_ROOT, "src", "videos", "ai2027")
+        offenders = []
+        for root, _, files in os.walk(ai_src_dir):
+            for fn in files:
+                fp = os.path.join(root, fn)
+                with open(fp, encoding="utf-8", errors="ignore") as f:
+                    if "ever_moving_city.mp4" in f.read():
+                        offenders.append(os.path.relpath(fp, REPO_ROOT))
+        self.assertEqual(offenders, [], f"Watermarked ever_moving_city.mp4 still referenced in: {offenders}")
 
 
 if __name__ == "__main__":

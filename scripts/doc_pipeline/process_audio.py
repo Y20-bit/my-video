@@ -18,12 +18,15 @@ Usage:
 """
 
 import argparse
+import glob
 import json
 import math
 import os
 import re
 import subprocess
 import sys
+import tempfile
+import wave
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -69,6 +72,28 @@ def decode_audio_mono(input_path: str, sr: int = SR) -> np.ndarray:
     ]
     raw = subprocess.check_output(cmd)
     return np.frombuffer(raw, dtype=np.float32).copy()
+
+
+def decode_audio_stereo(input_path: str, sr: int = SR) -> np.ndarray:
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-i",
+        input_path,
+        "-ar",
+        str(sr),
+        "-ac",
+        "2",
+        "-f",
+        "f32le",
+        "pipe:1",
+    ]
+    raw = subprocess.check_output(cmd)
+    arr = np.frombuffer(raw, dtype=np.float32).copy()
+    return arr.reshape(-1, 2)
 
 
 def biquad_peaking(sig: np.ndarray, f0: float, gain_db: float, q: float = 1.2, sr: int = SR) -> np.ndarray:
@@ -133,7 +158,7 @@ def smooth_rms_compressor(
     return out.astype(np.float32)
 
 
-def condition_voice(sig: np.ndarray, sr: int = SR) -> np.ndarray:
+def condition_voice(sig: np.ndarray, sr: int = SR, comp_ratio: float = 3.2) -> np.ndarray:
     """Apply subtle documentary voice polish per SPEC."""
     bh, ah = signal.butter(2, 80.0 / (sr / 2.0), btype="high")
     y = signal.lfilter(bh, ah, sig).astype(np.float32)
@@ -144,10 +169,10 @@ def condition_voice(sig: np.ndarray, sr: int = SR) -> np.ndarray:
     y = smooth_rms_compressor(
         y,
         thresh_db=-20.0,
-        ratio=3.2,
+        ratio=comp_ratio,
         attack_ms=8.0,
         release_ms=120.0,
-        makeup_db=2.4,
+        makeup_db=2.4 if comp_ratio >= 2.0 else 4.2,
         sr=sr,
     )
     return y
@@ -411,7 +436,7 @@ def assemble_tight_voice(
                     gap_dur = max(0.055, target_sil - 2 * pad_edge * 0.5)
                 else:
                     raw_inter = float(b_cfg.get("gapAfterSec", 0.15))
-                    target_sil = float(np.clip(raw_inter, 0.13, min(0.16, max_gap)))
+                    target_sil = float(np.clip(raw_inter, 0.13, max_gap))
                     gap_dur = max(0.11, target_sil - 2 * pad_edge * 0.5)
 
                 gap_samples = int(round(gap_dur * sr))
@@ -420,17 +445,18 @@ def assemble_tight_voice(
                     cursor_sec += gap_samples / sr
 
         beat_voice_end = cursor_sec - (pad_edge if len(ch_list) > 0 else 0.0)
-        beat_meta.append(
-            {
-                "id": b_cfg["id"],
-                "label": b_cfg.get("label", b_cfg["id"]),
-                "transcript": b_cfg.get("transcript", ""),
-                "transitionIn": b_cfg.get("transitionIn", "cut"),
-                "voiceStartSec": round(beat_voice_start + pad_edge, 4),
-                "voiceEndSec": round(beat_voice_end, 4),
-                "cues": cues_meta,
-            }
-        )
+        beat_entry = {
+            "id": b_cfg["id"],
+            "label": b_cfg.get("label", b_cfg["id"]),
+            "transcript": b_cfg.get("transcript", ""),
+            "transitionIn": b_cfg.get("transitionIn", "cut"),
+            "voiceStartSec": round(beat_voice_start + pad_edge, 4),
+            "voiceEndSec": round(beat_voice_end, 4),
+            "cues": cues_meta,
+        }
+        if "act" in b_cfg and b_cfg["act"] is not None:
+            beat_entry["act"] = b_cfg["act"]
+        beat_meta.append(beat_entry)
 
     if tail_gap > 0:
         segments.append(np.zeros(int(round(tail_gap * sr)), dtype=np.float32))
@@ -849,14 +875,456 @@ def write_pcm16_wav(path: str, data: np.ndarray, sr: int = SR) -> None:
     wavfile.write(path, sr, pcm)
 
 
+def prepare_voice_inputs(
+    voice_inputs: List[str],
+    work_dir: Optional[str] = None,
+    sr: int = SR,
+) -> Tuple[np.ndarray, List[Dict[str, Any]]]:
+    """
+    Decode multiple ordered VO files, measure per-part EBU R128 loudness,
+    apply constant per-part gain offsets so all parts match within <= 0.1 LU,
+    and concatenate cleanly with preserved ~0.28 s boundary pauses so chunk
+    boundaries across files stay intact.
+    """
+    parts_raw: List[np.ndarray] = []
+    part_metrics: List[Dict[str, Any]] = []
+
+    for p in voice_inputs:
+        sig = decode_audio_mono(p, sr)
+        eb = parse_ebur128(p)
+        parts_raw.append(sig)
+        part_metrics.append({"path": p, "rawLufs": eb["integratedLufs"], "durationSec": round(len(sig) / sr, 4)})
+
+    ref_lufs = float(np.median([m["rawLufs"] for m in part_metrics]))
+    leveled_parts: List[np.ndarray] = []
+    fade_n = int(round(0.012 * sr))
+    join_pad = np.zeros(int(round(0.28 * sr)), dtype=np.float32)
+
+    for idx, (sig, meta) in enumerate(zip(parts_raw, part_metrics)):
+        gain_db = ref_lufs - meta["rawLufs"]
+        gain_lin = 10.0 ** (gain_db / 20.0)
+        y = (sig * gain_lin).astype(np.float32)
+        pk = float(np.max(np.abs(y)))
+        if pk > 0.94:
+            y = (np.tanh(y * (0.94 / pk)) / np.tanh(0.94) * 0.94).astype(np.float32)
+        if len(y) > 2 * fade_n:
+            y[:fade_n] *= raised_cosine_fade(fade_n, fade_in=True)
+            y[-fade_n:] *= raised_cosine_fade(fade_n, fade_in=False)
+        meta["gainDb"] = round(gain_db, 3)
+        meta["targetLufs"] = round(ref_lufs, 3)
+        leveled_parts.append(y)
+        if idx < len(parts_raw) - 1:
+            leveled_parts.append(join_pad)
+
+    concat_mono = np.concatenate(leveled_parts).astype(np.float32)
+    if work_dir:
+        os.makedirs(work_dir, exist_ok=True)
+        write_pcm16_wav(os.path.join(work_dir, "vo_concat_raw.wav"), concat_mono, sr)
+    return concat_mono, part_metrics
+
+
+def strip_silence_edges(stereo: np.ndarray, thresh_db: float = -45.0, sr: int = SR) -> np.ndarray:
+    """Strip leading and trailing silence below thresh_db (< -45 dBFS)."""
+    win = int(0.020 * sr)
+    n_win = len(stereo) // win
+    if n_win < 2:
+        return stereo
+    trimmed_len = n_win * win
+    rms = np.sqrt(np.mean(stereo[:trimmed_len].reshape(n_win, win, 2) ** 2, axis=(1, 2)) + 1e-12)
+    db = 20.0 * np.log10(rms)
+    active = np.where(db >= thresh_db)[0]
+    if len(active) == 0:
+        return stereo
+    s0 = max(0, int(active[0]) * win)
+    s1 = min(len(stereo), int(active[-1] + 1) * win)
+    out = stereo[s0:s1].copy()
+    fade = min(int(0.015 * sr), len(out) // 4)
+    if fade > 0:
+        fi = raised_cosine_fade(fade, fade_in=True)[:, None]
+        fo = raised_cosine_fade(fade, fade_in=False)[:, None]
+        out[:fade] *= fi
+        out[-fade:] *= fo
+    return out
+
+
+def loop_with_crossfade(track: np.ndarray, needed_samples: int, xfade_sec: float = 1.8, sr: int = SR) -> np.ndarray:
+    """Loop stereo track to at least needed_samples with >= 1.5s equal-power crossfades."""
+    if needed_samples <= 0:
+        return np.zeros((0, 2), dtype=np.float32)
+    if len(track) >= needed_samples:
+        return track[:needed_samples].copy()
+    xfade_n = min(max(int(1.5 * sr), int(round(xfade_sec * sr))), len(track) // 3)
+    if xfade_n <= 0:
+        reps = int(math.ceil(needed_samples / max(1, len(track))))
+        return np.tile(track, (reps, 1))[:needed_samples]
+
+    theta = np.linspace(0.0, 0.5 * np.pi, xfade_n, dtype=np.float32)[:, None]
+    fade_out = np.cos(theta)
+    fade_in = np.sin(theta)
+
+    buf = track.copy()
+    while len(buf) < needed_samples:
+        nxt = track.copy()
+        overlap = buf[-xfade_n:] * fade_out + nxt[:xfade_n] * fade_in
+        buf = np.concatenate([buf[:-xfade_n], overlap, nxt[xfade_n:]], axis=0)
+    return buf[:needed_samples].astype(np.float32)
+
+
+def _measure_stereo_lufs(stereo: np.ndarray, sr: int = SR) -> float:
+    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
+        tmp_path = tf.name
+    try:
+        write_pcm16_wav(tmp_path, stereo, sr)
+        return parse_ebur128(tmp_path)["integratedLufs"]
+    finally:
+        if os.path.exists(tmp_path):
+            os.remove(tmp_path)
+
+
+def build_music_from_manifest(
+    manifest_path: str,
+    total_samples: int,
+    beat_meta: List[Dict[str, Any]],
+    beat_bounds_sec: List[Tuple[str, float, float]],
+    sr: int = SR,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """
+    Build multi-track documentary music bed from real audio files:
+    - Strips leading/trailing silences (< -45 dBFS)
+    - Normalizes each track to -18.0 LUFS then applies per-track gainDb
+    - Loops seamlessly with >= 1.5s equal-power crossfades
+    - Crossfades >= 1.5s between consecutive tracks
+    - Maintains continuous ambient music floor until <= 0.10s from EOF
+    """
+    with open(manifest_path, "r", encoding="utf-8") as f:
+        manifest = json.load(f)
+
+    manifest_dir = os.path.dirname(os.path.abspath(manifest_path))
+    xfade_sec = max(1.5, float(manifest.get("crossfadeSec", 1.8)))
+    loop_xfade_sec = max(1.5, float(manifest.get("loopCrossfadeSec", xfade_sec)))
+    trim_db = float(manifest.get("silenceTrimDb", -45.0))
+    tracks = manifest.get("tracks", [])
+    if not tracks:
+        raise ValueError(f"Music manifest {manifest_path} contains no tracks")
+
+    beat_idx_map = {bm["id"]: idx for idx, bm in enumerate(beat_meta)}
+    total_dur = total_samples / sr
+    score = np.zeros((total_samples, 2), dtype=np.float32)
+    duck_curve = np.full(total_samples, float(manifest.get("defaultDuckDepth", 0.60)), dtype=np.float32)
+    xfade_n = int(round(xfade_sec * sr))
+
+    for ti, tr in enumerate(tracks):
+        rel_path = tr["path"]
+        src_path = rel_path if os.path.isabs(rel_path) or os.path.isfile(rel_path) else os.path.join(manifest_dir, rel_path)
+        if not os.path.isfile(src_path):
+            raise FileNotFoundError(f"Music track not found: {rel_path}")
+
+        if "startBeatId" in tr:
+            sb = beat_idx_map[tr["startBeatId"]]
+            t0 = 0.0 if ti == 0 else beat_bounds_sec[sb][1]
+        else:
+            t0 = float(tr.get("startSec", 0.0))
+
+        if "endBeatId" in tr:
+            eb = beat_idx_map[tr["endBeatId"]]
+            t1 = total_dur if ti == len(tracks) - 1 else beat_bounds_sec[eb][2]
+        else:
+            t1 = float(tr.get("endSec", total_dur))
+
+        seg_start_s = 0.0 if ti == 0 else max(0.0, t0 - 0.5 * xfade_sec)
+        seg_end_s = total_dur if ti == len(tracks) - 1 else min(total_dur, t1 + 0.5 * xfade_sec)
+        i0 = max(0, int(round(seg_start_s * sr)))
+        i1 = min(total_samples, int(round(seg_end_s * sr)))
+        if i1 <= i0:
+            continue
+
+        raw_st = decode_audio_stereo(src_path, sr)
+        clean_st = strip_silence_edges(raw_st, thresh_db=trim_db, sr=sr)
+
+        # Normalize track loudness to -18.0 LUFS so gainDb is consistent across tracks
+        tr_lufs = _measure_stereo_lufs(clean_st, sr)
+        norm_gain = 10.0 ** ((-18.0 - tr_lufs) / 20.0)
+        clean_st = (clean_st * norm_gain).astype(np.float32)
+
+        lp_hz = float(tr.get("lowpassHz", 4200.0))
+        if 200.0 < lp_hz < sr * 0.45:
+            bl, al = signal.butter(2, lp_hz / (sr / 2.0), btype="low")
+            clean_st[:, 0] = signal.lfilter(bl, al, clean_st[:, 0]).astype(np.float32)
+            clean_st[:, 1] = signal.lfilter(bl, al, clean_st[:, 1]).astype(np.float32)
+
+        seg_len = i1 - i0
+        offset_s = float(tr.get("trimStartSec", 0.0))
+        if offset_s > 0 and int(offset_s * sr) < len(clean_st) - int(4.0 * sr):
+            clean_st = clean_st[int(offset_s * sr) :]
+
+        looped = loop_with_crossfade(clean_st, seg_len, xfade_sec=loop_xfade_sec, sr=sr)
+        gain_lin = 10.0 ** (float(tr.get("gainDb", -6.0)) / 20.0)
+        looped *= gain_lin
+
+        env = np.ones(seg_len, dtype=np.float32)
+        if ti > 0:
+            fi_n = min(xfade_n, seg_len // 2)
+            theta = np.linspace(0.0, 0.5 * np.pi, fi_n, dtype=np.float32)
+            env[:fi_n] *= np.sin(theta)
+        if ti < len(tracks) - 1:
+            fo_n = min(xfade_n, seg_len // 2)
+            theta = np.linspace(0.0, 0.5 * np.pi, fo_n, dtype=np.float32)
+            env[-fo_n:] *= np.cos(theta)
+
+        score[i0:i1] += looped * env[:, None]
+
+        # Interpolate per-track duckDepth
+        d_val = float(tr.get("duckDepth", manifest.get("defaultDuckDepth", 0.60)))
+        c0 = max(0, int(round(t0 * sr)))
+        c1 = min(total_samples, int(round(t1 * sr)))
+        if c1 > c0:
+            duck_curve[c0:c1] = d_val
+
+    # Optional hook/climax swells
+    for sw in manifest.get("swells", []):
+        bid = sw.get("beatId")
+        if bid not in beat_idx_map:
+            continue
+        b_idx = beat_idx_map[bid]
+        sw_t = beat_meta[b_idx]["voiceStartSec"] + float(sw.get("offsetSec", 0.0))
+        sw_dur = max(0.3, float(sw.get("durSec", 1.5)))
+        sw_gain = 10.0 ** (float(sw.get("gainDb", 2.5)) / 20.0)
+        s0 = max(0, int(round(sw_t * sr)))
+        s1 = min(total_samples, int(round((sw_t + sw_dur) * sr)))
+        if s1 > s0:
+            bell = 0.5 * (1.0 - np.cos(2.0 * np.pi * np.linspace(0.0, 1.0, s1 - s0, dtype=np.float32)))
+            score[s0:s1] *= (1.0 + (sw_gain - 1.0) * bell)[:, None]
+
+    # Ensure continuous ambient floor through <= 0.10 s before EOF, then smooth 60 ms fade-out
+    tail_fade = int(round(0.060 * sr))
+    if total_samples > tail_fade:
+        score[-tail_fade:] *= raised_cosine_fade(tail_fade, fade_in=False)[:, None]
+
+    return score.astype(np.float32), duck_curve
+
+
+def load_sfx_manifest(manifest_path: str, sr: int = SR) -> Dict[str, np.ndarray]:
+    """Load real CC0/CC-BY Foley/SFX samples mapped by kind."""
+    with open(manifest_path, "r", encoding="utf-8") as f:
+        manifest = json.load(f)
+    manifest_dir = os.path.dirname(os.path.abspath(manifest_path))
+    items = manifest.get("sfx", manifest)
+    out: Dict[str, np.ndarray] = {}
+    for kind, cfg in items.items():
+        if not isinstance(cfg, dict) or "path" not in cfg:
+            continue
+        rel = cfg["path"]
+        src_path = rel if os.path.isabs(rel) or os.path.isfile(rel) else os.path.join(manifest_dir, rel)
+        if not os.path.isfile(src_path):
+            raise FileNotFoundError(f"SFX file for '{kind}' not found: {rel}")
+        st = decode_audio_stereo(src_path, sr)
+        st = strip_silence_edges(st, thresh_db=-45.0, sr=sr)
+        max_dur = float(cfg.get("maxDurSec", 2.5))
+        max_n = int(round(max_dur * sr))
+        if len(st) > max_n:
+            st = st[:max_n].copy()
+            fo = min(int(0.040 * sr), len(st) // 3)
+            if fo > 0:
+                st[-fo:] *= raised_cosine_fade(fo, fade_in=False)[:, None]
+        pk = float(np.max(np.abs(st)))
+        if pk > 1e-6:
+            st = st * (0.85 / pk)
+        gain_lin = 10.0 ** (float(cfg.get("gainDb", 0.0)) / 20.0)
+        out[kind] = (st * gain_lin).astype(np.float32)
+    return out
+
+
+def loudnorm_master(mix_raw_path: str, mix_out_path: str, target_lufs: float, linear_two_pass: bool = False, sr: int = SR) -> None:
+    if not linear_two_pass:
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-i",
+                mix_raw_path,
+                "-af",
+                f"loudnorm=I={target_lufs}:TP=-1.5:LRA=4.0:linear=false",
+                "-ar",
+                str(sr),
+                "-ac",
+                "2",
+                "-c:a",
+                "pcm_s16le",
+                mix_out_path,
+            ],
+            check=True,
+        )
+        return
+
+    # Pass 1: measure loudness parameters
+    p1 = subprocess.run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-i",
+            mix_raw_path,
+            "-af",
+            f"loudnorm=I={target_lufs}:TP=-1.5:LRA=4.0:print_format=json",
+            "-f",
+            "null",
+            "-",
+        ],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        check=True,
+    )
+    m = re.search(r"\{[\s\S]*?\"input_i\"[\s\S]*?\}", p1.stderr)
+    if not m:
+        raise RuntimeError(f"Failed to parse 2-pass loudnorm JSON from ffmpeg output:\n{p1.stderr[-600:]}")
+    stats = json.loads(m.group(0))
+    af_pass2 = (
+        f"loudnorm=I={target_lufs}:TP=-1.5:LRA=4.0:linear=true:"
+        f"measured_I={stats['input_i']}:measured_TP={stats['input_tp']}:"
+        f"measured_LRA={stats['input_lra']}:measured_thresh={stats['input_thresh']}:"
+        f"offset={stats['target_offset']}"
+    )
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-i",
+            mix_raw_path,
+            "-af",
+            af_pass2,
+            "-ar",
+            str(sr),
+            "-ac",
+            "2",
+            "-c:a",
+            "pcm_s16le",
+            mix_out_path,
+        ],
+        check=True,
+    )
+
+
+def split_mix_to_flac(mix_wav_path: str, out_dir: str, max_mb: float = 44.0) -> Tuple[int, List[str], Dict[str, int]]:
+    """
+    Split 48kHz 16-bit stereo WAV on exact PCM sample boundaries into lossless
+    mix_p1.flac, mix_p2.flac, ... each strictly < max_mb MB, and verify exact
+    sample-count and PCM byte parity on decode.
+    """
+    with wave.open(mix_wav_path, "rb") as w:
+        n_ch = w.getnchannels()
+        sw = w.getsampwidth()
+        fr = w.getframerate()
+        n_frames = w.getnframes()
+        if n_ch != 2 or sw != 2 or fr != SR:
+            raise ValueError(f"Expected 48kHz 16-bit stereo WAV, got {fr}Hz {n_ch}ch {sw*8}-bit")
+        raw_bytes = w.readframes(n_frames)
+
+    pcm = np.frombuffer(raw_bytes, dtype=np.int16).reshape(n_frames, 2)
+    max_bytes = int(max_mb * 1024 * 1024)
+    # Initial conservative part estimate assuming ~72% FLAC size ratio
+    k = max(1, int(math.ceil((len(raw_bytes) * 0.72) / max_bytes)))
+
+    while True:
+        for old_p in glob.glob(os.path.join(out_dir, "mix_p*.flac")):
+            os.remove(old_p)
+
+        boundaries = [round(i * n_frames / k) for i in range(k + 1)]
+        part_names: List[str] = []
+        part_sizes: Dict[str, int] = {}
+        oversized = False
+
+        for idx in range(k):
+            s_idx, e_idx = boundaries[idx], boundaries[idx + 1]
+            part_name = f"mix_p{idx + 1}.flac"
+            part_path = os.path.join(out_dir, part_name)
+            slice_bytes = pcm[s_idx:e_idx].tobytes()
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-hide_banner",
+                    "-loglevel",
+                    "error",
+                    "-f",
+                    "s16le",
+                    "-ar",
+                    str(SR),
+                    "-ac",
+                    "2",
+                    "-i",
+                    "pipe:0",
+                    "-c:a",
+                    "flac",
+                    "-compression_level",
+                    "8",
+                    part_path,
+                ],
+                input=slice_bytes,
+                check=True,
+            )
+            sz = os.path.getsize(part_path)
+            part_names.append(part_name)
+            part_sizes[part_name] = sz
+            if sz >= max_bytes or sz >= 45 * 1024 * 1024:
+                oversized = True
+
+        if not oversized:
+            # Verify exact sample-count and PCM byte parity on reconstruction
+            decoded_chunks: List[bytes] = []
+            for pn in part_names:
+                dec = subprocess.check_output(
+                    [
+                        "ffmpeg",
+                        "-hide_banner",
+                        "-loglevel",
+                        "error",
+                        "-i",
+                        os.path.join(out_dir, pn),
+                        "-f",
+                        "s16le",
+                        "-ar",
+                        str(SR),
+                        "-ac",
+                        "2",
+                        "pipe:1",
+                    ]
+                )
+                decoded_chunks.append(dec)
+            reconstructed = b"".join(decoded_chunks)
+            if len(reconstructed) != len(raw_bytes) or reconstructed != raw_bytes:
+                raise RuntimeError(
+                    f"FLAC split parity mismatch: expected {len(raw_bytes)} PCM bytes, got {len(reconstructed)}"
+                )
+            return n_frames, part_names, part_sizes
+
+        k += 1
+        if k > 64:
+            raise RuntimeError("Exceeded 64 FLAC split parts without falling under size limit")
+
+
 def run_inspect_pauses(args: argparse.Namespace) -> int:
-    raw = decode_audio_mono(args.input, SR)
-    cond = condition_voice(raw, SR)
+    voice_inputs = args.voice_inputs or ([args.input] if args.input else [])
+    if not voice_inputs:
+        raise SystemExit("Either --input or --voice-inputs is required")
+
+    part_metrics: List[Dict[str, Any]] = []
+    if len(voice_inputs) == 1:
+        raw = decode_audio_mono(voice_inputs[0], SR)
+    else:
+        raw, part_metrics = prepare_voice_inputs(voice_inputs, work_dir=args.work_dir, sr=SR)
+
+    cond = condition_voice(raw, SR, comp_ratio=args.vo_comp_ratio)
     chunks, pauses, lead_sec, tail_sec = detect_pauses_and_chunks(
         cond, silence_db=args.silence_db, min_pause_sec=args.min_pause, sr=SR
     )
-    report = {
-        "input": args.input,
+    report: Dict[str, Any] = {
+        "input": voice_inputs[0] if len(voice_inputs) == 1 else voice_inputs,
         "durationSec": round(len(raw) / SR, 4),
         "silenceDb": args.silence_db,
         "minPauseSec": args.min_pause,
@@ -867,6 +1335,8 @@ def run_inspect_pauses(args: argparse.Namespace) -> int:
         "chunks": [[c.idx, c.start_sec, c.end_sec, c.dur_sec] for c in chunks],
         "pauses": [[p.after_chunk_idx, p.start_sec, p.end_sec, p.dur_sec] for p in pauses],
     }
+    if part_metrics:
+        report["voicePartMetrics"] = part_metrics
     print(json.dumps(report, indent=2))
     return 0
 
@@ -874,6 +1344,10 @@ def run_inspect_pauses(args: argparse.Namespace) -> int:
 def run_process(args: argparse.Namespace) -> int:
     if not args.beats or not args.out_dir or not args.work_dir or not args.slug:
         raise SystemExit("--beats, --out-dir, --work-dir, and --slug are required outside --inspect-pauses")
+
+    voice_inputs = args.voice_inputs or ([args.input] if args.input else [])
+    if not voice_inputs:
+        raise SystemExit("Either --input or --voice-inputs is required")
 
     with open(args.beats, "r", encoding="utf-8") as f:
         cfg = json.load(f)
@@ -888,9 +1362,13 @@ def run_process(args: argparse.Namespace) -> int:
     os.makedirs(args.out_dir, exist_ok=True)
     os.makedirs(args.work_dir, exist_ok=True)
 
-    # 1. Decode & condition voice
-    raw = decode_audio_mono(args.input, SR)
-    vo_cond = condition_voice(raw, SR)
+    # 1. Decode, level-match (if multiple), & condition voice
+    part_metrics: List[Dict[str, Any]] = []
+    if len(voice_inputs) == 1:
+        raw = decode_audio_mono(voice_inputs[0], SR)
+    else:
+        raw, part_metrics = prepare_voice_inputs(voice_inputs, work_dir=args.work_dir, sr=SR)
+    vo_cond = condition_voice(raw, SR, comp_ratio=args.vo_comp_ratio)
 
     # 2. Detect pauses & chunks on conditioned voice
     chunks, pauses, lead_sec, tail_sec = detect_pauses_and_chunks(
@@ -931,12 +1409,19 @@ def run_process(args: argparse.Namespace) -> int:
         )
         beat_bounds_sec.append((bm["id"], s_sec, e_sec))
 
-    # 4. Synthesize documentary score
-    score = synthesize_score(n_samples, beat_bounds_sec, SR)
+    # 4. Documentary score (real multi-track music manifest OR legacy procedural fallback)
+    if args.music_manifest:
+        score, duck_curve = build_music_from_manifest(
+            args.music_manifest, n_samples, beat_meta, beat_bounds_sec, sr=SR
+        )
+    else:
+        score = synthesize_score(n_samples, beat_bounds_sec, SR)
+        duck_curve = np.full(n_samples, 0.60, dtype=np.float32)
     score_path = os.path.join(args.work_dir, "stem_score.wav")
     write_pcm16_wav(score_path, score, SR)
 
-    # 5. Synthesize story-synced SFX
+    # 5. Story-synced SFX (real Foley/SFX manifest OR legacy procedural fallback)
+    sfx_library = load_sfx_manifest(args.sfx_manifest, sr=SR) if args.sfx_manifest else None
     sfx = np.zeros((n_samples, 2), dtype=np.float32)
     sfx_events_raw: List[Dict[str, Any]] = []
 
@@ -962,11 +1447,16 @@ def run_process(args: argparse.Namespace) -> int:
                 t_sec = bm["voiceStartSec"] + offset
 
             t_sec = max(0.0, min(total_dur_raw - 0.05, t_sec))
-            wave = synthesize_sfx_event(kind, amp=amp, cfg=sfx_item)
+            if sfx_library is not None:
+                if kind not in sfx_library:
+                    raise ValueError(f"SFX kind '{kind}' missing from sfx-manifest {args.sfx_manifest}")
+                wave_st = sfx_library[kind] * amp
+            else:
+                wave_st = synthesize_sfx_event(kind, amp=amp, cfg=sfx_item)
             i0 = int(round(t_sec * SR))
-            m = min(len(wave), n_samples - i0)
+            m = min(len(wave_st), n_samples - i0)
             if i0 >= 0 and m > 0:
-                sfx[i0 : i0 + m] += wave[:m]
+                sfx[i0 : i0 + m] += wave_st[:m]
             sfx_events_raw.append({"sec": t_sec, "kind": kind})
 
     sfx_path = os.path.join(args.work_dir, "stem_sfx.wav")
@@ -979,9 +1469,10 @@ def run_process(args: argparse.Namespace) -> int:
     bs, as_ = signal.butter(1, 3.8 / (SR / 2.0), btype="low")
     sp_smooth = np.clip(signal.lfilter(bs, as_, speaking), 0.0, 1.0).astype(np.float32)
 
+    score_gain = 1.0 if args.music_manifest else 0.85
     mix = (
         vo_st_padded * 0.94
-        + score * (1.0 - 0.60 * sp_smooth)[:, None] * 0.85
+        + score * (1.0 - duck_curve * sp_smooth)[:, None] * score_gain
         + sfx * (1.0 - 0.25 * sp_smooth)[:, None] * 0.88
     )
 
@@ -999,26 +1490,12 @@ def run_process(args: argparse.Namespace) -> int:
 
     # 7. Master with ffmpeg loudnorm -> public/<slug>/mix.wav
     mix_out_path = os.path.join(args.out_dir, "mix.wav")
-    subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-hide_banner",
-            "-loglevel",
-            "error",
-            "-i",
-            mix_raw_path,
-            "-af",
-            f"loudnorm=I={args.target_lufs}:TP=-1.5:LRA=4.0:linear=false",
-            "-ar",
-            str(SR),
-            "-ac",
-            "2",
-            "-c:a",
-            "pcm_s16le",
-            mix_out_path,
-        ],
-        check=True,
+    loudnorm_master(
+        mix_raw_path,
+        mix_out_path,
+        target_lufs=args.target_lufs,
+        linear_two_pass=args.loudnorm_linear,
+        sr=SR,
     )
 
     # 8. Probe post-loudnorm mix.wav for exact duration & build contiguous timeline.json
@@ -1060,23 +1537,24 @@ def run_process(args: argparse.Namespace) -> int:
                 }
             )
 
-        final_beats.append(
-            {
-                "id": bm["id"],
-                "label": bm["label"],
-                "startSec": start_sec,
-                "endSec": end_sec,
-                "startFrame": start_frame,
-                "endFrame": end_frame,
-                "voiceStartSec": bm["voiceStartSec"],
-                "voiceEndSec": bm["voiceEndSec"],
-                "voiceStartFrame": v_start_f,
-                "voiceEndFrame": v_end_f,
-                "transcript": bm["transcript"],
-                "transitionIn": bm["transitionIn"],
-                "cues": cues_out,
-            }
-        )
+        beat_out: Dict[str, Any] = {
+            "id": bm["id"],
+            "label": bm["label"],
+            "startSec": start_sec,
+            "endSec": end_sec,
+            "startFrame": start_frame,
+            "endFrame": end_frame,
+            "voiceStartSec": bm["voiceStartSec"],
+            "voiceEndSec": bm["voiceEndSec"],
+            "voiceStartFrame": v_start_f,
+            "voiceEndFrame": v_end_f,
+            "transcript": bm["transcript"],
+            "transitionIn": bm["transitionIn"],
+            "cues": cues_out,
+        }
+        if "act" in bm:
+            beat_out["act"] = bm["act"]
+        final_beats.append(beat_out)
         prev_end_frame = end_frame
         prev_end_sec = end_sec
 
@@ -1103,7 +1581,16 @@ def run_process(args: argparse.Namespace) -> int:
     with open(timeline_path, "w", encoding="utf-8") as f:
         json.dump(timeline, f, indent=2)
 
-    # 9. Validate BOTH mix.wav and stem_voice_tight.wav with ebur128 & silencedetect
+    # 9. Optional exact-sample-boundary split FLAC export
+    mix_sample_count: Optional[int] = None
+    split_parts: Optional[List[str]] = None
+    split_part_sizes: Optional[Dict[str, int]] = None
+    if args.split_flac_mb and args.split_flac_mb > 0:
+        mix_sample_count, split_parts, split_part_sizes = split_mix_to_flac(
+            mix_out_path, args.out_dir, max_mb=args.split_flac_mb
+        )
+
+    # 10. Validate BOTH mix.wav and stem_voice_tight.wav with ebur128 & silencedetect
     mix_ebur = parse_ebur128(mix_out_path)
     vo_ebur = parse_ebur128(vo_tight_path)
     mix_silences = parse_silencedetect(mix_out_path, noise_db=-40.0, min_dur=0.25)
@@ -1118,10 +1605,10 @@ def run_process(args: argparse.Namespace) -> int:
         and probe["channels"] == 2
     )
 
-    audio_report = {
+    audio_report: Dict[str, Any] = {
         "slug": args.slug,
         "passed": passed,
-        "sourceAudio": args.input,
+        "sourceAudio": voice_inputs[0] if len(voice_inputs) == 1 else voice_inputs,
         "sourceDurationSec": round(len(raw) / SR, 4),
         "sourceChunkCount": len(chunks),
         "sourcePauseCount": len(pauses),
@@ -1135,6 +1622,13 @@ def run_process(args: argparse.Namespace) -> int:
         "totalFrames": total_frames,
         "fps": fps,
     }
+    if part_metrics:
+        audio_report["voicePartMetrics"] = part_metrics
+    if mix_sample_count is not None:
+        audio_report["mixSampleCount"] = mix_sample_count
+        audio_report["splitParts"] = split_parts
+        audio_report["splitPartSizes"] = split_part_sizes
+
     report_path = os.path.join(args.out_dir, "audio_report.json")
     with open(report_path, "w", encoding="utf-8") as f:
         json.dump(audio_report, f, indent=2)
@@ -1152,7 +1646,8 @@ def run_process(args: argparse.Namespace) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Documentary Audio & Timeline Pipeline")
-    parser.add_argument("--input", required=True, help="Input voiceover mp3/wav")
+    parser.add_argument("--input", help="Input voiceover mp3/wav")
+    parser.add_argument("--voice-inputs", nargs="+", help="Ordered list of input voiceover mp3/wav files to level-match & concatenate")
     parser.add_argument("--inspect-pauses", action="store_true", help="Inspect speech chunks & pauses and exit")
     parser.add_argument("--silence-db", type=float, default=-40.0, help="Silence threshold in dBFS (default -40.0)")
     parser.add_argument("--min-pause", type=float, default=0.14, help="Minimum pause duration in sec (default 0.14)")
@@ -1163,6 +1658,11 @@ def main() -> int:
     parser.add_argument("--fps", type=int, default=60, help="Video framerate (default 60)")
     parser.add_argument("--target-lufs", type=float, default=-16.0, help="Target integrated LUFS (default -16.0)")
     parser.add_argument("--max-gap", type=float, default=0.16, help="Max inter-beat pause duration (default 0.16)")
+    parser.add_argument("--music-manifest", help="Optional JSON manifest of real multi-track music beds")
+    parser.add_argument("--sfx-manifest", help="Optional JSON manifest of real Foley/SFX wav files")
+    parser.add_argument("--loudnorm-linear", action="store_true", help="Use 2-pass linear FFmpeg loudnorm (recommended for long-form)")
+    parser.add_argument("--split-flac-mb", type=float, default=0.0, help="If >0, split mix.wav into lossless FLAC parts < N MB each")
+    parser.add_argument("--vo-comp-ratio", type=float, default=3.2, help="Voice compressor ratio (default 3.2)")
     args = parser.parse_args()
 
     if args.inspect_pauses:

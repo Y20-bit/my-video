@@ -1,4 +1,4 @@
-name: Render Short (1080p / 2K High Quality)
+name: Render Documentary / Short (1080p60 Chunked)
 
 on:
   push:
@@ -6,25 +6,156 @@ on:
   workflow_dispatch:
     inputs:
       composition:
-        description: "Remotion Composition ID (e.g. KnightCapitalDoc, SuezDocTest, SuezShort, ToeTableShort, SantaBurglarShort, SantaShort)"
+        description: "Remotion Composition ID (Ai2027Doc, KnightCapitalDoc, SuezDocTest, SuezShort, ToeTableShort, SantaBurglarShort, SantaShort)"
         required: true
-        default: "KnightCapitalDoc"
+        default: "Ai2027Doc"
       folder:
-        description: "Folder under src/videos/ (e.g. knight, suezdoc, suez, toetable, santaburglar, santa)"
+        description: "Folder under src/videos/ (ai2027, knight, suezdoc, suez, toetable, santaburglar, santa)"
         required: true
-        default: "knight"
+        default: "ai2027"
       scale:
         description: "Render scale (1 for native 1920x1080 / 1080x1920)"
         required: true
         default: "1"
+      chunks:
+        description: "Number of matrix render chunks for long-form compositions (>6000 frames)"
+        required: true
+        default: "12"
 
 jobs:
-  render:
+  prepare:
     runs-on: ubuntu-latest
     env:
-      COMP: ${{ inputs.composition || 'KnightCapitalDoc' }}
-      FOLDER: ${{ inputs.folder || 'knight' }}
+      COMP: ${{ inputs.composition || 'Ai2027Doc' }}
+      FOLDER: ${{ inputs.folder || 'ai2027' }}
       SCALE: ${{ inputs.scale || '1' }}
+      CHUNKS: ${{ inputs.chunks || '12' }}
+    outputs:
+      comp: ${{ steps.plan.outputs.comp }}
+      folder: ${{ steps.plan.outputs.folder }}
+      scale: ${{ steps.plan.outputs.scale }}
+      total_frames: ${{ steps.plan.outputs.total_frames }}
+      chunk_count: ${{ steps.plan.outputs.chunk_count }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Ensure FFmpeg & FFprobe
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+
+      - name: Install Node packages
+        run: npm ci
+
+      - name: Reconstruct mix.wav from split FLAC parts (if needed)
+        run: |
+          python - <<'PY'
+          import glob, json, os, re, subprocess, wave
+          folder = os.environ["FOLDER"]
+          pub_dir = os.path.join("public", folder)
+          mix_wav = os.path.join(pub_dir, "mix.wav")
+          parts = sorted(
+              glob.glob(os.path.join(pub_dir, "mix_p*.flac")),
+              key=lambda p: (int(re.search(r"mix_p(\d+)\.flac$", p).group(1)), p),
+          )
+          if parts and not os.path.isfile(mix_wav):
+              chunks = []
+              total_samples = 0
+              for part in parts:
+                  pcm = subprocess.check_output(
+                      ["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", part, "-f", "s16le", "-ar", "48000", "-ac", "2", "pipe:1"]
+                  )
+                  assert len(pcm) % 4 == 0, f"Unaligned PCM bytes from {part}"
+                  total_samples += len(pcm) // 4
+                  chunks.append(pcm)
+              rep_path = os.path.join(pub_dir, "audio_report.json")
+              if os.path.isfile(rep_path):
+                  rep = json.load(open(rep_path, "r", encoding="utf-8"))
+                  if rep.get("mixSampleCount") is not None:
+                      assert int(rep["mixSampleCount"]) == total_samples, f"{total_samples} != {rep['mixSampleCount']}"
+              with wave.open(mix_wav, "wb") as w:
+                  w.setnchannels(2)
+                  w.setsampwidth(2)
+                  w.setframerate(48000)
+                  for c in chunks:
+                      w.writeframes(c)
+              print(f"Reconstructed {mix_wav} from {len(parts)} FLAC parts ({total_samples} samples)")
+          PY
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      - name: ESLint check (timeline-enabled compositions)
+        run: |
+          if [ -f "src/videos/${{ env.FOLDER }}/timeline.ts" ]; then
+            npx eslint src/lib/nitish-doc "src/videos/${{ env.FOLDER }}" src/Root.tsx
+          fi
+
+      - name: Compute chunk matrix
+        id: plan
+        run: |
+          python - <<'PY'
+          import json, math, os
+
+          comp = os.environ["COMP"]
+          folder = os.environ["FOLDER"]
+          scale = os.environ["SCALE"]
+          req_chunks = max(1, int(os.environ.get("CHUNKS", "12") or "12"))
+
+          tl_path = os.path.join("public", folder, "timeline.json")
+          total_frames = 0
+          if os.path.isfile(tl_path):
+              with open(tl_path, "r", encoding="utf-8") as f:
+                  tl = json.load(f)
+              total_frames = int(tl.get("totalFrames", 0))
+
+          if total_frames > 6000:
+              n_chunks = req_chunks
+              matrix = []
+              for i in range(n_chunks):
+                  start = math.floor(i * total_frames / n_chunks)
+                  end = math.floor((i + 1) * total_frames / n_chunks) - 1
+                  matrix.append({
+                      "index": f"{i:02d}",
+                      "start": start,
+                      "end": end,
+                      "has_range": True,
+                  })
+          else:
+              matrix = [{
+                  "index": "00",
+                  "start": 0,
+                  "end": max(0, total_frames - 1),
+                  "has_range": False,
+              }]
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"comp={comp}\n")
+              out.write(f"folder={folder}\n")
+              out.write(f"scale={scale}\n")
+              out.write(f"total_frames={total_frames}\n")
+              out.write(f"chunk_count={len(matrix)}\n")
+              out.write(f"matrix={json.dumps(matrix)}\n")
+          print(f"Planned {len(matrix)} chunk(s) for {comp} ({folder}), total_frames={total_frames}")
+          PY
+
+  render_chunk:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        chunk: ${{ fromJson(needs.prepare.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,63 +172,247 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu-core libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
           mkdir -p /tmp/remotion-tmp
 
-      - name: Install Node & Python packages
+      - name: Install Node packages & ensure Remotion browser
         run: |
           npm ci
-          pip install numpy scipy
+          npx remotion browser ensure
 
-      - name: Build procedural SFX + Music + Voice mix.wav (if not already committed)
+      - name: Reconstruct mix.wav from split FLAC parts (if needed)
+        env:
+          FOLDER: ${{ needs.prepare.outputs.folder }}
         run: |
-          if [ -f "public/${{ env.FOLDER }}/mix.wav" ]; then
-            echo "Using committed public/${{ env.FOLDER }}/mix.wav"
-          elif [ "${{ env.FOLDER }}" = "parachute" ] && [ -f "public/audio/mix.wav" ]; then
-            echo "Using committed public/audio/mix.wav"
-          else
-            if [ -f "${{ env.FOLDER }}-short/audio/prep_voice.py" ]; then
-              python "${{ env.FOLDER }}-short/audio/prep_voice.py"
-            fi
-            if [ -f "${{ env.FOLDER }}-short/audio/build_audio.py" ]; then
-              python "${{ env.FOLDER }}-short/audio/build_audio.py"
-            elif [ -f "window-short/audio/build_audio.py" ]; then
-              python window-short/audio/build_audio.py
-            fi
-          fi
+          python - <<'PY'
+          import glob, json, os, re, subprocess, wave
+          folder = os.environ["FOLDER"]
+          pub_dir = os.path.join("public", folder)
+          mix_wav = os.path.join(pub_dir, "mix.wav")
+          parts = sorted(
+              glob.glob(os.path.join(pub_dir, "mix_p*.flac")),
+              key=lambda p: (int(re.search(r"mix_p(\d+)\.flac$", p).group(1)), p),
+          )
+          if parts and not os.path.isfile(mix_wav):
+              chunks = []
+              total_samples = 0
+              for part in parts:
+                  pcm = subprocess.check_output(
+                      ["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", part, "-f", "s16le", "-ar", "48000", "-ac", "2", "pipe:1"]
+                  )
+                  total_samples += len(pcm) // 4
+                  chunks.append(pcm)
+              with wave.open(mix_wav, "wb") as w:
+                  w.setnchannels(2)
+                  w.setsampwidth(2)
+                  w.setframerate(48000)
+                  for c in chunks:
+                      w.writeframes(c)
+              print(f"Reconstructed {mix_wav} ({total_samples} samples)")
+          PY
 
-      - name: Type-check
-        run: npx tsc --noEmit
-
-      - name: Render High-Quality H.264
+      - name: Render chunk H.264
         env:
           TEMP: /tmp/remotion-tmp
           TMP: /tmp/remotion-tmp
           REMOTION_TMP: /tmp/remotion-tmp
         run: |
-          mkdir -p "out/${{ env.FOLDER }}"
-          npx remotion render src/index.ts "${{ env.COMP }}" "out/${{ env.FOLDER }}/video.mp4" \
-            --image-format=png \
+          mkdir -p out/chunks
+          FRAMES_FLAG=""
+          if [ "${{ matrix.chunk.has_range }}" = "true" ]; then
+            FRAMES_FLAG="--frames=${{ matrix.chunk.start }}-${{ matrix.chunk.end }}"
+          fi
+          npx remotion render src/index.ts "${{ needs.prepare.outputs.comp }}" "out/chunks/chunk-${{ matrix.chunk.index }}.mp4" \
+            --image-format=jpeg \
+            --jpeg-quality=92 \
             --codec=h264 \
-            --crf=15 \
+            --crf=16 \
             --pixel-format=yuv420p \
-            --scale=${{ env.SCALE }} \
+            --scale=${{ needs.prepare.outputs.scale }} \
             --gl=swangle \
             --concurrency=2 \
-            --timeout=600000
+            --timeout=600000 \
+            --props='{"withAudio":false}' \
+            ${FRAMES_FLAG}
 
-      - name: Mux audio cleanly
-        run: |
-          MIX="public/${{ env.FOLDER }}/mix.wav"
-          if [ ! -f "$MIX" ] && [ "${{ env.FOLDER }}" = "parachute" ] && [ -f "public/audio/mix.wav" ]; then
-            MIX="public/audio/mix.wav"
-          fi
-          OUT="out/${{ env.FOLDER }}/final.mp4"
-          if [ -f "$MIX" ]; then
-            ffmpeg -y -i "out/${{ env.FOLDER }}/video.mp4" -i "$MIX" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k "$OUT"
-          else
-            cp "out/${{ env.FOLDER }}/video.mp4" "$OUT"
-          fi
-
-      - name: Upload video artifact
+      - name: Upload rendered chunk
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.COMP }}-render
-          path: out/${{ env.FOLDER }}/final.mp4
+          name: chunk-${{ matrix.chunk.index }}
+          path: out/chunks/chunk-${{ matrix.chunk.index }}.mp4
+          retention-days: 1
+
+  assemble:
+    needs: [prepare, render_chunk]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Ensure FFmpeg & FFprobe
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+
+      - name: Download chunk artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: out/chunks
+          merge-multiple: true
+
+      - name: Prepare audio mix.wav
+        env:
+          FOLDER: ${{ needs.prepare.outputs.folder }}
+        run: |
+          if [ -f "public/${FOLDER}/mix.wav" ]; then
+            echo "Using committed public/${FOLDER}/mix.wav"
+          elif ls "public/${FOLDER}"/mix_p*.flac >/dev/null 2>&1; then
+            python - <<'PY'
+          import glob, json, os, re, subprocess, wave
+          folder = os.environ["FOLDER"]
+          pub_dir = os.path.join("public", folder)
+          mix_wav = os.path.join(pub_dir, "mix.wav")
+          parts = sorted(
+              glob.glob(os.path.join(pub_dir, "mix_p*.flac")),
+              key=lambda p: (int(re.search(r"mix_p(\d+)\.flac$", p).group(1)), p),
+          )
+          chunks = []
+          total_samples = 0
+          for part in parts:
+              pcm = subprocess.check_output(
+                  ["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", part, "-f", "s16le", "-ar", "48000", "-ac", "2", "pipe:1"]
+              )
+              assert len(pcm) % 4 == 0
+              total_samples += len(pcm) // 4
+              chunks.append(pcm)
+          rep_path = os.path.join(pub_dir, "audio_report.json")
+          if os.path.isfile(rep_path):
+              rep = json.load(open(rep_path, "r", encoding="utf-8"))
+              if rep.get("mixSampleCount") is not None:
+                  assert int(rep["mixSampleCount"]) == total_samples, f"{total_samples} != {rep['mixSampleCount']}"
+          with wave.open(mix_wav, "wb") as w:
+              w.setnchannels(2)
+              w.setsampwidth(2)
+              w.setframerate(48000)
+              for c in chunks:
+                  w.writeframes(c)
+          print(f"Reconstructed {mix_wav} from {len(parts)} FLAC parts ({total_samples} samples)")
+          PY
+          elif [ "${FOLDER}" = "parachute" ] && [ -f "public/audio/mix.wav" ]; then
+            echo "Using committed public/audio/mix.wav"
+          else
+            pip install numpy scipy
+            if [ -f "${FOLDER}-short/audio/prep_voice.py" ]; then
+              python "${FOLDER}-short/audio/prep_voice.py"
+            fi
+            if [ -f "${FOLDER}-short/audio/build_audio.py" ]; then
+              python "${FOLDER}-short/audio/build_audio.py"
+            elif [ -f "window-short/audio/build_audio.py" ]; then
+              python window-short/audio/build_audio.py
+            fi
+          fi
+
+      - name: Concatenate chunks & mux audio
+        env:
+          FOLDER: ${{ needs.prepare.outputs.folder }}
+          CHUNK_COUNT: ${{ needs.prepare.outputs.chunk_count }}
+        run: |
+          mkdir -p "out/${FOLDER}"
+          VIDEO_SILENT="out/${FOLDER}/video_silent.mp4"
+          if [ "${CHUNK_COUNT}" -le 1 ]; then
+            FIRST_MP4=$(ls out/chunks/chunk-*.mp4 | sort -V | head -n 1)
+            mv "$FIRST_MP4" "$VIDEO_SILENT"
+          else
+            : > out/chunks/concat.txt
+            for mp4 in $(ls out/chunks/chunk-*.mp4 | sort -V); do
+              ts="${mp4%.mp4}.ts"
+              ffmpeg -y -hide_banner -loglevel error -i "$mp4" -c copy -bsf:v h264_mp4toannexb -f mpegts "$ts"
+              rm -f "$mp4"
+              echo "file '$(basename "$ts")'" >> out/chunks/concat.txt
+            done
+            ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i out/chunks/concat.txt -c copy -fflags +genpts "$VIDEO_SILENT"
+          fi
+          rm -rf out/chunks
+
+          MIX="public/${FOLDER}/mix.wav"
+          if [ ! -f "$MIX" ] && [ "${FOLDER}" = "parachute" ] && [ -f "public/audio/mix.wav" ]; then
+            MIX="public/audio/mix.wav"
+          fi
+          FINAL="out/${FOLDER}/final.mp4"
+          if [ -f "$MIX" ]; then
+            ffmpeg -y -hide_banner -loglevel error -i "$VIDEO_SILENT" -i "$MIX" \
+              -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -movflags +faststart "$FINAL"
+            rm -f "$VIDEO_SILENT"
+          else
+            mv "$VIDEO_SILENT" "$FINAL"
+          fi
+
+      - name: Verify final MP4 frame count & A/V sync
+        env:
+          COMP: ${{ needs.prepare.outputs.comp }}
+          FOLDER: ${{ needs.prepare.outputs.folder }}
+          TOTAL_FRAMES: ${{ needs.prepare.outputs.total_frames }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+
+          comp = os.environ["COMP"]
+          folder = os.environ["FOLDER"]
+          expected_frames = int(os.environ.get("TOTAL_FRAMES", "0") or "0")
+          final_mp4 = os.path.join("out", folder, "final.mp4")
+
+          v_raw = subprocess.check_output(
+              [
+                  "ffprobe",
+                  "-v", "error",
+                  "-count_frames",
+                  "-select_streams", "v:0",
+                  "-show_entries", "stream=width,height,r_frame_rate,nb_read_frames,duration",
+                  "-show_entries", "format=duration",
+                  "-of", "json",
+                  final_mp4,
+              ],
+              text=True,
+          )
+          v_info = json.loads(v_raw)
+          vs = v_info["streams"][0]
+          v_dur = float(vs.get("duration") or v_info["format"]["duration"])
+          w, h = int(vs["width"]), int(vs["height"])
+          nb_frames = int(vs["nb_read_frames"])
+          print(f"Video stream: {w}x{h} @ {vs['r_frame_rate']}, frames={nb_frames}, dur={v_dur:.4f}s")
+
+          if expected_frames > 0:
+              assert nb_frames == expected_frames, f"nb_read_frames {nb_frames} != expected {expected_frames}"
+          if folder == "ai2027" or comp in ("Ai2027Doc", "KnightCapitalDoc", "SuezDocTest"):
+              assert w == 1920 and h == 1080, f"Expected 1920x1080, got {w}x{h}"
+
+          mix_wav = os.path.join("public", folder, "mix.wav")
+          if os.path.isfile(mix_wav) or (folder == "parachute" and os.path.isfile("public/audio/mix.wav")):
+              a_raw = subprocess.check_output(
+                  [
+                      "ffprobe",
+                      "-v", "error",
+                      "-select_streams", "a:0",
+                      "-show_entries", "stream=codec_name,channels,sample_rate,duration",
+                      "-of", "json",
+                      final_mp4,
+                  ],
+                  text=True,
+              )
+              a_info = json.loads(a_raw)
+              assert a_info.get("streams"), "Missing audio stream in final.mp4"
+              aus = a_info["streams"][0]
+              a_dur = float(aus["duration"])
+              print(f"Audio stream: {aus['codec_name']} {aus['channels']}ch {aus['sample_rate']}Hz, dur={a_dur:.4f}s")
+              assert aus["codec_name"] == "aac", f"Expected AAC audio, got {aus['codec_name']}"
+              assert int(aus["channels"]) == 2, f"Expected stereo audio, got {aus['channels']}ch"
+              assert abs(v_dur - a_dur) <= 0.05, f"A/V duration mismatch: |{v_dur:.4f} - {a_dur:.4f}| > 0.05s"
+          PY
+
+      - name: Upload final video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.comp }}-render
+          path: out/${{ needs.prepare.outputs.folder }}/final.mp4

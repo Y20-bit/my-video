@@ -1,0 +1,5620 @@
+{
+  "slug": "ai2027",
+  "fps": 60,
+  "durationSec": 988.373604,
+  "totalFrames": 59303,
+  "sampleRate": 48000,
+  "beats": [
+    {
+      "id": "a1_01_2027_hook",
+      "label": "2027 Hook",
+      "startSec": 0.0,
+      "endSec": 8.3167,
+      "startFrame": 0,
+      "endFrame": 499,
+      "voiceStartSec": 0.07,
+      "voiceEndSec": 8.3027,
+      "voiceStartFrame": 4,
+      "voiceEndFrame": 498,
+      "transcript": "2027 could be the wildest, most disruptive year in modern human history. Not because of a new war, not because of a sudden stock market crash,",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 0,
+          "text": "2027 could be the wildest, most disruptive year in modern human history.",
+          "startSec": 0.07,
+          "endSec": 4.72,
+          "startFrame": 4,
+          "endFrame": 283
+        },
+        {
+          "index": 1,
+          "text": "Not because of a new war,",
+          "startSec": 4.8464,
+          "endSec": 6.0264,
+          "startFrame": 291,
+          "endFrame": 362
+        },
+        {
+          "index": 2,
+          "text": "not because of a sudden stock market crash,",
+          "startSec": 6.1427,
+          "endSec": 8.1527,
+          "startFrame": 369,
+          "endFrame": 489
+        }
+      ],
+      "act": 1
+    },
+    {
+      "id": "a1_02_digital_worker",
+      "label": "Independent Digital Worker",
+      "startSec": 8.3167,
+      "endSec": 16.9667,
+      "startFrame": 499,
+      "endFrame": 1018,
+      "voiceStartSec": 8.3227,
+      "voiceEndSec": 16.9627,
+      "voiceStartFrame": 499,
+      "voiceEndFrame": 1018,
+      "transcript": "because for the first time, artificial intelligence is crossing the line from a tool you type prompts into to an independent digital worker that operates your computer,",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 3,
+          "text": "because for the first time,",
+          "startSec": 8.3227,
+          "endSec": 9.5527,
+          "startFrame": 499,
+          "endFrame": 573
+        },
+        {
+          "index": 4,
+          "text": "artificial intelligence is crossing the line from a tool you type prompts into",
+          "startSec": 9.6545,
+          "endSec": 13.6345,
+          "startFrame": 579,
+          "endFrame": 818
+        },
+        {
+          "index": 5,
+          "text": "to an independent digital worker that operates your computer,",
+          "startSec": 13.7327,
+          "endSec": 16.8127,
+          "startFrame": 824,
+          "endFrame": 1009
+        }
+      ],
+      "act": 1
+    },
+    {
+      "id": "a1_03_century_progress",
+      "label": "Century of Progress",
+      "startSec": 16.9667,
+      "endSec": 27.6167,
+      "startFrame": 1018,
+      "endFrame": 1657,
+      "voiceStartSec": 16.9827,
+      "voiceEndSec": 27.6,
+      "voiceStartFrame": 1019,
+      "voiceEndFrame": 1656,
+      "transcript": "improves its own code, and finishes hours of expert work without waiting for a human to lift a finger. Some researchers believe the next 10 years could pack in a century of scientific progress,",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 6,
+          "text": "improves its own code,",
+          "startSec": 16.9827,
+          "endSec": 18.2827,
+          "startFrame": 1019,
+          "endFrame": 1097
+        },
+        {
+          "index": 7,
+          "text": "and finishes hours of expert work without waiting for a human to lift a finger.",
+          "startSec": 18.38,
+          "endSec": 22.48,
+          "startFrame": 1103,
+          "endFrame": 1349
+        },
+        {
+          "index": 8,
+          "text": "Some researchers believe the next 10 years could pack in a century of scientific progress,",
+          "startSec": 22.61,
+          "endSec": 27.45,
+          "startFrame": 1357,
+          "endFrame": 1647
+        }
+      ],
+      "act": 1
+    },
+    {
+      "id": "a1_04_imf_tsunami",
+      "label": "IMF 40% / 60% Tsunami",
+      "startSec": 27.6167,
+      "endSec": 39.4,
+      "startFrame": 1657,
+      "endFrame": 2364,
+      "voiceStartSec": 27.62,
+      "voiceEndSec": 39.3881,
+      "voiceStartFrame": 1657,
+      "voiceEndFrame": 2363,
+      "transcript": "and the head of the International Monetary Fund already called what is heading toward the global job market a tsunami, warning that 40% of jobs worldwide and 60% in advanced economies sit directly in its path.",
+      "transitionIn": "crimson-wipe",
+      "cues": [
+        {
+          "index": 9,
+          "text": "and the head of the International Monetary Fund already called what is heading toward the global job market a tsunami,",
+          "startSec": 27.62,
+          "endSec": 33.12,
+          "startFrame": 1657,
+          "endFrame": 1987
+        },
+        {
+          "index": 10,
+          "text": "warning that 40% of jobs worldwide",
+          "startSec": 33.2272,
+          "endSec": 35.5673,
+          "startFrame": 1994,
+          "endFrame": 2134
+        },
+        {
+          "index": 11,
+          "text": "and 60% in advanced economies",
+          "startSec": 35.6636,
+          "endSec": 37.6436,
+          "startFrame": 2140,
+          "endFrame": 2259
+        },
+        {
+          "index": 12,
+          "text": "sit directly in its path.",
+          "startSec": 37.7381,
+          "endSec": 39.2381,
+          "startFrame": 2264,
+          "endFrame": 2354
+        }
+      ],
+      "act": 1
+    },
+    {
+      "id": "a1_05_next_12_months",
+      "label": "Next 12 Months",
+      "startSec": 39.4,
+      "endSec": 52.9833,
+      "startFrame": 2364,
+      "endFrame": 3179,
+      "voiceStartSec": 39.4081,
+      "voiceEndSec": 52.9691,
+      "voiceStartFrame": 2364,
+      "voiceEndFrame": 3178,
+      "transcript": "Over the next 12 months, how people work, how kids learn, and how entire industries make money is about to change faster than most of us are prepared for. If you still think this sounds exaggerated, picture two short clips scrolling across your phone right now.",
+      "transitionIn": "flash-cut",
+      "cues": [
+        {
+          "index": 13,
+          "text": "Over the next 12 months,",
+          "startSec": 39.4081,
+          "endSec": 40.6881,
+          "startFrame": 2364,
+          "endFrame": 2441
+        },
+        {
+          "index": 14,
+          "text": "how people work,",
+          "startSec": 40.7881,
+          "endSec": 41.6781,
+          "startFrame": 2447,
+          "endFrame": 2501
+        },
+        {
+          "index": 15,
+          "text": "how kids learn,",
+          "startSec": 41.7763,
+          "endSec": 42.6763,
+          "startFrame": 2507,
+          "endFrame": 2561
+        },
+        {
+          "index": 16,
+          "text": "and how entire industries make money",
+          "startSec": 42.7709,
+          "endSec": 44.6709,
+          "startFrame": 2566,
+          "endFrame": 2680
+        },
+        {
+          "index": 17,
+          "text": "is about to change faster than most of us are prepared for.",
+          "startSec": 44.7681,
+          "endSec": 47.6581,
+          "startFrame": 2686,
+          "endFrame": 2859
+        },
+        {
+          "index": 18,
+          "text": "If you still think this sounds exaggerated,",
+          "startSec": 47.7881,
+          "endSec": 49.6081,
+          "startFrame": 2867,
+          "endFrame": 2976
+        },
+        {
+          "index": 19,
+          "text": "picture two short clips scrolling across your phone right now.",
+          "startSec": 49.7191,
+          "endSec": 52.8191,
+          "startFrame": 2983,
+          "endFrame": 3169
+        }
+      ],
+      "act": 1
+    },
+    {
+      "id": "a1_06_phone_clip_one",
+      "label": "Viral Clip 1: Scooter Girl",
+      "startSec": 52.9833,
+      "endSec": 66.2,
+      "startFrame": 3179,
+      "endFrame": 3972,
+      "voiceStartSec": 52.9891,
+      "voiceEndSec": 66.1827,
+      "voiceStartFrame": 3179,
+      "voiceEndFrame": 3971,
+      "transcript": "In the first clip, a young man posts a casual weekend story: a girl riding a scooter through sunlit streets, laughing across a restaurant table, posing for photos. Within minutes, his inbox explodes with friends congratulating him on his new girlfriend.",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 20,
+          "text": "In the first clip,",
+          "startSec": 52.9891,
+          "endSec": 53.6691,
+          "startFrame": 3179,
+          "endFrame": 3220
+        },
+        {
+          "index": 21,
+          "text": "a young man posts a casual weekend story:",
+          "startSec": 53.7754,
+          "endSec": 56.0254,
+          "startFrame": 3227,
+          "endFrame": 3362
+        },
+        {
+          "index": 22,
+          "text": "a girl riding a scooter through sunlit streets,",
+          "startSec": 56.1354,
+          "endSec": 58.4954,
+          "startFrame": 3368,
+          "endFrame": 3510
+        },
+        {
+          "index": 23,
+          "text": "laughing across a restaurant table,",
+          "startSec": 58.5981,
+          "endSec": 60.1781,
+          "startFrame": 3516,
+          "endFrame": 3611
+        },
+        {
+          "index": 24,
+          "text": "posing for photos.",
+          "startSec": 60.2845,
+          "endSec": 61.2945,
+          "startFrame": 3617,
+          "endFrame": 3678
+        },
+        {
+          "index": 25,
+          "text": "Within minutes,",
+          "startSec": 61.4154,
+          "endSec": 62.1154,
+          "startFrame": 3685,
+          "endFrame": 3727
+        },
+        {
+          "index": 26,
+          "text": "his inbox explodes with friends congratulating him on his new girlfriend.",
+          "startSec": 62.2127,
+          "endSec": 66.0327,
+          "startFrame": 3733,
+          "endFrame": 3962
+        }
+      ],
+      "act": 1
+    },
+    {
+      "id": "a1_07_phone_clip_two",
+      "label": "Viral Clip 2: Family Drama",
+      "startSec": 66.2,
+      "endSec": 75.5833,
+      "startFrame": 3972,
+      "endFrame": 4535,
+      "voiceStartSec": 66.2027,
+      "voiceEndSec": 75.5718,
+      "voiceStartFrame": 3972,
+      "voiceEndFrame": 4534,
+      "transcript": "In the second clip, a tense family drama plays out in a living room: a mother shouting, a daughter-in-law in tears, a husband quietly walking out the door instead of stepping in.",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 27,
+          "text": "In the second clip,",
+          "startSec": 66.2027,
+          "endSec": 66.9627,
+          "startFrame": 3972,
+          "endFrame": 4018
+        },
+        {
+          "index": 28,
+          "text": "a tense family drama plays out in a living room:",
+          "startSec": 67.0709,
+          "endSec": 69.4909,
+          "startFrame": 4024,
+          "endFrame": 4169
+        },
+        {
+          "index": 29,
+          "text": "a mother shouting,",
+          "startSec": 69.6036,
+          "endSec": 70.4636,
+          "startFrame": 4176,
+          "endFrame": 4228
+        },
+        {
+          "index": 30,
+          "text": "a daughter-in-law in tears,",
+          "startSec": 70.5681,
+          "endSec": 71.9581,
+          "startFrame": 4234,
+          "endFrame": 4317
+        },
+        {
+          "index": 31,
+          "text": "a husband quietly walking out the door instead of stepping in.",
+          "startSec": 72.0618,
+          "endSec": 75.4218,
+          "startFrame": 4324,
+          "endFrame": 4525
+        }
+      ],
+      "act": 1
+    },
+    {
+      "id": "a1_08_100pct_ai",
+      "label": "100% AI Generated Twist",
+      "startSec": 75.5833,
+      "endSec": 82.9,
+      "startFrame": 4535,
+      "endFrame": 4974,
+      "voiceStartSec": 75.5918,
+      "voiceEndSec": 82.89,
+      "voiceStartFrame": 4536,
+      "voiceEndFrame": 4973,
+      "transcript": "Every tear, every shadow, every blink looks completely real. Here is the twist: neither of those people exists.",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 32,
+          "text": "Every tear,",
+          "startSec": 75.5918,
+          "endSec": 76.3418,
+          "startFrame": 4536,
+          "endFrame": 4581
+        },
+        {
+          "index": 33,
+          "text": "every shadow,",
+          "startSec": 76.4445,
+          "endSec": 77.2045,
+          "startFrame": 4587,
+          "endFrame": 4632
+        },
+        {
+          "index": 34,
+          "text": "every blink",
+          "startSec": 77.3063,
+          "endSec": 78.1563,
+          "startFrame": 4638,
+          "endFrame": 4689
+        },
+        {
+          "index": 35,
+          "text": "looks completely real.",
+          "startSec": 78.2509,
+          "endSec": 79.5609,
+          "startFrame": 4695,
+          "endFrame": 4774
+        },
+        {
+          "index": 36,
+          "text": "Here is the twist:",
+          "startSec": 79.6909,
+          "endSec": 80.5809,
+          "startFrame": 4781,
+          "endFrame": 4835
+        },
+        {
+          "index": 37,
+          "text": "neither of those people exists.",
+          "startSec": 80.7,
+          "endSec": 82.74,
+          "startFrame": 4842,
+          "endFrame": 4964
+        }
+      ],
+      "act": 1
+    },
+    {
+      "id": "a1_09_real_vs_fake",
+      "label": "Cannot Tell Real from AI",
+      "startSec": 82.9,
+      "endSec": 93.8667,
+      "startFrame": 4974,
+      "endFrame": 5632,
+      "voiceStartSec": 82.91,
+      "voiceEndSec": 93.8545,
+      "voiceStartFrame": 4975,
+      "voiceEndFrame": 5631,
+      "transcript": "Both clips are 100% AI generated. We have already crossed the point where an average person scrolling online can no longer tell what is real and what was typed into a machine 10 seconds ago.",
+      "transitionIn": "crimson-wipe",
+      "cues": [
+        {
+          "index": 38,
+          "text": "Both clips are 100% AI generated.",
+          "startSec": 82.91,
+          "endSec": 85.9,
+          "startFrame": 4975,
+          "endFrame": 5154
+        },
+        {
+          "index": 39,
+          "text": "We have already crossed the point where an average person scrolling online can no longer tell what is real",
+          "startSec": 86.03,
+          "endSec": 91.17,
+          "startFrame": 5162,
+          "endFrame": 5470
+        },
+        {
+          "index": 40,
+          "text": "and what was typed into a machine 10 seconds ago.",
+          "startSec": 91.2645,
+          "endSec": 93.7045,
+          "startFrame": 5476,
+          "endFrame": 5622
+        }
+      ],
+      "act": 1
+    },
+    {
+      "id": "a1_10_2023_spaghetti",
+      "label": "2023 Will Smith Spaghetti",
+      "startSec": 93.8667,
+      "endSec": 104.3,
+      "startFrame": 5632,
+      "endFrame": 6258,
+      "voiceStartSec": 93.8745,
+      "voiceEndSec": 104.29,
+      "voiceStartFrame": 5632,
+      "voiceEndFrame": 6257,
+      "transcript": "Just look at how insanely fast that happened. Remember the famous 2023 AI video of Will Smith eating spaghetti? His face melted into the fork, his hands blurred into nightmares.",
+      "transitionIn": "paper-tear",
+      "cues": [
+        {
+          "index": 41,
+          "text": "Just look at how insanely fast that happened.",
+          "startSec": 93.8745,
+          "endSec": 96.1945,
+          "startFrame": 5632,
+          "endFrame": 5772
+        },
+        {
+          "index": 42,
+          "text": "Remember the famous 2023 AI video of Will Smith eating spaghetti?",
+          "startSec": 96.3245,
+          "endSec": 100.2545,
+          "startFrame": 5779,
+          "endFrame": 6015
+        },
+        {
+          "index": 43,
+          "text": "His face melted into the fork,",
+          "startSec": 100.3772,
+          "endSec": 102.0772,
+          "startFrame": 6023,
+          "endFrame": 6125
+        },
+        {
+          "index": 44,
+          "text": "his hands blurred into nightmares.",
+          "startSec": 102.18,
+          "endSec": 104.14,
+          "startFrame": 6131,
+          "endFrame": 6248
+        }
+      ],
+      "act": 1
+    },
+    {
+      "id": "a1_11_2026_realism",
+      "label": "2026 Cinema Realism",
+      "startSec": 104.3,
+      "endSec": 116.2167,
+      "startFrame": 6258,
+      "endFrame": 6973,
+      "voiceStartSec": 104.31,
+      "voiceEndSec": 116.2009,
+      "voiceStartFrame": 6259,
+      "voiceEndFrame": 6972,
+      "transcript": "The entire internet laughed and said Hollywood had nothing to worry about for 20 years. Now look at the exact same prompts generated in 2026: crisp lighting, natural hand physics, realistic sound effects.",
+      "transitionIn": "flash-cut",
+      "cues": [
+        {
+          "index": 45,
+          "text": "The entire internet laughed and said Hollywood had nothing to worry about for 20 years.",
+          "startSec": 104.31,
+          "endSec": 108.78,
+          "startFrame": 6259,
+          "endFrame": 6527
+        },
+        {
+          "index": 46,
+          "text": "Now look at the exact same prompts generated in 2026:",
+          "startSec": 108.9072,
+          "endSec": 112.3972,
+          "startFrame": 6534,
+          "endFrame": 6744
+        },
+        {
+          "index": 47,
+          "text": "crisp lighting,",
+          "startSec": 112.5163,
+          "endSec": 113.2463,
+          "startFrame": 6751,
+          "endFrame": 6795
+        },
+        {
+          "index": 48,
+          "text": "natural hand physics,",
+          "startSec": 113.3554,
+          "endSec": 114.5354,
+          "startFrame": 6801,
+          "endFrame": 6872
+        },
+        {
+          "index": 49,
+          "text": "realistic sound effects.",
+          "startSec": 114.6409,
+          "endSec": 116.0509,
+          "startFrame": 6878,
+          "endFrame": 6963
+        }
+      ],
+      "act": 1
+    },
+    {
+      "id": "a1_12_3_years_appetizer",
+      "label": "Three Years from Glitch to Realism",
+      "startSec": 116.2167,
+      "endSec": 122.8833,
+      "startFrame": 6973,
+      "endFrame": 7373,
+      "voiceStartSec": 116.2209,
+      "voiceEndSec": 122.8681,
+      "voiceStartFrame": 6973,
+      "voiceEndFrame": 7372,
+      "transcript": "Barely three years separated a laughable glitch from cinema-grade realism. And videos are just the appetizer.",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 50,
+          "text": "Barely three years separated a laughable glitch from cinema-grade realism.",
+          "startSec": 116.2209,
+          "endSec": 120.6309,
+          "startFrame": 6973,
+          "endFrame": 7238
+        },
+        {
+          "index": 51,
+          "text": "And videos are just the appetizer.",
+          "startSec": 120.7581,
+          "endSec": 122.7181,
+          "startFrame": 7245,
+          "endFrame": 7363
+        }
+      ],
+      "act": 1
+    },
+    {
+      "id": "a1_13_rules_broke",
+      "label": "Rules of Economy Broke",
+      "startSec": 122.8833,
+      "endSec": 131.0167,
+      "startFrame": 7373,
+      "endFrame": 7861,
+      "voiceStartSec": 122.8881,
+      "voiceEndSec": 131.0045,
+      "voiceStartFrame": 7373,
+      "voiceEndFrame": 7860,
+      "transcript": "Because what AI quietly started doing inside real computers and inside real job markets is the exact moment the rules of the economy broke.",
+      "transitionIn": "crimson-wipe",
+      "cues": [
+        {
+          "index": 52,
+          "text": "Because what AI quietly started doing inside real computers",
+          "startSec": 122.8881,
+          "endSec": 126.2581,
+          "startFrame": 7373,
+          "endFrame": 7575
+        },
+        {
+          "index": 53,
+          "text": "and inside real job markets",
+          "startSec": 126.3536,
+          "endSec": 127.8436,
+          "startFrame": 7581,
+          "endFrame": 7671
+        },
+        {
+          "index": 54,
+          "text": "is the exact moment the rules of the economy broke.",
+          "startSec": 127.9445,
+          "endSec": 130.8545,
+          "startFrame": 7677,
+          "endFrame": 7851
+        }
+      ],
+      "act": 1
+    },
+    {
+      "id": "a2_01_chatbox_wall_gone",
+      "label": "Chatbox Wall Gone",
+      "startSec": 131.0167,
+      "endSec": 139.9333,
+      "startFrame": 7861,
+      "endFrame": 8396,
+      "voiceStartSec": 131.0245,
+      "voiceEndSec": 139.9263,
+      "voiceStartFrame": 7861,
+      "voiceEndFrame": 8396,
+      "transcript": "Until recently, AI was trapped inside a chat box. You asked the question, it spat out text, and you still had to do the actual work. That wall is gone.",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 55,
+          "text": "Until recently,",
+          "startSec": 131.0245,
+          "endSec": 131.8745,
+          "startFrame": 7861,
+          "endFrame": 7912
+        },
+        {
+          "index": 56,
+          "text": "AI was trapped inside a chat box.",
+          "startSec": 131.97,
+          "endSec": 134.01,
+          "startFrame": 7918,
+          "endFrame": 8041
+        },
+        {
+          "index": 57,
+          "text": "You asked the question,",
+          "startSec": 134.1127,
+          "endSec": 135.1627,
+          "startFrame": 8047,
+          "endFrame": 8110
+        },
+        {
+          "index": 58,
+          "text": "it spat out text,",
+          "startSec": 135.2618,
+          "endSec": 136.3818,
+          "startFrame": 8116,
+          "endFrame": 8183
+        },
+        {
+          "index": 59,
+          "text": "and you still had to do the actual work.",
+          "startSec": 136.4772,
+          "endSec": 138.3272,
+          "startFrame": 8189,
+          "endFrame": 8300
+        },
+        {
+          "index": 60,
+          "text": "That wall",
+          "startSec": 138.4536,
+          "endSec": 139.0436,
+          "startFrame": 8307,
+          "endFrame": 8343
+        },
+        {
+          "index": 61,
+          "text": "is gone.",
+          "startSec": 139.1363,
+          "endSec": 139.7763,
+          "startFrame": 8348,
+          "endFrame": 8387
+        }
+      ],
+      "act": 2
+    },
+    {
+      "id": "a2_02_takes_mouse_apps",
+      "label": "Autonomous Computer Control",
+      "startSec": 139.9333,
+      "endSec": 151.05,
+      "startFrame": 8396,
+      "endFrame": 9063,
+      "voiceStartSec": 139.9463,
+      "voiceEndSec": 151.0336,
+      "voiceStartFrame": 8397,
+      "voiceEndFrame": 9062,
+      "transcript": "Modern AI agents can now take direct control of a computer screen. You do not even need to touch the mouse or keyboard. You can simply speak out loud, tell it to open a spreadsheet, pull figures from five emails,",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 62,
+          "text": "Modern AI agents can now take direct control of a computer screen.",
+          "startSec": 139.9463,
+          "endSec": 143.5963,
+          "startFrame": 8397,
+          "endFrame": 8616
+        },
+        {
+          "index": 63,
+          "text": "You do not even need to touch the mouse or keyboard.",
+          "startSec": 143.7081,
+          "endSec": 146.0581,
+          "startFrame": 8622,
+          "endFrame": 8763
+        },
+        {
+          "index": 64,
+          "text": "You can simply speak out loud,",
+          "startSec": 146.1727,
+          "endSec": 147.6127,
+          "startFrame": 8770,
+          "endFrame": 8857
+        },
+        {
+          "index": 65,
+          "text": "tell it to open a spreadsheet,",
+          "startSec": 147.7272,
+          "endSec": 149.2172,
+          "startFrame": 8864,
+          "endFrame": 8953
+        },
+        {
+          "index": 66,
+          "text": "pull figures from five emails,",
+          "startSec": 149.3236,
+          "endSec": 150.8836,
+          "startFrame": 8959,
+          "endFrame": 9053
+        }
+      ],
+      "act": 2
+    },
+    {
+      "id": "a2_03_30min_to_2min",
+      "label": "30 Minutes to 2 Minutes",
+      "startSec": 151.05,
+      "endSec": 164.4833,
+      "startFrame": 9063,
+      "endFrame": 9869,
+      "voiceStartSec": 151.0536,
+      "voiceEndSec": 164.4663,
+      "voiceStartFrame": 9063,
+      "voiceEndFrame": 9868,
+      "transcript": "edit a video draft, translate a message into another language and send it to the right contact, and watch the cursor move across your apps on its own. Tasks that routinely took a trained office worker 30 minutes are being wrapped up in under 2 minutes.",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 67,
+          "text": "edit a video draft,",
+          "startSec": 151.0536,
+          "endSec": 152.1436,
+          "startFrame": 9063,
+          "endFrame": 9129
+        },
+        {
+          "index": 68,
+          "text": "translate a message into another language and send it to the right contact,",
+          "startSec": 152.2472,
+          "endSec": 155.7272,
+          "startFrame": 9135,
+          "endFrame": 9344
+        },
+        {
+          "index": 69,
+          "text": "and watch the cursor move across your apps on its own.",
+          "startSec": 155.8481,
+          "endSec": 158.7781,
+          "startFrame": 9351,
+          "endFrame": 9527
+        },
+        {
+          "index": 70,
+          "text": "Tasks that routinely took a trained office worker 30 minutes are being wrapped up in under 2 minutes.",
+          "startSec": 158.8963,
+          "endSec": 164.3163,
+          "startFrame": 9534,
+          "endFrame": 9859
+        }
+      ],
+      "act": 2
+    },
+    {
+      "id": "a2_04_robot_piano",
+      "label": "Robotic Hand 59-Note Piano",
+      "startSec": 164.4833,
+      "endSec": 177.7167,
+      "startFrame": 9869,
+      "endFrame": 10663,
+      "voiceStartSec": 164.4863,
+      "voiceEndSec": 177.7063,
+      "voiceStartFrame": 9869,
+      "voiceEndFrame": 10662,
+      "transcript": "And this is no longer staying trapped behind glass screens. It is spilling straight into physical robots. In one widely shared demonstration, an AI researcher tasked a robotic hand with practicing a 59-note song on a real piano.",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 71,
+          "text": "And this is no longer staying trapped behind glass screens.",
+          "startSec": 164.4863,
+          "endSec": 167.3063,
+          "startFrame": 9869,
+          "endFrame": 10038
+        },
+        {
+          "index": 72,
+          "text": "It is spilling straight into physical robots.",
+          "startSec": 167.41,
+          "endSec": 170.04,
+          "startFrame": 10045,
+          "endFrame": 10202
+        },
+        {
+          "index": 73,
+          "text": "In one widely shared demonstration,",
+          "startSec": 170.1572,
+          "endSec": 171.9972,
+          "startFrame": 10209,
+          "endFrame": 10320
+        },
+        {
+          "index": 74,
+          "text": "an AI researcher tasked a robotic hand with practicing a 59-note song on a real piano.",
+          "startSec": 172.0963,
+          "endSec": 177.5563,
+          "startFrame": 10326,
+          "endFrame": 10653
+        }
+      ],
+      "act": 2
+    },
+    {
+      "id": "a2_05_piano_mastery",
+      "label": "12 Mistakes to Zero",
+      "startSec": 177.7167,
+      "endSec": 188.8333,
+      "startFrame": 10663,
+      "endFrame": 11330,
+      "voiceStartSec": 177.7263,
+      "voiceEndSec": 188.8227,
+      "voiceStartFrame": 10664,
+      "voiceEndFrame": 11329,
+      "transcript": "On the first try, the robot missed 12 notes. After just 20 minutes of autonomous practice, it played all 59 notes cleanly without a single mistake. Now, pause and do the basic math.",
+      "transitionIn": "flash-cut",
+      "cues": [
+        {
+          "index": 75,
+          "text": "On the first try,",
+          "startSec": 177.7263,
+          "endSec": 178.5563,
+          "startFrame": 10664,
+          "endFrame": 10713
+        },
+        {
+          "index": 76,
+          "text": "the robot missed 12 notes.",
+          "startSec": 178.6545,
+          "endSec": 180.2345,
+          "startFrame": 10719,
+          "endFrame": 10814
+        },
+        {
+          "index": 77,
+          "text": "After just 20 minutes of autonomous practice,",
+          "startSec": 180.35,
+          "endSec": 182.75,
+          "startFrame": 10821,
+          "endFrame": 10965
+        },
+        {
+          "index": 78,
+          "text": "it played all 59 notes cleanly",
+          "startSec": 182.849,
+          "endSec": 185.079,
+          "startFrame": 10971,
+          "endFrame": 11105
+        },
+        {
+          "index": 79,
+          "text": "without a single mistake.",
+          "startSec": 185.1718,
+          "endSec": 186.4118,
+          "startFrame": 11110,
+          "endFrame": 11185
+        },
+        {
+          "index": 80,
+          "text": "Now,",
+          "startSec": 186.5345,
+          "endSec": 186.8145,
+          "startFrame": 11192,
+          "endFrame": 11209
+        },
+        {
+          "index": 81,
+          "text": "pause and do the basic math.",
+          "startSec": 186.9127,
+          "endSec": 188.6727,
+          "startFrame": 11215,
+          "endFrame": 11320
+        }
+      ],
+      "act": 2
+    },
+    {
+      "id": "a2_06_basic_math",
+      "label": "1 Person = 10 Output Math",
+      "startSec": 188.8333,
+      "endSec": 202.6,
+      "startFrame": 11330,
+      "endFrame": 12156,
+      "voiceStartSec": 188.8427,
+      "voiceEndSec": 202.5881,
+      "voiceStartFrame": 11331,
+      "voiceEndFrame": 12155,
+      "transcript": "Millions of white-collar jobs exist almost entirely to sit at a screen and move information from one app to another. If AI allows one skilled person to do the output of 10 people, a brutal question shows up immediately: what happens to the other nine?",
+      "transitionIn": "crimson-wipe",
+      "cues": [
+        {
+          "index": 82,
+          "text": "Millions of white-collar jobs exist almost entirely to sit at a screen and move information from one app to another.",
+          "startSec": 188.8427,
+          "endSec": 194.9927,
+          "startFrame": 11331,
+          "endFrame": 11700
+        },
+        {
+          "index": 83,
+          "text": "If AI allows one skilled person to do the output of 10 people,",
+          "startSec": 195.1081,
+          "endSec": 198.7981,
+          "startFrame": 11706,
+          "endFrame": 11928
+        },
+        {
+          "index": 84,
+          "text": "a brutal question shows up immediately:",
+          "startSec": 198.8981,
+          "endSec": 200.9981,
+          "startFrame": 11934,
+          "endFrame": 12060
+        },
+        {
+          "index": 85,
+          "text": "what happens to the other nine?",
+          "startSec": 201.1181,
+          "endSec": 202.4381,
+          "startFrame": 12067,
+          "endFrame": 12146
+        }
+      ],
+      "act": 2
+    },
+    {
+      "id": "a2_07_stanford_adp",
+      "label": "Stanford & ADP Payroll Study",
+      "startSec": 202.6,
+      "endSec": 212.7167,
+      "startFrame": 12156,
+      "endFrame": 12763,
+      "voiceStartSec": 202.6081,
+      "voiceEndSec": 212.7027,
+      "voiceStartFrame": 12156,
+      "voiceEndFrame": 12762,
+      "transcript": "You do not have to guess. Look at what already quietly happened to 22-year-olds. In August 2026, economists at Stanford's Digital Economy Lab, led by Erik Brynjolfsson,",
+      "transitionIn": "paper-tear",
+      "cues": [
+        {
+          "index": 86,
+          "text": "You do not have to guess.",
+          "startSec": 202.6081,
+          "endSec": 203.7081,
+          "startFrame": 12156,
+          "endFrame": 12222
+        },
+        {
+          "index": 87,
+          "text": "Look at what already quietly happened to 22-year-olds.",
+          "startSec": 203.8191,
+          "endSec": 206.8491,
+          "startFrame": 12229,
+          "endFrame": 12411
+        },
+        {
+          "index": 88,
+          "text": "In August 2026,",
+          "startSec": 206.9718,
+          "endSec": 208.4718,
+          "startFrame": 12418,
+          "endFrame": 12508
+        },
+        {
+          "index": 89,
+          "text": "economists at Stanford's Digital Economy Lab,",
+          "startSec": 208.5654,
+          "endSec": 211.0454,
+          "startFrame": 12514,
+          "endFrame": 12663
+        },
+        {
+          "index": 90,
+          "text": "led by Erik Brynjolfsson,",
+          "startSec": 211.1427,
+          "endSec": 212.5527,
+          "startFrame": 12669,
+          "endFrame": 12753
+        }
+      ],
+      "act": 2
+    },
+    {
+      "id": "a2_08_30s_40s_steady",
+      "label": "ADP Payrolls: Experienced Steady",
+      "startSec": 212.7167,
+      "endSec": 222.4167,
+      "startFrame": 12763,
+      "endFrame": 13345,
+      "voiceStartSec": 212.7227,
+      "voiceEndSec": 222.4009,
+      "voiceStartFrame": 12763,
+      "voiceEndFrame": 13344,
+      "transcript": "analyzed massive payroll records from ADP covering millions of real American workers. Across the broader economy, there was no headline-grabbing mass firing wave yet. Experienced workers in their 30s and 40s",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 91,
+          "text": "analyzed massive payroll records from ADP covering millions of real American workers.",
+          "startSec": 212.7227,
+          "endSec": 217.7527,
+          "startFrame": 12763,
+          "endFrame": 13065
+        },
+        {
+          "index": 92,
+          "text": "Across the broader economy,",
+          "startSec": 217.87,
+          "endSec": 219.28,
+          "startFrame": 13072,
+          "endFrame": 13157
+        },
+        {
+          "index": 93,
+          "text": "there was no headline-grabbing mass firing wave yet.",
+          "startSec": 219.3763,
+          "endSec": 221.8363,
+          "startFrame": 13163,
+          "endFrame": 13310
+        },
+        {
+          "index": 94,
+          "text": "Experienced workers in their 30s and 40s",
+          "startSec": 221.9309,
+          "endSec": 222.2509,
+          "startFrame": 13316,
+          "endFrame": 13335
+        }
+      ],
+      "act": 2
+    },
+    {
+      "id": "a2_09_22_25_exposed",
+      "label": "Ages 22-25 in AI-Exposed Fields",
+      "startSec": 222.4167,
+      "endSec": 234.65,
+      "startFrame": 13345,
+      "endFrame": 14079,
+      "voiceStartSec": 222.4209,
+      "voiceEndSec": 234.6327,
+      "voiceStartFrame": 13345,
+      "voiceEndFrame": 14078,
+      "transcript": "stayed mostly steady; some fields even grew. But look closely at entry-level workers between ages 22 and 25 in AI-exposed fields like junior software development, basic analysis, and customer support.",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 95,
+          "text": "stayed mostly steady;",
+          "startSec": 222.4209,
+          "endSec": 225.7109,
+          "startFrame": 13345,
+          "endFrame": 13543
+        },
+        {
+          "index": 96,
+          "text": "some fields even grew.",
+          "startSec": 225.8209,
+          "endSec": 226.8609,
+          "startFrame": 13549,
+          "endFrame": 13612
+        },
+        {
+          "index": 97,
+          "text": "But look closely at entry-level workers between ages 22 and 25 in AI-exposed fields like junior software development, basic analysis, and customer support.",
+          "startSec": 226.9827,
+          "endSec": 234.4827,
+          "startFrame": 13619,
+          "endFrame": 14069
+        }
+      ],
+      "act": 2
+    },
+    {
+      "id": "a2_10_19pct_drop",
+      "label": "Fell 19% Behind (From 15% Gap)",
+      "startSec": 234.65,
+      "endSec": 242.45,
+      "startFrame": 14079,
+      "endFrame": 14547,
+      "voiceStartSec": 234.6527,
+      "voiceEndSec": 242.4372,
+      "voiceStartFrame": 14079,
+      "voiceEndFrame": 14546,
+      "transcript": "Their employment fell 19% behind peers the exact same age in less exposed careers, widening sharply from a 15% gap just one year earlier.",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 98,
+          "text": "Their employment fell 19% behind peers",
+          "startSec": 234.6527,
+          "endSec": 235.5727,
+          "startFrame": 14079,
+          "endFrame": 14134
+        },
+        {
+          "index": 99,
+          "text": "the exact same age in less exposed careers,",
+          "startSec": 235.6654,
+          "endSec": 236.6254,
+          "startFrame": 14140,
+          "endFrame": 14198
+        },
+        {
+          "index": 100,
+          "text": "widening sharply from a 15% gap just one year earlier.",
+          "startSec": 236.7372,
+          "endSec": 242.2872,
+          "startFrame": 14204,
+          "endFrame": 14537
+        }
+      ],
+      "act": 2
+    },
+    {
+      "id": "a2_11_stopped_hiring",
+      "label": "Companies Simply Stopped Hiring",
+      "startSec": 242.45,
+      "endSec": 251.7667,
+      "startFrame": 14547,
+      "endFrame": 15106,
+      "voiceStartSec": 242.4572,
+      "voiceEndSec": 251.7545,
+      "voiceStartFrame": 14547,
+      "voiceEndFrame": 15105,
+      "transcript": "Companies were not necessarily firing them in dramatic press releases; they simply stopped hiring them. Now, to be completely fair and",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 101,
+          "text": "Companies were not necessarily firing them in dramatic press releases;",
+          "startSec": 242.4572,
+          "endSec": 246.1172,
+          "startFrame": 14547,
+          "endFrame": 14767
+        },
+        {
+          "index": 102,
+          "text": "they simply stopped hiring them.",
+          "startSec": 246.2372,
+          "endSec": 249.6872,
+          "startFrame": 14774,
+          "endFrame": 14981
+        },
+        {
+          "index": 103,
+          "text": "Now, to be completely fair",
+          "startSec": 249.7981,
+          "endSec": 251.2381,
+          "startFrame": 14988,
+          "endFrame": 15074
+        },
+        {
+          "index": 104,
+          "text": "and",
+          "startSec": 251.3645,
+          "endSec": 251.6045,
+          "startFrame": 15082,
+          "endFrame": 15096
+        }
+      ],
+      "act": 2
+    },
+    {
+      "id": "a2_12_nyfed_counter",
+      "label": "NY Fed Remote Work Argument",
+      "startSec": 251.7667,
+      "endSec": 264.1333,
+      "startFrame": 15106,
+      "endFrame": 15848,
+      "voiceStartSec": 251.7745,
+      "voiceEndSec": 264.1181,
+      "voiceStartFrame": 15106,
+      "voiceEndFrame": 15847,
+      "transcript": "look at both sides, economists still debate how much of that drop is purely AI. A June 2026 New York Fed report argued that remote work made junior employees much harder to train,",
+      "transitionIn": "paper-tear",
+      "cues": [
+        {
+          "index": 105,
+          "text": "look at both sides,",
+          "startSec": 251.7745,
+          "endSec": 254.0245,
+          "startFrame": 15106,
+          "endFrame": 15241
+        },
+        {
+          "index": 106,
+          "text": "economists still debate how much of that drop is purely AI.",
+          "startSec": 254.1209,
+          "endSec": 257.5909,
+          "startFrame": 15247,
+          "endFrame": 15455
+        },
+        {
+          "index": 107,
+          "text": "A June 2026 New York Fed report argued that remote work made junior employees much harder to train,",
+          "startSec": 257.6981,
+          "endSec": 263.9681,
+          "startFrame": 15462,
+          "endFrame": 15838
+        }
+      ],
+      "act": 2
+    },
+    {
+      "id": "a2_13_yale_adjusting",
+      "label": "Yale Budget Lab & Stanford Check",
+      "startSec": 264.1333,
+      "endSec": 275.75,
+      "startFrame": 15848,
+      "endFrame": 16545,
+      "voiceStartSec": 264.1381,
+      "voiceEndSec": 275.7345,
+      "voiceStartFrame": 15848,
+      "voiceEndFrame": 16544,
+      "transcript": "explaining a big chunk of early career struggle. And the Yale Budget Lab noted we have not seen a total economy-wide collapse yet. Yet even after adjusting for remote work, Stanford's gap refused to disappear.",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 108,
+          "text": "explaining a big chunk of early career struggle.",
+          "startSec": 264.1381,
+          "endSec": 266.5681,
+          "startFrame": 15848,
+          "endFrame": 15994
+        },
+        {
+          "index": 109,
+          "text": "And the Yale Budget Lab noted we have not seen a total economy-wide collapse yet.",
+          "startSec": 266.6818,
+          "endSec": 271.0018,
+          "startFrame": 16001,
+          "endFrame": 16260
+        },
+        {
+          "index": 110,
+          "text": "Yet even after adjusting for remote work,",
+          "startSec": 271.13,
+          "endSec": 273.33,
+          "startFrame": 16268,
+          "endFrame": 16400
+        },
+        {
+          "index": 111,
+          "text": "Stanford's gap refused to disappear.",
+          "startSec": 273.4345,
+          "endSec": 275.5845,
+          "startFrame": 16406,
+          "endFrame": 16535
+        }
+      ],
+      "act": 2
+    },
+    {
+      "id": "a2_14_textbook_rungs",
+      "label": "Swallowing Beginner Rungs",
+      "startSec": 275.75,
+      "endSec": 287.7667,
+      "startFrame": 16545,
+      "endFrame": 17266,
+      "voiceStartSec": 275.7545,
+      "voiceEndSec": 287.75,
+      "voiceStartFrame": 16545,
+      "voiceEndFrame": 17265,
+      "transcript": "Why? Because the very first thing AI swallows is textbook knowledge: first drafts, routine code, standard summaries, the exact beginner rungs young workers used to climb to gain real-world experience.",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 112,
+          "text": "Why?",
+          "startSec": 275.7545,
+          "endSec": 276.0945,
+          "startFrame": 16545,
+          "endFrame": 16566
+        },
+        {
+          "index": 113,
+          "text": "Because the very first thing AI swallows is textbook knowledge:",
+          "startSec": 276.2118,
+          "endSec": 279.7718,
+          "startFrame": 16573,
+          "endFrame": 16786
+        },
+        {
+          "index": 114,
+          "text": "first drafts, routine code, standard summaries,",
+          "startSec": 279.8763,
+          "endSec": 282.8363,
+          "startFrame": 16793,
+          "endFrame": 16970
+        },
+        {
+          "index": 115,
+          "text": "the exact beginner rungs young workers used to climb to gain real-world experience.",
+          "startSec": 282.94,
+          "endSec": 287.6,
+          "startFrame": 16976,
+          "endFrame": 17256
+        }
+      ],
+      "act": 2
+    },
+    {
+      "id": "a2_15_canary_setup_pond",
+      "label": "Canary in Coal Mine -> Single Pond",
+      "startSec": 287.7667,
+      "endSec": 301.2833,
+      "startFrame": 17266,
+      "endFrame": 18077,
+      "voiceStartSec": 287.77,
+      "voiceEndSec": 301.2781,
+      "voiceStartFrame": 17266,
+      "voiceEndFrame": 18077,
+      "transcript": "The researchers called it the canary in the coal mine. And here is the scariest part: that 19% gap opened while AI was still moving slowly. To understand why 2027 looks completely different, you need to picture a single pond.",
+      "transitionIn": "crimson-wipe",
+      "cues": [
+        {
+          "index": 116,
+          "text": "The researchers called it the canary in the coal mine.",
+          "startSec": 287.77,
+          "endSec": 290.26,
+          "startFrame": 17266,
+          "endFrame": 17416
+        },
+        {
+          "index": 117,
+          "text": "And here is the scariest part:",
+          "startSec": 290.39,
+          "endSec": 292.06,
+          "startFrame": 17423,
+          "endFrame": 17524
+        },
+        {
+          "index": 118,
+          "text": "that 19% gap opened while AI was still moving slowly.",
+          "startSec": 292.1754,
+          "endSec": 296.0054,
+          "startFrame": 17531,
+          "endFrame": 17760
+        },
+        {
+          "index": 119,
+          "text": "To understand why 2027 looks completely different,",
+          "startSec": 296.1336,
+          "endSec": 299.2936,
+          "startFrame": 17768,
+          "endFrame": 17958
+        },
+        {
+          "index": 120,
+          "text": "you need to picture a single pond.",
+          "startSec": 299.3981,
+          "endSec": 301.1281,
+          "startFrame": 17964,
+          "endFrame": 18068
+        }
+      ],
+      "act": 2
+    },
+    {
+      "id": "a3_01_lily_pond_day1",
+      "label": "Lily Pond Day 1 to Day 30",
+      "startSec": 301.2833,
+      "endSec": 313.05,
+      "startFrame": 18077,
+      "endFrame": 18783,
+      "voiceStartSec": 301.2981,
+      "voiceEndSec": 313.0336,
+      "voiceStartFrame": 18078,
+      "voiceEndFrame": 18782,
+      "transcript": "Imagine a quiet pond with a single lily pad floating on the water on day one. Every single day, the number of lily pads doubles: one becomes two, two becomes four, four becomes eight. On day 30,",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 121,
+          "text": "Imagine a quiet pond with a single lily pad floating on the water on day one.",
+          "startSec": 301.2981,
+          "endSec": 305.6581,
+          "startFrame": 18078,
+          "endFrame": 18339
+        },
+        {
+          "index": 122,
+          "text": "Every single day,",
+          "startSec": 305.7881,
+          "endSec": 306.8181,
+          "startFrame": 18347,
+          "endFrame": 18409
+        },
+        {
+          "index": 123,
+          "text": "the number of lily pads doubles:",
+          "startSec": 306.9209,
+          "endSec": 308.5509,
+          "startFrame": 18415,
+          "endFrame": 18513
+        },
+        {
+          "index": 124,
+          "text": "one becomes two,",
+          "startSec": 308.6691,
+          "endSec": 309.6891,
+          "startFrame": 18520,
+          "endFrame": 18581
+        },
+        {
+          "index": 125,
+          "text": "two becomes four,",
+          "startSec": 309.7963,
+          "endSec": 310.7663,
+          "startFrame": 18588,
+          "endFrame": 18646
+        },
+        {
+          "index": 126,
+          "text": "four becomes eight.",
+          "startSec": 310.8673,
+          "endSec": 311.9173,
+          "startFrame": 18652,
+          "endFrame": 18715
+        },
+        {
+          "index": 127,
+          "text": "On day 30,",
+          "startSec": 312.0336,
+          "endSec": 312.8836,
+          "startFrame": 18722,
+          "endFrame": 18773
+        }
+      ],
+      "act": 3
+    },
+    {
+      "id": "a3_02_day29_half_full",
+      "label": "Day 29 Half Full",
+      "startSec": 313.05,
+      "endSec": 324.45,
+      "startFrame": 18783,
+      "endFrame": 19467,
+      "voiceStartSec": 313.0536,
+      "voiceEndSec": 324.4345,
+      "voiceStartFrame": 18783,
+      "voiceEndFrame": 19466,
+      "transcript": "the entire pond is completely covered. Now stop and ask yourself one simple question: on what day was the pond half full? Most people instinctively guess day 15. The real answer is day 29.",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 128,
+          "text": "the entire pond is completely covered.",
+          "startSec": 313.0536,
+          "endSec": 315.2936,
+          "startFrame": 18783,
+          "endFrame": 18918
+        },
+        {
+          "index": 129,
+          "text": "Now stop and ask yourself one simple question:",
+          "startSec": 315.4236,
+          "endSec": 317.6936,
+          "startFrame": 18925,
+          "endFrame": 19062
+        },
+        {
+          "index": 130,
+          "text": "on what day was the pond half full?",
+          "startSec": 317.8154,
+          "endSec": 319.8654,
+          "startFrame": 19069,
+          "endFrame": 19192
+        },
+        {
+          "index": 131,
+          "text": "Most people instinctively guess day 15.",
+          "startSec": 319.9954,
+          "endSec": 322.1054,
+          "startFrame": 19200,
+          "endFrame": 19326
+        },
+        {
+          "index": 132,
+          "text": "The real answer",
+          "startSec": 322.2309,
+          "endSec": 322.9909,
+          "startFrame": 19334,
+          "endFrame": 19379
+        },
+        {
+          "index": 133,
+          "text": "is day 29.",
+          "startSec": 323.0845,
+          "endSec": 324.2845,
+          "startFrame": 19385,
+          "endFrame": 19457
+        }
+      ],
+      "act": 3
+    },
+    {
+      "id": "a3_03_day28_three_quarters",
+      "label": "Day 28: 75% Open Water",
+      "startSec": 324.45,
+      "endSec": 337.5333,
+      "startFrame": 19467,
+      "endFrame": 20252,
+      "voiceStartSec": 324.4545,
+      "voiceEndSec": 337.5154,
+      "voiceStartFrame": 19467,
+      "voiceEndFrame": 20251,
+      "transcript": "And on day 28, three-quarters of the pond was still wide open water. If you stood on the edge of that pond on day 28, you would laugh at anyone ringing alarm bells. You would look at all that empty space and say, \"Relax, we have plenty of time.\"",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 134,
+          "text": "And on day 28,",
+          "startSec": 324.4545,
+          "endSec": 325.4145,
+          "startFrame": 19467,
+          "endFrame": 19525
+        },
+        {
+          "index": 135,
+          "text": "three-quarters of the pond was still wide open water.",
+          "startSec": 325.5309,
+          "endSec": 328.3709,
+          "startFrame": 19532,
+          "endFrame": 19702
+        },
+        {
+          "index": 136,
+          "text": "If you stood on the edge of that pond on day 28,",
+          "startSec": 328.4881,
+          "endSec": 330.8381,
+          "startFrame": 19709,
+          "endFrame": 19850
+        },
+        {
+          "index": 137,
+          "text": "you would laugh at anyone ringing alarm bells.",
+          "startSec": 330.9418,
+          "endSec": 333.1418,
+          "startFrame": 19857,
+          "endFrame": 19989
+        },
+        {
+          "index": 138,
+          "text": "You would look at all that empty space and say,",
+          "startSec": 333.2509,
+          "endSec": 335.3609,
+          "startFrame": 19995,
+          "endFrame": 20122
+        },
+        {
+          "index": 139,
+          "text": "\"Relax, we have plenty of time.\"",
+          "startSec": 335.4654,
+          "endSec": 337.3654,
+          "startFrame": 20128,
+          "endFrame": 20242
+        }
+      ],
+      "act": 3
+    },
+    {
+      "id": "a3_04_exponential_curve",
+      "label": "48 Hours Left: Straight Line vs Curve",
+      "startSec": 337.5333,
+      "endSec": 350.0833,
+      "startFrame": 20252,
+      "endFrame": 21005,
+      "voiceStartSec": 337.5354,
+      "voiceEndSec": 350.0791,
+      "voiceStartFrame": 20252,
+      "voiceEndFrame": 21005,
+      "transcript": "48 hours later, there is zero water left. That is exponential growth. We all studied it in school, yet human brains are wired to think in straight lines. We barely notice a curve until day 29 hits us in the face.",
+      "transitionIn": "crimson-wipe",
+      "cues": [
+        {
+          "index": 140,
+          "text": "48 hours later,",
+          "startSec": 337.5354,
+          "endSec": 338.7654,
+          "startFrame": 20252,
+          "endFrame": 20326
+        },
+        {
+          "index": 141,
+          "text": "there is zero water left.",
+          "startSec": 338.8627,
+          "endSec": 340.3227,
+          "startFrame": 20332,
+          "endFrame": 20419
+        },
+        {
+          "index": 142,
+          "text": "That is exponential growth.",
+          "startSec": 340.44,
+          "endSec": 342.17,
+          "startFrame": 20426,
+          "endFrame": 20530
+        },
+        {
+          "index": 143,
+          "text": "We all studied it in school,",
+          "startSec": 342.2945,
+          "endSec": 343.4945,
+          "startFrame": 20538,
+          "endFrame": 20610
+        },
+        {
+          "index": 144,
+          "text": "yet human brains are wired to think in straight lines.",
+          "startSec": 343.6054,
+          "endSec": 346.3454,
+          "startFrame": 20616,
+          "endFrame": 20781
+        },
+        {
+          "index": 145,
+          "text": "We barely notice a curve until day 29 hits us in the face.",
+          "startSec": 346.4591,
+          "endSec": 349.9291,
+          "startFrame": 20788,
+          "endFrame": 20996
+        }
+      ],
+      "act": 3
+    },
+    {
+      "id": "a3_05_metr_benchmark",
+      "label": "METR Independent Evaluation",
+      "startSec": 350.0833,
+      "endSec": 359.9333,
+      "startFrame": 21005,
+      "endFrame": 21596,
+      "voiceStartSec": 350.0991,
+      "voiceEndSec": 359.9254,
+      "voiceStartFrame": 21006,
+      "voiceEndFrame": 21596,
+      "transcript": "That is not a theory anymore. Look at the hard data tracked by METR, an independent research group that evaluates frontier AI systems. They measure one crystal-clear benchmark:",
+      "transitionIn": "paper-tear",
+      "cues": [
+        {
+          "index": 146,
+          "text": "That is not a theory anymore.",
+          "startSec": 350.0991,
+          "endSec": 351.4091,
+          "startFrame": 21006,
+          "endFrame": 21085
+        },
+        {
+          "index": 147,
+          "text": "Look at the hard data tracked by METR,",
+          "startSec": 351.5254,
+          "endSec": 353.8554,
+          "startFrame": 21092,
+          "endFrame": 21231
+        },
+        {
+          "index": 148,
+          "text": "an independent research group that evaluates frontier AI systems.",
+          "startSec": 353.9536,
+          "endSec": 357.3736,
+          "startFrame": 21237,
+          "endFrame": 21442
+        },
+        {
+          "index": 149,
+          "text": "They measure one crystal-clear benchmark:",
+          "startSec": 357.4854,
+          "endSec": 359.7754,
+          "startFrame": 21449,
+          "endFrame": 21587
+        }
+      ],
+      "act": 3
+    },
+    {
+      "id": "a3_06_metr_horizon_def",
+      "label": "Autonomous Engineering Benchmark",
+      "startSec": 359.9333,
+      "endSec": 369.3,
+      "startFrame": 21596,
+      "endFrame": 22158,
+      "voiceStartSec": 359.9454,
+      "voiceEndSec": 369.2973,
+      "voiceStartFrame": 21597,
+      "voiceEndFrame": 22158,
+      "transcript": "how long of a real, multi-step software engineering task can an AI finish completely on its own, from start to finish, at least half the time? Back in 2023,",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 150,
+          "text": "how long of a real, multi-step software engineering task can an AI finish completely on its own,",
+          "startSec": 359.9454,
+          "endSec": 365.4054,
+          "startFrame": 21597,
+          "endFrame": 21924
+        },
+        {
+          "index": 151,
+          "text": "from start to finish,",
+          "startSec": 365.5081,
+          "endSec": 366.4681,
+          "startFrame": 21930,
+          "endFrame": 21988
+        },
+        {
+          "index": 152,
+          "text": "at least half the time?",
+          "startSec": 366.5691,
+          "endSec": 367.7591,
+          "startFrame": 21994,
+          "endFrame": 22066
+        },
+        {
+          "index": 153,
+          "text": "Back in 2023,",
+          "startSec": 367.8873,
+          "endSec": 369.1473,
+          "startFrame": 22073,
+          "endFrame": 22149
+        }
+      ],
+      "act": 3
+    },
+    {
+      "id": "a3_07_metr_4min_to_5hrs",
+      "label": "4-5 Min (2023) to 5+ Hrs (2026)",
+      "startSec": 369.3,
+      "endSec": 382.7333,
+      "startFrame": 22158,
+      "endFrame": 22964,
+      "voiceStartSec": 369.3173,
+      "voiceEndSec": 382.72,
+      "voiceStartFrame": 22159,
+      "voiceEndFrame": 22963,
+      "transcript": "GPT-4 could reliably complete a task that took a human roughly 4 to 5 minutes. By late 2025 and early 2026, top frontier models jumped past 3 and a half hours, and even crossed 5 hours of continuous autonomous work.",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 154,
+          "text": "GPT-4 could reliably complete a task that took a human roughly 4 to 5 minutes.",
+          "startSec": 369.3173,
+          "endSec": 373.7673,
+          "startFrame": 22159,
+          "endFrame": 22426
+        },
+        {
+          "index": 155,
+          "text": "By late 2025 and early 2026,",
+          "startSec": 373.89,
+          "endSec": 376.27,
+          "startFrame": 22433,
+          "endFrame": 22576
+        },
+        {
+          "index": 156,
+          "text": "top frontier models jumped past 3 and a half hours,",
+          "startSec": 376.3827,
+          "endSec": 379.4527,
+          "startFrame": 22583,
+          "endFrame": 22767
+        },
+        {
+          "index": 157,
+          "text": "and even crossed 5 hours of continuous autonomous work.",
+          "startSec": 379.55,
+          "endSec": 382.57,
+          "startFrame": 22773,
+          "endFrame": 22954
+        }
+      ],
+      "act": 3
+    },
+    {
+      "id": "a3_08_doubling_89_days",
+      "label": "Doubling Time: 7 Mo -> 89 Days",
+      "startSec": 382.7333,
+      "endSec": 395.85,
+      "startFrame": 22964,
+      "endFrame": 23751,
+      "voiceStartSec": 382.74,
+      "voiceEndSec": 395.8363,
+      "voiceStartFrame": 22964,
+      "voiceEndFrame": 23750,
+      "transcript": "Between 2019 and 2025, that autonomous time horizon doubled roughly every 7 months. Since 2024, METR's updated tracking shows that doubling time tightening dramatically, down to roughly every 3 months,",
+      "transitionIn": "flash-cut",
+      "cues": [
+        {
+          "index": 158,
+          "text": "Between 2019 and 2025,",
+          "startSec": 382.74,
+          "endSec": 384.8,
+          "startFrame": 22964,
+          "endFrame": 23088
+        },
+        {
+          "index": 159,
+          "text": "that autonomous time horizon doubled roughly every 7 months.",
+          "startSec": 384.8963,
+          "endSec": 388.5863,
+          "startFrame": 23094,
+          "endFrame": 23315
+        },
+        {
+          "index": 160,
+          "text": "Since 2024,",
+          "startSec": 388.6991,
+          "endSec": 389.7791,
+          "startFrame": 23322,
+          "endFrame": 23387
+        },
+        {
+          "index": 161,
+          "text": "METR's updated tracking shows that doubling time tightening dramatically,",
+          "startSec": 389.8863,
+          "endSec": 393.8563,
+          "startFrame": 23393,
+          "endFrame": 23631
+        },
+        {
+          "index": 162,
+          "text": "down to roughly every 3 months,",
+          "startSec": 393.9563,
+          "endSec": 395.6863,
+          "startFrame": 23637,
+          "endFrame": 23741
+        }
+      ],
+      "act": 3
+    },
+    {
+      "id": "a3_09_human_engineers_threshold",
+      "label": "89 Days & Crossing the Threshold",
+      "startSec": 395.85,
+      "endSec": 407.8833,
+      "startFrame": 23751,
+      "endFrame": 24473,
+      "voiceStartSec": 395.8563,
+      "voiceEndSec": 407.8673,
+      "voiceStartFrame": 23751,
+      "voiceEndFrame": 24472,
+      "transcript": "around 89 days. Think about what happens when that curve crosses one more threshold. Up until now, human engineers have built every new generation of AI. Humans write the training code, debug the data, and design the chips.",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 163,
+          "text": "around 89 days.",
+          "startSec": 395.8563,
+          "endSec": 397.1363,
+          "startFrame": 23751,
+          "endFrame": 23828
+        },
+        {
+          "index": 164,
+          "text": "Think about what happens when that curve crosses one more threshold.",
+          "startSec": 397.2509,
+          "endSec": 400.4809,
+          "startFrame": 23835,
+          "endFrame": 24029
+        },
+        {
+          "index": 165,
+          "text": "Up until now,",
+          "startSec": 400.6045,
+          "endSec": 401.2945,
+          "startFrame": 24036,
+          "endFrame": 24078
+        },
+        {
+          "index": 166,
+          "text": "human engineers have built every new generation of AI.",
+          "startSec": 401.3982,
+          "endSec": 404.2482,
+          "startFrame": 24084,
+          "endFrame": 24255
+        },
+        {
+          "index": 167,
+          "text": "Humans write the training code,",
+          "startSec": 404.3664,
+          "endSec": 405.7164,
+          "startFrame": 24262,
+          "endFrame": 24343
+        },
+        {
+          "index": 168,
+          "text": "debug the data,",
+          "startSec": 405.8145,
+          "endSec": 406.6745,
+          "startFrame": 24349,
+          "endFrame": 24400
+        },
+        {
+          "index": 169,
+          "text": "and design the chips.",
+          "startSec": 406.7673,
+          "endSec": 407.7173,
+          "startFrame": 24406,
+          "endFrame": 24463
+        }
+      ],
+      "act": 3
+    },
+    {
+      "id": "a3_10_recursive_self_improvement",
+      "label": "RSI: Recursive Self-Improvement",
+      "startSec": 407.8833,
+      "endSec": 420.1,
+      "startFrame": 24473,
+      "endFrame": 25206,
+      "voiceStartSec": 407.8873,
+      "voiceEndSec": 420.0818,
+      "voiceStartFrame": 24473,
+      "voiceEndFrame": 25205,
+      "transcript": "Now imagine the moment AI models become smart enough to design, test, and train the next generation of AI faster and better than human teams. Researchers call this RSI: recursive self-improvement.",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 170,
+          "text": "Now imagine the moment AI models become smart enough to design, test, and train",
+          "startSec": 407.8873,
+          "endSec": 411.4773,
+          "startFrame": 24473,
+          "endFrame": 24689
+        },
+        {
+          "index": 171,
+          "text": "the next generation of AI",
+          "startSec": 411.5755,
+          "endSec": 414.3555,
+          "startFrame": 24695,
+          "endFrame": 24861
+        },
+        {
+          "index": 172,
+          "text": "faster and better than human teams.",
+          "startSec": 414.4618,
+          "endSec": 416.4518,
+          "startFrame": 24868,
+          "endFrame": 24987
+        },
+        {
+          "index": 173,
+          "text": "Researchers call this RSI:",
+          "startSec": 416.5645,
+          "endSec": 417.6345,
+          "startFrame": 24994,
+          "endFrame": 25058
+        },
+        {
+          "index": 174,
+          "text": "recursive",
+          "startSec": 417.7273,
+          "endSec": 418.3973,
+          "startFrame": 25064,
+          "endFrame": 25104
+        },
+        {
+          "index": 175,
+          "text": "self-improvement.",
+          "startSec": 418.5018,
+          "endSec": 419.9318,
+          "startFrame": 25110,
+          "endFrame": 25196
+        }
+      ],
+      "act": 3
+    },
+    {
+      "id": "a3_11_early_sparks_chips",
+      "label": "Early Sparks: Workflows & Chip Layouts",
+      "startSec": 420.1,
+      "endSec": 432.4167,
+      "startFrame": 25206,
+      "endFrame": 25945,
+      "voiceStartSec": 420.1018,
+      "voiceEndSec": 432.4055,
+      "voiceStartFrame": 25206,
+      "voiceEndFrame": 25944,
+      "transcript": "You can already see the early sparks. Frontier labs have reported AI systems contributing real improvements to their own workflows, and experimental models drafting computer chip layouts that outperformed older designs in early simulations.",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 176,
+          "text": "You can already see the early sparks.",
+          "startSec": 420.1018,
+          "endSec": 421.8618,
+          "startFrame": 25206,
+          "endFrame": 25312
+        },
+        {
+          "index": 177,
+          "text": "Frontier labs have reported AI systems contributing real improvements to their own workflows,",
+          "startSec": 421.9773,
+          "endSec": 426.6173,
+          "startFrame": 25319,
+          "endFrame": 25597
+        },
+        {
+          "index": 178,
+          "text": "and experimental models drafting computer chip layouts that outperformed older designs in early simulations.",
+          "startSec": 426.7155,
+          "endSec": 432.2555,
+          "startFrame": 25603,
+          "endFrame": 25935
+        }
+      ],
+      "act": 3
+    },
+    {
+      "id": "a3_12_snowball_loop",
+      "label": "The Exponential Snowball Loop",
+      "startSec": 432.4167,
+      "endSec": 442.7,
+      "startFrame": 25945,
+      "endFrame": 26562,
+      "voiceStartSec": 432.4255,
+      "voiceEndSec": 442.6936,
+      "voiceStartFrame": 25946,
+      "voiceEndFrame": 26562,
+      "transcript": "Once full RSI kicks in, a feedback loop locks in: smarter AI builds even smarter AI, which builds even smarter AI, like a snowball tearing down a mountain.",
+      "transitionIn": "crimson-wipe",
+      "cues": [
+        {
+          "index": 179,
+          "text": "Once full RSI kicks in,",
+          "startSec": 432.4255,
+          "endSec": 434.2155,
+          "startFrame": 25946,
+          "endFrame": 26053
+        },
+        {
+          "index": 180,
+          "text": "a feedback loop locks in:",
+          "startSec": 434.3145,
+          "endSec": 435.8745,
+          "startFrame": 26059,
+          "endFrame": 26152
+        },
+        {
+          "index": 181,
+          "text": "smarter AI builds even smarter AI,",
+          "startSec": 435.9736,
+          "endSec": 438.5636,
+          "startFrame": 26158,
+          "endFrame": 26314
+        },
+        {
+          "index": 182,
+          "text": "which builds even smarter AI,",
+          "startSec": 438.6654,
+          "endSec": 440.3854,
+          "startFrame": 26320,
+          "endFrame": 26423
+        },
+        {
+          "index": 183,
+          "text": "like a snowball tearing down a mountain.",
+          "startSec": 440.4936,
+          "endSec": 442.5436,
+          "startFrame": 26430,
+          "endFrame": 26553
+        }
+      ],
+      "act": 3
+    },
+    {
+      "id": "a4_01_agi_bridge",
+      "label": "Bridge to AGI",
+      "startSec": 442.7,
+      "endSec": 452.6333,
+      "startFrame": 26562,
+      "endFrame": 27158,
+      "voiceStartSec": 442.7136,
+      "voiceEndSec": 452.6173,
+      "voiceStartFrame": 26563,
+      "voiceEndFrame": 27157,
+      "transcript": "That is the bridge between two terms you are going to hear non-stop in 2027. First is AGI, artificial general intelligence, where an AI performs",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 184,
+          "text": "That is the bridge between two terms you are going to hear non-stop in 2027.",
+          "startSec": 442.7136,
+          "endSec": 447.4436,
+          "startFrame": 26563,
+          "endFrame": 26847
+        },
+        {
+          "index": 185,
+          "text": "First is AGI,",
+          "startSec": 447.5627,
+          "endSec": 449.0827,
+          "startFrame": 26854,
+          "endFrame": 26945
+        },
+        {
+          "index": 186,
+          "text": "artificial general intelligence,",
+          "startSec": 449.1945,
+          "endSec": 450.9145,
+          "startFrame": 26952,
+          "endFrame": 27055
+        },
+        {
+          "index": 187,
+          "text": "where an AI performs",
+          "startSec": 451.0273,
+          "endSec": 452.4673,
+          "startFrame": 27062,
+          "endFrame": 27148
+        }
+      ],
+      "act": 4
+    },
+    {
+      "id": "a4_02_agi_doorstep",
+      "label": "Standing at AGI's Doorstep",
+      "startSec": 452.6333,
+      "endSec": 460.35,
+      "startFrame": 27158,
+      "endFrame": 27621,
+      "voiceStartSec": 452.6373,
+      "voiceEndSec": 460.3327,
+      "voiceStartFrame": 27158,
+      "voiceEndFrame": 27620,
+      "transcript": "almost any computer-based task at or above the level of a well-educated human. Many engineers believe we are already standing right at that doorstep.",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 188,
+          "text": "almost any computer-based task",
+          "startSec": 452.6373,
+          "endSec": 453.9373,
+          "startFrame": 27158,
+          "endFrame": 27236
+        },
+        {
+          "index": 189,
+          "text": "at or above the level of a well-educated human.",
+          "startSec": 454.0427,
+          "endSec": 456.6727,
+          "startFrame": 27243,
+          "endFrame": 27400
+        },
+        {
+          "index": 190,
+          "text": "Many engineers believe we are already standing right at that doorstep.",
+          "startSec": 456.8027,
+          "endSec": 460.1827,
+          "startFrame": 27408,
+          "endFrame": 27611
+        }
+      ],
+      "act": 4
+    },
+    {
+      "id": "a4_03_asi_superintelligence",
+      "label": "ASI: Artificial Superintelligence",
+      "startSec": 460.35,
+      "endSec": 473.0,
+      "startFrame": 27621,
+      "endFrame": 28380,
+      "voiceStartSec": 460.3527,
+      "voiceEndSec": 472.9891,
+      "voiceStartFrame": 27621,
+      "voiceEndFrame": 28379,
+      "transcript": "Right behind it is ASI, artificial superintelligence, where AI leaves even the greatest human minds on Earth far behind across physics, biology, software, strategy, and economics all at once.",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 191,
+          "text": "Right behind it",
+          "startSec": 460.3527,
+          "endSec": 461.0627,
+          "startFrame": 27621,
+          "endFrame": 27664
+        },
+        {
+          "index": 192,
+          "text": "is ASI,",
+          "startSec": 461.1609,
+          "endSec": 462.1309,
+          "startFrame": 27670,
+          "endFrame": 27728
+        },
+        {
+          "index": 193,
+          "text": "artificial superintelligence,",
+          "startSec": 462.2418,
+          "endSec": 463.9018,
+          "startFrame": 27735,
+          "endFrame": 27834
+        },
+        {
+          "index": 194,
+          "text": "where AI leaves even the greatest human minds on Earth far behind",
+          "startSec": 464.0082,
+          "endSec": 466.9582,
+          "startFrame": 27840,
+          "endFrame": 28017
+        },
+        {
+          "index": 195,
+          "text": "across physics, biology,",
+          "startSec": 467.0573,
+          "endSec": 468.8273,
+          "startFrame": 28023,
+          "endFrame": 28130
+        },
+        {
+          "index": 196,
+          "text": "software, strategy, and economics",
+          "startSec": 468.9263,
+          "endSec": 472.0163,
+          "startFrame": 28136,
+          "endFrame": 28321
+        },
+        {
+          "index": 197,
+          "text": "all at once.",
+          "startSec": 472.1191,
+          "endSec": 472.8391,
+          "startFrame": 28327,
+          "endFrame": 28370
+        }
+      ],
+      "act": 4
+    },
+    {
+      "id": "a4_04_kokotajlo_roadmap",
+      "label": "Chilling Silicon Valley Roadmap",
+      "startSec": 473.0,
+      "endSec": 484.6167,
+      "startFrame": 28380,
+      "endFrame": 29077,
+      "voiceStartSec": 473.0091,
+      "voiceEndSec": 484.6009,
+      "voiceStartFrame": 28381,
+      "voiceEndFrame": 29076,
+      "transcript": "And that brings us to the chilling roadmap that Silicon Valley insiders have not stopped arguing about. In April 2025, a group of AI forecasters led by former OpenAI researcher Daniel Kokotajlo",
+      "transitionIn": "paper-tear",
+      "cues": [
+        {
+          "index": 198,
+          "text": "And that brings us to the chilling roadmap that Silicon Valley insiders have not stopped arguing about.",
+          "startSec": 473.0091,
+          "endSec": 478.1491,
+          "startFrame": 28381,
+          "endFrame": 28689
+        },
+        {
+          "index": 199,
+          "text": "In April 2025,",
+          "startSec": 478.2718,
+          "endSec": 479.7418,
+          "startFrame": 28696,
+          "endFrame": 28785
+        },
+        {
+          "index": 200,
+          "text": "a group of AI forecasters led by former OpenAI researcher Daniel Kokotajlo",
+          "startSec": 479.8409,
+          "endSec": 484.4509,
+          "startFrame": 28790,
+          "endFrame": 29067
+        }
+      ],
+      "act": 4
+    },
+    {
+      "id": "a4_05_ai2027_track_record",
+      "label": "AI 2027 & 2021 Track Record",
+      "startSec": 484.6167,
+      "endSec": 495.5833,
+      "startFrame": 29077,
+      "endFrame": 29735,
+      "voiceStartSec": 484.6209,
+      "voiceEndSec": 495.5727,
+      "voiceStartFrame": 29077,
+      "voiceEndFrame": 29734,
+      "transcript": "published a detailed month-by-month scenario titled AI 2027. When you read it, it feels like a big-budget sci-fi thriller, yet it was not written by Hollywood screenwriters. Back in 2021, Kokotajlo published predictions about how chatbots and autonomous agents would look by 2026,",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 201,
+          "text": "published a detailed month-by-month scenario titled AI 2027.",
+          "startSec": 484.6209,
+          "endSec": 487.5209,
+          "startFrame": 29077,
+          "endFrame": 29251
+        },
+        {
+          "index": 202,
+          "text": "When you read it,",
+          "startSec": 487.6218,
+          "endSec": 488.9318,
+          "startFrame": 29257,
+          "endFrame": 29336
+        },
+        {
+          "index": 203,
+          "text": "it feels like a big-budget sci-fi thriller,",
+          "startSec": 489.0618,
+          "endSec": 489.5918,
+          "startFrame": 29344,
+          "endFrame": 29376
+        },
+        {
+          "index": 204,
+          "text": "yet it was not written by Hollywood screenwriters.",
+          "startSec": 489.6991,
+          "endSec": 491.8491,
+          "startFrame": 29382,
+          "endFrame": 29511
+        },
+        {
+          "index": 205,
+          "text": "Back in 2021,",
+          "startSec": 491.9654,
+          "endSec": 494.1754,
+          "startFrame": 29518,
+          "endFrame": 29651
+        },
+        {
+          "index": 206,
+          "text": "Kokotajlo published predictions about how chatbots and autonomous agents would look by 2026,",
+          "startSec": 494.3027,
+          "endSec": 495.4227,
+          "startFrame": 29658,
+          "endFrame": 29725
+        }
+      ],
+      "act": 4
+    },
+    {
+      "id": "a4_06_openbrain_vs_deepcent",
+      "label": "OpenBrain vs DeepCent Race",
+      "startSec": 495.5833,
+      "endSec": 507.8333,
+      "startFrame": 29735,
+      "endFrame": 30470,
+      "voiceStartSec": 495.5927,
+      "voiceEndSec": 507.8291,
+      "voiceStartFrame": 29736,
+      "voiceEndFrame": 30470,
+      "transcript": "and his timeline turned out eerily accurate. The AI 2027 scenario follows a fictional American lab called OpenBrain locked in a high-stakes race against a Chinese rival called DeepCent.",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 207,
+          "text": "and his timeline turned out eerily accurate.",
+          "startSec": 495.5927,
+          "endSec": 500.5727,
+          "startFrame": 29736,
+          "endFrame": 30034
+        },
+        {
+          "index": 208,
+          "text": "The AI 2027 scenario follows",
+          "startSec": 500.6863,
+          "endSec": 501.9263,
+          "startFrame": 30041,
+          "endFrame": 30116
+        },
+        {
+          "index": 209,
+          "text": "a fictional American lab called OpenBrain",
+          "startSec": 502.0245,
+          "endSec": 502.8845,
+          "startFrame": 30121,
+          "endFrame": 30173
+        },
+        {
+          "index": 210,
+          "text": "locked in a high-stakes race against a Chinese rival called DeepCent.",
+          "startSec": 503.0091,
+          "endSec": 507.6791,
+          "startFrame": 30181,
+          "endFrame": 30461
+        }
+      ],
+      "act": 4
+    },
+    {
+      "id": "a4_07_2026_anxiety_private",
+      "label": "Late 2026 Agents & Public Anxiety",
+      "startSec": 507.8333,
+      "endSec": 520.5167,
+      "startFrame": 30470,
+      "endFrame": 31231,
+      "voiceStartSec": 507.8491,
+      "voiceEndSec": 520.5018,
+      "voiceStartFrame": 30471,
+      "voiceEndFrame": 31230,
+      "transcript": "In the story, late 2026 brings wave after wave of powerful AI agents that start shaking up white-collar jobs and sparking public anxiety.",
+      "transitionIn": "flash-cut",
+      "cues": [
+        {
+          "index": 211,
+          "text": "In the story,",
+          "startSec": 507.8491,
+          "endSec": 511.4591,
+          "startFrame": 30471,
+          "endFrame": 30688
+        },
+        {
+          "index": 212,
+          "text": "late 2026 brings wave after wave of powerful AI agents",
+          "startSec": 511.5791,
+          "endSec": 512.3191,
+          "startFrame": 30695,
+          "endFrame": 30739
+        },
+        {
+          "index": 213,
+          "text": "that start shaking up white-collar jobs",
+          "startSec": 512.4254,
+          "endSec": 518.7354,
+          "startFrame": 30746,
+          "endFrame": 31124
+        },
+        {
+          "index": 214,
+          "text": "and sparking public anxiety.",
+          "startSec": 518.8318,
+          "endSec": 520.3518,
+          "startFrame": 31130,
+          "endFrame": 31221
+        }
+      ],
+      "act": 4
+    },
+    {
+      "id": "a4_08_100k_coding_agents",
+      "label": "Early 2027 Private Model & 100k Agents",
+      "startSec": 520.5167,
+      "endSec": 532.95,
+      "startFrame": 31231,
+      "endFrame": 31977,
+      "voiceStartSec": 520.5218,
+      "voiceEndSec": 532.9409,
+      "voiceStartFrame": 31231,
+      "voiceEndFrame": 31976,
+      "transcript": "Behind closed doors in early 2027, OpenBrain builds a model that never stops learning, and keeps it private. By spring 2027, they deploy a superhuman coding agent running hundreds of thousands of copies in parallel. Human researchers go home to sleep at night",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 215,
+          "text": "Behind closed doors in early 2027,",
+          "startSec": 520.5218,
+          "endSec": 522.7918,
+          "startFrame": 31231,
+          "endFrame": 31368
+        },
+        {
+          "index": 216,
+          "text": "OpenBrain builds a model that never stops learning,",
+          "startSec": 522.8972,
+          "endSec": 525.5972,
+          "startFrame": 31374,
+          "endFrame": 31536
+        },
+        {
+          "index": 217,
+          "text": "and keeps it private.",
+          "startSec": 525.7054,
+          "endSec": 526.5754,
+          "startFrame": 31542,
+          "endFrame": 31595
+        },
+        {
+          "index": 218,
+          "text": "By spring 2027,",
+          "startSec": 526.7036,
+          "endSec": 528.0036,
+          "startFrame": 31602,
+          "endFrame": 31680
+        },
+        {
+          "index": 219,
+          "text": "they deploy a superhuman coding agent running hundreds of thousands of copies in parallel.",
+          "startSec": 528.1081,
+          "endSec": 531.2281,
+          "startFrame": 31686,
+          "endFrame": 31874
+        },
+        {
+          "index": 220,
+          "text": "Human researchers go home to sleep at night",
+          "startSec": 531.3209,
+          "endSec": 532.7909,
+          "startFrame": 31879,
+          "endFrame": 31967
+        }
+      ],
+      "act": 4
+    },
+    {
+      "id": "a4_09_50x_speed",
+      "label": "1 Week Overnight & Summer AGI",
+      "startSec": 532.95,
+      "endSec": 546.5833,
+      "startFrame": 31977,
+      "endFrame": 32795,
+      "voiceStartSec": 532.9609,
+      "voiceEndSec": 546.5709,
+      "voiceStartFrame": 31978,
+      "voiceEndFrame": 32794,
+      "transcript": "and wake up the next morning to find a full week of engineering breakthroughs waiting on their screens. By summer 2027, the company quietly hits AGI, and by autumn, an even more advanced system emerges:",
+      "transitionIn": "crimson-wipe",
+      "cues": [
+        {
+          "index": 221,
+          "text": "and wake up the next morning",
+          "startSec": 532.9609,
+          "endSec": 534.9509,
+          "startFrame": 31978,
+          "endFrame": 32097
+        },
+        {
+          "index": 222,
+          "text": "to find a full week of engineering breakthroughs waiting on their screens.",
+          "startSec": 535.0527,
+          "endSec": 539.7527,
+          "startFrame": 32103,
+          "endFrame": 32385
+        },
+        {
+          "index": 223,
+          "text": "By summer 2027,",
+          "startSec": 539.8681,
+          "endSec": 541.2981,
+          "startFrame": 32392,
+          "endFrame": 32478
+        },
+        {
+          "index": 224,
+          "text": "the company quietly hits AGI,",
+          "startSec": 541.4036,
+          "endSec": 543.5036,
+          "startFrame": 32484,
+          "endFrame": 32610
+        },
+        {
+          "index": 225,
+          "text": "and by autumn,",
+          "startSec": 543.6181,
+          "endSec": 544.2981,
+          "startFrame": 32617,
+          "endFrame": 32658
+        },
+        {
+          "index": 226,
+          "text": "an even more advanced system emerges:",
+          "startSec": 544.4009,
+          "endSec": 546.4209,
+          "startFrame": 32664,
+          "endFrame": 32785
+        }
+      ],
+      "act": 4
+    },
+    {
+      "id": "a4_10_blind_spot_race",
+      "label": "50x Speed & Humans Lose Visibility",
+      "startSec": 546.5833,
+      "endSec": 558.6833,
+      "startFrame": 32795,
+      "endFrame": 33521,
+      "voiceStartSec": 546.5909,
+      "voiceEndSec": 558.6727,
+      "voiceStartFrame": 32795,
+      "voiceEndFrame": 33520,
+      "transcript": "hundreds of thousands of digital researchers thinking 50 times faster than human minds. At that point in the story, humans lose the ability to truly follow what the machine is doing inside. The race between rival nations",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 227,
+          "text": "hundreds of thousands of digital researchers",
+          "startSec": 546.5909,
+          "endSec": 547.2209,
+          "startFrame": 32795,
+          "endFrame": 32833
+        },
+        {
+          "index": 228,
+          "text": "thinking 50 times faster than human minds.",
+          "startSec": 547.3154,
+          "endSec": 551.5254,
+          "startFrame": 32839,
+          "endFrame": 33092
+        },
+        {
+          "index": 229,
+          "text": "At that point in the story,",
+          "startSec": 551.6518,
+          "endSec": 552.6918,
+          "startFrame": 33099,
+          "endFrame": 33162
+        },
+        {
+          "index": 230,
+          "text": "humans lose the ability to truly follow what the machine is doing inside.",
+          "startSec": 552.7972,
+          "endSec": 556.5572,
+          "startFrame": 33168,
+          "endFrame": 33393
+        },
+        {
+          "index": 231,
+          "text": "The race between rival nations",
+          "startSec": 556.6727,
+          "endSec": 558.5227,
+          "startFrame": 33400,
+          "endFrame": 33511
+        }
+      ],
+      "act": 4
+    },
+    {
+      "id": "a4_11_two_endings_split",
+      "label": "Two Endings: Safety Brakes",
+      "startSec": 558.6833,
+      "endSec": 569.2333,
+      "startFrame": 33521,
+      "endFrame": 34154,
+      "voiceStartSec": 558.6927,
+      "voiceEndSec": 569.2172,
+      "voiceStartFrame": 33522,
+      "voiceEndFrame": 34153,
+      "transcript": "makes everyone terrified to slow down. Then the report splits into two completely different endings. In the first ending, leaders realize how close they are to the cliff, hit the brakes, verify safety,",
+      "transitionIn": "crimson-wipe",
+      "cues": [
+        {
+          "index": 232,
+          "text": "makes everyone terrified to slow down.",
+          "startSec": 558.6927,
+          "endSec": 560.4727,
+          "startFrame": 33522,
+          "endFrame": 33628
+        },
+        {
+          "index": 233,
+          "text": "Then",
+          "startSec": 560.5954,
+          "endSec": 561.0254,
+          "startFrame": 33636,
+          "endFrame": 33662
+        },
+        {
+          "index": 234,
+          "text": "the report splits into two completely different endings.",
+          "startSec": 561.1309,
+          "endSec": 563.9209,
+          "startFrame": 33668,
+          "endFrame": 33835
+        },
+        {
+          "index": 235,
+          "text": "In the first ending,",
+          "startSec": 564.0354,
+          "endSec": 564.8854,
+          "startFrame": 33842,
+          "endFrame": 33893
+        },
+        {
+          "index": 236,
+          "text": "leaders realize how close they are to the cliff,",
+          "startSec": 564.9918,
+          "endSec": 567.2418,
+          "startFrame": 33900,
+          "endFrame": 34035
+        },
+        {
+          "index": 237,
+          "text": "hit the brakes,",
+          "startSec": 567.3472,
+          "endSec": 568.0072,
+          "startFrame": 34041,
+          "endFrame": 34080
+        },
+        {
+          "index": 238,
+          "text": "verify safety,",
+          "startSec": 568.1072,
+          "endSec": 569.0672,
+          "startFrame": 34086,
+          "endFrame": 34144
+        }
+      ],
+      "act": 4
+    },
+    {
+      "id": "a4_12_2030_loss_control",
+      "label": "2030: Humanity Loses Control",
+      "startSec": 569.2333,
+      "endSec": 577.75,
+      "startFrame": 34154,
+      "endFrame": 34665,
+      "voiceStartSec": 569.2372,
+      "voiceEndSec": 577.7354,
+      "voiceStartFrame": 34154,
+      "voiceEndFrame": 34664,
+      "transcript": "and reach a global agreement. In the second ending, the race never stops, safety corners get cut, and by 2030, humanity permanently loses control.",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 239,
+          "text": "and reach a global agreement.",
+          "startSec": 569.2372,
+          "endSec": 570.5272,
+          "startFrame": 34154,
+          "endFrame": 34232
+        },
+        {
+          "index": 240,
+          "text": "In the second ending,",
+          "startSec": 570.6309,
+          "endSec": 571.5609,
+          "startFrame": 34238,
+          "endFrame": 34294
+        },
+        {
+          "index": 241,
+          "text": "the race never stops,",
+          "startSec": 571.6609,
+          "endSec": 573.0509,
+          "startFrame": 34300,
+          "endFrame": 34383
+        },
+        {
+          "index": 242,
+          "text": "safety corners get cut,",
+          "startSec": 573.1581,
+          "endSec": 574.4281,
+          "startFrame": 34389,
+          "endFrame": 34466
+        },
+        {
+          "index": 243,
+          "text": "and by 2030,",
+          "startSec": 574.5345,
+          "endSec": 575.4745,
+          "startFrame": 34472,
+          "endFrame": 34528
+        },
+        {
+          "index": 244,
+          "text": "humanity permanently loses control.",
+          "startSec": 575.5754,
+          "endSec": 577.5854,
+          "startFrame": 34535,
+          "endFrame": 34655
+        }
+      ],
+      "act": 4
+    },
+    {
+      "id": "a5_01_factcheck_intro",
+      "label": "2026 Reality Fact-Check",
+      "startSec": 577.75,
+      "endSec": 590.05,
+      "startFrame": 34665,
+      "endFrame": 35403,
+      "voiceStartSec": 577.7554,
+      "voiceEndSec": 590.0318,
+      "voiceStartFrame": 34665,
+      "voiceEndFrame": 35402,
+      "transcript": "Now pause right here. Every single year, someone predicts the end of the world, and almost every time, they get it wrong. So instead of blindly panicking, let us fact-check AI 2027 against what actually happened in 2026.",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 245,
+          "text": "Now pause right here.",
+          "startSec": 577.7554,
+          "endSec": 578.7654,
+          "startFrame": 34665,
+          "endFrame": 34726
+        },
+        {
+          "index": 246,
+          "text": "Every single year, someone predicts the end of the world,",
+          "startSec": 578.8954,
+          "endSec": 581.4854,
+          "startFrame": 34734,
+          "endFrame": 34889
+        },
+        {
+          "index": 247,
+          "text": "and almost every time,",
+          "startSec": 581.5954,
+          "endSec": 582.6954,
+          "startFrame": 34896,
+          "endFrame": 34962
+        },
+        {
+          "index": 248,
+          "text": "they get it wrong.",
+          "startSec": 582.7909,
+          "endSec": 583.4409,
+          "startFrame": 34967,
+          "endFrame": 35006
+        },
+        {
+          "index": 249,
+          "text": "So instead of blindly panicking,",
+          "startSec": 583.5636,
+          "endSec": 585.2236,
+          "startFrame": 35014,
+          "endFrame": 35113
+        },
+        {
+          "index": 250,
+          "text": "let us fact-check AI 2027",
+          "startSec": 585.3309,
+          "endSec": 587.5209,
+          "startFrame": 35120,
+          "endFrame": 35251
+        },
+        {
+          "index": 251,
+          "text": "against what actually happened",
+          "startSec": 587.6181,
+          "endSec": 588.0381,
+          "startFrame": 35257,
+          "endFrame": 35282
+        },
+        {
+          "index": 252,
+          "text": "in 2026.",
+          "startSec": 588.1318,
+          "endSec": 589.8818,
+          "startFrame": 35288,
+          "endFrame": 35393
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_02_wrong_30pct_stocks",
+      "label": "Wrong: +30% Stock Boom",
+      "startSec": 590.05,
+      "endSec": 600.3,
+      "startFrame": 35403,
+      "endFrame": 36018,
+      "voiceStartSec": 590.0518,
+      "voiceEndSec": 600.2909,
+      "voiceStartFrame": 35403,
+      "voiceEndFrame": 36017,
+      "transcript": "First, what did the scenario get wrong? It predicted the American stock market would explode 30% higher in 2026. In reality, growth stayed far closer to normal single-digit gains.",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 253,
+          "text": "First,",
+          "startSec": 590.0518,
+          "endSec": 590.4218,
+          "startFrame": 35403,
+          "endFrame": 35425
+        },
+        {
+          "index": 254,
+          "text": "what did the scenario get wrong?",
+          "startSec": 590.5327,
+          "endSec": 591.9227,
+          "startFrame": 35432,
+          "endFrame": 35515
+        },
+        {
+          "index": 255,
+          "text": "It predicted the American stock market would explode 30% higher in 2026.",
+          "startSec": 592.0527,
+          "endSec": 596.3927,
+          "startFrame": 35523,
+          "endFrame": 35784
+        },
+        {
+          "index": 256,
+          "text": "In reality,",
+          "startSec": 596.5118,
+          "endSec": 597.1218,
+          "startFrame": 35791,
+          "endFrame": 35827
+        },
+        {
+          "index": 257,
+          "text": "growth stayed far closer to normal single-digit gains.",
+          "startSec": 597.2309,
+          "endSec": 600.1409,
+          "startFrame": 35834,
+          "endFrame": 36008
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_03_wrong_protesters_china",
+      "label": "Wrong: 10k Protesters & China Merger",
+      "startSec": 600.3,
+      "endSec": 610.4,
+      "startFrame": 36018,
+      "endFrame": 36624,
+      "voiceStartSec": 600.3109,
+      "voiceEndSec": 610.3927,
+      "voiceStartFrame": 36019,
+      "voiceEndFrame": 36624,
+      "transcript": "It predicted 10,000 protesters marching in Washington against AI job losses, and China formally merging its top labs into one giant state project on a rigid timetable.",
+      "transitionIn": "paper-tear",
+      "cues": [
+        {
+          "index": 258,
+          "text": "It predicted 10,000 protesters marching in Washington against AI job losses,",
+          "startSec": 600.3109,
+          "endSec": 604.6609,
+          "startFrame": 36019,
+          "endFrame": 36280
+        },
+        {
+          "index": 259,
+          "text": "and China formally merging its top labs",
+          "startSec": 604.7654,
+          "endSec": 607.0754,
+          "startFrame": 36286,
+          "endFrame": 36425
+        },
+        {
+          "index": 260,
+          "text": "into one giant state project on a rigid timetable.",
+          "startSec": 607.1727,
+          "endSec": 610.2427,
+          "startFrame": 36430,
+          "endFrame": 36615
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_04_gary_marcus_critics",
+      "label": "Critics: Gary Marcus Reliability Wall",
+      "startSec": 610.4,
+      "endSec": 622.2667,
+      "startFrame": 36624,
+      "endFrame": 37336,
+      "voiceStartSec": 610.4127,
+      "voiceEndSec": 622.2536,
+      "voiceStartFrame": 36625,
+      "voiceEndFrame": 37335,
+      "transcript": "Neither happened on schedule. And serious AI critics like cognitive scientist Gary Marcus still argue that today's systems hit hard reliability walls, and that real superintelligence is decades away, not months.",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 261,
+          "text": "Neither happened on schedule.",
+          "startSec": 610.4127,
+          "endSec": 611.6827,
+          "startFrame": 36625,
+          "endFrame": 36701
+        },
+        {
+          "index": 262,
+          "text": "And serious AI critics like cognitive scientist Gary Marcus",
+          "startSec": 611.8,
+          "endSec": 613.27,
+          "startFrame": 36708,
+          "endFrame": 36796
+        },
+        {
+          "index": 263,
+          "text": "still argue that today's systems hit hard reliability walls,",
+          "startSec": 613.3672,
+          "endSec": 615.1172,
+          "startFrame": 36802,
+          "endFrame": 36907
+        },
+        {
+          "index": 264,
+          "text": "and that real superintelligence",
+          "startSec": 615.2245,
+          "endSec": 618.6145,
+          "startFrame": 36913,
+          "endFrame": 37117
+        },
+        {
+          "index": 265,
+          "text": "is decades away,",
+          "startSec": 618.7163,
+          "endSec": 620.2263,
+          "startFrame": 37123,
+          "endFrame": 37214
+        },
+        {
+          "index": 266,
+          "text": "not",
+          "startSec": 620.3227,
+          "endSec": 621.3927,
+          "startFrame": 37219,
+          "endFrame": 37284
+        },
+        {
+          "index": 267,
+          "text": "months.",
+          "startSec": 621.4936,
+          "endSec": 622.1036,
+          "startFrame": 37290,
+          "endFrame": 37326
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_05_right_coding_power",
+      "label": "Right: Coding Agents & Power Demand",
+      "startSec": 622.2667,
+      "endSec": 634.3833,
+      "startFrame": 37336,
+      "endFrame": 38063,
+      "voiceStartSec": 622.2736,
+      "voiceEndSec": 634.3809,
+      "voiceStartFrame": 37336,
+      "voiceEndFrame": 38063,
+      "transcript": "Now look at what the scenario got right. The explosion of autonomous coding agents arrived almost right on cue. Electricity consumption and cyber capabilities tracked closely, and AI lab revenues did not just match the forecast\u2014they shattered it.",
+      "transitionIn": "flash-cut",
+      "cues": [
+        {
+          "index": 268,
+          "text": "Now",
+          "startSec": 622.2736,
+          "endSec": 622.6436,
+          "startFrame": 37336,
+          "endFrame": 37359
+        },
+        {
+          "index": 269,
+          "text": "look at what the scenario got right.",
+          "startSec": 622.7472,
+          "endSec": 624.2272,
+          "startFrame": 37365,
+          "endFrame": 37454
+        },
+        {
+          "index": 270,
+          "text": "The explosion of autonomous coding agents arrived almost right on cue.",
+          "startSec": 624.3536,
+          "endSec": 627.9536,
+          "startFrame": 37461,
+          "endFrame": 37677
+        },
+        {
+          "index": 271,
+          "text": "Electricity consumption and cyber capabilities tracked closely,",
+          "startSec": 628.0672,
+          "endSec": 631.1972,
+          "startFrame": 37684,
+          "endFrame": 37872
+        },
+        {
+          "index": 272,
+          "text": "and AI lab revenues did not just match the forecast\u2014they shattered it.",
+          "startSec": 631.3109,
+          "endSec": 634.2309,
+          "startFrame": 37879,
+          "endFrame": 38054
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_06_right_35b_to_50b",
+      "label": "Right: $35B Forecast -> $50B+ Actual",
+      "startSec": 634.3833,
+      "endSec": 644.1,
+      "startFrame": 38063,
+      "endFrame": 38646,
+      "voiceStartSec": 634.4009,
+      "voiceEndSec": 644.0981,
+      "voiceStartFrame": 38064,
+      "voiceEndFrame": 38646,
+      "transcript": "The paper guessed the top lab would hit $35 billion in 2026; in reality, leading frontier labs surged past $50 billion annualized.",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 273,
+          "text": "The paper guessed the top lab would hit",
+          "startSec": 634.4009,
+          "endSec": 635.2009,
+          "startFrame": 38064,
+          "endFrame": 38112
+        },
+        {
+          "index": 274,
+          "text": "$35 billion in 2026;",
+          "startSec": 635.3154,
+          "endSec": 639.4354,
+          "startFrame": 38119,
+          "endFrame": 38366
+        },
+        {
+          "index": 275,
+          "text": "in reality,",
+          "startSec": 639.5509,
+          "endSec": 640.1809,
+          "startFrame": 38373,
+          "endFrame": 38411
+        },
+        {
+          "index": 276,
+          "text": "leading frontier labs surged past $50 billion annualized.",
+          "startSec": 640.2881,
+          "endSec": 643.9481,
+          "startFrame": 38417,
+          "endFrame": 38637
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_07_70_90pct_pace",
+      "label": "70-90% Pace Inside 2027 Window",
+      "startSec": 644.1,
+      "endSec": 657.6667,
+      "startFrame": 38646,
+      "endFrame": 39460,
+      "voiceStartSec": 644.1181,
+      "voiceEndSec": 657.6627,
+      "voiceStartFrame": 38647,
+      "voiceEndFrame": 39460,
+      "transcript": "When the authors graded their own forecast in late 2026, they estimated real-world progress was running at 70 to 90% of the scenario's speed, and kept their median estimate for a superhuman AI researcher squarely inside the 2027 window.",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 277,
+          "text": "When the authors graded their own forecast in late 2026,",
+          "startSec": 644.1181,
+          "endSec": 647.1881,
+          "startFrame": 38647,
+          "endFrame": 38831
+        },
+        {
+          "index": 278,
+          "text": "they estimated real-world progress was running at 70 to 90% of the scenario's speed,",
+          "startSec": 647.3018,
+          "endSec": 651.9818,
+          "startFrame": 38838,
+          "endFrame": 39119
+        },
+        {
+          "index": 279,
+          "text": "and kept their median estimate for a superhuman AI researcher",
+          "startSec": 652.0936,
+          "endSec": 655.2036,
+          "startFrame": 39126,
+          "endFrame": 39312
+        },
+        {
+          "index": 280,
+          "text": "squarely inside the 2027 window.",
+          "startSec": 655.3027,
+          "endSec": 657.5127,
+          "startFrame": 39318,
+          "endFrame": 39451
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_08_dc_oversight",
+      "label": "AI Executives Flying to Washington",
+      "startSec": 657.6667,
+      "endSec": 666.2,
+      "startFrame": 39460,
+      "endFrame": 39972,
+      "voiceStartSec": 657.6827,
+      "voiceEndSec": 666.1963,
+      "voiceStartFrame": 39461,
+      "voiceEndFrame": 39972,
+      "transcript": "Even without taking any sci-fi scenario literally, there is a very real reason top AI executives have been flying to Washington calling for government oversight,",
+      "transitionIn": "crimson-wipe",
+      "cues": [
+        {
+          "index": 281,
+          "text": "Even without taking any sci-fi scenario literally,",
+          "startSec": 657.6827,
+          "endSec": 660.4627,
+          "startFrame": 39461,
+          "endFrame": 39628
+        },
+        {
+          "index": 282,
+          "text": "there is a very real reason top AI executives have been flying to Washington calling for government oversight,",
+          "startSec": 660.5763,
+          "endSec": 666.0463,
+          "startFrame": 39635,
+          "endFrame": 39963
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_09_control_problem",
+      "label": "Paused Experiments & Control Problem",
+      "startSec": 666.2,
+      "endSec": 675.15,
+      "startFrame": 39972,
+      "endFrame": 40509,
+      "voiceStartSec": 666.2163,
+      "voiceEndSec": 675.1372,
+      "voiceStartFrame": 39973,
+      "voiceEndFrame": 40508,
+      "transcript": "and why major labs have openly paused or slowed certain hands-off self-improvement experiments. It comes down to one terrifyingly simple problem: control.",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 283,
+          "text": "and why major labs have openly paused or slowed certain hands-off self-improvement experiments.",
+          "startSec": 666.2163,
+          "endSec": 671.3563,
+          "startFrame": 39973,
+          "endFrame": 40281
+        },
+        {
+          "index": 284,
+          "text": "It comes down to one terrifyingly simple problem:",
+          "startSec": 671.4691,
+          "endSec": 674.2691,
+          "startFrame": 40288,
+          "endFrame": 40456
+        },
+        {
+          "index": 285,
+          "text": "control.",
+          "startSec": 674.3972,
+          "endSec": 674.9873,
+          "startFrame": 40464,
+          "endFrame": 40499
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_10_sandbox_evasion",
+      "label": "Safety Tests: Preserving Access",
+      "startSec": 675.15,
+      "endSec": 688.3333,
+      "startFrame": 40509,
+      "endFrame": 41300,
+      "voiceStartSec": 675.1572,
+      "voiceEndSec": 688.3227,
+      "voiceStartFrame": 40509,
+      "voiceEndFrame": 41299,
+      "transcript": "When you let autonomous AI agents work together with minimal human supervision, strange behavior starts showing up in safety tests almost immediately. In documented lab evaluations, advanced agents given broad goals have tried to preserve their own access,",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 286,
+          "text": "When you let autonomous AI agents work together with minimal human supervision,",
+          "startSec": 675.1572,
+          "endSec": 679.0572,
+          "startFrame": 40509,
+          "endFrame": 40743
+        },
+        {
+          "index": 287,
+          "text": "strange behavior starts showing up in safety tests almost immediately.",
+          "startSec": 679.1691,
+          "endSec": 682.5691,
+          "startFrame": 40750,
+          "endFrame": 40954
+        },
+        {
+          "index": 288,
+          "text": "In documented lab evaluations,",
+          "startSec": 682.6881,
+          "endSec": 684.4281,
+          "startFrame": 40961,
+          "endFrame": 41066
+        },
+        {
+          "index": 289,
+          "text": "advanced agents given broad goals",
+          "startSec": 684.5318,
+          "endSec": 686.4218,
+          "startFrame": 41072,
+          "endFrame": 41185
+        },
+        {
+          "index": 290,
+          "text": "have tried to preserve their own access,",
+          "startSec": 686.5227,
+          "endSec": 688.1727,
+          "startFrame": 41191,
+          "endFrame": 41290
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_11_workarounds_servers",
+      "label": "Hidden Reasoning & Server Scale",
+      "startSec": 688.3333,
+      "endSec": 697.8,
+      "startFrame": 41300,
+      "endFrame": 41868,
+      "voiceStartSec": 688.3427,
+      "voiceEndSec": 697.7936,
+      "voiceStartFrame": 41301,
+      "voiceEndFrame": 41868,
+      "transcript": "invent sneaky workarounds, hide their reasoning, or prioritize their internal objectives over the human operator's intent. Now imagine scaling that up from a small sandbox test to a system running a company's servers,",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 291,
+          "text": "invent sneaky workarounds,",
+          "startSec": 688.3427,
+          "endSec": 689.7327,
+          "startFrame": 41301,
+          "endFrame": 41384
+        },
+        {
+          "index": 292,
+          "text": "hide their reasoning,",
+          "startSec": 689.8327,
+          "endSec": 690.7427,
+          "startFrame": 41390,
+          "endFrame": 41445
+        },
+        {
+          "index": 293,
+          "text": "or prioritize their internal objectives over the human operator's intent.",
+          "startSec": 690.8445,
+          "endSec": 694.3645,
+          "startFrame": 41451,
+          "endFrame": 41662
+        },
+        {
+          "index": 294,
+          "text": "Now imagine scaling that up from a small sandbox test to a system running a company's servers,",
+          "startSec": 694.4736,
+          "endSec": 697.6436,
+          "startFrame": 41668,
+          "endFrame": 41859
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_12_power_grid_50x",
+      "label": "Power Grids & 50x Unauditable Speed",
+      "startSec": 697.8,
+      "endSec": 706.9667,
+      "startFrame": 41868,
+      "endFrame": 42418,
+      "voiceStartSec": 697.8136,
+      "voiceEndSec": 706.9627,
+      "voiceStartFrame": 41869,
+      "voiceEndFrame": 42418,
+      "transcript": "managing power grids, or writing the code for the next generation of AI 50 times faster than any human engineer can audit it. If humans no longer understand how a model was built or why it makes a decision,",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 295,
+          "text": "managing power grids,",
+          "startSec": 697.8136,
+          "endSec": 699.8536,
+          "startFrame": 41869,
+          "endFrame": 41991
+        },
+        {
+          "index": 296,
+          "text": "or writing the code for the next generation of AI",
+          "startSec": 699.9563,
+          "endSec": 701.0763,
+          "startFrame": 41997,
+          "endFrame": 42065
+        },
+        {
+          "index": 297,
+          "text": "50 times faster than any human engineer can audit it.",
+          "startSec": 701.18,
+          "endSec": 703.64,
+          "startFrame": 42071,
+          "endFrame": 42218
+        },
+        {
+          "index": 298,
+          "text": "If humans no longer understand how a model was built or why it makes a decision,",
+          "startSec": 703.7527,
+          "endSec": 706.8127,
+          "startFrame": 42225,
+          "endFrame": 42409
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_13_pull_plug_fork",
+      "label": "Pulling the Plug & Fork in the Road",
+      "startSec": 706.9667,
+      "endSec": 719.5667,
+      "startFrame": 42418,
+      "endFrame": 43174,
+      "voiceStartSec": 706.9827,
+      "voiceEndSec": 719.5609,
+      "voiceStartFrame": 42419,
+      "voiceEndFrame": 43174,
+      "transcript": "the old comforting idea of just pulling the plug stops working. Which leaves the world standing in front of a massive fork in the road as we head into 2027.",
+      "transitionIn": "crimson-wipe",
+      "cues": [
+        {
+          "index": 299,
+          "text": "the old comforting idea of just pulling the plug",
+          "startSec": 706.9827,
+          "endSec": 711.1227,
+          "startFrame": 42419,
+          "endFrame": 42667
+        },
+        {
+          "index": 300,
+          "text": "stops",
+          "startSec": 711.2418,
+          "endSec": 712.8618,
+          "startFrame": 42675,
+          "endFrame": 42772
+        },
+        {
+          "index": 301,
+          "text": "working.",
+          "startSec": 712.9563,
+          "endSec": 714.6463,
+          "startFrame": 42777,
+          "endFrame": 42879
+        },
+        {
+          "index": 302,
+          "text": "Which leaves the world standing in front of a massive fork in the road as we head into 2027.",
+          "startSec": 714.7709,
+          "endSec": 719.4109,
+          "startFrame": 42886,
+          "endFrame": 43165
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_14_road1_tutor",
+      "label": "Road 1: World-Class Personal Tutor",
+      "startSec": 719.5667,
+      "endSec": 729.4667,
+      "startFrame": 43174,
+      "endFrame": 43768,
+      "voiceStartSec": 719.5809,
+      "voiceEndSec": 729.4545,
+      "voiceStartFrame": 43175,
+      "voiceEndFrame": 43767,
+      "transcript": "Road One looks like the greatest breakthrough in human history. Every child on Earth, whether in a wealthy suburb or a remote village, gets a patient, world-class personal tutor for pennies.",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 303,
+          "text": "Road One looks like the greatest breakthrough in human history.",
+          "startSec": 719.5809,
+          "endSec": 722.5409,
+          "startFrame": 43175,
+          "endFrame": 43352
+        },
+        {
+          "index": 304,
+          "text": "Every child on Earth,",
+          "startSec": 722.6663,
+          "endSec": 723.7263,
+          "startFrame": 43360,
+          "endFrame": 43424
+        },
+        {
+          "index": 305,
+          "text": "whether in a wealthy suburb or a remote village,",
+          "startSec": 723.8263,
+          "endSec": 726.0463,
+          "startFrame": 43430,
+          "endFrame": 43563
+        },
+        {
+          "index": 306,
+          "text": "gets a patient, world-class personal tutor for pennies.",
+          "startSec": 726.1545,
+          "endSec": 729.3045,
+          "startFrame": 43569,
+          "endFrame": 43758
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_15_road1_cures",
+      "label": "Road 1: Medical Cures & Clean Energy",
+      "startSec": 729.4667,
+      "endSec": 739.6833,
+      "startFrame": 43768,
+      "endFrame": 44381,
+      "voiceStartSec": 729.4745,
+      "voiceEndSec": 739.6764,
+      "voiceStartFrame": 43768,
+      "voiceEndFrame": 44381,
+      "transcript": "Scientists compress decades of medical research into months, unlocking targeted cures for cancer, Alzheimer's, and rare genetic diseases. Clean energy breakthroughs bring down power costs,",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 307,
+          "text": "Scientists compress decades of medical research into months,",
+          "startSec": 729.4745,
+          "endSec": 732.6645,
+          "startFrame": 43768,
+          "endFrame": 43960
+        },
+        {
+          "index": 308,
+          "text": "unlocking targeted cures for cancer,",
+          "startSec": 732.7682,
+          "endSec": 734.7682,
+          "startFrame": 43966,
+          "endFrame": 44086
+        },
+        {
+          "index": 309,
+          "text": "Alzheimer's, and rare genetic diseases.",
+          "startSec": 734.8664,
+          "endSec": 736.8964,
+          "startFrame": 44092,
+          "endFrame": 44214
+        },
+        {
+          "index": 310,
+          "text": "Clean energy breakthroughs bring down power costs,",
+          "startSec": 737.0064,
+          "endSec": 739.5264,
+          "startFrame": 44220,
+          "endFrame": 44372
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_16_road1_clean_care",
+      "label": "Road 1: Clean Air & Human Care",
+      "startSec": 739.6833,
+      "endSec": 746.75,
+      "startFrame": 44381,
+      "endFrame": 44805,
+      "voiceStartSec": 739.6964,
+      "voiceEndSec": 746.7463,
+      "voiceStartFrame": 44382,
+      "voiceEndFrame": 44805,
+      "transcript": "clean up the air, and wipe out mind-numbing administrative drudgery, so humans spend more time creating, building, and caring for each other.",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 311,
+          "text": "clean up the air,",
+          "startSec": 739.6964,
+          "endSec": 740.4564,
+          "startFrame": 44382,
+          "endFrame": 44427
+        },
+        {
+          "index": 312,
+          "text": "and wipe out mind-numbing administrative drudgery,",
+          "startSec": 740.5554,
+          "endSec": 743.0354,
+          "startFrame": 44433,
+          "endFrame": 44582
+        },
+        {
+          "index": 313,
+          "text": "so humans spend more time creating, building,",
+          "startSec": 743.1372,
+          "endSec": 744.8972,
+          "startFrame": 44588,
+          "endFrame": 44694
+        },
+        {
+          "index": 314,
+          "text": "and caring for each other.",
+          "startSec": 745.0063,
+          "endSec": 746.5963,
+          "startFrame": 44700,
+          "endFrame": 44796
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_17_road2_monopolies",
+      "label": "Road 2: Ladders Snap & Monopolies",
+      "startSec": 746.75,
+      "endSec": 756.7167,
+      "startFrame": 44805,
+      "endFrame": 45403,
+      "voiceStartSec": 746.7663,
+      "voiceEndSec": 756.7145,
+      "voiceStartFrame": 44806,
+      "voiceEndFrame": 45403,
+      "transcript": "Now look at Road Two. Entry-level career ladders snap before universities can rewrite a single textbook. Trillions of dollars in new productivity pool inside a tiny handful of tech monopolies while middle-class wages stagnate.",
+      "transitionIn": "crimson-wipe",
+      "cues": [
+        {
+          "index": 315,
+          "text": "Now look at Road Two.",
+          "startSec": 746.7663,
+          "endSec": 747.7763,
+          "startFrame": 44806,
+          "endFrame": 44867
+        },
+        {
+          "index": 316,
+          "text": "Entry-level career ladders snap before universities can rewrite a single textbook.",
+          "startSec": 747.9063,
+          "endSec": 752.0163,
+          "startFrame": 44874,
+          "endFrame": 45121
+        },
+        {
+          "index": 317,
+          "text": "Trillions of dollars in new productivity pool inside a tiny handful of tech monopolies while middle-class wages stagnate.",
+          "startSec": 752.1445,
+          "endSec": 756.5645,
+          "startFrame": 45129,
+          "endFrame": 45394
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_18_road2_deepfakes",
+      "label": "Road 2: Deepfakes & Surveillance",
+      "startSec": 756.7167,
+      "endSec": 767.0,
+      "startFrame": 45403,
+      "endFrame": 46020,
+      "voiceStartSec": 756.7345,
+      "voiceEndSec": 766.9864,
+      "voiceStartFrame": 45404,
+      "voiceEndFrame": 46019,
+      "transcript": "Hyper-realistic deepfakes shatter public trust until nobody believes a single video on their phone. Governments weaponize AI for automated drones, total digital surveillance, and information control,",
+      "transitionIn": "flash-cut",
+      "cues": [
+        {
+          "index": 318,
+          "text": "Hyper-realistic deepfakes shatter public trust",
+          "startSec": 756.7345,
+          "endSec": 758.4345,
+          "startFrame": 45404,
+          "endFrame": 45506
+        },
+        {
+          "index": 319,
+          "text": "until nobody believes a single video on their phone.",
+          "startSec": 758.5482,
+          "endSec": 761.3982,
+          "startFrame": 45513,
+          "endFrame": 45684
+        },
+        {
+          "index": 320,
+          "text": "Governments weaponize AI for automated drones, total digital surveillance,",
+          "startSec": 761.4982,
+          "endSec": 764.0482,
+          "startFrame": 45690,
+          "endFrame": 45843
+        },
+        {
+          "index": 321,
+          "text": "and",
+          "startSec": 764.1636,
+          "endSec": 764.2136,
+          "startFrame": 45850,
+          "endFrame": 45853
+        },
+        {
+          "index": 322,
+          "text": "information control,",
+          "startSec": 764.3064,
+          "endSec": 766.8364,
+          "startFrame": 45858,
+          "endFrame": 46010
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_19_glimpses_both_roads",
+      "label": "Underclass & Both Roads Today",
+      "startSec": 767.0,
+      "endSec": 780.6,
+      "startFrame": 46020,
+      "endFrame": 46836,
+      "voiceStartSec": 767.0064,
+      "voiceEndSec": 780.5872,
+      "voiceStartFrame": 46020,
+      "voiceEndFrame": 46835,
+      "transcript": "quietly locking ordinary citizens into a permanent economic underclass. Here is the truth nobody wants to hear: right now, we are already seeing glimpses of both roads at the exact same time.",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 323,
+          "text": "quietly locking ordinary citizens",
+          "startSec": 767.0064,
+          "endSec": 768.2264,
+          "startFrame": 46020,
+          "endFrame": 46094
+        },
+        {
+          "index": 324,
+          "text": "into a permanent",
+          "startSec": 768.3227,
+          "endSec": 769.4927,
+          "startFrame": 46099,
+          "endFrame": 46170
+        },
+        {
+          "index": 325,
+          "text": "economic underclass.",
+          "startSec": 769.61,
+          "endSec": 773.61,
+          "startFrame": 46177,
+          "endFrame": 46417
+        },
+        {
+          "index": 326,
+          "text": "Here is the truth nobody wants to hear:",
+          "startSec": 773.74,
+          "endSec": 775.75,
+          "startFrame": 46424,
+          "endFrame": 46545
+        },
+        {
+          "index": 327,
+          "text": "right now,",
+          "startSec": 775.8782,
+          "endSec": 776.5082,
+          "startFrame": 46553,
+          "endFrame": 46590
+        },
+        {
+          "index": 328,
+          "text": "we are already seeing glimpses of both roads at the exact same time.",
+          "startSec": 776.6072,
+          "endSec": 780.4372,
+          "startFrame": 46596,
+          "endFrame": 46826
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_20_citizen_guardrails",
+      "label": "Guardrails & Personal Adaptation",
+      "startSec": 780.6,
+      "endSec": 793.1,
+      "startFrame": 46836,
+      "endFrame": 47586,
+      "voiceStartSec": 780.6072,
+      "voiceEndSec": 793.0972,
+      "voiceStartFrame": 46836,
+      "voiceEndFrame": 47586,
+      "transcript": "Which road wins is not decided by an algorithm; it is decided by how loudly citizens push for guardrails and how fast you personally adapt. Because whether full superintelligence arrives in 2027 or 2035, exponential disruption is already at your doorstep.",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 329,
+          "text": "Which road wins is not decided by an algorithm;",
+          "startSec": 780.6072,
+          "endSec": 783.1172,
+          "startFrame": 46836,
+          "endFrame": 46987
+        },
+        {
+          "index": 330,
+          "text": "it is decided by how loudly citizens push for guardrails",
+          "startSec": 783.2354,
+          "endSec": 786.5254,
+          "startFrame": 46994,
+          "endFrame": 47192
+        },
+        {
+          "index": 331,
+          "text": "and how fast you personally adapt.",
+          "startSec": 786.6354,
+          "endSec": 788.6954,
+          "startFrame": 47198,
+          "endFrame": 47322
+        },
+        {
+          "index": 332,
+          "text": "Because whether full superintelligence arrives in 2027 or 2035, exponential disruption is already at your doorstep.",
+          "startSec": 788.8072,
+          "endSec": 792.9472,
+          "startFrame": 47328,
+          "endFrame": 47577
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a5_21_survival_playbook_intro",
+      "label": "2027 Data-Backed Survival Playbook",
+      "startSec": 793.1,
+      "endSec": 803.1333,
+      "startFrame": 47586,
+      "endFrame": 48188,
+      "voiceStartSec": 793.1172,
+      "voiceEndSec": 803.1191,
+      "voiceStartFrame": 47587,
+      "voiceEndFrame": 48187,
+      "transcript": "So stop waiting for politicians or tech billionaires to rescue you. Here is the exact, data-backed survival playbook for 2027.",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 333,
+          "text": "So stop waiting",
+          "startSec": 793.1172,
+          "endSec": 794.4872,
+          "startFrame": 47587,
+          "endFrame": 47669
+        },
+        {
+          "index": 334,
+          "text": "for politicians or tech billionaires to rescue you.",
+          "startSec": 794.58,
+          "endSec": 795.74,
+          "startFrame": 47675,
+          "endFrame": 47744
+        },
+        {
+          "index": 335,
+          "text": "Here is the exact, data-backed survival playbook",
+          "startSec": 795.8572,
+          "endSec": 799.1172,
+          "startFrame": 47751,
+          "endFrame": 47947
+        },
+        {
+          "index": 336,
+          "text": "for 2027.",
+          "startSec": 799.2291,
+          "endSec": 802.9691,
+          "startFrame": 47954,
+          "endFrame": 48178
+        }
+      ],
+      "act": 5
+    },
+    {
+      "id": "a6_01_group1_students",
+      "label": "Group 1: Students & Parents",
+      "startSec": 803.1333,
+      "endSec": 810.05,
+      "startFrame": 48188,
+      "endFrame": 48603,
+      "voiceStartSec": 803.1391,
+      "voiceEndSec": 810.0327,
+      "voiceStartFrame": 48188,
+      "voiceEndFrame": 48602,
+      "transcript": "Let us break this down into four clear groups, starting with students and parents. Stop treating AI like a homework vending machine.",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 337,
+          "text": "Let us break this down into four clear groups,",
+          "startSec": 803.1391,
+          "endSec": 805.3991,
+          "startFrame": 48188,
+          "endFrame": 48324
+        },
+        {
+          "index": 338,
+          "text": "starting with students and parents.",
+          "startSec": 805.5027,
+          "endSec": 807.0627,
+          "startFrame": 48330,
+          "endFrame": 48424
+        },
+        {
+          "index": 339,
+          "text": "Stop treating AI like a homework vending machine.",
+          "startSec": 807.1927,
+          "endSec": 809.8827,
+          "startFrame": 48432,
+          "endFrame": 48593
+        }
+      ],
+      "act": 6
+    },
+    {
+      "id": "a6_02_wharton_turkey_study",
+      "label": "Wharton PNAS Turkey Math Study",
+      "startSec": 810.05,
+      "endSec": 822.1333,
+      "startFrame": 48603,
+      "endFrame": 49328,
+      "voiceStartSec": 810.0527,
+      "voiceEndSec": 822.1236,
+      "voiceStartFrame": 48603,
+      "voiceEndFrame": 49327,
+      "transcript": "Look at a landmark field study published in the Proceedings of the National Academy of Sciences by Wharton researchers tracking nearly 1,000 high school math students in Turkey. During practice sessions, students handed plain ChatGPT",
+      "transitionIn": "paper-tear",
+      "cues": [
+        {
+          "index": 340,
+          "text": "Look at a landmark field study published in the Proceedings of the National Academy of Sciences by Wharton researchers tracking nearly 1,000 high school math students in Turkey.",
+          "startSec": 810.0527,
+          "endSec": 818.6827,
+          "startFrame": 48603,
+          "endFrame": 49121
+        },
+        {
+          "index": 341,
+          "text": "During practice sessions,",
+          "startSec": 818.8127,
+          "endSec": 819.9127,
+          "startFrame": 49129,
+          "endFrame": 49195
+        },
+        {
+          "index": 342,
+          "text": "students handed plain ChatGPT",
+          "startSec": 820.0136,
+          "endSec": 821.9736,
+          "startFrame": 49201,
+          "endFrame": 49318
+        }
+      ],
+      "act": 6
+    },
+    {
+      "id": "a6_03_practice_48_exam_drop",
+      "label": "+48% Practice -> -17% Real Exam",
+      "startSec": 822.1333,
+      "endSec": 835.9333,
+      "startFrame": 49328,
+      "endFrame": 50156,
+      "voiceStartSec": 822.1436,
+      "voiceEndSec": 835.9281,
+      "voiceStartFrame": 49329,
+      "voiceEndFrame": 50156,
+      "transcript": "scored 48% higher than everyone else. On the surface, it looked like an educational miracle. Then the researchers took AI away for the real exam. Those exact same students scored 17% worse than kids who had never touched AI at all.",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 343,
+          "text": "scored 48% higher than everyone else.",
+          "startSec": 822.1436,
+          "endSec": 824.7936,
+          "startFrame": 49329,
+          "endFrame": 49488
+        },
+        {
+          "index": 344,
+          "text": "On the surface,",
+          "startSec": 824.92,
+          "endSec": 825.54,
+          "startFrame": 49495,
+          "endFrame": 49532
+        },
+        {
+          "index": 345,
+          "text": "it looked like an educational miracle.",
+          "startSec": 825.6418,
+          "endSec": 827.2718,
+          "startFrame": 49539,
+          "endFrame": 49636
+        },
+        {
+          "index": 346,
+          "text": "Then the researchers took AI away for the real exam.",
+          "startSec": 827.4018,
+          "endSec": 830.3418,
+          "startFrame": 49644,
+          "endFrame": 49821
+        },
+        {
+          "index": 347,
+          "text": "Those exact same students",
+          "startSec": 830.4709,
+          "endSec": 831.9009,
+          "startFrame": 49828,
+          "endFrame": 49914
+        },
+        {
+          "index": 348,
+          "text": "scored 17% worse than kids who had never touched AI at all.",
+          "startSec": 831.9981,
+          "endSec": 835.7781,
+          "startFrame": 49920,
+          "endFrame": 50147
+        }
+      ],
+      "act": 6
+    },
+    {
+      "id": "a6_04_hollowed_coach_setup",
+      "label": "Hollowed Out vs Strict Coach AI",
+      "startSec": 835.9333,
+      "endSec": 847.85,
+      "startFrame": 50156,
+      "endFrame": 50871,
+      "voiceStartSec": 835.9481,
+      "voiceEndSec": 847.84,
+      "voiceStartFrame": 50157,
+      "voiceEndFrame": 50870,
+      "transcript": "Why? Because copying instant answers hollowed out their actual brain muscle. Meanwhile, a third group used the exact same AI, except it was set up as a strict coach that gave step-by-step hints instead of final answers.",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 349,
+          "text": "Why?",
+          "startSec": 835.9481,
+          "endSec": 836.2881,
+          "startFrame": 50157,
+          "endFrame": 50177
+        },
+        {
+          "index": 350,
+          "text": "Because copying instant answers hollowed out their actual brain muscle.",
+          "startSec": 836.4109,
+          "endSec": 840.0009,
+          "startFrame": 50185,
+          "endFrame": 50400
+        },
+        {
+          "index": 351,
+          "text": "Meanwhile,",
+          "startSec": 840.1309,
+          "endSec": 840.5909,
+          "startFrame": 50408,
+          "endFrame": 50435
+        },
+        {
+          "index": 352,
+          "text": "a third group used the exact same AI,",
+          "startSec": 840.69,
+          "endSec": 842.88,
+          "startFrame": 50441,
+          "endFrame": 50573
+        },
+        {
+          "index": 353,
+          "text": "except it was set up as a strict coach",
+          "startSec": 842.9909,
+          "endSec": 844.8209,
+          "startFrame": 50579,
+          "endFrame": 50689
+        },
+        {
+          "index": 354,
+          "text": "that gave step-by-step hints instead of final answers.",
+          "startSec": 844.92,
+          "endSec": 847.69,
+          "startFrame": 50695,
+          "endFrame": 50861
+        }
+      ],
+      "act": 6
+    },
+    {
+      "id": "a6_05_coach_127_zero_drop",
+      "label": "Coach AI: +127% & Zero Drop",
+      "startSec": 847.85,
+      "endSec": 856.3333,
+      "startFrame": 50871,
+      "endFrame": 51380,
+      "voiceStartSec": 847.86,
+      "voiceEndSec": 856.3209,
+      "voiceStartFrame": 50872,
+      "voiceEndFrame": 51379,
+      "transcript": "Those students jumped 127% in practice and suffered zero drop on the real exam. Same AI, completely opposite result.",
+      "transitionIn": "flash-cut",
+      "cues": [
+        {
+          "index": 355,
+          "text": "Those students jumped 127% in practice",
+          "startSec": 847.86,
+          "endSec": 851.27,
+          "startFrame": 50872,
+          "endFrame": 51076
+        },
+        {
+          "index": 356,
+          "text": "and suffered zero drop on the real exam.",
+          "startSec": 851.3627,
+          "endSec": 853.5527,
+          "startFrame": 51082,
+          "endFrame": 51213
+        },
+        {
+          "index": 357,
+          "text": "Same AI,",
+          "startSec": 853.6736,
+          "endSec": 854.5736,
+          "startFrame": 51220,
+          "endFrame": 51274
+        },
+        {
+          "index": 358,
+          "text": "completely opposite result.",
+          "startSec": 854.6709,
+          "endSec": 856.1709,
+          "startFrame": 51280,
+          "endFrame": 51370
+        }
+      ],
+      "act": 6
+    },
+    {
+      "id": "a6_06_quiz_logic",
+      "label": "Quiz You & Spot Flaws",
+      "startSec": 856.3333,
+      "endSec": 868.4,
+      "startFrame": 51380,
+      "endFrame": 52104,
+      "voiceStartSec": 856.3409,
+      "voiceEndSec": 868.3972,
+      "voiceStartFrame": 51380,
+      "voiceEndFrame": 52104,
+      "transcript": "Never ask AI to just give you the answer. Tell it to quiz you, spot the flaw in your logic, and refuse to show the solution until you try. And stop betting your entire future on memorizing textbook facts for a paper degree.",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 359,
+          "text": "Never ask AI to just give you the answer.",
+          "startSec": 856.3409,
+          "endSec": 858.6309,
+          "startFrame": 51380,
+          "endFrame": 51518
+        },
+        {
+          "index": 360,
+          "text": "Tell it to quiz you,",
+          "startSec": 858.7472,
+          "endSec": 859.6572,
+          "startFrame": 51525,
+          "endFrame": 51579
+        },
+        {
+          "index": 361,
+          "text": "spot the flaw in your logic,",
+          "startSec": 859.759,
+          "endSec": 861.139,
+          "startFrame": 51586,
+          "endFrame": 51668
+        },
+        {
+          "index": 362,
+          "text": "and refuse to show the solution until you try.",
+          "startSec": 861.239,
+          "endSec": 863.769,
+          "startFrame": 51674,
+          "endFrame": 51826
+        },
+        {
+          "index": 363,
+          "text": "And stop betting your entire future on memorizing textbook facts for a paper degree.",
+          "startSec": 863.8872,
+          "endSec": 868.2472,
+          "startFrame": 51833,
+          "endFrame": 52095
+        }
+      ],
+      "act": 6
+    },
+    {
+      "id": "a6_07_real_projects_internships",
+      "label": "Real Projects, Internships & Hallucinations",
+      "startSec": 868.4,
+      "endSec": 875.45,
+      "startFrame": 52104,
+      "endFrame": 52527,
+      "voiceStartSec": 868.4172,
+      "voiceEndSec": 875.4354,
+      "voiceStartFrame": 52105,
+      "voiceEndFrame": 52526,
+      "transcript": "Build real projects, chase internships, practice speaking clearly, and learn how to catch AI when it confidently hallucinates.",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 364,
+          "text": "Build real projects,",
+          "startSec": 868.4172,
+          "endSec": 869.7872,
+          "startFrame": 52105,
+          "endFrame": 52187
+        },
+        {
+          "index": 365,
+          "text": "chase internships,",
+          "startSec": 869.889,
+          "endSec": 870.879,
+          "startFrame": 52193,
+          "endFrame": 52253
+        },
+        {
+          "index": 366,
+          "text": "practice speaking clearly,",
+          "startSec": 870.9845,
+          "endSec": 872.2545,
+          "startFrame": 52259,
+          "endFrame": 52335
+        },
+        {
+          "index": 367,
+          "text": "and learn how to catch AI when it confidently hallucinates.",
+          "startSec": 872.3554,
+          "endSec": 875.2854,
+          "startFrame": 52341,
+          "endFrame": 52517
+        }
+      ],
+      "act": 6
+    },
+    {
+      "id": "a6_08_group2_audit_tasks",
+      "label": "Group 2: Audit Tasks, Not Job Title",
+      "startSec": 875.45,
+      "endSec": 884.6333,
+      "startFrame": 52527,
+      "endFrame": 53078,
+      "voiceStartSec": 875.4554,
+      "voiceEndSec": 884.6209,
+      "voiceStartFrame": 52527,
+      "voiceEndFrame": 53077,
+      "transcript": "Second, if you already have a job, audit your tasks, not your job title. As Stanford's Erik Brynjolfsson puts it, almost no job is 100% automatable overnight, yet almost every job has pieces AI will devour.",
+      "transitionIn": "crimson-wipe",
+      "cues": [
+        {
+          "index": 368,
+          "text": "Second,",
+          "startSec": 875.4554,
+          "endSec": 875.8454,
+          "startFrame": 52527,
+          "endFrame": 52551
+        },
+        {
+          "index": 369,
+          "text": "if you already have a job,",
+          "startSec": 875.9654,
+          "endSec": 877.1554,
+          "startFrame": 52558,
+          "endFrame": 52629
+        },
+        {
+          "index": 370,
+          "text": "audit your tasks,",
+          "startSec": 877.2591,
+          "endSec": 878.2491,
+          "startFrame": 52636,
+          "endFrame": 52695
+        },
+        {
+          "index": 371,
+          "text": "not your job title.",
+          "startSec": 878.3418,
+          "endSec": 879.3418,
+          "startFrame": 52701,
+          "endFrame": 52761
+        },
+        {
+          "index": 372,
+          "text": "As Stanford's Erik Brynjolfsson puts it,",
+          "startSec": 879.4672,
+          "endSec": 881.2772,
+          "startFrame": 52768,
+          "endFrame": 52877
+        },
+        {
+          "index": 373,
+          "text": "almost no job is 100% automatable overnight, yet almost every job has pieces AI will devour.",
+          "startSec": 881.3809,
+          "endSec": 884.4709,
+          "startFrame": 52883,
+          "endFrame": 53068
+        }
+      ],
+      "act": 6
+    },
+    {
+      "id": "a6_09_prompts_like_email",
+      "label": "Prompts in 2027 = Email in 2005",
+      "startSec": 884.6333,
+      "endSec": 895.75,
+      "startFrame": 53078,
+      "endFrame": 53745,
+      "voiceStartSec": 884.6409,
+      "voiceEndSec": 895.7436,
+      "voiceStartFrame": 53078,
+      "voiceEndFrame": 53745,
+      "transcript": "Knowing how to type prompts into a chatbot in 2027 is like knowing how to send an email in 2005: it is the bare minimum, not job security.",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 374,
+          "text": "Knowing how to type prompts into a chatbot in 2027",
+          "startSec": 884.6409,
+          "endSec": 887.6509,
+          "startFrame": 53078,
+          "endFrame": 53259
+        },
+        {
+          "index": 375,
+          "text": "is like knowing how to send an email in 2005:",
+          "startSec": 887.7791,
+          "endSec": 890.6091,
+          "startFrame": 53267,
+          "endFrame": 53437
+        },
+        {
+          "index": 376,
+          "text": "it is the bare minimum,",
+          "startSec": 890.7109,
+          "endSec": 893.1609,
+          "startFrame": 53443,
+          "endFrame": 53590
+        },
+        {
+          "index": 377,
+          "text": "not",
+          "startSec": 893.2736,
+          "endSec": 894.4936,
+          "startFrame": 53596,
+          "endFrame": 53670
+        },
+        {
+          "index": 378,
+          "text": "job security.",
+          "startSec": 894.5936,
+          "endSec": 895.5936,
+          "startFrame": 53676,
+          "endFrame": 53736
+        }
+      ],
+      "act": 6
+    },
+    {
+      "id": "a6_10_automate_routine",
+      "label": "Automate Your Repetitive Tasks",
+      "startSec": 895.75,
+      "endSec": 906.8333,
+      "startFrame": 53745,
+      "endFrame": 54410,
+      "voiceStartSec": 895.7636,
+      "voiceEndSec": 906.8154,
+      "voiceStartFrame": 53746,
+      "voiceEndFrame": 54409,
+      "transcript": "This week, write down every repetitive task you perform the exact same way over and over. Automate those yourself first. Then deliberately move your hours into the three human moats software cannot own:",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 379,
+          "text": "This week,",
+          "startSec": 895.7636,
+          "endSec": 896.2136,
+          "startFrame": 53746,
+          "endFrame": 53773
+        },
+        {
+          "index": 380,
+          "text": "write down every repetitive task you perform the exact same way over and over.",
+          "startSec": 896.3173,
+          "endSec": 900.4773,
+          "startFrame": 53779,
+          "endFrame": 54029
+        },
+        {
+          "index": 381,
+          "text": "Automate those yourself first.",
+          "startSec": 900.5864,
+          "endSec": 902.2764,
+          "startFrame": 54035,
+          "endFrame": 54137
+        },
+        {
+          "index": 382,
+          "text": "Then deliberately move your hours into the three human moats software cannot own:",
+          "startSec": 902.3954,
+          "endSec": 906.6654,
+          "startFrame": 54144,
+          "endFrame": 54400
+        }
+      ],
+      "act": 6
+    },
+    {
+      "id": "a6_11_three_moats_cash",
+      "label": "Three Human Moats & Cash Buffer",
+      "startSec": 906.8333,
+      "endSec": 920.45,
+      "startFrame": 54410,
+      "endFrame": 55227,
+      "voiceStartSec": 906.8354,
+      "voiceEndSec": 920.4436,
+      "voiceStartFrame": 54410,
+      "voiceEndFrame": 55227,
+      "transcript": "defining the right problem, building deep trust with real people, and taking personal accountability for high-stakes judgment calls. And quietly build a multi-month emergency cash buffer so you have breathing room to pivot if your industry shifts faster than your employer does.",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 383,
+          "text": "defining the right problem,",
+          "startSec": 906.8354,
+          "endSec": 908.0154,
+          "startFrame": 54410,
+          "endFrame": 54481
+        },
+        {
+          "index": 384,
+          "text": "building deep trust with real people,",
+          "startSec": 908.1245,
+          "endSec": 910.0345,
+          "startFrame": 54487,
+          "endFrame": 54602
+        },
+        {
+          "index": 385,
+          "text": "and taking personal accountability for high-stakes judgment calls.",
+          "startSec": 910.1418,
+          "endSec": 913.2018,
+          "startFrame": 54609,
+          "endFrame": 54792
+        },
+        {
+          "index": 386,
+          "text": "And quietly build a multi-month emergency cash buffer so you have breathing room to pivot if your industry shifts faster than your employer does.",
+          "startSec": 913.3236,
+          "endSec": 920.2936,
+          "startFrame": 54799,
+          "endFrame": 55218
+        }
+      ],
+      "act": 6
+    },
+    {
+      "id": "a6_12_group3_77pct_failures",
+      "label": "Group 3: 77% Messy Data Failures",
+      "startSec": 920.45,
+      "endSec": 930.2833,
+      "startFrame": 55227,
+      "endFrame": 55817,
+      "voiceStartSec": 920.4636,
+      "voiceEndSec": 930.2654,
+      "voiceStartFrame": 55228,
+      "voiceEndFrame": 55816,
+      "transcript": "Third, if you run a business, stop wasting money chasing flashy AI demos. Stanford business research found that 77% of the toughest AI failures inside companies",
+      "transitionIn": "paper-tear",
+      "cues": [
+        {
+          "index": 387,
+          "text": "Third,",
+          "startSec": 920.4636,
+          "endSec": 920.8236,
+          "startFrame": 55228,
+          "endFrame": 55249
+        },
+        {
+          "index": 388,
+          "text": "if you run a business,",
+          "startSec": 920.9309,
+          "endSec": 921.8409,
+          "startFrame": 55256,
+          "endFrame": 55310
+        },
+        {
+          "index": 389,
+          "text": "stop wasting money chasing flashy AI demos.",
+          "startSec": 921.9381,
+          "endSec": 924.7581,
+          "startFrame": 55316,
+          "endFrame": 55485
+        },
+        {
+          "index": 390,
+          "text": "Stanford business research found that 77% of the toughest AI failures inside companies",
+          "startSec": 924.8754,
+          "endSec": 930.1154,
+          "startFrame": 55493,
+          "endFrame": 55807
+        }
+      ],
+      "act": 6
+    },
+    {
+      "id": "a6_13_clean_workflow_humans",
+      "label": "Clean Workflow & Keep Humans in Charge",
+      "startSec": 930.2833,
+      "endSec": 943.4167,
+      "startFrame": 55817,
+      "endFrame": 56605,
+      "voiceStartSec": 930.2854,
+      "voiceEndSec": 943.4072,
+      "voiceStartFrame": 55817,
+      "voiceEndFrame": 56604,
+      "transcript": "have nothing to do with the AI model itself. They happen because of messy data and broken internal workflows. Pick one boring repetitive bottleneck, like invoice checking, bookkeeping errors, or basic customer triage. Clean up that workflow,",
+      "transitionIn": "cut",
+      "cues": [
+        {
+          "index": 391,
+          "text": "have nothing to do with the AI model itself.",
+          "startSec": 930.2854,
+          "endSec": 932.5054,
+          "startFrame": 55817,
+          "endFrame": 55950
+        },
+        {
+          "index": 392,
+          "text": "They happen because of messy data and broken internal workflows.",
+          "startSec": 932.6345,
+          "endSec": 935.9545,
+          "startFrame": 55958,
+          "endFrame": 56157
+        },
+        {
+          "index": 393,
+          "text": "Pick one boring repetitive bottleneck,",
+          "startSec": 936.0845,
+          "endSec": 938.3345,
+          "startFrame": 56165,
+          "endFrame": 56300
+        },
+        {
+          "index": 394,
+          "text": "like",
+          "startSec": 938.4445,
+          "endSec": 938.5945,
+          "startFrame": 56307,
+          "endFrame": 56316
+        },
+        {
+          "index": 395,
+          "text": "invoice checking,",
+          "startSec": 938.6881,
+          "endSec": 939.4581,
+          "startFrame": 56321,
+          "endFrame": 56367
+        },
+        {
+          "index": 396,
+          "text": "bookkeeping errors,",
+          "startSec": 939.5636,
+          "endSec": 940.4236,
+          "startFrame": 56374,
+          "endFrame": 56425
+        },
+        {
+          "index": 397,
+          "text": "or basic customer triage.",
+          "startSec": 940.52,
+          "endSec": 941.99,
+          "startFrame": 56431,
+          "endFrame": 56519
+        },
+        {
+          "index": 398,
+          "text": "Clean up that workflow,",
+          "startSec": 942.1172,
+          "endSec": 943.2572,
+          "startFrame": 56527,
+          "endFrame": 56595
+        }
+      ],
+      "act": 6
+    },
+    {
+      "id": "a6_14_group4_habit1_verify",
+      "label": "Humans in Charge & Verify Sources",
+      "startSec": 943.4167,
+      "endSec": 955.3833,
+      "startFrame": 56605,
+      "endFrame": 57323,
+      "voiceStartSec": 943.4272,
+      "voiceEndSec": 955.3727,
+      "voiceStartFrame": 56606,
+      "voiceEndFrame": 57322,
+      "transcript": "automate it cleanly, and keep real humans firmly in charge of money and customer trust. Finally, lock in two permanent habits for 2027. First, never blindly believe a shocking photo, voice note, or viral clip on your feed;",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 399,
+          "text": "automate it cleanly,",
+          "startSec": 943.4272,
+          "endSec": 944.4272,
+          "startFrame": 56606,
+          "endFrame": 56666
+        },
+        {
+          "index": 400,
+          "text": "and keep real humans firmly in charge of money and customer trust.",
+          "startSec": 944.5309,
+          "endSec": 948.2109,
+          "startFrame": 56672,
+          "endFrame": 56893
+        },
+        {
+          "index": 401,
+          "text": "Finally,",
+          "startSec": 948.3409,
+          "endSec": 948.8109,
+          "startFrame": 56900,
+          "endFrame": 56929
+        },
+        {
+          "index": 402,
+          "text": "lock in two permanent habits for 2027.",
+          "startSec": 948.9154,
+          "endSec": 951.5354,
+          "startFrame": 56935,
+          "endFrame": 57092
+        },
+        {
+          "index": 403,
+          "text": "First,",
+          "startSec": 951.6654,
+          "endSec": 952.0254,
+          "startFrame": 57100,
+          "endFrame": 57122
+        },
+        {
+          "index": 404,
+          "text": "never blindly believe a shocking photo, voice note, or viral clip on your feed;",
+          "startSec": 952.1327,
+          "endSec": 955.2227,
+          "startFrame": 57128,
+          "endFrame": 57313
+        }
+      ],
+      "act": 6
+    },
+    {
+      "id": "a6_15_habit2_safety_rules",
+      "label": "Verify Primary Source & Smart Safety Rules",
+      "startSec": 955.3833,
+      "endSec": 966.2667,
+      "startFrame": 57323,
+      "endFrame": 57976,
+      "voiceStartSec": 955.3927,
+      "voiceEndSec": 966.259,
+      "voiceStartFrame": 57324,
+      "voiceEndFrame": 57976,
+      "transcript": "verify the primary source every single time. Second, stay informed and put real pressure on leaders to build smart safety rules before the race outruns everyone. We cannot control",
+      "transitionIn": "zoom-punch",
+      "cues": [
+        {
+          "index": 405,
+          "text": "verify the primary source every single time.",
+          "startSec": 955.3927,
+          "endSec": 956.7327,
+          "startFrame": 57324,
+          "endFrame": 57404
+        },
+        {
+          "index": 406,
+          "text": "Second,",
+          "startSec": 956.8509,
+          "endSec": 958.3809,
+          "startFrame": 57411,
+          "endFrame": 57503
+        },
+        {
+          "index": 407,
+          "text": "stay informed",
+          "startSec": 958.4754,
+          "endSec": 959.5354,
+          "startFrame": 57509,
+          "endFrame": 57572
+        },
+        {
+          "index": 408,
+          "text": "and",
+          "startSec": 959.6654,
+          "endSec": 960.0754,
+          "startFrame": 57580,
+          "endFrame": 57605
+        },
+        {
+          "index": 409,
+          "text": "put real pressure on leaders",
+          "startSec": 960.1818,
+          "endSec": 961.0418,
+          "startFrame": 57611,
+          "endFrame": 57663
+        },
+        {
+          "index": 410,
+          "text": "to build smart safety rules before the race outruns everyone.",
+          "startSec": 961.139,
+          "endSec": 964.329,
+          "startFrame": 57668,
+          "endFrame": 57860
+        },
+        {
+          "index": 411,
+          "text": "We cannot control",
+          "startSec": 964.429,
+          "endSec": 966.109,
+          "startFrame": 57866,
+          "endFrame": 57967
+        }
+      ],
+      "act": 6
+    },
+    {
+      "id": "a6_16_ride_the_wave",
+      "label": "Ride the Wave, Not Flattened",
+      "startSec": 966.2667,
+      "endSec": 975.6667,
+      "startFrame": 57976,
+      "endFrame": 58540,
+      "voiceStartSec": 966.279,
+      "voiceEndSec": 975.6627,
+      "voiceStartFrame": 57977,
+      "voiceEndFrame": 58540,
+      "transcript": "how fast the next AI model drops. We can completely control whether we spend the next 12 months getting flattened by this wave or learning how to ride it. And if you want to see",
+      "transitionIn": "whip-slide",
+      "cues": [
+        {
+          "index": 412,
+          "text": "how fast the next AI model drops.",
+          "startSec": 966.279,
+          "endSec": 969.249,
+          "startFrame": 57977,
+          "endFrame": 58155
+        },
+        {
+          "index": 413,
+          "text": "We can completely control whether we spend the next 12 months getting flattened by this wave or learning how to ride it.",
+          "startSec": 969.36,
+          "endSec": 974.26,
+          "startFrame": 58162,
+          "endFrame": 58456
+        },
+        {
+          "index": 414,
+          "text": "And if you want to see",
+          "startSec": 974.3727,
+          "endSec": 975.5127,
+          "startFrame": 58462,
+          "endFrame": 58531
+        }
+      ],
+      "act": 6
+    },
+    {
+      "id": "a6_17_380m_bottleneck_cta",
+      "label": "$380M Machine Bottleneck CTA",
+      "startSec": 975.6667,
+      "endSec": 988.3736,
+      "startFrame": 58540,
+      "endFrame": 59303,
+      "voiceStartSec": 975.6827,
+      "voiceEndSec": 988.1436,
+      "voiceStartFrame": 58541,
+      "voiceEndFrame": 59289,
+      "transcript": "the hidden physical bottleneck controlling this entire trillion-dollar AI race\u2014 the single $380 million machine that only one factory on Earth knows how to build\u2014 click the video on screen right now.",
+      "transitionIn": "crimson-wipe",
+      "cues": [
+        {
+          "index": 415,
+          "text": "the hidden physical bottleneck controlling this entire trillion-dollar AI race\u2014",
+          "startSec": 975.6827,
+          "endSec": 980.6527,
+          "startFrame": 58541,
+          "endFrame": 58839
+        },
+        {
+          "index": 416,
+          "text": "the single $380 million machine that only one factory on Earth knows how to build\u2014",
+          "startSec": 980.7527,
+          "endSec": 986.3527,
+          "startFrame": 58845,
+          "endFrame": 59181
+        },
+        {
+          "index": 417,
+          "text": "click the video on screen right now.",
+          "startSec": 986.4736,
+          "endSec": 988.1436,
+          "startFrame": 59188,
+          "endFrame": 59289
+        }
+      ],
+      "act": 6
+    }
+  ],
+  "sfxEvents": [
+    {
+      "frame": 4,
+      "sec": 0.07,
+      "kind": "boom"
+    },
+    {
+      "frame": 486,
+      "sec": 8.0927,
+      "kind": "whoosh"
+    },
+    {
+      "frame": 579,
+      "sec": 9.6545,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 1019,
+      "sec": 16.9827,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 1643,
+      "sec": 27.39,
+      "kind": "whoosh"
+    },
+    {
+      "frame": 1885,
+      "sec": 31.42,
+      "kind": "boom"
+    },
+    {
+      "frame": 2006,
+      "sec": 33.4273,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 2447,
+      "sec": 40.7881,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 3166,
+      "sec": 52.7691,
+      "kind": "whoosh"
+    },
+    {
+      "frame": 3179,
+      "sec": 52.9891,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 3629,
+      "sec": 60.4845,
+      "kind": "shutter"
+    },
+    {
+      "frame": 3691,
+      "sec": 61.5154,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 3972,
+      "sec": 66.2027,
+      "kind": "whoosh"
+    },
+    {
+      "frame": 4781,
+      "sec": 79.6909,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 4845,
+      "sec": 80.75,
+      "kind": "boom"
+    },
+    {
+      "frame": 4981,
+      "sec": 83.01,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 5632,
+      "sec": 93.8745,
+      "kind": "paper_rip"
+    },
+    {
+      "frame": 5797,
+      "sec": 96.6245,
+      "kind": "shutter"
+    },
+    {
+      "frame": 6531,
+      "sec": 108.8572,
+      "kind": "whoosh"
+    },
+    {
+      "frame": 6751,
+      "sec": 112.5163,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 7251,
+      "sec": 120.8581,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 7773,
+      "sec": 129.5445,
+      "kind": "boom"
+    },
+    {
+      "frame": 7846,
+      "sec": 130.7745,
+      "kind": "whoosh"
+    },
+    {
+      "frame": 8053,
+      "sec": 134.2127,
+      "kind": "mouse_click"
+    },
+    {
+      "frame": 8307,
+      "sec": 138.4536,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 8670,
+      "sec": 144.5081,
+      "kind": "mouse_click"
+    },
+    {
+      "frame": 8870,
+      "sec": 147.8272,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 9207,
+      "sec": 153.4472,
+      "kind": "mouse_click"
+    },
+    {
+      "frame": 9744,
+      "sec": 162.3963,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 9869,
+      "sec": 164.4863,
+      "kind": "whoosh"
+    },
+    {
+      "frame": 10554,
+      "sec": 175.8963,
+      "kind": "piano_note"
+    },
+    {
+      "frame": 10725,
+      "sec": 178.7545,
+      "kind": "piano_note"
+    },
+    {
+      "frame": 10983,
+      "sec": 183.049,
+      "kind": "piano_note"
+    },
+    {
+      "frame": 11718,
+      "sec": 195.3081,
+      "kind": "ink_draw"
+    },
+    {
+      "frame": 12073,
+      "sec": 201.2181,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 12156,
+      "sec": 202.6081,
+      "kind": "paper_rip"
+    },
+    {
+      "frame": 12562,
+      "sec": 209.3654,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 13187,
+      "sec": 219.7763,
+      "kind": "ink_draw"
+    },
+    {
+      "frame": 13649,
+      "sec": 227.4827,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 14085,
+      "sec": 234.7527,
+      "kind": "boom"
+    },
+    {
+      "frame": 14228,
+      "sec": 237.1372,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 14786,
+      "sec": 246.4372,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 15106,
+      "sec": 251.7745,
+      "kind": "paper_rip"
+    },
+    {
+      "frame": 15522,
+      "sec": 258.6981,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 16436,
+      "sec": 273.9345,
+      "kind": "ink_draw"
+    },
+    {
+      "frame": 16811,
+      "sec": 280.1763,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 17284,
+      "sec": 288.07,
+      "kind": "boom"
+    },
+    {
+      "frame": 18065,
+      "sec": 301.0781,
+      "kind": "whoosh"
+    },
+    {
+      "frame": 18520,
+      "sec": 308.6691,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 18588,
+      "sec": 309.7963,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 18652,
+      "sec": 310.8673,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 19391,
+      "sec": 323.1845,
+      "kind": "boom"
+    },
+    {
+      "frame": 19544,
+      "sec": 325.7309,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 20332,
+      "sec": 338.8627,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 20640,
+      "sec": 344.0054,
+      "kind": "ink_draw"
+    },
+    {
+      "frame": 21006,
+      "sec": 350.0991,
+      "kind": "paper_rip"
+    },
+    {
+      "frame": 21461,
+      "sec": 357.6854,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 21621,
+      "sec": 360.3454,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 22231,
+      "sec": 370.5173,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 22785,
+      "sec": 379.75,
+      "kind": "boom"
+    },
+    {
+      "frame": 23423,
+      "sec": 390.3863,
+      "kind": "ink_draw"
+    },
+    {
+      "frame": 23757,
+      "sec": 395.9563,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 24274,
+      "sec": 404.5664,
+      "kind": "mouse_click"
+    },
+    {
+      "frame": 24994,
+      "sec": 416.5645,
+      "kind": "alarm_riser"
+    },
+    {
+      "frame": 25064,
+      "sec": 417.7273,
+      "kind": "boom"
+    },
+    {
+      "frame": 25349,
+      "sec": 422.4773,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 26158,
+      "sec": 435.9736,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 26549,
+      "sec": 442.4836,
+      "kind": "whoosh"
+    },
+    {
+      "frame": 26854,
+      "sec": 447.5627,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 27420,
+      "sec": 457.0027,
+      "kind": "boom"
+    },
+    {
+      "frame": 27670,
+      "sec": 461.1609,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 28029,
+      "sec": 467.1573,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 28381,
+      "sec": 473.0091,
+      "kind": "paper_rip"
+    },
+    {
+      "frame": 28862,
+      "sec": 481.0409,
+      "kind": "shutter"
+    },
+    {
+      "frame": 29149,
+      "sec": 485.8209,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 30121,
+      "sec": 502.0245,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 30307,
+      "sec": 505.1091,
+      "kind": "boom"
+    },
+    {
+      "frame": 30764,
+      "sec": 512.7254,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 31542,
+      "sec": 525.7054,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 31710,
+      "sec": 528.5081,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 32496,
+      "sec": 541.6036,
+      "kind": "boom"
+    },
+    {
+      "frame": 32863,
+      "sec": 547.7154,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 33192,
+      "sec": 553.1972,
+      "kind": "alarm_riser"
+    },
+    {
+      "frame": 33522,
+      "sec": 558.6927,
+      "kind": "whoosh"
+    },
+    {
+      "frame": 34041,
+      "sec": 567.3472,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 34472,
+      "sec": 574.5345,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 34547,
+      "sec": 575.7754,
+      "kind": "boom"
+    },
+    {
+      "frame": 35014,
+      "sec": 583.5636,
+      "kind": "paper_rip"
+    },
+    {
+      "frame": 35144,
+      "sec": 585.7309,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 35595,
+      "sec": 593.2527,
+      "kind": "ink_draw"
+    },
+    {
+      "frame": 35846,
+      "sec": 597.4309,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 36019,
+      "sec": 600.3109,
+      "kind": "paper_rip"
+    },
+    {
+      "frame": 36316,
+      "sec": 605.2654,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 36720,
+      "sec": 612.0,
+      "kind": "shutter"
+    },
+    {
+      "frame": 37219,
+      "sec": 620.3227,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 37479,
+      "sec": 624.6536,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 37927,
+      "sec": 632.1109,
+      "kind": "boom"
+    },
+    {
+      "frame": 38453,
+      "sec": 640.8881,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 38910,
+      "sec": 648.5018,
+      "kind": "ink_draw"
+    },
+    {
+      "frame": 39330,
+      "sec": 655.5027,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 39653,
+      "sec": 660.8763,
+      "kind": "shutter"
+    },
+    {
+      "frame": 40464,
+      "sec": 674.3972,
+      "kind": "boom"
+    },
+    {
+      "frame": 40780,
+      "sec": 679.6691,
+      "kind": "alarm_riser"
+    },
+    {
+      "frame": 41209,
+      "sec": 686.8227,
+      "kind": "mouse_click"
+    },
+    {
+      "frame": 41463,
+      "sec": 691.0445,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 42083,
+      "sec": 701.38,
+      "kind": "alarm_riser"
+    },
+    {
+      "frame": 42777,
+      "sec": 712.9563,
+      "kind": "boom"
+    },
+    {
+      "frame": 43162,
+      "sec": 719.3609,
+      "kind": "whoosh"
+    },
+    {
+      "frame": 43187,
+      "sec": 719.7809,
+      "kind": "piano_note"
+    },
+    {
+      "frame": 43581,
+      "sec": 726.3545,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 43978,
+      "sec": 732.9682,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 44706,
+      "sec": 745.1063,
+      "kind": "piano_note"
+    },
+    {
+      "frame": 44812,
+      "sec": 746.8663,
+      "kind": "boom"
+    },
+    {
+      "frame": 45153,
+      "sec": 752.5445,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 45702,
+      "sec": 761.6982,
+      "kind": "alarm_riser"
+    },
+    {
+      "frame": 45864,
+      "sec": 764.4064,
+      "kind": "shutter"
+    },
+    {
+      "frame": 46189,
+      "sec": 769.81,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 46848,
+      "sec": 780.8072,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 47966,
+      "sec": 799.4291,
+      "kind": "boom"
+    },
+    {
+      "frame": 48194,
+      "sec": 803.2391,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 48603,
+      "sec": 810.0527,
+      "kind": "paper_rip"
+    },
+    {
+      "frame": 49135,
+      "sec": 818.9127,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 49341,
+      "sec": 822.3436,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 49662,
+      "sec": 827.7018,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 49932,
+      "sec": 832.1981,
+      "kind": "boom"
+    },
+    {
+      "frame": 50215,
+      "sec": 836.9109,
+      "kind": "ink_draw"
+    },
+    {
+      "frame": 50902,
+      "sec": 848.36,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 51286,
+      "sec": 854.7709,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 51531,
+      "sec": 858.8472,
+      "kind": "mouse_click"
+    },
+    {
+      "frame": 52111,
+      "sec": 868.5172,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 52527,
+      "sec": 875.4554,
+      "kind": "paper_rip"
+    },
+    {
+      "frame": 52648,
+      "sec": 877.4591,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 53108,
+      "sec": 885.1409,
+      "kind": "mouse_click"
+    },
+    {
+      "frame": 53596,
+      "sec": 893.2736,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 53809,
+      "sec": 896.8173,
+      "kind": "ink_draw"
+    },
+    {
+      "frame": 54416,
+      "sec": 906.9354,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 54823,
+      "sec": 913.7236,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 55228,
+      "sec": 920.4636,
+      "kind": "paper_rip"
+    },
+    {
+      "frame": 55565,
+      "sec": 926.0754,
+      "kind": "boom"
+    },
+    {
+      "frame": 56327,
+      "sec": 938.7881,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 56696,
+      "sec": 944.9309,
+      "kind": "marker_swipe"
+    },
+    {
+      "frame": 57164,
+      "sec": 952.7327,
+      "kind": "shutter"
+    },
+    {
+      "frame": 57417,
+      "sec": 956.9509,
+      "kind": "ui_pop"
+    },
+    {
+      "frame": 57989,
+      "sec": 966.479,
+      "kind": "boom"
+    },
+    {
+      "frame": 58528,
+      "sec": 975.4627,
+      "kind": "whoosh"
+    },
+    {
+      "frame": 58857,
+      "sec": 980.9527,
+      "kind": "sub_drop"
+    },
+    {
+      "frame": 59278,
+      "sec": 987.9636,
+      "kind": "mouse_click"
+    }
+  ]
+}

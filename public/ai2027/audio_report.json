@@ -1,0 +1,68 @@
+{
+  "slug": "ai2027",
+  "passed": true,
+  "sourceAudio": [
+    "C:\\Users\\yoges\\.gemini\\antigravity\\brain\\7b4c99b7-55ae-460f-a9cf-5330185c61cd\\.user_uploaded\\uploaded_media_1_1798227953748.mp3",
+    "C:\\Users\\yoges\\.gemini\\antigravity\\brain\\7b4c99b7-55ae-460f-a9cf-5330185c61cd\\.user_uploaded\\uploaded_media_2_1798227953748.mp3",
+    "C:\\Users\\yoges\\.gemini\\antigravity\\brain\\7b4c99b7-55ae-460f-a9cf-5330185c61cd\\.user_uploaded\\uploaded_media_0_1798227953748.mp3"
+  ],
+  "sourceDurationSec": 1082.9698,
+  "sourceChunkCount": 418,
+  "sourcePauseCount": 417,
+  "mixPath": "public/ai2027\\mix.wav",
+  "voTightPath": "ai2027-short/audio\\stem_voice_tight.wav",
+  "mixProbe": {
+    "durationSec": 988.373604,
+    "sampleRate": 48000,
+    "channels": 2,
+    "codec": "pcm_s16le"
+  },
+  "mixEbur128": {
+    "integratedLufs": -16.0,
+    "lraLu": 2.0,
+    "truePeakDbfs": -1.5
+  },
+  "voTightEbur128": {
+    "integratedLufs": -15.7,
+    "lraLu": 2.0,
+    "truePeakDbfs": -0.7
+  },
+  "mixSilencesOver250ms": [],
+  "voTightSilencesOver250ms": [],
+  "totalFrames": 59303,
+  "fps": 60,
+  "voicePartMetrics": [
+    {
+      "path": "C:\\Users\\yoges\\.gemini\\antigravity\\brain\\7b4c99b7-55ae-460f-a9cf-5330185c61cd\\.user_uploaded\\uploaded_media_1_1798227953748.mp3",
+      "rawLufs": -24.7,
+      "durationSec": 327.6278,
+      "gainDb": 1.2,
+      "targetLufs": -23.5
+    },
+    {
+      "path": "C:\\Users\\yoges\\.gemini\\antigravity\\brain\\7b4c99b7-55ae-460f-a9cf-5330185c61cd\\.user_uploaded\\uploaded_media_2_1798227953748.mp3",
+      "rawLufs": -23.5,
+      "durationSec": 550.0343,
+      "gainDb": 0.0,
+      "targetLufs": -23.5
+    },
+    {
+      "path": "C:\\Users\\yoges\\.gemini\\antigravity\\brain\\7b4c99b7-55ae-460f-a9cf-5330185c61cd\\.user_uploaded\\uploaded_media_0_1798227953748.mp3",
+      "rawLufs": -23.2,
+      "durationSec": 204.7478,
+      "gainDb": -0.3,
+      "targetLufs": -23.5
+    }
+  ],
+  "mixSampleCount": 47441933,
+  "splitParts": [
+    "mix_p1.flac",
+    "mix_p2.flac",
+    "mix_p3.flac"
+  ],
+  "splitPartSizes": {
+    "mix_p1.flac": 21465715,
+    "mix_p2.flac": 22377858,
+    "mix_p3.flac": 22186447
+  }
+}

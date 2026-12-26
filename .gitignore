@@ -7,3 +7,4 @@ dist/
 .env
 __pycache__/
 *.pyc
+public/ai2027/mix.wav

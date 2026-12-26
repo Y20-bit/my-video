@@ -1,0 +1,100 @@
+{
+  "crossfadeSec": 2.0,
+  "loopCrossfadeSec": 2.0,
+  "silenceTrimDb": -45.0,
+  "defaultDuckDepth": 0.6,
+  "tracks": [
+    {
+      "id": "act1_dark_pulse",
+      "path": "ai2027-short/audio/music/act1_dark_pulse.wav",
+      "startBeatId": "a1_01_2027_hook",
+      "endBeatId": "a1_13_rules_broke",
+      "gainDb": -7.0,
+      "duckDepth": 0.48,
+      "lowpassHz": 3800
+    },
+    {
+      "id": "act2_driving_pulse",
+      "path": "ai2027-short/audio/music/act2_driving_pulse.wav",
+      "startBeatId": "a2_01_chatbox_wall_gone",
+      "endBeatId": "a2_15_canary_setup_pond",
+      "gainDb": -9.5,
+      "duckDepth": 0.58,
+      "lowpassHz": 3600
+    },
+    {
+      "id": "act3_minimal_curiosity",
+      "path": "ai2027-short/audio/music/act3_minimal_curiosity.wav",
+      "startBeatId": "a3_01_lily_pond_day1",
+      "endBeatId": "a3_12_snowball_loop",
+      "gainDb": -11.5,
+      "duckDepth": 0.64,
+      "lowpassHz": 3400
+    },
+    {
+      "id": "act4_thriller_race",
+      "path": "ai2027-short/audio/music/act4_thriller_race.wav",
+      "startBeatId": "a4_01_agi_bridge",
+      "endBeatId": "a4_12_2030_loss_control",
+      "gainDb": -7.2,
+      "duckDepth": 0.5,
+      "lowpassHz": 4000
+    },
+    {
+      "id": "act5a_factcheck",
+      "path": "ai2027-short/audio/music/act5a_factcheck.wav",
+      "startBeatId": "a5_01_factcheck_intro",
+      "endBeatId": "a5_13_pull_plug_fork",
+      "gainDb": -10.2,
+      "duckDepth": 0.6,
+      "lowpassHz": 3600
+    },
+    {
+      "id": "act5b_road1_hope",
+      "path": "ai2027-short/audio/music/act5b_road1_hope.wav",
+      "startBeatId": "a5_14_road1_tutor",
+      "endBeatId": "a5_16_road1_clean_care",
+      "gainDb": -10.0,
+      "duckDepth": 0.58,
+      "lowpassHz": 4200
+    },
+    {
+      "id": "act5c_road2_ominous",
+      "path": "ai2027-short/audio/music/act5c_road2_ominous.wav",
+      "startBeatId": "a5_17_road2_monopolies",
+      "endBeatId": "a5_21_survival_playbook_intro",
+      "gainDb": -9.5,
+      "duckDepth": 0.56,
+      "lowpassHz": 3500
+    },
+    {
+      "id": "act6_playbook_modern",
+      "path": "ai2027-short/audio/music/act6_playbook_modern.wav",
+      "startBeatId": "a6_01_group1_students",
+      "endBeatId": "a6_17_380m_bottleneck_cta",
+      "gainDb": -10.0,
+      "duckDepth": 0.58,
+      "lowpassHz": 3800
+    }
+  ],
+  "swells": [
+    {
+      "beatId": "a1_04_imf_tsunami",
+      "offsetSec": 3.5,
+      "durSec": 1.4,
+      "gainDb": 2.5
+    },
+    {
+      "beatId": "a4_12_2030_loss_control",
+      "offsetSec": 4.5,
+      "durSec": 1.8,
+      "gainDb": 3.0
+    },
+    {
+      "beatId": "a6_17_380m_bottleneck_cta",
+      "offsetSec": 7.0,
+      "durSec": 1.6,
+      "gainDb": 2.2
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "sfx": {
+    "boom": {
+      "path": "ai2027-short/audio/sfx/boom.wav",
+      "gainDb": -3.5,
+      "maxDurSec": 2.2
+    },
+    "sub_drop": {
+      "path": "ai2027-short/audio/sfx/sub_drop.wav",
+      "gainDb": -4.0,
+      "maxDurSec": 1.8
+    },
+    "whoosh": {
+      "path": "ai2027-short/audio/sfx/whoosh.wav",
+      "gainDb": -7.5,
+      "maxDurSec": 0.85
+    },
+    "paper_rip": {
+      "path": "ai2027-short/audio/sfx/paper_rip.wav",
+      "gainDb": -6.5,
+      "maxDurSec": 0.5
+    },
+    "marker_swipe": {
+      "path": "ai2027-short/audio/sfx/marker_swipe.wav",
+      "gainDb": -8.5,
+      "maxDurSec": 0.55
+    },
+    "ink_draw": {
+      "path": "ai2027-short/audio/sfx/ink_draw.wav",
+      "gainDb": -8.0,
+      "maxDurSec": 0.3
+    },
+    "ui_pop": {
+      "path": "ai2027-short/audio/sfx/ui_pop.wav",
+      "gainDb": -8.0,
+      "maxDurSec": 0.35
+    },
+    "mouse_click": {
+      "path": "ai2027-short/audio/sfx/mouse_click.wav",
+      "gainDb": -5.5,
+      "maxDurSec": 0.25
+    },
+    "piano_note": {
+      "path": "ai2027-short/audio/sfx/piano_note.wav",
+      "gainDb": -7.0,
+      "maxDurSec": 1.0
+    },
+    "alarm_riser": {
+      "path": "ai2027-short/audio/sfx/alarm_riser.wav",
+      "gainDb": -6.5,
+      "maxDurSec": 1.6
+    },
+    "shutter": {
+      "path": "ai2027-short/audio/sfx/shutter.wav",
+      "gainDb": -7.5,
+      "maxDurSec": 0.5
+    }
+  }
+}

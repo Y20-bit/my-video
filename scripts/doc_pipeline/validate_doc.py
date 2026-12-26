@@ -12,12 +12,15 @@ Usage:
 """
 
 import argparse
+import glob
 import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
+import wave
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
@@ -26,6 +29,92 @@ from PIL import Image, ImageDraw
 
 def npx_cmd() -> str:
     return "npx.cmd" if os.name == "nt" else "npx"
+
+
+def _natural_flac_sort_key(path: str) -> Tuple[int, str]:
+    m = re.search(r"mix_p(\d+)\.flac$", os.path.basename(path))
+    return (int(m.group(1)) if m else 0, os.path.basename(path))
+
+
+def reconstruct_mix_from_flacs(slug: str, verify_only: bool = False) -> Tuple[bool, List[str]]:
+    """
+    Discover sorted public/<slug>/mix_p*.flac parts.
+    If public/<slug>/mix.wav is missing (or verify_only=True), decode the FLAC
+    parts at 48kHz stereo pcm_s16le, assert exact sample-count parity against
+    audio_report.json::mixSampleCount (if present), and write mix.wav when missing.
+    Returns (reconstructed_or_verified, errors).
+    """
+    errors: List[str] = []
+    pub_dir = os.path.join("public", slug)
+    mix_path = os.path.join(pub_dir, "mix.wav")
+    flac_parts = sorted(glob.glob(os.path.join(pub_dir, "mix_p*.flac")), key=_natural_flac_sort_key)
+
+    if not flac_parts:
+        return False, errors
+
+    need_write = not os.path.isfile(mix_path)
+    if not need_write and not verify_only:
+        return False, errors
+
+    decoded_chunks: List[bytes] = []
+    total_samples = 0
+    for part in flac_parts:
+        pcm_bytes = subprocess.check_output(
+            [
+                "ffmpeg",
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-i",
+                part,
+                "-f",
+                "s16le",
+                "-ar",
+                "48000",
+                "-ac",
+                "2",
+                "pipe:1",
+            ]
+        )
+        if len(pcm_bytes) % 4 != 0:
+            errors.append(f"FLAC part {part} decoded to non-frame-aligned byte length {len(pcm_bytes)}")
+            return False, errors
+        total_samples += len(pcm_bytes) // 4
+        decoded_chunks.append(pcm_bytes)
+
+    report_path = os.path.join(pub_dir, "audio_report.json")
+    if os.path.isfile(report_path):
+        with open(report_path, "r", encoding="utf-8") as f:
+            rep = json.load(f)
+        expected_samples = rep.get("mixSampleCount")
+        if expected_samples is not None and int(expected_samples) != total_samples:
+            errors.append(
+                f"Split FLAC decoded sample count {total_samples} != audio_report.json::mixSampleCount {expected_samples}"
+            )
+            return False, errors
+
+    if need_write:
+        tmp_path = mix_path + ".tmp.wav"
+        os.makedirs(pub_dir, exist_ok=True)
+        with wave.open(tmp_path, "wb") as w:
+            w.setnchannels(2)
+            w.setsampwidth(2)
+            w.setframerate(48000)
+            for chunk in decoded_chunks:
+                w.writeframes(chunk)
+        os.replace(tmp_path, mix_path)
+        print(f"  [flac] Reconstructed {mix_path} from {len(flac_parts)} FLAC parts ({total_samples} samples)")
+    else:
+        with wave.open(mix_path, "rb") as w:
+            wav_samples = w.getnframes()
+        if wav_samples != total_samples:
+            errors.append(
+                f"Existing {mix_path} sample count {wav_samples} != split FLAC sample count {total_samples}"
+            )
+            return False, errors
+        print(f"  [flac] Verified {len(flac_parts)} FLAC parts ({total_samples} samples)")
+
+    return True, errors
 
 
 def ffprobe_wav(wav_path: str) -> Dict[str, Any]:
@@ -117,7 +206,11 @@ def check_timeline_and_assets(slug: str) -> List[str]:
     if not os.path.isfile(tl_path):
         return [f"Missing timeline.json at {tl_path}"]
     if not os.path.isfile(mix_path):
-        return [f"Missing mix.wav at {mix_path}"]
+        _, flac_errs = reconstruct_mix_from_flacs(slug)
+        errors.extend(flac_errs)
+    if not os.path.isfile(mix_path):
+        errors.append(f"Missing mix.wav at {mix_path}")
+        return errors
 
     with open(tl_path, "r", encoding="utf-8") as f:
         tl = json.load(f)
@@ -184,13 +277,18 @@ def check_timeline_and_assets(slug: str) -> List[str]:
     return errors
 
 
-def check_audio(slug: str, vo_tight_arg: Optional[str]) -> List[str]:
+def check_audio(slug: str, vo_tight_arg: Optional[str], verify_flac: bool = False) -> List[str]:
     errors: List[str] = []
     mix_path = os.path.join("public", slug, "mix.wav")
     report_path = os.path.join("public", slug, "audio_report.json")
 
+    if not os.path.isfile(mix_path) or verify_flac:
+        _, flac_errs = reconstruct_mix_from_flacs(slug, verify_only=os.path.isfile(mix_path))
+        errors.extend(flac_errs)
+
     if not os.path.isfile(mix_path):
-        return [f"Missing mix.wav at {mix_path}"]
+        errors.append(f"Missing mix.wav at {mix_path}")
+        return errors
     if not os.path.isfile(report_path):
         errors.append(f"Missing audio_report.json at {report_path}")
     else:
@@ -254,7 +352,23 @@ def check_ts_and_eslint(slug: str) -> List[str]:
     return errors
 
 
-def check_stills_and_contact_sheet(comp: str, slug: str, frames_arg: str) -> List[str]:
+def _render_contact_sheet_image(tiles: List[Image.Image], out_path: str) -> None:
+    cols = 4
+    rows = math.ceil(len(tiles) / cols)
+    pad = 10
+    tile_w, tile_h = 480, 270
+    sheet = Image.new("RGB", (cols * tile_w + (cols + 1) * pad, rows * tile_h + (rows + 1) * pad), (17, 19, 24))
+    for idx, tile in enumerate(tiles):
+        r = idx // cols
+        c = idx % cols
+        sheet.paste(tile, (pad + c * (tile_w + pad), pad + r * (tile_h + pad)))
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    sheet.save(out_path)
+
+
+def check_stills_and_contact_sheet(
+    comp: str, slug: str, frames_arg: str, max_stills: int = 0
+) -> List[str]:
     errors: List[str] = []
     stills_dir = os.path.join("out", slug, "stills")
     manifest_path = os.path.join("out", slug, "stills_manifest.json")
@@ -275,6 +389,8 @@ def check_stills_and_contact_sheet(comp: str, slug: str, frames_arg: str) -> Lis
         "--manifest-out",
         manifest_path,
     ]
+    if frames_arg == "auto" and max_stills > 0:
+        cmd.extend(["--max-stills", str(max_stills)])
     print(f"  [stills] Running {' '.join(cmd)}...")
     r_stills = subprocess.run(cmd)
     if r_stills.returncode != 0:
@@ -284,8 +400,12 @@ def check_stills_and_contact_sheet(comp: str, slug: str, frames_arg: str) -> Lis
         manifest = json.load(f)
 
     stills = manifest.get("stills", [])
-    if frames_arg == "auto" and not (18 <= len(stills) <= 26):
-        errors.append(f"Expected 18-26 auto stills, got {len(stills)}")
+    if frames_arg == "auto":
+        if max_stills > 0:
+            if not (1 <= len(stills) <= max_stills):
+                errors.append(f"Expected 1-{max_stills} downsampled stills, got {len(stills)}")
+        elif not (18 <= len(stills) <= 26):
+            errors.append(f"Expected 18-26 auto stills, got {len(stills)}")
 
     tiles: List[Image.Image] = []
     for item in stills:
@@ -333,19 +453,177 @@ def check_stills_and_contact_sheet(comp: str, slug: str, frames_arg: str) -> Lis
         tiles.append(thumb)
 
     if tiles:
-        cols = 4
-        rows = math.ceil(len(tiles) / cols)
-        pad = 10
-        tile_w, tile_h = 480, 270
-        sheet = Image.new("RGB", (cols * tile_w + (cols + 1) * pad, rows * tile_h + (rows + 1) * pad), (17, 19, 24))
-        for idx, tile in enumerate(tiles):
-            r = idx // cols
-            c = idx % cols
-            sheet.paste(tile, (pad + c * (tile_w + pad), pad + r * (tile_h + pad)))
-        sheet_path = os.path.join("out", slug, "contact_sheet.png")
-        os.makedirs(os.path.dirname(sheet_path), exist_ok=True)
-        sheet.save(sheet_path)
-        print(f"  [stills] Contact sheet saved -> {sheet_path}")
+        out_root = os.path.join("out", slug)
+        primary_sheet = os.path.join(out_root, "contact_sheet.png")
+        if len(tiles) <= 24 or (max_stills <= 0 and len(tiles) <= 26):
+            _render_contact_sheet_image(tiles, primary_sheet)
+            print(f"  [stills] Contact sheet saved -> {primary_sheet}")
+        else:
+            per_sheet = 24
+            num_sheets = math.ceil(len(tiles) / per_sheet)
+            for s_idx in range(num_sheets):
+                chunk_tiles = tiles[s_idx * per_sheet : (s_idx + 1) * per_sheet]
+                page_path = os.path.join(out_root, f"contact_sheet_{s_idx + 1}.png")
+                _render_contact_sheet_image(chunk_tiles, page_path)
+                print(f"  [stills] Contact sheet page {s_idx + 1}/{num_sheets} saved -> {page_path}")
+            shutil.copyfile(os.path.join(out_root, "contact_sheet_1.png"), primary_sheet)
+            print(f"  [stills] Primary contact sheet copied -> {primary_sheet}")
+
+    return errors
+
+
+def select_motion_pairs(
+    timeline: Dict[str, Any], num_pairs: int = 14, delta_frames: int = 30
+) -> List[Dict[str, Any]]:
+    total_frames = int(timeline.get("totalFrames", 0))
+    beats = timeline.get("beats", [])
+    if total_frames <= delta_frames + 1 or not beats:
+        return []
+
+    target_pairs = max(1, min(num_pairs, len(beats)))
+    # Distribute uniformly across beat 0..len(beats)-1
+    if target_pairs == 1:
+        beat_indices = [0]
+    else:
+        beat_indices = [
+            round(i * (len(beats) - 1) / (target_pairs - 1)) for i in range(target_pairs)
+        ]
+
+    # Ensure every act present in timeline is covered when target_pairs >= distinct acts
+    acts = []
+    act_to_beats: Dict[Any, List[int]] = {}
+    for idx, b in enumerate(beats):
+        act = b.get("act")
+        if act is not None:
+            if act not in act_to_beats:
+                act_to_beats[act] = []
+                acts.append(act)
+            act_to_beats[act].append(idx)
+
+    picked_set = set(beat_indices)
+    if acts and target_pairs >= len(acts):
+        for act in acts:
+            if not any(bi in picked_set for bi in act_to_beats[act]):
+                mid_bi = act_to_beats[act][len(act_to_beats[act]) // 2]
+                picked_set.add(mid_bi)
+
+    pairs: List[Dict[str, Any]] = []
+    seen_f = set()
+    for bi in sorted(picked_set):
+        b = beats[bi]
+        sf = int(b["startFrame"])
+        ef = int(b["endFrame"])
+        span = ef - sf
+        if span >= delta_frames + 30:
+            f0 = sf + max(15, int(round((span - delta_frames) * 0.45)))
+        else:
+            f0 = sf + max(0, (span - delta_frames) // 2)
+        f0 = max(0, min(total_frames - delta_frames - 1, f0))
+        if f0 in seen_f:
+            continue
+        seen_f.add(f0)
+        pairs.append(
+            {
+                "beatId": b.get("id", f"beat_{bi}"),
+                "act": b.get("act"),
+                "frameA": f0,
+                "frameB": f0 + delta_frames,
+            }
+        )
+    return pairs
+
+
+def compute_rgb_l1_mean_diff(img_a_path: str, img_b_path: str, size: Tuple[int, int] = (320, 180)) -> float:
+    img_a = Image.open(img_a_path).convert("RGB").resize(size, Image.Resampling.BILINEAR)
+    img_b = Image.open(img_b_path).convert("RGB").resize(size, Image.Resampling.BILINEAR)
+    arr_a = np.asarray(img_a, dtype=np.float32) / 255.0
+    arr_b = np.asarray(img_b, dtype=np.float32) / 255.0
+    return float(np.mean(np.abs(arr_a - arr_b)))
+
+
+def check_paired_frame_motion(
+    comp: str,
+    slug: str,
+    num_pairs: int = 14,
+    delta_frames: int = 30,
+    min_mean_diff: float = 0.025,
+    static_warn_thresh: float = 0.008,
+) -> List[str]:
+    errors: List[str] = []
+    tl_path = os.path.join("public", slug, "timeline.json")
+    if not os.path.isfile(tl_path):
+        return [f"Missing timeline.json for motion check: {tl_path}"]
+
+    with open(tl_path, "r", encoding="utf-8") as f:
+        tl = json.load(f)
+
+    pairs = select_motion_pairs(tl, num_pairs=num_pairs, delta_frames=delta_frames)
+    if not pairs:
+        return ["Unable to select any paired frames for motion check"]
+
+    flat_frames: List[str] = []
+    for p in pairs:
+        flat_frames.append(str(p["frameA"]))
+        flat_frames.append(str(p["frameB"]))
+
+    motion_dir = os.path.join("out", slug, "motion_stills")
+    motion_manifest = os.path.join("out", slug, "motion_manifest.json")
+    cmd = [
+        "node",
+        "scripts/doc_pipeline/render_stills.mjs",
+        "--composition",
+        comp,
+        "--slug",
+        slug,
+        "--frames",
+        ",".join(flat_frames),
+        "--out-dir",
+        motion_dir,
+        "--scale",
+        "0.5",
+        "--manifest-out",
+        motion_manifest,
+    ]
+    print(f"  [motion] Rendering {len(pairs)} frame pairs ({len(flat_frames)} stills)...")
+    r = subprocess.run(cmd)
+    if r.returncode != 0:
+        return [f"render_stills.mjs motion check failed with exit code {r.returncode}"]
+
+    with open(motion_manifest, "r", encoding="utf-8") as f:
+        manifest = json.load(f)
+    stills = manifest.get("stills", [])
+    frame_to_path = {int(s["frame"]): s["path"] for s in stills}
+
+    diffs: List[float] = []
+    static_pairs: List[str] = []
+    for p in pairs:
+        pa = frame_to_path.get(p["frameA"])
+        pb = frame_to_path.get(p["frameB"])
+        if not pa or not pb or not os.path.isfile(pa) or not os.path.isfile(pb):
+            errors.append(f"Missing motion pair stills for {p['beatId']} ({p['frameA']}, {p['frameB']})")
+            continue
+        d = compute_rgb_l1_mean_diff(pa, pb)
+        diffs.append(d)
+        tag = "STATIC-WARN" if d < static_warn_thresh else "OK"
+        if d < static_warn_thresh:
+            static_pairs.append(f"{p['beatId']}@f{p['frameA']}({d:.4f})")
+        print(f"    pair {p['beatId']} (f{p['frameA']}->f{p['frameB']}) mean_diff={d:.4f} -> {tag}")
+
+    if not diffs:
+        errors.append("No valid motion pairs evaluated")
+        return errors
+
+    overall_mean = float(np.mean(diffs))
+    print(
+        f"  [motion] overall mean_diff={overall_mean:.4f} (threshold >= {min_mean_diff:.3f}), "
+        f"static_pairs(<{static_warn_thresh:.3f})={len(static_pairs)}/{len(diffs)}"
+    )
+    if static_pairs:
+        print(f"  [motion] WARNING static pairs: {', '.join(static_pairs)}")
+    if overall_mean < min_mean_diff:
+        errors.append(
+            f"Paired-frame motion mean_diff {overall_mean:.4f} < {min_mean_diff:.3f} (too static)"
+        )
 
     return errors
 
@@ -356,6 +634,11 @@ def main() -> int:
     parser.add_argument("--slug", required=True, help="Composition slug (e.g. knight)")
     parser.add_argument("--vo-tight", help="Optional path to tightened VO stem wav")
     parser.add_argument("--stills-frames", default="auto", help="Comma-separated frame list or 'auto'")
+    parser.add_argument("--max-stills", type=int, default=0, help="Optional max auto stills (default 48 if >6000 frames)")
+    parser.add_argument("--verify-flac", action="store_true", help="Verify split mix_p*.flac sample parity even if mix.wav exists")
+    parser.add_argument("--motion-check", action="store_true", help="Run lightweight paired-frame motion gate")
+    parser.add_argument("--no-motion-check", action="store_true", help="Disable auto paired-frame motion gate")
+    parser.add_argument("--motion-pairs", type=int, default=14, help="Number of 0.5s-spaced frame pairs for motion gate (12-16)")
     parser.add_argument("--skip-stills", action="store_true", help="Skip still rendering and contact-sheet gate")
     args = parser.parse_args()
 
@@ -365,8 +648,21 @@ def main() -> int:
     print("1/4 Checking timeline.json & staticFile assets...")
     all_errors.extend(check_timeline_and_assets(args.slug))
 
+    tl_path = os.path.join("public", args.slug, "timeline.json")
+    total_frames = 0
+    beat_count = 0
+    if os.path.isfile(tl_path):
+        with open(tl_path, "r", encoding="utf-8") as f:
+            tl_meta = json.load(f)
+        total_frames = int(tl_meta.get("totalFrames", 0))
+        beat_count = len(tl_meta.get("beats", []))
+
+    effective_max_stills = args.max_stills
+    if effective_max_stills <= 0 and (total_frames > 6000 or beat_count > 20):
+        effective_max_stills = 48
+
     print("2/4 Checking mix.wav & tightened VO audio gates...")
-    all_errors.extend(check_audio(args.slug, args.vo_tight))
+    all_errors.extend(check_audio(args.slug, args.vo_tight, verify_flac=args.verify_flac))
 
     print("3/4 Checking TypeScript & ESLint...")
     all_errors.extend(check_ts_and_eslint(args.slug))
@@ -375,7 +671,19 @@ def main() -> int:
         print("4/4 Skipping still extraction & contact-sheet check (--skip-stills).")
     else:
         print("4/4 Rendering keyframe & transition stills + contact sheet...")
-        all_errors.extend(check_stills_and_contact_sheet(args.composition, args.slug, args.stills_frames))
+        all_errors.extend(
+            check_stills_and_contact_sheet(
+                args.composition, args.slug, args.stills_frames, max_stills=effective_max_stills
+            )
+        )
+        run_motion = (args.motion_check or total_frames > 6000) and not args.no_motion_check
+        if run_motion:
+            print("5/5 Running lightweight paired-frame motion gate...")
+            all_errors.extend(
+                check_paired_frame_motion(
+                    args.composition, args.slug, num_pairs=args.motion_pairs
+                )
+            )
 
     if all_errors:
         print("\nVALIDATION FAILED:")
