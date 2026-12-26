@@ -66,6 +66,39 @@ export const LoopingVideoClip: React.FC<LoopingVideoClipProps> = ({
   );
 };
 
+export interface SoundbiteVideoClipProps {
+  src: string;
+  durationFrames: number;
+  style?: React.CSSProperties;
+}
+
+/**
+ * Beat-local non-looped <Sequence> wrapper around <OffthreadVideo> for lip-synced
+ * real-world soundbite clips synced 1:1 to mix.wav.
+ */
+export const SoundbiteVideoClip: React.FC<SoundbiteVideoClipProps> = ({
+  src,
+  durationFrames,
+  style,
+}) => {
+  const safeDur = Math.max(1, Math.round(durationFrames));
+  return (
+    <Sequence durationInFrames={safeDur} layout="none">
+      <OffthreadVideo
+        src={staticFile(src)}
+        muted
+        pauseWhenBuffering
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          ...style,
+        }}
+      />
+    </Sequence>
+  );
+};
+
 export interface MotionPhotoLayerProps {
   src: string;
   localFrame: number;
@@ -141,6 +174,7 @@ export interface EditorialHeadlinePlateProps {
   align?: "left" | "center" | "right";
   position?: "top-left" | "bottom-left" | "center" | "bottom-center";
   maxWidth?: number;
+  variant?: "minimal-type" | "editorial-bar" | "hidden";
 }
 
 export const EditorialHeadlinePlate: React.FC<EditorialHeadlinePlateProps> = ({
@@ -152,8 +186,11 @@ export const EditorialHeadlinePlate: React.FC<EditorialHeadlinePlateProps> = ({
   align = "left",
   position = "bottom-left",
   maxWidth = 1240,
+  variant = "editorial-bar",
 }) => {
   const { fps } = useVideoConfig();
+  if (variant === "hidden") return null;
+
   const snap = springSnap(localFrame, 0, fps, { damping: 16, stiffness: 260 });
   const tx = interpolate(snap, [0, 1], [align === "right" ? 40 : -40, 0], {
     extrapolateLeft: "clamp",
@@ -169,6 +206,91 @@ export const EditorialHeadlinePlate: React.FC<EditorialHeadlinePlateProps> = ({
         : position === "bottom-center"
           ? { left: "50%", bottom: 72, transform: `translateX(-50%) translateY(${((1 - snap) * 26).toFixed(1)}px)` }
           : { left: 68, bottom: 76 };
+
+  if (variant === "minimal-type") {
+    const isBottom = position === "bottom-left" || position === "bottom-center";
+    return (
+      <>
+        {isBottom && (
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 310,
+              background:
+                "linear-gradient(180deg, rgba(8, 10, 14, 0) 0%, rgba(8, 10, 14, 0.42) 60%, rgba(8, 10, 14, 0.68) 100%)",
+              pointerEvents: "none",
+              zIndex: 28,
+            }}
+          />
+        )}
+        <div
+          style={{
+            position: "absolute",
+            ...posStyle,
+            maxWidth,
+            zIndex: 30,
+            opacity: op,
+            transform:
+              position === "center" || position === "bottom-center"
+                ? posStyle.transform
+                : `translateX(${tx.toFixed(1)}px)`,
+            pointerEvents: "none",
+          }}
+        >
+          <div style={{ textAlign: align }}>
+            {kicker && (
+              <div
+                style={{
+                  fontFamily: FONT_MONO,
+                  fontSize: 19,
+                  fontWeight: 800,
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  color: COLORS.tungstenBright,
+                  textShadow: "0 2px 10px rgba(0, 0, 0, 0.92)",
+                  marginBottom: 8,
+                }}
+              >
+                {kicker}
+              </div>
+            )}
+            <div
+              style={{
+                fontFamily: FONT_CONDENSED,
+                fontSize: 58,
+                fontWeight: 900,
+                lineHeight: 1.05,
+                letterSpacing: "-0.01em",
+                color: "#FFFFFF",
+                textShadow:
+                  "0 4px 18px rgba(0, 0, 0, 0.92), 0 1px 4px rgba(0, 0, 0, 0.88)",
+              }}
+            >
+              {title}
+            </div>
+            {subtitle && (
+              <div
+                style={{
+                  fontFamily: FONT_BODY,
+                  fontSize: 27,
+                  fontWeight: 600,
+                  lineHeight: 1.35,
+                  color: "rgba(244, 247, 252, 0.94)",
+                  textShadow: "0 2px 12px rgba(0, 0, 0, 0.92)",
+                  marginTop: 10,
+                }}
+              >
+                {subtitle}
+              </div>
+            )}
+          </div>
+        </div>
+      </>
+    );
+  }
 
   return (
     <div
@@ -260,7 +382,7 @@ export const StampSlam: React.FC<StampSlamProps> = ({
   appearAt = 0,
   variant = "crimson",
   rotateDeg = -6,
-  position = { right: 86, top: 86 },
+  position = { right: 86, top: 92 },
 }) => {
   const { fps } = useVideoConfig();
   if (localFrame < appearAt) return null;
@@ -537,7 +659,7 @@ export const MultiStepProgressBar: React.FC<MultiStepProgressBarProps> = ({
         position: "absolute",
         left: 68,
         right: 68,
-        top: 38,
+        top: 64,
         zIndex: 36,
         display: "flex",
         gap: 12,

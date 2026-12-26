@@ -270,7 +270,8 @@ def raised_cosine_fade(n: int, fade_in: bool = True) -> np.ndarray:
 def assign_chunks_to_beats(beats_cfg: List[Dict[str, Any]], chunks: List[Chunk]) -> List[List[Chunk]]:
     """
     Deterministic mapping from speech chunks -> beats.
-    Supports explicit `chunkIndices`, `sourceRangeSec: [s, e]`, or proportional `autoMerge` fallback.
+    Supports explicit `chunkIndices`, `sourceRangeSec: [s, e]`, dedicated 0-chunk `soundbite` beats,
+    or proportional `autoMerge` fallback.
     """
     n_beats = len(beats_cfg)
     n_chunks = len(chunks)
@@ -279,12 +280,19 @@ def assign_chunks_to_beats(beats_cfg: List[Dict[str, Any]], chunks: List[Chunk])
     if n_chunks == 0:
         raise ValueError("No speech chunks detected in input audio")
 
+    def _is_soundbite(b: Dict[str, Any]) -> bool:
+        return b.get("soundbite") is not None
+
     has_explicit = any("chunkIndices" in b or "sourceRangeSec" in b for b in beats_cfg)
     assigned: List[List[Chunk]] = [[] for _ in range(n_beats)]
 
     if has_explicit:
         used = set()
         for bi, b in enumerate(beats_cfg):
+            if _is_soundbite(b):
+                if b.get("chunkIndices"):
+                    raise ValueError(f"Soundbite beat '{b.get('id', bi)}' must have empty chunkIndices []")
+                continue
             if "chunkIndices" in b and b["chunkIndices"] is not None:
                 for ci in b["chunkIndices"]:
                     if ci < 0 or ci >= n_chunks:
@@ -299,10 +307,10 @@ def assign_chunks_to_beats(beats_cfg: List[Dict[str, Any]], chunks: List[Chunk])
                         assigned[bi].append(c)
                         used.add(c.idx)
             # If a beat in mixed mode omitted both, allow auto-fill later
-        # Check if any beat is still empty (e.g. mixed beats)
-        if any(len(a) == 0 for a in assigned):
+        # Check if any non-soundbite beat is still empty (e.g. mixed beats)
+        empty_idxs = [i for i, a in enumerate(assigned) if len(a) == 0 and not _is_soundbite(beats_cfg[i])]
+        if empty_idxs:
             remaining = [c for c in chunks if c.idx not in used]
-            empty_idxs = [i for i, a in enumerate(assigned) if len(a) == 0]
             if len(remaining) >= len(empty_idxs):
                 for k, bi in enumerate(empty_idxs):
                     start_i = round(k * len(remaining) / len(empty_idxs))
@@ -367,7 +375,9 @@ def assemble_tight_voice(
 ) -> Tuple[np.ndarray, List[Dict[str, Any]], Dict[int, Tuple[float, float]]]:
     """
     Assemble tightened voiceover with 12 ms raised-cosine crossfades.
-    Intra-beat pauses clamped to 0.07–0.12s; inter-beat pauses clamped to 0.13–max_gap (<= 0.16s).
+    Intra-beat pauses clamped to 0.07–0.12s; inter-beat pauses clamped to 0.13–max_gap
+    (up to 0.45s at explicit act boundaries); dedicated 0-chunk soundbite beats reserve
+    exact [beatStartSec, beatEndSec] silence windows for real-world soundbite audio.
     """
     fade_len = int(round(0.012 * sr))  # 12 ms raised-cosine
     pad_edge = 0.010  # 10 ms natural consonant breath margin from raw audio around chunk boundaries
@@ -384,6 +394,46 @@ def assemble_tight_voice(
     chunk_timings: Dict[int, Tuple[float, float]] = {}
 
     for bi, (b_cfg, ch_list) in enumerate(zip(beats_cfg, beat_chunks)):
+        sb_cfg = b_cfg.get("soundbite")
+        if sb_cfg is not None:
+            sb_path = sb_cfg["path"]
+            if not os.path.isfile(sb_path):
+                raise FileNotFoundError(f"Soundbite WAV not found for beat '{b_cfg['id']}': {sb_path}")
+            sb_dur = ffprobe_wav(sb_path)["durationSec"]
+            pre_pad = max(0.0, float(sb_cfg.get("prePadSec", 0.22)))
+            post_pad = max(0.0, float(sb_cfg.get("postPadSec", 0.25)))
+            beat_start_sec = cursor_sec
+            total_sb_sec = pre_pad + sb_dur + post_pad
+            sb_samples = int(round(total_sb_sec * sr))
+            if sb_samples > 0:
+                segments.append(np.zeros(sb_samples, dtype=np.float32))
+                cursor_sec += sb_samples / sr
+            beat_end_sec = cursor_sec
+            speech_start_sec = beat_start_sec + pre_pad
+            speech_end_sec = speech_start_sec + sb_dur
+
+            sb_meta = dict(sb_cfg)
+            sb_meta["soundbiteDurSec"] = round(sb_dur, 4)
+            sb_meta["prePadSec"] = pre_pad
+            sb_meta["postPadSec"] = post_pad
+
+            beat_entry: Dict[str, Any] = {
+                "id": b_cfg["id"],
+                "label": b_cfg.get("label", b_cfg["id"]),
+                "transcript": b_cfg.get("transcript", ""),
+                "transitionIn": b_cfg.get("transitionIn", "cut"),
+                "beatStartSec": round(beat_start_sec, 4),
+                "beatEndSec": round(beat_end_sec, 4),
+                "voiceStartSec": round(speech_start_sec, 4),
+                "voiceEndSec": round(speech_end_sec, 4),
+                "cues": [],
+                "soundbite": sb_meta,
+            }
+            if "act" in b_cfg and b_cfg["act"] is not None:
+                beat_entry["act"] = b_cfg["act"]
+            beat_meta.append(beat_entry)
+            continue
+
         beat_voice_start = cursor_sec
         cues_meta: List[Dict[str, Any]] = []
         custom_cues = b_cfg.get("cueTexts")
@@ -391,6 +441,17 @@ def assemble_tight_voice(
             cue_texts = [str(x) for x in custom_cues]
         else:
             cue_texts = split_transcript_clauses(b_cfg.get("transcript", ""), len(ch_list))
+
+        next_cfg = beats_cfg[bi + 1] if bi + 1 < len(beats_cfg) else None
+        next_is_soundbite = next_cfg is not None and next_cfg.get("soundbite") is not None
+        is_act_boundary = (
+            next_cfg is not None
+            and b_cfg.get("act") is not None
+            and next_cfg.get("act") is not None
+            and next_cfg.get("act") != b_cfg.get("act")
+        )
+        last_speech_end = cursor_sec
+        act_pause_window: Optional[Tuple[float, float]] = None
 
         for ci_local, ch in enumerate(ch_list):
             # Extract chunk audio with tiny edge margin so transients/tails aren't clipped
@@ -412,6 +473,7 @@ def assemble_tight_voice(
             eff_start = piece_start + (pad_edge if s_sample > 0 else 0.0)
             eff_end = piece_end - (pad_edge if e_sample < len(vo_cond) else 0.0)
             eff_end = max(eff_start + 0.05, eff_end)
+            last_speech_end = eff_end
             chunk_timings[ch.idx] = (eff_start, eff_end)
 
             cues_meta.append(
@@ -436,15 +498,24 @@ def assemble_tight_voice(
                     gap_dur = max(0.055, target_sil - 2 * pad_edge * 0.5)
                 else:
                     raw_inter = float(b_cfg.get("gapAfterSec", 0.15))
-                    target_sil = float(np.clip(raw_inter, 0.13, max_gap))
-                    gap_dur = max(0.11, target_sil - 2 * pad_edge * 0.5)
+                    if next_is_soundbite:
+                        target_sil = float(np.clip(raw_inter, 0.04, min(0.10, max_gap)))
+                        gap_dur = max(0.02, target_sil - 2 * pad_edge * 0.5)
+                    elif is_act_boundary and raw_inter > max_gap:
+                        target_sil = float(np.clip(raw_inter, 0.13, 0.45))
+                        gap_dur = max(0.11, target_sil - 2 * pad_edge * 0.5)
+                        if target_sil >= 0.24:
+                            act_pause_window = (eff_end, eff_end + target_sil)
+                    else:
+                        target_sil = float(np.clip(raw_inter, 0.13, max_gap))
+                        gap_dur = max(0.11, target_sil - 2 * pad_edge * 0.5)
 
                 gap_samples = int(round(gap_dur * sr))
                 if gap_samples > 0:
                     segments.append(np.zeros(gap_samples, dtype=np.float32))
                     cursor_sec += gap_samples / sr
 
-        beat_voice_end = cursor_sec - (pad_edge if len(ch_list) > 0 else 0.0)
+        beat_voice_end = last_speech_end if next_is_soundbite else (cursor_sec - (pad_edge if len(ch_list) > 0 else 0.0))
         beat_entry = {
             "id": b_cfg["id"],
             "label": b_cfg.get("label", b_cfg["id"]),
@@ -454,6 +525,8 @@ def assemble_tight_voice(
             "voiceEndSec": round(beat_voice_end, 4),
             "cues": cues_meta,
         }
+        if act_pause_window is not None:
+            beat_entry["actPauseWindow"] = [round(act_pause_window[0], 4), round(act_pause_window[1], 4)]
         if "act" in b_cfg and b_cfg["act"] is not None:
             beat_entry["act"] = b_cfg["act"]
         beat_meta.append(beat_entry)
@@ -1398,16 +1471,36 @@ def run_process(args: argparse.Namespace) -> int:
     vo_padded[: len(vo_tight_mono)] = vo_tight_mono
     vo_st_padded = np.stack([vo_padded, vo_padded], axis=1).astype(np.float32)
 
-    # Compute initial second boundaries between beats for score choreography
+    # Compute exact beat boundaries (preserving exact [beatStartSec, beatEndSec] around soundbite beats)
+    def _boundary_sec(bi_left: int, bi_right: int) -> float:
+        bm_l = beat_meta[bi_left]
+        bm_r = beat_meta[bi_right]
+        if "soundbite" in bm_l:
+            return float(bm_l["beatEndSec"])
+        if "soundbite" in bm_r:
+            return float(bm_r["beatStartSec"])
+        return 0.5 * (float(bm_l["voiceEndSec"]) + float(bm_r["voiceStartSec"]))
+
     beat_bounds_sec: List[Tuple[str, float, float]] = []
     for bi, bm in enumerate(beat_meta):
-        s_sec = 0.0 if bi == 0 else 0.5 * (beat_meta[bi - 1]["voiceEndSec"] + bm["voiceStartSec"])
-        e_sec = (
-            total_dur_raw
-            if bi == len(beat_meta) - 1
-            else 0.5 * (bm["voiceEndSec"] + beat_meta[bi + 1]["voiceStartSec"])
-        )
+        s_sec = 0.0 if bi == 0 else _boundary_sec(bi - 1, bi)
+        e_sec = total_dur_raw if bi == len(beat_meta) - 1 else _boundary_sec(bi, bi + 1)
         beat_bounds_sec.append((bm["id"], s_sec, e_sec))
+
+    # Pre-compute frame-aligned startFrame for every beat so stem_soundbite placement matches timeline.json
+    est_total_frames = int(math.ceil(total_dur_raw * fps))
+    pre_beat_frames: List[Tuple[int, int]] = []
+    prev_f = 0
+    for bi in range(len(beat_meta)):
+        sf = prev_f
+        if bi == len(beat_meta) - 1:
+            ef = est_total_frames
+        else:
+            raw_end_sec = _boundary_sec(bi, bi + 1)
+            ef = int(round(raw_end_sec * fps))
+            ef = max(sf + 1, min(est_total_frames - (len(beat_meta) - 1 - bi), ef))
+        pre_beat_frames.append((sf, ef))
+        prev_f = ef
 
     # 4. Documentary score (real multi-track music manifest OR legacy procedural fallback)
     if args.music_manifest:
@@ -1419,6 +1512,53 @@ def run_process(args: argparse.Namespace) -> int:
         duck_curve = np.full(n_samples, 0.60, dtype=np.float32)
     score_path = os.path.join(args.work_dir, "stem_score.wav")
     write_pcm16_wav(score_path, score, SR)
+
+    # 4b. Dedicated real-world soundbite stem (frame-aligned to (beat.startFrame / fps) + prePadSec)
+    soundbite = np.zeros((n_samples, 2), dtype=np.float32)
+    soundbite_placements: List[Dict[str, Any]] = []
+    for bi, bm in enumerate(beat_meta):
+        if "soundbite" not in bm:
+            continue
+        sb = bm["soundbite"]
+        sb_st = decode_audio_stereo(sb["path"], SR)
+        gain_lin = 10.0 ** (float(sb.get("gainDb", 0.0)) / 20.0)
+        sb_st = (sb_st * gain_lin).astype(np.float32)
+
+        sf, ef = pre_beat_frames[bi]
+        pre_pad = float(sb.get("prePadSec", 0.22))
+        onset_sec = (sf / fps) + pre_pad
+        sb_dur = len(sb_st) / SR
+        speech_end_sec = onset_sec + sb_dur
+
+        i0 = max(0, int(round(onset_sec * SR)))
+        m = min(len(sb_st), n_samples - i0)
+        if m > 0:
+            soundbite[i0 : i0 + m] += sb_st[:m]
+
+        soundbite_placements.append(
+            {
+                "id": sb.get("id", bm["id"]),
+                "beatId": bm["id"],
+                "beatIndex": bi,
+                "startFrame": sf,
+                "endFrame": ef,
+                "beatStartSec": float(bm["beatStartSec"]),
+                "beatEndSec": float(bm["beatEndSec"]),
+                "speechStartSec": round(onset_sec, 4),
+                "speechEndSec": round(speech_end_sec, 4),
+                "prePadSec": pre_pad,
+                "postPadSec": float(sb.get("postPadSec", 0.25)),
+                "duckMusicDepth": float(sb.get("duckMusicDepth", 0.78)),
+                "videoSrc": sb.get("videoSrc", ""),
+                "speaker": sb.get("speaker", ""),
+                "sourceLabel": sb.get("sourceLabel", ""),
+            }
+        )
+
+    soundbite_path: Optional[str] = None
+    if soundbite_placements:
+        soundbite_path = os.path.join(args.work_dir, "stem_soundbite.wav")
+        write_pcm16_wav(soundbite_path, soundbite, SR)
 
     # 5. Story-synced SFX (real Foley/SFX manifest OR legacy procedural fallback)
     sfx_library = load_sfx_manifest(args.sfx_manifest, sr=SR) if args.sfx_manifest else None
@@ -1462,18 +1602,58 @@ def run_process(args: argparse.Namespace) -> int:
     sfx_path = os.path.join(args.work_dir, "stem_sfx.wav")
     write_pcm16_wav(sfx_path, sfx, SR)
 
-    # 6. Smooth sidechain ducking & mix
+    # 6. Smooth sidechain ducking (VO + soundbites) & mix
+    detector_sig = vo_padded + 0.5 * (soundbite[:, 0] + soundbite[:, 1])
     win = int(SR * 0.060)
-    ve = np.sqrt(np.convolve(vo_padded ** 2, np.ones(win, np.float32) / win, mode="same") + 1e-10)
+    ve = np.sqrt(np.convolve(detector_sig ** 2, np.ones(win, np.float32) / win, mode="same") + 1e-10)
     speaking = np.clip((ve - 0.015) / 0.055, 0.0, 1.0)
     bs, as_ = signal.butter(1, 3.8 / (SR / 2.0), btype="low")
     sp_smooth = np.clip(signal.lfilter(bs, as_, speaking), 0.0, 1.0).astype(np.float32)
 
+    if soundbite_placements:
+        sb_hold = np.zeros(n_samples, dtype=np.float32)
+        for p in soundbite_placements:
+            bs_s = float(p["beatStartSec"])
+            be_s = float(p["beatEndSec"])
+            onset_s = float(p["speechStartSec"])
+            se_s = float(p["speechEndSec"])
+            sb_depth = float(p.get("duckMusicDepth", 0.78))
+
+            r_in0 = max(0.0, bs_s - 0.10)
+            h0 = max(r_in0, min(onset_s - 0.04, bs_s + 0.02))
+            h1 = min(total_dur_raw, max(se_s + 0.04, be_s - 0.02))
+            r_out1 = min(total_dur_raw, be_s + 0.12)
+
+            i_in0 = max(0, int(round(r_in0 * SR)))
+            i_h0 = min(n_samples, max(i_in0, int(round(h0 * SR))))
+            i_h1 = min(n_samples, max(i_h0, int(round(h1 * SR))))
+            i_out1 = min(n_samples, max(i_h1, int(round(r_out1 * SR))))
+            if i_out1 <= i_in0:
+                continue
+
+            env = np.zeros(i_out1 - i_in0, dtype=np.float32)
+            if i_h0 > i_in0:
+                env[: i_h0 - i_in0] = raised_cosine_fade(i_h0 - i_in0, fade_in=True)
+            if i_h1 > i_h0:
+                env[i_h0 - i_in0 : i_h1 - i_in0] = 1.0
+            if i_out1 > i_h1:
+                env[i_h1 - i_in0 :] = raised_cosine_fade(i_out1 - i_h1, fade_in=False)
+
+            sb_hold[i_in0:i_out1] = np.maximum(sb_hold[i_in0:i_out1], env)
+            duck_curve[i_in0:i_out1] = np.maximum(
+                duck_curve[i_in0:i_out1],
+                duck_curve[i_in0:i_out1] * (1.0 - env) + sb_depth * env,
+            )
+
+        sp_smooth = np.maximum(sp_smooth, sb_hold)
+
     score_gain = 1.0 if args.music_manifest else 0.85
+    sfx_duck = 0.35 if soundbite_placements else 0.25
     mix = (
         vo_st_padded * 0.94
+        + soundbite * 0.94
         + score * (1.0 - duck_curve * sp_smooth)[:, None] * score_gain
-        + sfx * (1.0 - 0.25 * sp_smooth)[:, None] * 0.88
+        + sfx * (1.0 - sfx_duck * sp_smooth)[:, None] * 0.88
     )
 
     # Gentle 40 ms tail fade on mix so zero digital clicks at EOF while pad stays > -38 dB until <= 0.12s
@@ -1514,7 +1694,7 @@ def run_process(args: argparse.Namespace) -> int:
             end_frame = total_frames
             end_sec = round(duration_sec, 4)
         else:
-            raw_end_sec = 0.5 * (bm["voiceEndSec"] + beat_meta[bi + 1]["voiceStartSec"])
+            raw_end_sec = _boundary_sec(bi, bi + 1)
             end_frame = int(round(raw_end_sec * fps))
             end_frame = max(start_frame + 1, min(total_frames - (len(beat_meta) - 1 - bi), end_frame))
             end_sec = round(end_frame / fps, 4)
@@ -1554,6 +1734,17 @@ def run_process(args: argparse.Namespace) -> int:
         }
         if "act" in bm:
             beat_out["act"] = bm["act"]
+        if "soundbite" in bm:
+            sb = bm["soundbite"]
+            beat_out["soundbite"] = {
+                "id": sb.get("id", bm["id"]),
+                "videoSrc": sb.get("videoSrc", ""),
+                "speaker": sb.get("speaker", ""),
+                "sourceLabel": sb.get("sourceLabel", ""),
+                "prePadSec": float(sb.get("prePadSec", 0.22)),
+                "postPadSec": float(sb.get("postPadSec", 0.25)),
+                "soundbiteDurSec": float(sb.get("soundbiteDurSec", 0.0)),
+            }
         final_beats.append(beat_out)
         prev_end_frame = end_frame
         prev_end_sec = end_sec
@@ -1568,7 +1759,7 @@ def run_process(args: argparse.Namespace) -> int:
         for e in sfx_events_raw
     ]
 
-    timeline = {
+    timeline: Dict[str, Any] = {
         "slug": args.slug,
         "fps": fps,
         "durationSec": round(duration_sec, 6),
@@ -1577,6 +1768,23 @@ def run_process(args: argparse.Namespace) -> int:
         "beats": final_beats,
         "sfxEvents": sfx_events_out,
     }
+    if soundbite_placements:
+        timeline["soundbiteInserts"] = [
+            {
+                "id": p["id"],
+                "beatId": p["beatId"],
+                "startFrame": final_beats[p["beatIndex"]]["startFrame"],
+                "endFrame": final_beats[p["beatIndex"]]["endFrame"],
+                "speechStartSec": p["speechStartSec"],
+                "speechEndSec": p["speechEndSec"],
+                "prePadSec": p["prePadSec"],
+                "postPadSec": p["postPadSec"],
+                "videoSrc": p["videoSrc"],
+                "speaker": p["speaker"],
+                "sourceLabel": p["sourceLabel"],
+            }
+            for p in soundbite_placements
+        ]
     timeline_path = os.path.join(args.out_dir, "timeline.json")
     with open(timeline_path, "w", encoding="utf-8") as f:
         json.dump(timeline, f, indent=2)
@@ -1596,9 +1804,87 @@ def run_process(args: argparse.Namespace) -> int:
     mix_silences = parse_silencedetect(mix_out_path, noise_db=-40.0, min_dur=0.25)
     vo_silences = parse_silencedetect(vo_tight_path, noise_db=-40.0, min_dur=0.25)
 
+    declared_vo_pause_windows: List[Dict[str, Any]] = []
+    soundbite_windows_ok = True
+    for p in soundbite_placements:
+        s0 = max(0, int(round(p["speechStartSec"] * SR)))
+        s1 = min(n_samples, int(round(p["speechEndSec"] * SR)))
+        sb_slice = soundbite[s0:s1]
+        if len(sb_slice) < int(0.5 * SR):
+            soundbite_windows_ok = False
+            sb_lufs = -99.0
+            sb_max_int_sil = 99.0
+        else:
+            with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
+                tmp_sb_wav = tf.name
+            try:
+                write_pcm16_wav(tmp_sb_wav, sb_slice, SR)
+                sb_lufs = parse_ebur128(tmp_sb_wav)["integratedLufs"]
+                sb_sils = parse_silencedetect(tmp_sb_wav, noise_db=-40.0, min_dur=0.15)
+                sb_dur_s = len(sb_slice) / SR
+                int_sils = [s for s in sb_sils if s["startSec"] > 0.08 and s["endSec"] < sb_dur_s - 0.08]
+                sb_max_int_sil = max((s["durationSec"] for s in int_sils), default=0.0)
+            finally:
+                if os.path.exists(tmp_sb_wav):
+                    os.remove(tmp_sb_wav)
+            if not (-24.0 <= sb_lufs <= -13.0) or sb_max_int_sil > 0.70:
+                soundbite_windows_ok = False
+
+        declared_vo_pause_windows.append(
+            {
+                "kind": "soundbite",
+                "id": p["id"],
+                "beatId": p["beatId"],
+                "startSec": round(p["beatStartSec"], 4),
+                "endSec": round(p["beatEndSec"], 4),
+                "speechStartSec": p["speechStartSec"],
+                "speechEndSec": p["speechEndSec"],
+                "integratedLufs": round(sb_lufs, 2),
+                "maxInternalSilenceSec": round(sb_max_int_sil, 4),
+            }
+        )
+
+    act_pauses_ok = True
+    for bm in beat_meta:
+        if "actPauseWindow" not in bm:
+            continue
+        ps0, ps1 = bm["actPauseWindow"]
+        i0 = max(0, int(round(ps0 * SR)))
+        i1 = min(n_samples, int(round(ps1 * SR)))
+        if i1 > i0:
+            rms_val = float(np.sqrt(np.mean(score[i0:i1] ** 2) + 1e-12))
+            music_db = 20.0 * math.log10(rms_val)
+        else:
+            music_db = -99.0
+        if music_db < -35.0:
+            act_pauses_ok = False
+        declared_vo_pause_windows.append(
+            {
+                "kind": "actPause",
+                "beatId": bm["id"],
+                "startSec": round(ps0, 4),
+                "endSec": round(ps1, 4),
+                "musicRmsDbfs": round(music_db, 2),
+            }
+        )
+
+    undeclared_vo_silences = [
+        s
+        for s in vo_silences
+        if not any(
+            s["startSec"] >= w["startSec"] - 0.15 and s["endSec"] <= w["endSec"] + 0.15
+            for w in declared_vo_pause_windows
+        )
+    ]
+
+    if declared_vo_pause_windows:
+        vo_gate_ok = len(undeclared_vo_silences) == 0 and soundbite_windows_ok and act_pauses_ok
+    else:
+        vo_gate_ok = len(vo_silences) == 0
+
     passed = (
         len(mix_silences) == 0
-        and len(vo_silences) == 0
+        and vo_gate_ok
         and mix_ebur["truePeakDbfs"] <= -1.0
         and -17.5 <= mix_ebur["integratedLufs"] <= -14.0
         and probe["sampleRate"] == 48000
@@ -1619,9 +1905,13 @@ def run_process(args: argparse.Namespace) -> int:
         "voTightEbur128": vo_ebur,
         "mixSilencesOver250ms": mix_silences,
         "voTightSilencesOver250ms": vo_silences,
+        "declaredVoPauseWindows": declared_vo_pause_windows,
+        "undeclaredVoSilencesOver250ms": undeclared_vo_silences,
         "totalFrames": total_frames,
         "fps": fps,
     }
+    if soundbite_path:
+        audio_report["soundbitePath"] = soundbite_path
     if part_metrics:
         audio_report["voicePartMetrics"] = part_metrics
     if mix_sample_count is not None:
@@ -1636,7 +1926,7 @@ def run_process(args: argparse.Namespace) -> int:
     print(
         f"[{args.slug}] mix={duration_sec:.4f}s ({total_frames}f @ {fps}fps) | "
         f"I={mix_ebur['integratedLufs']:.1f} LUFS LRA={mix_ebur['lraLu']:.1f} LU TP={mix_ebur['truePeakDbfs']:.2f} dBFS | "
-        f"mix_silences={len(mix_silences)} vo_silences={len(vo_silences)} | passed={passed}"
+        f"mix_silences={len(mix_silences)} vo_silences={len(vo_silences)} undeclared={len(undeclared_vo_silences)} | passed={passed}"
     )
     if not passed:
         print("AUDIO GATE FAILED! See:", report_path, file=sys.stderr)

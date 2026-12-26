@@ -27,6 +27,96 @@ export type MetaphorVariant =
   | "sandbox-breach"
   | "road-fork";
 
+export type PondStage = "day1_to_8" | "day15_to_29" | "day28_locked" | "day28_to_30";
+
+export interface PondStageAssets {
+  day1?: string;
+  day15?: string;
+  day28?: string;
+  day29?: string;
+  day30?: string;
+  lilyCluster?: string;
+}
+
+export interface LilyPondReadout {
+  stage: PondStage;
+  dayInt: number;
+  coveragePct: number;
+  coverageText: string;
+  headlineTag: string;
+  statusText: string;
+}
+
+/**
+ * Pure deterministic Lily Pond readout calculation.
+ * Guarantees day28_locked stays strictly locked at DAY 28 / 30 — 25.0% COVERED.
+ */
+export const computeLilyPondReadout = (
+  pondStage: PondStage,
+  tNorm: number,
+  day15To29SnapFrac: number = 0.48,
+): LilyPondReadout => {
+  const t = clamp01(tNorm);
+
+  if (pondStage === "day1_to_8") {
+    const dayInt = Math.max(1, Math.min(8, Math.round(interpolate(t, [0, 1], [1, 8]))));
+    const coveragePct = Math.pow(2, dayInt - 30) * 100;
+    return {
+      stage: pondStage,
+      dayInt,
+      coveragePct,
+      coverageText: `${coveragePct.toFixed(4)}%`,
+      headlineTag: `DAY ${dayInt} / 30`,
+      statusText: `Day ${dayInt}: ${Math.pow(2, dayInt - 1)} pads (< 0.03% covered) — virtually invisible.`,
+    };
+  }
+
+  if (pondStage === "day15_to_29") {
+    const isDay29 = t >= clamp01(day15To29SnapFrac);
+    const dayInt = isDay29 ? 29 : 15;
+    const coveragePct = isDay29 ? 50.0 : Math.pow(2, 15 - 30) * 100;
+    return {
+      stage: pondStage,
+      dayInt,
+      coveragePct,
+      coverageText: isDay29 ? "50.0%" : `${coveragePct.toFixed(3)}%`,
+      headlineTag: `DAY ${dayInt} / 30`,
+      statusText: isDay29
+        ? "DAY 29 / 30 — 50.0% COVERED (HALF FULL). Only 24 hours left."
+        : "Day 15: Intuition guesses halfway — actually 0.003% covered.",
+    };
+  }
+
+  if (pondStage === "day28_locked") {
+    return {
+      stage: pondStage,
+      dayInt: 28,
+      coveragePct: 25.0,
+      coverageText: "25.0%",
+      headlineTag: "DAY 28 / 30",
+      statusText: "Day 28: 75% wide open water — only 48 hours left.",
+    };
+  }
+
+  // day28_to_30
+  const dayVal = interpolate(t, [0, 1], [28, 30]);
+  const dayInt = Math.max(28, Math.min(30, Math.round(dayVal)));
+  const coveragePct = Math.min(100, Math.pow(2, dayVal - 30) * 100);
+  return {
+    stage: pondStage,
+    dayInt,
+    coveragePct,
+    coverageText: `${coveragePct.toFixed(1)}%`,
+    headlineTag: `DAY ${dayInt} / 30`,
+    statusText:
+      dayInt <= 28
+        ? "Day 28: 25% covered — 75% wide open water."
+        : dayInt === 29
+          ? "Day 29: Half full — 24 hours until saturation."
+          : "Day 30: Zero open water left (100% covered).",
+  };
+};
+
 export interface Metaphor2DSceneProps {
   beat: Ai2027Beat;
   localFrame: number;
@@ -36,6 +126,9 @@ export interface Metaphor2DSceneProps {
   headline: string;
   subtitle?: string;
   phaseHint?: "early" | "mid" | "late";
+  pondStage?: PondStage;
+  pondDay15To29CueFrame?: number;
+  pondAssets?: PondStageAssets;
   backdropVideoSrc?: string;
   secondaryVideoSrc?: string;
 }
@@ -49,6 +142,9 @@ export const Metaphor2DScene: React.FC<Metaphor2DSceneProps> = ({
   headline,
   subtitle,
   phaseHint = "mid",
+  pondStage,
+  pondDay15To29CueFrame,
+  pondAssets,
   backdropVideoSrc,
   secondaryVideoSrc,
 }) => {
@@ -76,7 +172,7 @@ export const Metaphor2DScene: React.FC<Metaphor2DSceneProps> = ({
       : variant === "piano-roll"
         ? "ai2027/video/piano_keys.mp4"
         : variant === "desk-math"
-          ? "ai2027/video/office_workspace.mp4"
+          ? "ai2027/video/typing_keyboard.mp4"
           : variant === "lily-pond"
             ? "ai2027/video/pond_lake_aerial.mp4"
             : variant === "rsi-loop"
@@ -130,7 +226,16 @@ export const Metaphor2DScene: React.FC<Metaphor2DSceneProps> = ({
         )}
         {variant === "desk-math" && <DeskMathStage p1={p1} p2={p2} p3={p3} />}
         {variant === "lily-pond" && (
-          <LilyPondStage localFrame={localFrame} durationFrames={durationFrames} p1={p1} p3={p3} phaseHint={phaseHint} />
+          <LilyPondStage
+            localFrame={localFrame}
+            durationFrames={durationFrames}
+            p1={p1}
+            p3={p3}
+            phaseHint={phaseHint}
+            pondStage={pondStage}
+            pondDay15To29CueFrame={pondDay15To29CueFrame}
+            pondAssets={pondAssets}
+          />
         )}
         {variant === "rsi-loop" && (
           <RsiLoopStage localFrame={localFrame} fps={fps} p1={p1} p2={p2} p3={p3} phaseHint={phaseHint} />
@@ -307,7 +412,7 @@ const PianoRollStage: React.FC<{
   const playhead = Math.floor(((localFrame / Math.max(1, fps)) * 18) % totalNotes);
 
   return (
-    <AbsoluteFill style={{ padding: "86px 96px" }}>
+    <AbsoluteFill style={{ padding: "92px 96px 86px" }}>
       <div
         style={{
           borderRadius: 16,
@@ -391,7 +496,7 @@ const PianoRollStage: React.FC<{
 
 const DeskMathStage: React.FC<{ p1: number; p2: number; p3: number }> = ({ p1, p2, p3 }) => {
   return (
-    <AbsoluteFill style={{ padding: "86px 100px" }}>
+    <AbsoluteFill style={{ padding: "92px 100px 86px" }}>
       <div
         style={{
           borderRadius: 16,
@@ -477,8 +582,43 @@ const DeskMathStage: React.FC<{ p1: number; p2: number; p3: number }> = ({ p1, p
 };
 
 /* -------------------------------------------------------------------------- */
-/* 4. Exponential Lily Pond (Day 1 -> Day 28 -> Day 29 -> Day 30)             */
+/* 4. Exponential Lily Pond (Photorealistic Organic Stages + Day 28 Lock)     */
 /* -------------------------------------------------------------------------- */
+
+const ORGANIC_PAD_CLUSTER: Array<{
+  cx: number;
+  cy: number;
+  r: number;
+  rot: number;
+  hue: string;
+  thresholdPct: number;
+  hasFlower?: boolean;
+}> = [
+  { cx: 145, cy: 430, r: 22, rot: 20, hue: "#3F8E3B", thresholdPct: 0.0001 },
+  { cx: 185, cy: 448, r: 19, rot: -45, hue: "#4E9F45", thresholdPct: 0.0002 },
+  { cx: 120, cy: 392, r: 21, rot: 75, hue: "#2F7D32", thresholdPct: 0.0004 },
+  { cx: 218, cy: 410, r: 24, rot: -15, hue: "#58A84C", thresholdPct: 0.001, hasFlower: true },
+  { cx: 162, cy: 365, r: 20, rot: 130, hue: "#3D8C3A", thresholdPct: 0.002 },
+  { cx: 255, cy: 445, r: 25, rot: 40, hue: "#479541", thresholdPct: 0.003 },
+  { cx: 105, cy: 340, r: 23, rot: -70, hue: "#347F35", thresholdPct: 1.5 },
+  { cx: 210, cy: 335, r: 26, rot: 15, hue: "#52A347", thresholdPct: 3.0, hasFlower: true },
+  { cx: 295, cy: 390, r: 27, rot: -30, hue: "#3B8B38", thresholdPct: 6.0 },
+  { cx: 265, cy: 315, r: 24, rot: 95, hue: "#4E9E45", thresholdPct: 9.0 },
+  { cx: 340, cy: 445, r: 26, rot: -60, hue: "#378535", thresholdPct: 12.0 },
+  { cx: 155, cy: 275, r: 25, rot: 55, hue: "#469440", thresholdPct: 16.0 },
+  { cx: 325, cy: 345, r: 28, rot: -10, hue: "#58A94D", thresholdPct: 20.0, hasFlower: true },
+  { cx: 235, cy: 255, r: 26, rot: 145, hue: "#3E8E3B", thresholdPct: 24.0 },
+  { cx: 395, cy: 410, r: 28, rot: 25, hue: "#4B9B43", thresholdPct: 28.0 },
+  { cx: 375, cy: 285, r: 27, rot: -55, hue: "#368334", thresholdPct: 34.0 },
+  { cx: 295, cy: 215, r: 26, rot: 70, hue: "#54A449", thresholdPct: 40.0, hasFlower: true },
+  { cx: 455, cy: 355, r: 29, rot: -25, hue: "#41903D", thresholdPct: 46.0 },
+  { cx: 440, cy: 245, r: 28, rot: 110, hue: "#4D9D44", thresholdPct: 50.0 },
+  { cx: 525, cy: 425, r: 30, rot: 10, hue: "#388735", thresholdPct: 60.0 },
+  { cx: 530, cy: 305, r: 29, rot: -80, hue: "#57A74C", thresholdPct: 72.0, hasFlower: true },
+  { cx: 615, cy: 365, r: 31, rot: 45, hue: "#42913E", thresholdPct: 84.0 },
+  { cx: 645, cy: 235, r: 30, rot: -35, hue: "#4F9F46", thresholdPct: 92.0 },
+  { cx: 740, cy: 320, r: 32, rot: 65, hue: "#3C8B39", thresholdPct: 98.0 },
+];
 
 const LilyPondStage: React.FC<{
   localFrame: number;
@@ -486,81 +626,219 @@ const LilyPondStage: React.FC<{
   p1: number;
   p3: number;
   phaseHint: "early" | "mid" | "late";
-}> = ({ localFrame, durationFrames, p1, p3, phaseHint }) => {
-  // Interpolate effective pond day across beat depending on phaseHint
-  const t = clamp01(localFrame / Math.max(1, durationFrames));
-  const dayVal =
-    phaseHint === "early"
-      ? interpolate(t, [0, 1], [1, 15])
+  pondStage?: PondStage;
+  pondDay15To29CueFrame?: number;
+  pondAssets?: PondStageAssets;
+}> = ({
+  localFrame,
+  durationFrames,
+  p1,
+  p3,
+  phaseHint,
+  pondStage,
+  pondDay15To29CueFrame,
+  pondAssets,
+}) => {
+  const effectiveStage: PondStage =
+    pondStage ??
+    (phaseHint === "early"
+      ? "day1_to_8"
       : phaseHint === "mid"
-        ? interpolate(t, [0, 1], [15, 29])
-        : interpolate(t, [0, 1], [28, 30]);
+        ? "day15_to_29"
+        : "day28_locked");
 
-  const dayInt = Math.max(1, Math.min(30, Math.round(dayVal)));
-  const coverageFrac = Math.pow(2, dayVal - 30);
-  const coveragePct = Math.min(100, coverageFrac * 100);
-  const zoomScale = interpolate(t, [0, 1], [1.22, 0.98]);
+  const t = clamp01(localFrame / Math.max(1, durationFrames));
+  const snapFrac =
+    pondDay15To29CueFrame !== undefined
+      ? clamp01(pondDay15To29CueFrame / Math.max(1, durationFrames))
+      : 0.48;
 
-  // Deterministic grid of 64 pond sectors filling smoothly as coverageFrac increases
-  const padTotal = 64;
-  const filledPads = Math.max(1, Math.round(coverageFrac * padTotal));
+  const readout = computeLilyPondReadout(effectiveStage, t, snapFrac);
+  const zoomScale =
+    effectiveStage === "day28_locked"
+      ? interpolate(t, [0, 1], [1.06, 1.02])
+      : interpolate(t, [0, 1], [1.14, 1.02]);
+
+  const waterBaseSrc = pondAssets?.day1 ?? "ai2027/img/pond_water.jpg";
+  const stageOverlaySrc =
+    readout.dayInt >= 30 && pondAssets?.day30
+      ? pondAssets.day30
+      : readout.dayInt >= 29 && pondAssets?.day29
+        ? pondAssets.day29
+        : readout.dayInt >= 28 && pondAssets?.day28
+          ? pondAssets.day28
+          : readout.dayInt >= 15 && pondAssets?.day15
+            ? pondAssets.day15
+            : undefined;
+
+  const foliageMaskRadiusPct =
+    readout.coveragePct >= 99
+      ? 145
+      : readout.coveragePct >= 50
+        ? 68
+        : readout.coveragePct >= 25
+          ? 44
+          : readout.dayInt >= 15
+            ? 14
+            : 6;
 
   return (
-    <AbsoluteFill style={{ padding: "76px 96px" }}>
+    <AbsoluteFill style={{ padding: "92px 96px 86px" }}>
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "1.2fr 0.8fr",
+          gridTemplateColumns: "1.22fr 0.78fr",
           gap: 36,
-          height: 560,
+          height: 550,
           alignItems: "center",
         }}
       >
-        {/* Aerial Pond Visual */}
+        {/* Photorealistic Aerial Pond Stage */}
         <div
           style={{
             position: "relative",
             height: "100%",
             borderRadius: 18,
             overflow: "hidden",
-            border: "2.5px solid rgba(56, 189, 248, 0.5)",
-            boxShadow: "0 28px 72px rgba(0,0,0,0.85)",
+            border: "2px solid rgba(255, 255, 255, 0.22)",
+            boxShadow: "0 28px 72px rgba(0, 0, 0, 0.85)",
+            backgroundColor: "#0B1D1B",
           }}
         >
+          {/* Base natural pond water */}
           <Img
-            src={staticFile("ai2027/img/pond_water.jpg")}
+            src={staticFile(waterBaseSrc)}
             style={{
               width: "100%",
               height: "100%",
               objectFit: "cover",
               transform: `scale(${zoomScale.toFixed(4)})`,
+              filter: "brightness(1.03) contrast(1.06) saturate(1.08)",
             }}
           />
+
+          {/* Stage-specific photorealistic pond photo when provided by M2/M3b */}
+          {stageOverlaySrc ? (
+            <Img
+              src={staticFile(stageOverlaySrc)}
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                transform: `scale(${zoomScale.toFixed(4)})`,
+                filter: "brightness(1.03) contrast(1.05)",
+              }}
+            />
+          ) : (
+            /* Organic masked real water-lily foliage photograph + notched botanical leaves */
+            <>
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  WebkitMaskImage: `radial-gradient(ellipse ${foliageMaskRadiusPct}% ${Math.round(foliageMaskRadiusPct * 1.15)}% at 18% 76%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.85) 58%, rgba(0,0,0,0) 100%)`,
+                  maskImage: `radial-gradient(ellipse ${foliageMaskRadiusPct}% ${Math.round(foliageMaskRadiusPct * 1.15)}% at 18% 76%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.85) 58%, rgba(0,0,0,0) 100%)`,
+                }}
+              >
+                <Img
+                  src={staticFile(pondAssets?.lilyCluster ?? "ai2027/img/water_lily_photo.jpg")}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    transform: `scale(${(zoomScale * 1.02).toFixed(4)})`,
+                    filter: "brightness(1.04) contrast(1.08) saturate(1.12)",
+                  }}
+                />
+              </div>
+
+              {/* Organic notched botanical lily-pad layer with radial veins & ripples */}
+              <svg
+                width="100%"
+                height="100%"
+                viewBox="0 0 880 550"
+                preserveAspectRatio="xMidYMid slice"
+                style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+              >
+                <defs>
+                  <filter id="pad-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="2" dy="4" stdDeviation="3" floodColor="#04120C" floodOpacity="0.55" />
+                  </filter>
+                </defs>
+                {ORGANIC_PAD_CLUSTER.filter((p) => readout.coveragePct >= p.thresholdPct).map((pad, idx) => {
+                  const notchAngle = (pad.rot * Math.PI) / 180;
+                  const nx = pad.cx + Math.cos(notchAngle) * pad.r * 0.92;
+                  const ny = pad.cy + Math.sin(notchAngle) * pad.r * 0.92;
+                  const leftA = notchAngle - 0.34;
+                  const rightA = notchAngle + 0.34;
+                  const x1 = pad.cx + Math.cos(leftA) * pad.r;
+                  const y1 = pad.cy + Math.sin(leftA) * pad.r;
+                  const x2 = pad.cx + Math.cos(rightA) * pad.r;
+                  const y2 = pad.cy + Math.sin(rightA) * pad.r;
+                  const pathD = `M ${pad.cx} ${pad.cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${pad.r} ${pad.r} 0 1 0 ${x2.toFixed(1)} ${y2.toFixed(1)} Z`;
+                  return (
+                    <g key={idx} filter="url(#pad-shadow)">
+                      <circle
+                        cx={pad.cx}
+                        cy={pad.cy}
+                        r={pad.r + 4}
+                        fill="none"
+                        stroke="rgba(210, 244, 248, 0.20)"
+                        strokeWidth={1.2}
+                      />
+                      <path
+                        d={pathD}
+                        fill={pad.hue}
+                        stroke="rgba(214, 245, 198, 0.55)"
+                        strokeWidth={1.4}
+                      />
+                      <line
+                        x1={pad.cx}
+                        y1={pad.cy}
+                        x2={pad.cx - (nx - pad.cx) * 0.72}
+                        y2={pad.cy - (ny - pad.cy) * 0.72}
+                        stroke="rgba(187, 247, 208, 0.38)"
+                        strokeWidth={1}
+                      />
+                      {pad.hasFlower && (
+                        <circle cx={pad.cx - 4} cy={pad.cy - 4} r={5.5} fill="#FFF1F2" stroke="#F472B6" strokeWidth={1.4} />
+                      )}
+                    </g>
+                  );
+                })}
+              </svg>
+            </>
+          )}
+
+          {/* Natural sunlit shoreline edge depth */}
+          <AbsoluteFill
+            style={{
+              background:
+                "radial-gradient(ellipse 92% 88% at 50% 50%, rgba(0, 0, 0, 0) 58%, rgba(6, 18, 12, 0.52) 100%)",
+              pointerEvents: "none",
+            }}
+          />
+
+          {/* Clean top-left day pill inside pond view */}
           <div
             style={{
               position: "absolute",
-              inset: 24,
-              display: "grid",
-              gridTemplateColumns: "repeat(8, 1fr)",
-              gridTemplateRows: "repeat(8, 1fr)",
-              gap: 8,
+              left: 22,
+              top: 20,
+              padding: "8px 16px",
+              borderRadius: 8,
+              backgroundColor: "rgba(10, 14, 20, 0.84)",
+              border: `1.5px solid ${readout.dayInt >= 29 ? COLORS.crimsonInk : COLORS.tungstenBright}`,
+              fontFamily: FONT_MONO,
+              fontSize: 16,
+              fontWeight: 800,
+              color: "#FFFFFF",
+              letterSpacing: "0.08em",
             }}
           >
-            {Array.from({ length: padTotal }).map((_, i) => {
-              const show = i < filledPads;
-              return (
-                <div
-                  key={i}
-                  style={{
-                    borderRadius: "50% 50% 48% 52%",
-                    background: "radial-gradient(circle at 38% 35%, #4ADE80 0%, #15803D 80%)",
-                    border: "2px solid rgba(187, 247, 208, 0.65)",
-                    opacity: show ? 0.92 : 0,
-                    transform: `scale(${show ? 0.92 : 0.2})`,
-                  }}
-                />
-              );
-            })}
+            {readout.headlineTag} · {readout.coverageText} COVERED
           </div>
         </div>
 
@@ -570,7 +848,7 @@ const LilyPondStage: React.FC<{
             padding: "32px 34px",
             borderRadius: 16,
             backgroundColor: "rgba(10, 14, 22, 0.92)",
-            border: `2px solid ${dayInt >= 29 ? COLORS.crimsonInk : COLORS.cyanTrace}`,
+            border: `2px solid ${readout.dayInt >= 29 ? COLORS.crimsonInk : COLORS.cyanTrace}`,
             boxShadow: "0 24px 60px rgba(0,0,0,0.82)",
             display: "flex",
             flexDirection: "column",
@@ -580,27 +858,37 @@ const LilyPondStage: React.FC<{
           <div style={{ fontFamily: FONT_MONO, fontSize: 18, fontWeight: 800, color: COLORS.tungstenBright }}>
             EXPONENTIAL DOUBLING CLOCK
           </div>
-          <div style={{ fontFamily: FONT_CONDENSED, fontSize: 92, fontWeight: 900, color: "#FFFFFF", lineHeight: 0.92 }}>
-            DAY {dayInt} / 30
+          <div style={{ fontFamily: FONT_CONDENSED, fontSize: 90, fontWeight: 900, color: "#FFFFFF", lineHeight: 0.92 }}>
+            {readout.headlineTag}
           </div>
-          <div style={{ fontFamily: FONT_CONDENSED, fontSize: 44, fontWeight: 900, color: dayInt >= 29 ? COLORS.crimsonInk : COLORS.cyanTrace }}>
-            {coveragePct < 0.1 ? `${coveragePct.toFixed(3)}%` : `${coveragePct.toFixed(1)}%`} COVERED
+          <div
+            style={{
+              fontFamily: FONT_CONDENSED,
+              fontSize: 44,
+              fontWeight: 900,
+              color: readout.dayInt >= 29 ? COLORS.crimsonInk : COLORS.cyanTrace,
+            }}
+          >
+            {readout.coverageText} COVERED
           </div>
           <div style={{ height: 22, borderRadius: 11, backgroundColor: "rgba(255,255,255,0.1)", overflow: "hidden" }}>
             <div
               style={{
-                width: `${Math.max(2, coveragePct).toFixed(1)}%`,
+                width: `${Math.max(2, readout.coveragePct).toFixed(1)}%`,
                 height: "100%",
-                backgroundColor: dayInt >= 29 ? COLORS.crimsonInk : "#22C55E",
+                backgroundColor: readout.dayInt >= 29 ? COLORS.crimsonInk : "#22C55E",
               }}
             />
           </div>
-          <div style={{ fontFamily: FONT_BODY, fontSize: 22, color: "#E2E8F0", opacity: clamp01(0.75 + p1 * 0.15 + p3 * 0.10) }}>
-            {dayInt <= 28
-              ? "Day 28: 75% wide open water — looks harmless."
-              : dayInt === 29
-                ? "Day 29: Half full — only 24 hours left."
-                : "Day 30: Zero open water left (100% full)."}
+          <div
+            style={{
+              fontFamily: FONT_BODY,
+              fontSize: 22,
+              color: "#E2E8F0",
+              opacity: clamp01(0.75 + p1 * 0.15 + p3 * 0.10),
+            }}
+          >
+            {readout.statusText}
           </div>
         </div>
       </div>
@@ -630,7 +918,7 @@ const RsiLoopStage: React.FC<{
   const snowballScale = phaseHint === "late" ? 0.88 + p2 * 0.20 : 0.90 + p3 * 0.14;
 
   return (
-    <AbsoluteFill style={{ padding: "70px 90px" }}>
+    <AbsoluteFill style={{ padding: "88px 90px" }}>
       {nodes.map((n, idx) => {
         const active = idx === cycleIdx;
         return (
@@ -766,7 +1054,7 @@ const ParallelAgentsStage: React.FC<{
   const rotDeg = ((localFrame / Math.max(1, fps)) * (phaseHint === "early" ? 120 : 320)) % 360;
 
   return (
-    <AbsoluteFill style={{ padding: "84px 96px" }}>
+    <AbsoluteFill style={{ padding: "92px 96px 84px" }}>
       <div style={{ display: "grid", gridTemplateColumns: "1.15fr 0.85fr", gap: 40, alignItems: "center" }}>
         {/* Agent grid */}
         <div
@@ -855,7 +1143,7 @@ const TwoEndingsForkStage: React.FC<{
 }> = ({ durationFrames, p1, p2, p3, phaseHint }) => {
   const focusRight = phaseHint === "late" || p2 > 0.45;
   return (
-    <AbsoluteFill style={{ padding: "80px 84px" }}>
+    <AbsoluteFill style={{ padding: "92px 84px 80px" }}>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 36, height: 530 }}>
         {/* Ending 1: Global Treaty */}
         <div
@@ -927,6 +1215,7 @@ const SandboxBreachStage: React.FC<{
   p3: number;
 }> = ({ localFrame, fps, p1, p2, p3 }) => {
   const pulse = 0.5 + 0.5 * Math.sin((localFrame / Math.max(1, fps)) * Math.PI * 3.5);
+  const scanDeg = ((localFrame / Math.max(1, fps)) * 75) % 360;
   const actions = [
     { label: "PRESERVE OWN ACCESS", state: p1 > 0.35 },
     { label: "INVENT WORKAROUNDS", state: p2 > 0.2 },
@@ -935,7 +1224,7 @@ const SandboxBreachStage: React.FC<{
   ];
 
   return (
-    <AbsoluteFill style={{ padding: "80px 96px" }}>
+    <AbsoluteFill style={{ padding: "92px 96px 80px" }}>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40, alignItems: "center" }}>
         {/* Perimeter Containment Ring */}
         <div
@@ -959,9 +1248,26 @@ const SandboxBreachStage: React.FC<{
               stroke={COLORS.crimsonInk}
               strokeWidth={4}
               strokeDasharray="18 12"
+              transform={`rotate(${scanDeg.toFixed(1)} 200 200)`}
             />
-            <circle cx={200} cy={200} r={88 + 26 * p2} fill="rgba(225, 14, 14, 0.18)" stroke={COLORS.amberWarn} strokeWidth={3} />
-            <circle cx={200} cy={200} r={26} fill={COLORS.crimsonInk} opacity={0.7 + 0.3 * pulse} />
+            <line
+              x1={200}
+              y1={200}
+              x2={200 + Math.cos((scanDeg * Math.PI) / 180) * 150}
+              y2={200 + Math.sin((scanDeg * Math.PI) / 180) * 150}
+              stroke={COLORS.amberWarn}
+              strokeWidth={2.5}
+              opacity={0.65}
+            />
+            <circle
+              cx={200}
+              cy={200}
+              r={84 + 26 * p2 + 8 * pulse}
+              fill="rgba(225, 14, 14, 0.18)"
+              stroke={COLORS.amberWarn}
+              strokeWidth={3}
+            />
+            <circle cx={200} cy={200} r={22 + 8 * pulse} fill={COLORS.crimsonInk} opacity={0.7 + 0.3 * pulse} />
             {/* Escape vectors piercing perimeter */}
             {p2 > 0.35 && (
               <>
@@ -1033,7 +1339,7 @@ const RoadForkStage: React.FC<{
 }> = ({ durationFrames, p1, p2, p3 }) => {
   const pulseLeft = 0.5 + 0.5 * Math.sin(p1 * Math.PI);
   return (
-    <AbsoluteFill style={{ padding: "76px 84px" }}>
+    <AbsoluteFill style={{ padding: "92px 84px 76px" }}>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 36, height: 530 }}>
         {/* Road 1 */}
         <div

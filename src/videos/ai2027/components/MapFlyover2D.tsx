@@ -27,6 +27,25 @@ export interface MapHubStop {
   labelOffset?: { dx?: number; dy?: number };
 }
 
+export interface ProjectedMapStop extends MapHubStop {
+  x: number;
+  y: number;
+  zoom: number;
+}
+
+export interface MapCameraState {
+  focusX: number;
+  focusY: number;
+  camZoom: number;
+  camTx: number;
+  camTy: number;
+  routeReveal: number;
+  activeStopIdx: number;
+  stage: 1 | 2 | 3 | 4;
+  pointBPulseActive: boolean;
+  overviewAllVisible: boolean;
+}
+
 export interface MapFlyover2DProps {
   beat: Ai2027Beat;
   localFrame: number;
@@ -40,7 +59,7 @@ export interface MapFlyover2DProps {
   statBadge?: { label: string; value: string };
 }
 
-const projectLonLat = (
+export const projectLonLat = (
   lon: number,
   lat: number,
   mapSrc: string,
@@ -75,6 +94,236 @@ const projectLonLat = (
   };
 };
 
+const clampCameraPan = (
+  focusX: number,
+  focusY: number,
+  camZoom: number,
+): { camTx: number; camTy: number } => {
+  const rawTx = 960 - focusX * camZoom;
+  const rawTy = 510 - focusY * camZoom;
+  const minTx = 1920 - 1920 * camZoom;
+  const minTy = 1080 - 1080 * camZoom;
+  return {
+    camTx: Math.max(minTx, Math.min(0, rawTx)),
+    camTy: Math.max(minTy, Math.min(0, rawTy)),
+  };
+};
+
+/**
+ * Pure deterministic 4-stage Point-A-to-Point-B map camera state machine:
+ *   Stage 1 [0.00, 0.22]: Full zoom-in on Point A (zoomA >= 2.60)
+ *   Stage 2 (0.22, 0.58]: Piecewise quadratic Bezier tracking along route A -> B
+ *   Stage 3 (0.58, 0.78]: Zoom-in landing cleanly on Point B (zoomB >= 2.55)
+ *   Stage 4 (0.78, 1.00]: Bounding-box overview of complete route (overviewZoom in [1.04, 1.75])
+ */
+export const computeMapCameraState = (
+  projectedStops: ProjectedMapStop[],
+  tNorm: number,
+): MapCameraState => {
+  const t = clamp01(tNorm);
+  const k = projectedStops.length;
+
+  if (k === 0) {
+    return {
+      focusX: 960,
+      focusY: 540,
+      camZoom: 1.0,
+      camTx: 0,
+      camTy: 0,
+      routeReveal: 0,
+      activeStopIdx: 0,
+      stage: 1,
+      pointBPulseActive: false,
+      overviewAllVisible: true,
+    };
+  }
+
+  if (k === 1) {
+    const p0 = projectedStops[0];
+    const zoomA = Math.max(2.60, p0.zoom);
+    const overviewZoom = 1.28;
+    if (t <= 0.78) {
+      const u = easeInOutCubic(t / 0.78);
+      const camZoom = interpolate(u, [0, 1], [zoomA, zoomA * 1.06]);
+      const { camTx, camTy } = clampCameraPan(p0.x, p0.y, camZoom);
+      return {
+        focusX: p0.x,
+        focusY: p0.y,
+        camZoom,
+        camTx,
+        camTy,
+        routeReveal: 1,
+        activeStopIdx: 0,
+        stage: t <= 0.22 ? 1 : 3,
+        pointBPulseActive: t > 0.58,
+        overviewAllVisible: false,
+      };
+    }
+    const u = easeInOutCubic(clamp01((t - 0.78) / 0.16));
+    const camZoom = interpolate(u, [0, 1], [zoomA * 1.06, overviewZoom]);
+    const focusX = interpolate(u, [0, 1], [p0.x, 960]);
+    const focusY = interpolate(u, [0, 1], [p0.y, 540]);
+    const { camTx, camTy } = clampCameraPan(focusX, focusY, camZoom);
+    return {
+      focusX,
+      focusY,
+      camZoom,
+      camTx,
+      camTy,
+      routeReveal: 1,
+      activeStopIdx: 0,
+      stage: 4,
+      pointBPulseActive: true,
+      overviewAllVisible: true,
+    };
+  }
+
+  const stopA = projectedStops[0];
+  const stopB = projectedStops[k - 1];
+  const zoomA = Math.max(2.60, stopA.zoom);
+  const zoomB = Math.max(2.55, stopB.zoom);
+
+  const routeReveal =
+    t <= 0.20 ? 0 : t >= 0.62 ? 1.0 : clamp01((t - 0.20) / 0.42);
+
+  // Stage 1: Full zoom-in on Point A [0.00, 0.22]
+  if (t <= 0.22) {
+    const u = easeInOutCubic(t / 0.22);
+    const focusX = stopA.x;
+    const focusY = stopA.y;
+    const camZoom = interpolate(u, [0, 1], [zoomA, zoomA * 1.06]);
+    const { camTx, camTy } = clampCameraPan(focusX, focusY, camZoom);
+    return {
+      focusX,
+      focusY,
+      camZoom,
+      camTx,
+      camTy,
+      routeReveal,
+      activeStopIdx: 0,
+      stage: 1,
+      pointBPulseActive: false,
+      overviewAllVisible: false,
+    };
+  }
+
+  // Stage 2: Smooth piecewise quadratic Bezier tracking along route (0.22, 0.58]
+  if (t <= 0.58) {
+    const u = easeInOutCubic((t - 0.22) / 0.36);
+    const segCount = k - 1;
+    const scaled = u * segCount;
+    const segIdx = Math.min(segCount - 1, Math.floor(scaled));
+    const localT = scaled - segIdx;
+    const pI = projectedStops[segIdx];
+    const pJ = projectedStops[segIdx + 1];
+
+    const cx = (pI.x + pJ.x) / 2;
+    const dist = Math.hypot(pJ.x - pI.x, pJ.y - pI.y);
+    const cy = (pI.y + pJ.y) / 2 - Math.min(220, dist * 0.24);
+
+    const omt = 1 - localT;
+    const focusX = omt * omt * pI.x + 2 * omt * localT * cx + localT * localT * pJ.x;
+    const focusY = omt * omt * pI.y + 2 * omt * localT * cy + localT * localT * pJ.y;
+
+    const zStart = segIdx === 0 ? zoomA * 1.06 : Math.max(2.55, pI.zoom);
+    const zEnd = segIdx === segCount - 1 ? zoomB : Math.max(2.55, pJ.zoom);
+    const camZoom = Math.max(
+      1.60,
+      interpolate(localT, [0, 1], [zStart, zEnd]) - 0.65 * Math.sin(localT * Math.PI),
+    );
+    const { camTx, camTy } = clampCameraPan(focusX, focusY, camZoom);
+    return {
+      focusX,
+      focusY,
+      camZoom,
+      camTx,
+      camTy,
+      routeReveal,
+      activeStopIdx: localT > 0.6 ? segIdx + 1 : segIdx,
+      stage: 2,
+      pointBPulseActive: false,
+      overviewAllVisible: false,
+    };
+  }
+
+  // Stage 3: Zoom-in landing cleanly on Point B (0.58, 0.78]
+  if (t <= 0.78) {
+    const u = easeInOutCubic((t - 0.58) / 0.20);
+    const focusX = stopB.x;
+    const focusY = stopB.y;
+    const camZoom = interpolate(u, [0, 1], [zoomB, zoomB * 1.04]);
+    const { camTx, camTy } = clampCameraPan(focusX, focusY, camZoom);
+    return {
+      focusX,
+      focusY,
+      camZoom,
+      camTx,
+      camTy,
+      routeReveal,
+      activeStopIdx: k - 1,
+      stage: 3,
+      pointBPulseActive: true,
+      overviewAllVisible: false,
+    };
+  }
+
+  // Stage 4: Complete route bounding-box overview (0.78, 1.00]
+  const u = easeInOutCubic(clamp01((t - 0.78) / 0.16));
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+
+  for (let i = 0; i < k; i++) {
+    const p = projectedStops[i];
+    minX = Math.min(minX, p.x);
+    maxX = Math.max(maxX, p.x);
+    minY = Math.min(minY, p.y);
+    maxY = Math.max(maxY, p.y);
+
+    if (i < k - 1) {
+      const pNext = projectedStops[i + 1];
+      const cx = (p.x + pNext.x) / 2;
+      const dist = Math.hypot(pNext.x - p.x, pNext.y - p.y);
+      const cy = (p.y + pNext.y) / 2 - Math.min(220, dist * 0.24);
+      // Quadratic Bezier apex at t = 0.5
+      const apexX = 0.25 * p.x + 0.5 * cx + 0.25 * pNext.x;
+      const apexY = 0.25 * p.y + 0.5 * cy + 0.25 * pNext.y;
+      minX = Math.min(minX, apexX);
+      maxX = Math.max(maxX, apexX);
+      minY = Math.min(minY, apexY);
+      maxY = Math.max(maxY, apexY);
+    }
+  }
+
+  const boxW = maxX - minX + 520;
+  const boxH = maxY - minY + 440;
+  const overviewZoom = Math.max(
+    1.04,
+    Math.min(1.75, Math.min(1720 / Math.max(1, boxW), 840 / Math.max(1, boxH))),
+  );
+  const overviewX = (minX + maxX) / 2;
+  const overviewY = (minY + maxY) / 2 + 28;
+
+  const focusX = interpolate(u, [0, 1], [stopB.x, overviewX]);
+  const focusY = interpolate(u, [0, 1], [stopB.y, overviewY]);
+  const camZoom = interpolate(u, [0, 1], [zoomB * 1.04, overviewZoom]);
+  const { camTx, camTy } = clampCameraPan(focusX, focusY, camZoom);
+
+  return {
+    focusX,
+    focusY,
+    camZoom,
+    camTx,
+    camTy,
+    routeReveal: 1.0,
+    activeStopIdx: k - 1,
+    stage: 4,
+    pointBPulseActive: true,
+    overviewAllVisible: true,
+  };
+};
+
 export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
   beat,
   localFrame,
@@ -89,50 +338,24 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
 }) => {
   const { fps } = useVideoConfig();
   const safeDur = Math.max(1, durationFrames);
-  const safeStops = stops.length > 0 ? stops : [{ id: "hub", label: "GLOBAL", sublabel: "", lat: 20, lon: 0, zoom: 1.1 }];
+  const safeStops =
+    stops.length > 0
+      ? stops
+      : [{ id: "hub", label: "GLOBAL", sublabel: "", lat: 20, lon: 0, zoom: 2.65 }];
 
-  const projected = safeStops.map((s) => ({
+  const projected: ProjectedMapStop[] = safeStops.map((s) => ({
     ...s,
     ...projectLonLat(s.lon, s.lat, mapSrc),
-    zoom: s.zoom ?? 1.45,
+    zoom: s.zoom ?? 2.65,
   }));
 
-  // Compute camera keyframe progress across stops
   const nStops = projected.length;
   const tNorm = clamp01(localFrame / safeDur);
+  const cam = computeMapCameraState(projected, tNorm);
+  const { camZoom, camTx, camTy, activeStopIdx } = cam;
 
-  let focusX = projected[0].x;
-  let focusY = projected[0].y;
-  let camZoom = projected[0].zoom;
-  let activeStopIdx = 0;
-
-  if (nStops === 1) {
-    focusX = projected[0].x + interpolate(tNorm, [0, 1], [-45, 35]);
-    focusY = projected[0].y + interpolate(tNorm, [0, 1], [20, -25]);
-    camZoom = interpolate(tNorm, [0, 1], [projected[0].zoom * 0.88, projected[0].zoom * 1.16]);
-  } else {
-    const segCount = nStops - 1;
-    const scaled = tNorm * segCount;
-    const idx = Math.min(segCount - 1, Math.floor(scaled));
-    const localU = easeInOutCubic(scaled - idx);
-    const a = projected[idx];
-    const b = projected[idx + 1];
-    focusX = interpolate(localU, [0, 1], [a.x, b.x]);
-    focusY = interpolate(localU, [0, 1], [a.y, b.y]);
-    camZoom = interpolate(localU, [0, 1], [a.zoom, b.zoom]) + Math.sin(localU * Math.PI) * -0.14;
-    activeStopIdx = localU > 0.55 ? idx + 1 : idx;
-  }
-
-  // Convert focus point (focusX, focusY) in 1920x1080 map coords to viewport center (960, 500)
-  // Clamp pan slightly so map edges never expose bare voids
-  const rawTx = 960 - focusX * camZoom;
-  const rawTy = 490 - focusY * camZoom;
-  const maxOverscanX = Math.max(40, (1920 * camZoom - 1920) * 0.5);
-  const maxOverscanY = Math.max(30, (1080 * camZoom - 1080) * 0.5);
-  const camTx = Math.max(-1920 * camZoom + 1920 - maxOverscanX * 0.1, Math.min(maxOverscanX * 0.1, rawTx));
-  const camTy = Math.max(-1080 * camZoom + 1080 - maxOverscanY * 0.1, Math.min(maxOverscanY * 0.1, rawTy));
-
-  // Build SVG route segments
+  // Build SVG route segments matching the quadratic Bezier legs
+  const segCount = Math.max(1, nStops - 1);
   const routeSegments = [];
   for (let i = 0; i < projected.length - 1; i++) {
     const a = projected[i];
@@ -140,9 +363,9 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
     const mx = (a.x + b.x) / 2;
     const dist = Math.hypot(b.x - a.x, b.y - a.y);
     const my = (a.y + b.y) / 2 - Math.min(220, dist * 0.24);
-    const segStartFrac = i / Math.max(1, projected.length - 1);
-    const segEndFrac = (i + 1) / Math.max(1, projected.length - 1);
-    const segReveal = easeOutCubic(clamp01((tNorm - segStartFrac * 0.85) / Math.max(0.18, segEndFrac - segStartFrac)));
+    const segStart = i / segCount;
+    const segEnd = (i + 1) / segCount;
+    const segReveal = clamp01((cam.routeReveal - segStart) / Math.max(0.01, segEnd - segStart));
     routeSegments.push({
       d: `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`,
       length: Math.max(120, Math.round(dist * 1.25)),
@@ -153,6 +376,7 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
 
   const activeStop = projected[activeStopIdx];
   const photoAppear = springSnap(localFrame, 0, fps, { damping: 16, stiffness: 240 });
+  const stage4CardFade = cam.stage === 4 ? clamp01(1 - (tNorm - 0.78) / 0.08) : 1;
   const pulsePhase = (localFrame / Math.max(1, fps)) * 2.2;
 
   return (
@@ -175,7 +399,7 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
             width: 1920,
             height: 1080,
             objectFit: "cover",
-            filter: "contrast(1.14) saturate(1.12) brightness(0.95)",
+            filter: "contrast(1.12) saturate(1.08) brightness(0.96)",
           }}
         />
 
@@ -183,7 +407,7 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
         <AbsoluteFill
           style={{
             background:
-              "radial-gradient(ellipse 90% 85% at 50% 50%, rgba(12, 24, 38, 0.14) 0%, rgba(8, 12, 20, 0.56) 100%)",
+              "radial-gradient(ellipse 90% 85% at 50% 50%, rgba(12, 24, 38, 0.10) 0%, rgba(8, 12, 20, 0.44) 100%)",
             pointerEvents: "none",
           }}
         />
@@ -203,7 +427,7 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
               y1={y}
               x2={1920}
               y2={y}
-              stroke="rgba(160, 210, 245, 0.12)"
+              stroke="rgba(160, 210, 245, 0.10)"
               strokeWidth={1.2}
               strokeDasharray="8 10"
             />
@@ -215,7 +439,7 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
               y1={0}
               x2={x}
               y2={1080}
-              stroke="rgba(160, 210, 245, 0.12)"
+              stroke="rgba(160, 210, 245, 0.10)"
               strokeWidth={1.2}
               strokeDasharray="8 10"
             />
@@ -229,7 +453,7 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
                 fill="none"
                 stroke={segItem.color}
                 strokeWidth={8}
-                strokeOpacity={0.22}
+                strokeOpacity={0.26}
                 strokeDasharray={segItem.length}
                 strokeDashoffset={(1 - segItem.reveal) * segItem.length}
                 strokeLinecap="round"
@@ -238,9 +462,9 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
                 d={segItem.d}
                 fill="none"
                 stroke={segItem.color}
-                strokeWidth={3.6}
+                strokeWidth={3.8}
                 strokeDasharray="12 10"
-                strokeOpacity={segItem.reveal > 0.02 ? 0.95 : 0}
+                strokeOpacity={segItem.reveal > 0.02 ? 0.96 : 0}
                 strokeLinecap="round"
               />
             </g>
@@ -248,24 +472,36 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
 
           {/* Hub Markers */}
           {projected.map((hub, idx) => {
-            const appearFrac = nStops <= 1 ? 0.05 : (idx / Math.max(1, nStops - 1)) * 0.72;
-            const rawReveal = easeOutCubic(seg(tNorm, appearFrac, appearFrac + 0.14));
-            const hubReveal = 0.35 + 0.65 * rawReveal;
-            const ringR = 14 + ((pulsePhase + idx * 0.4) % 1) * 28;
-            const ringOp = 1 - ((pulsePhase + idx * 0.4) % 1);
+            const isPointA = idx === 0;
+            const isPointB = idx === nStops - 1 && nStops >= 2;
+            const appearStart = 0.22 + (idx / Math.max(1, nStops - 1)) * 0.30;
+            const hubReveal =
+              isPointA || cam.overviewAllVisible
+                ? 1
+                : isPointB && cam.stage >= 3
+                  ? 1
+                  : 0.35 + 0.65 * easeOutCubic(seg(tNorm, appearStart - 0.08, appearStart + 0.06));
+            const pulseActive =
+              (isPointA && cam.stage === 1) ||
+              (isPointB && cam.pointBPulseActive) ||
+              cam.overviewAllVisible;
+            const ringR = (isPointB && cam.stage === 3 ? 18 : 14) + ((pulsePhase + idx * 0.4) % 1) * 32;
+            const ringOp = pulseActive ? 1 - ((pulsePhase + idx * 0.4) % 1) : 0;
             const hubColor = hub.color ?? accentColor;
 
             return (
               <g key={hub.id} opacity={hubReveal}>
-                <circle
-                  cx={hub.x}
-                  cy={hub.y}
-                  r={ringR / camZoom}
-                  fill="none"
-                  stroke={hubColor}
-                  strokeWidth={2.5 / camZoom}
-                  opacity={ringOp * 0.75}
-                />
+                {pulseActive && (
+                  <circle
+                    cx={hub.x}
+                    cy={hub.y}
+                    r={ringR / camZoom}
+                    fill="none"
+                    stroke={hubColor}
+                    strokeWidth={3 / camZoom}
+                    opacity={ringOp * 0.85}
+                  />
+                )}
                 <circle
                   cx={hub.x}
                   cy={hub.y}
@@ -281,9 +517,15 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
 
         {/* Crisp HTML Hub Labels (counter-scaled so typography stays constant size on screen) */}
         {projected.map((hub, idx) => {
-          const appearFrac = nStops <= 1 ? 0.05 : (idx / Math.max(1, nStops - 1)) * 0.72;
-          const rawReveal = easeOutCubic(seg(tNorm, appearFrac, appearFrac + 0.14));
-          const hubReveal = 0.35 + 0.65 * rawReveal;
+          const isPointA = idx === 0;
+          const isPointB = idx === nStops - 1 && nStops >= 2;
+          const appearStart = 0.22 + (idx / Math.max(1, nStops - 1)) * 0.30;
+          const hubReveal =
+            isPointA || cam.overviewAllVisible
+              ? 1
+              : isPointB && cam.stage >= 3
+                ? 1
+                : 0.35 + 0.65 * easeOutCubic(seg(tNorm, appearStart - 0.08, appearStart + 0.06));
           const hubColor = hub.color ?? accentColor;
           const dx = hub.labelOffset?.dx ?? (idx % 2 === 0 ? 18 : -230);
           const dy = hub.labelOffset?.dy ?? (idx % 2 === 0 ? -58 : 22);
@@ -336,13 +578,13 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
         })}
       </div>
 
-      {/* Top-Right Active Hub Location Cutaway Photo Card */}
-      {activeStop.photoSrc && (
+      {/* Top-Right Active Hub Location Cutaway Photo Card (>= 88px top clearance) */}
+      {activeStop.photoSrc && stage4CardFade > 0.02 && (
         <div
           style={{
             position: "absolute",
             right: 58,
-            top: 50,
+            top: 88,
             width: 450,
             height: 298,
             borderRadius: 12,
@@ -350,7 +592,7 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
             backgroundColor: "#0D1118",
             border: `2.5px solid ${activeStop.color ?? accentColor}`,
             boxShadow: "0 24px 60px rgba(0, 0, 0, 0.85)",
-            opacity: clamp01(0.55 + photoAppear * 0.45),
+            opacity: clamp01(0.55 + photoAppear * 0.45) * stage4CardFade,
             zIndex: 35,
           }}
         >
@@ -397,13 +639,13 @@ export const MapFlyover2D: React.FC<MapFlyover2DProps> = ({
         </div>
       )}
 
-      {/* Optional Stat Badge on Top-Left */}
+      {/* Optional Stat Badge on Top-Left (>= 88px top clearance) */}
       {statBadge && (
         <div
           style={{
             position: "absolute",
             left: 68,
-            top: 50,
+            top: 88,
             zIndex: 35,
             padding: "12px 24px",
             borderRadius: 10,

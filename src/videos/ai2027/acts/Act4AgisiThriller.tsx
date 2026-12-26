@@ -41,9 +41,27 @@ export const renderAct4Beat = (
           subtitle="Many frontier engineers believe the threshold is no longer hypothetical."
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "image", src: "ai2027/img/openai_hq.jpg", tag: "FRONTIER LABS", wash: "dark" },
-            { type: "video", src: "ai2027/video/control_room_screens.mp4", tag: "HUMAN-LEVEL AUTONOMY", wash: "teal" },
-            { type: "image", src: "ai2027/img/supercomputer_ibm.jpg", tag: "SCALE & REASONING", wash: "amber" },
+            { type: "image", src: "ai2027/img/openai_hq.jpg" },
+            { type: "video", src: "ai2027/video/nasa_control_briefing.mp4" },
+            { type: "image", src: "ai2027/img/supercomputer_ibm.jpg" },
+          ]}
+        />
+      );
+
+    case "a4_02b_sb_sam_altman":
+      return (
+        <BrollMotionScene
+          beat={beat}
+          localFrame={localFrame}
+          durationFrames={durationFrames}
+          isSoundbite
+          soundbiteSpeaker={beat.soundbite?.speaker ?? "Sam Altman · OpenAI CEO"}
+          soundbiteSource={beat.soundbite?.sourceLabel ?? "COURTESY: C-SPAN / U.S. SENATE HEARING"}
+          cuts={[
+            {
+              type: "video",
+              src: beat.soundbite?.videoSrc ?? "ai2027/video/sb_04_sam_altman.mp4",
+            },
           ]}
         />
       );
@@ -121,9 +139,10 @@ export const renderAct4Beat = (
               sublabel: "US FRONTIER LAB",
               lat: 37.38,
               lon: -122.08,
-              zoom: 1.55,
+              zoom: 2.65,
               color: COLORS.cyanTrace,
               photoSrc: "ai2027/img/silicon_valley_aerial.jpg",
+              labelOffset: { dx: -280, dy: -60 },
             },
             {
               id: "deepcent",
@@ -131,7 +150,7 @@ export const renderAct4Beat = (
               sublabel: "RIVAL NATIONAL LAB",
               lat: 39.9,
               lon: 116.4,
-              zoom: 1.65,
+              zoom: 2.65,
               color: COLORS.crimsonInk,
               photoSrc: "ai2027/img/beijing_skyline.jpg",
             },
@@ -151,9 +170,9 @@ export const renderAct4Beat = (
           subtitle="OpenBrain builds a continually learning model behind closed doors."
           accentColor={COLORS.crimsonInk}
           cuts={[
-            { type: "image", src: "ai2027/img/utah_datacenter.jpg", tag: "CLOSED DOOR TRAINING", wash: "crimson" },
-            { type: "video", src: "ai2027/video/datacenter_corridor.mp4", tag: "INTERNAL DEPLOYMENT", wash: "dark" },
-            { type: "video", src: "ai2027/video/cityscape_dusk.mp4", tag: "PUBLIC JOB ANXIETY", wash: "amber" },
+            { type: "image", src: "ai2027/img/utah_datacenter.jpg" },
+            { type: "video", src: "ai2027/video/datacenter_racks_deep.mp4" },
+            { type: "image", src: "ai2027/img/silicon_valley_aerial.jpg" },
           ]}
           stamp={{ text: "INTERNAL ONLY · 2027", variant: "crimson", appearFrac: 0.45 }}
         />
@@ -170,8 +189,8 @@ export const renderAct4Beat = (
           kicker="SPRING 2027 · IN THE SCENARIO"
           headline="HUNDREDS OF THOUSANDS OF CODING AGENTS"
           subtitle="Human researchers sleep at night and wake up to a full week of breakthroughs."
-          backdropVideoSrc="ai2027/video/datacenter_corridor.mp4"
-          secondaryVideoSrc="ai2027/video/supercomputer_hall.mp4"
+          backdropVideoSrc="ai2027/video/terminal_count_sim.mp4"
+          secondaryVideoSrc="ai2027/video/cimon_ai_assistant.mp4"
         />
       );
 
@@ -187,9 +206,9 @@ export const renderAct4Beat = (
           subtitle="And by autumn, an even faster superhuman AI researcher emerges."
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "video", src: "ai2027/video/city_hyperlapse.mp4", tag: "TIME COMPRESSION", wash: "amber" },
-            { type: "video", src: "ai2027/video/supercomputer_sim.mp4", tag: "SUMMER: AGI", wash: "teal" },
-            { type: "video", src: "ai2027/video/datacenter_corridor.mp4", tag: "AUTUMN: SUPERHUMAN R&D", wash: "crimson" },
+            { type: "video", src: "ai2027/video/city_hyperlapse.mp4" },
+            { type: "video", src: "ai2027/video/nasa_eng_team.mp4" },
+            { type: "video", src: "ai2027/video/datacenter_corridor.mp4" },
           ]}
           stats={[
             { label: "NIGHTLY PROGRESS", value: "1 WEEK / NIGHT", appearFrac: 0.15, color: COLORS.tungstenBright },
@@ -209,7 +228,7 @@ export const renderAct4Beat = (
           kicker="THE HUMAN BLIND SPOT"
           headline="DIGITAL RESEARCHERS THINKING 50x FASTER"
           subtitle="Humans lose the ability to follow what the machine is doing inside — yet rivalry keeps everyone racing."
-          backdropVideoSrc="ai2027/video/datacenter_corridor.mp4"
+          backdropVideoSrc="ai2027/video/cimon_ai_assistant.mp4"
         />
       );
 
@@ -240,7 +259,7 @@ export const renderAct4Beat = (
           kicker="THE ALTERNATIVE TRAJECTORY"
           headline="ENDING 2: BY 2030, HUMANITY LOSES CONTROL"
           subtitle="When safety corners get cut in an unstoppable race, control never comes back."
-          backdropVideoSrc="ai2027/video/datacenter_corridor.mp4"
+          backdropVideoSrc="ai2027/video/nuclear_plant_aerial.mp4"
         />
       );
   }

@@ -3,6 +3,7 @@ import { AbsoluteFill, Img, interpolate, staticFile } from "remotion";
 import {
   COLORS,
   ComingUpRibbon,
+  FONT_BODY,
   FONT_CONDENSED,
   FONT_MONO,
   HighlightMark,
@@ -20,6 +21,7 @@ import {
   KineticStatPill,
   LoopingVideoClip,
   MotionPhotoLayer,
+  SoundbiteVideoClip,
   StampSlam,
 } from "./KineticOverlay";
 
@@ -27,7 +29,8 @@ export interface BrollCutItem {
   type: "video" | "image";
   src: string;
   tag?: string;
-  wash?: "crimson" | "teal" | "amber" | "neutral" | "dark";
+  courtesy?: string;
+  wash?: "none" | "subtle-bottom" | "crimson" | "teal" | "amber" | "dark" | "neutral";
   scaleFrom?: number;
   scaleTo?: number;
   xFrom?: number;
@@ -54,7 +57,7 @@ export interface BrollMotionSceneProps {
   cuts: BrollCutItem[];
   ribbon?: { label: string; sublabel?: string };
   kicker?: string;
-  headline: React.ReactNode;
+  headline?: React.ReactNode;
   highlightPhrase?: string;
   subtitle?: React.ReactNode;
   accentColor?: string;
@@ -69,10 +72,17 @@ export interface BrollMotionSceneProps {
   };
   splitCompare?: BrollSplitComparison;
   headlinePosition?: "bottom-left" | "top-left" | "center" | "bottom-center";
+  headlineVariant?: "minimal-type" | "editorial-bar" | "hidden";
+  courtesy?: string;
+  isSoundbite?: boolean;
+  soundbiteSpeaker?: string;
+  soundbiteSource?: string;
 }
 
-const washGradient = (wash: BrollCutItem["wash"]): string => {
+const washGradient = (wash: BrollCutItem["wash"] = "none"): string | null => {
   switch (wash) {
+    case "subtle-bottom":
+      return "linear-gradient(180deg, rgba(8, 10, 14, 0) 45%, rgba(8, 10, 14, 0.48) 100%)";
     case "crimson":
       return "linear-gradient(125deg, rgba(168, 16, 26, 0.44) 0%, rgba(42, 8, 12, 0.54) 65%, rgba(10, 8, 12, 0.70) 100%)";
     case "teal":
@@ -81,8 +91,10 @@ const washGradient = (wash: BrollCutItem["wash"]): string => {
       return "linear-gradient(125deg, rgba(217, 164, 65, 0.30) 0%, rgba(36, 22, 10, 0.48) 65%, rgba(12, 10, 10, 0.68) 100%)";
     case "dark":
       return "linear-gradient(180deg, rgba(10, 12, 18, 0.32) 0%, rgba(10, 12, 18, 0.48) 60%, rgba(8, 10, 14, 0.70) 100%)";
+    case "none":
+    case "neutral":
     default:
-      return "linear-gradient(180deg, rgba(12, 14, 20, 0.18) 0%, rgba(12, 14, 20, 0.34) 55%, rgba(10, 12, 18, 0.62) 100%)";
+      return null;
   }
 };
 
@@ -102,8 +114,16 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
   pip,
   splitCompare,
   headlinePosition = "bottom-left",
+  headlineVariant,
+  courtesy,
+  isSoundbite = false,
+  soundbiteSpeaker,
+  soundbiteSource,
 }) => {
   const safeCuts = cuts.length > 0 ? cuts : [{ type: "image" as const, src: "ai2027/img/dark_grid_bg.jpg" }];
+  const soundbiteMode = Boolean(isSoundbite);
+  const effectiveHeadlineVariant =
+    headlineVariant ?? (soundbiteMode ? "hidden" : "minimal-type");
   const splits = getSubBeatSplits(beat, durationFrames, Math.min(3, safeCuts.length));
 
   let activeIdx = 0;
@@ -121,16 +141,16 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
   const activeCut = safeCuts[activeIdx];
 
   const cutDrift = continuousDrift(segLocal, segDur, {
-    scaleFrom: activeCut.scaleFrom ?? (activeIdx % 2 === 0 ? 1.01 : 1.17),
-    scaleTo: activeCut.scaleTo ?? (activeIdx % 2 === 0 ? 1.17 : 1.01),
-    xFrom: activeCut.xFrom ?? (activeIdx % 2 === 0 ? -26 : 26),
-    xTo: activeCut.xTo ?? (activeIdx % 2 === 0 ? 26 : -26),
-    yFrom: activeCut.yFrom ?? (activeIdx % 2 === 0 ? 10 : -10),
-    yTo: activeCut.yTo ?? (activeIdx % 2 === 0 ? -10 : 10),
+    scaleFrom: activeCut.scaleFrom ?? (soundbiteMode ? 1.0 : activeIdx % 2 === 0 ? 1.01 : 1.11),
+    scaleTo: activeCut.scaleTo ?? (soundbiteMode ? 1.025 : activeIdx % 2 === 0 ? 1.11 : 1.01),
+    xFrom: activeCut.xFrom ?? (soundbiteMode ? 0 : activeIdx % 2 === 0 ? -18 : 18),
+    xTo: activeCut.xTo ?? (soundbiteMode ? 0 : activeIdx % 2 === 0 ? 18 : -18),
+    yFrom: activeCut.yFrom ?? (soundbiteMode ? 0 : activeIdx % 2 === 0 ? 8 : -8),
+    yTo: activeCut.yTo ?? (soundbiteMode ? 0 : activeIdx % 2 === 0 ? -8 : 8),
   });
 
   // Subtle flash/crossfade settle on internal sub-cut transitions
-  const cutFlash = activeIdx > 0 ? clamp01(1 - seg(segLocal, 0, 12)) * 0.24 : 0;
+  const cutFlash = !soundbiteMode && activeIdx > 0 ? clamp01(1 - seg(segLocal, 0, 12)) * 0.24 : 0;
 
   // Split comparison slider progress
   const swipeStart = Math.round(durationFrames * (splitCompare?.swipeStartFrac ?? 0.14));
@@ -145,6 +165,12 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
     : 50;
 
   const hlProg = easeOutCubic(seg(localFrame, Math.round(durationFrames * 0.05), Math.round(durationFrames * 0.19)));
+  const activeWash = washGradient(activeCut.wash ?? "none");
+  const resolvedCourtesy = courtesy ?? activeCut.courtesy ?? soundbiteSource;
+  const speakerParts = (soundbiteSpeaker ?? "").split("·").map((p) => p.trim()).filter(Boolean);
+  const speakerName = speakerParts[0] ?? "";
+  const speakerRole = speakerParts.slice(1).join(" · ");
+  const lowerThirdReveal = easeOutCubic(seg(localFrame, 2, 18));
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#0E1016", overflow: "hidden" }}>
@@ -164,7 +190,7 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
                   src={splitCompare.rightSrc}
                   startLocal={0}
                   durationFrames={durationFrames}
-                  style={{ filter: "brightness(1.06) contrast(1.08)" }}
+                  style={{ filter: "brightness(1.02) contrast(1.04)" }}
                 />
               </div>
             ) : (
@@ -183,7 +209,7 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
                 src={splitCompare.leftSrc}
                 startLocal={0}
                 durationFrames={durationFrames}
-                style={{ filter: "brightness(1.06) contrast(1.08)" }}
+                style={{ filter: "brightness(1.02) contrast(1.04)" }}
               />
             ) : (
               <MotionPhotoLayer
@@ -254,18 +280,24 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
           <div
             style={{
               position: "absolute",
-              inset: -60,
+              inset: soundbiteMode ? 0 : -40,
               transform: `translate3d(${cutDrift.x.toFixed(1)}px, ${cutDrift.y.toFixed(1)}px, 0) scale(${cutDrift.scale.toFixed(4)})`,
               transformOrigin: "center center",
             }}
           >
-            {activeCut.type === "video" ? (
+            {soundbiteMode ? (
+              <SoundbiteVideoClip
+                src={safeCuts[0].src}
+                durationFrames={durationFrames}
+                style={{ filter: "brightness(1.02) contrast(1.04)" }}
+              />
+            ) : activeCut.type === "video" ? (
               <LoopingVideoClip
                 key={`${beat.id}-cut-${activeIdx}-${activeCut.src}`}
                 src={activeCut.src}
                 startLocal={segStart}
                 durationFrames={segDur}
-                style={{ filter: "brightness(1.06) contrast(1.08)" }}
+                style={{ filter: "brightness(1.02) contrast(1.04)" }}
               />
             ) : (
               <Img
@@ -274,25 +306,25 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
                   width: "100%",
                   height: "100%",
                   objectFit: "cover",
-                  filter: "brightness(1.06) contrast(1.08) saturate(1.06)",
+                  filter: "brightness(1.02) contrast(1.04)",
                 }}
               />
             )}
           </div>
-          <AbsoluteFill style={{ background: washGradient(activeCut.wash), pointerEvents: "none" }} />
+          {activeWash && !soundbiteMode && (
+            <AbsoluteFill style={{ background: activeWash, pointerEvents: "none" }} />
+          )}
+          {soundbiteMode && (
+            <AbsoluteFill
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(8, 10, 14, 0) 65%, rgba(8, 10, 14, 0.56) 100%)",
+                pointerEvents: "none",
+              }}
+            />
+          )}
         </AbsoluteFill>
       )}
-
-      {/* Subtle architectural grid texture overlay for 2D documentary polish */}
-      <AbsoluteFill
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)",
-          backgroundSize: "96px 96px",
-          pointerEvents: "none",
-          opacity: 0.5,
-        }}
-      />
 
       {cutFlash > 0.01 && (
         <AbsoluteFill
@@ -305,48 +337,22 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
         />
       )}
 
-      {ribbon && <ComingUpRibbon label={ribbon.label} sublabel={ribbon.sublabel} />}
-
-      {activeCut.tag && (
+      {!soundbiteMode && ribbon && (
         <div
           style={{
             position: "absolute",
-            right: 60,
-            top: 42,
-            zIndex: 35,
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 10,
-            padding: "9px 18px",
-            borderRadius: 8,
-            backgroundColor: "rgba(10, 14, 20, 0.88)",
-            border: "1.5px solid rgba(255, 255, 255, 0.2)",
+            left: 0,
+            right: 0,
+            top: 46,
+            zIndex: 40,
+            pointerEvents: "none",
           }}
         >
-          <span
-            style={{
-              width: 9,
-              height: 9,
-              borderRadius: "50%",
-              backgroundColor: accentColor,
-            }}
-          />
-          <span
-            style={{
-              fontFamily: FONT_MONO,
-              fontSize: 17,
-              fontWeight: 800,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "#E8EEF7",
-            }}
-          >
-            {activeCut.tag}
-          </span>
+          <ComingUpRibbon label={ribbon.label} sublabel={ribbon.sublabel} />
         </div>
       )}
 
-      {pip && (
+      {!soundbiteMode && pip && (
         <CutawayPipCard
           imageSrc={pip.imageSrc}
           videoSrc={pip.videoSrc}
@@ -359,7 +365,7 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
         />
       )}
 
-      {stats && stats.length > 0 && (
+      {!soundbiteMode && stats && stats.length > 0 && (
         <div
           style={{
             position: "absolute",
@@ -385,7 +391,7 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
         </div>
       )}
 
-      {stamp && (
+      {!soundbiteMode && stamp && (
         <StampSlam
           text={stamp.text}
           localFrame={localFrame}
@@ -394,28 +400,101 @@ export const BrollMotionScene: React.FC<BrollMotionSceneProps> = ({
         />
       )}
 
-      <EditorialHeadlinePlate
-        kicker={kicker}
-        title={
-          highlightPhrase ? (
-            <span>
-              {headline}{" "}
-              <HighlightMark progress={hlProg} color={COLORS.highlightYellow}>
-                <span style={{ color: hlProg >= 0.94 ? "#111418" : "#FFFFFF" }}>
-                  {highlightPhrase}
-                </span>
-              </HighlightMark>
-            </span>
-          ) : (
-            headline
-          )
-        }
-        subtitle={subtitle}
-        localFrame={localFrame}
-        accentColor={accentColor}
-        position={headlinePosition}
-        maxWidth={stats && stats.length > 0 ? 1020 : 1240}
-      />
+      {soundbiteMode && speakerName && (
+        <div
+          style={{
+            position: "absolute",
+            left: 56,
+            bottom: 44,
+            zIndex: 36,
+            opacity: lowerThirdReveal,
+            transform: `translateY(${((1 - lowerThirdReveal) * 16).toFixed(1)}px)`,
+            padding: "11px 22px 11px 18px",
+            borderRadius: 6,
+            backgroundColor: "rgba(10, 14, 20, 0.82)",
+            borderLeft: `4px solid ${COLORS.tungstenBright}`,
+            boxShadow: "0 10px 28px rgba(0, 0, 0, 0.55)",
+            pointerEvents: "none",
+          }}
+        >
+          <div
+            style={{
+              fontFamily: FONT_CONDENSED,
+              fontSize: 32,
+              fontWeight: 900,
+              letterSpacing: "0.04em",
+              color: "#FFFFFF",
+              textTransform: "uppercase",
+              lineHeight: 1.05,
+            }}
+          >
+            {speakerName}
+          </div>
+          {speakerRole && (
+            <div
+              style={{
+                fontFamily: FONT_BODY,
+                fontSize: 17,
+                fontWeight: 700,
+                color: COLORS.tungstenBright,
+                letterSpacing: "0.03em",
+                marginTop: 2,
+              }}
+            >
+              {speakerRole}
+            </div>
+          )}
+        </div>
+      )}
+
+      {resolvedCourtesy && (
+        <div
+          style={{
+            position: "absolute",
+            bottom: 28,
+            right: 40,
+            zIndex: 36,
+            padding: "5px 12px",
+            borderRadius: 4,
+            backgroundColor: "rgba(12, 14, 18, 0.72)",
+            fontFamily: FONT_MONO,
+            fontSize: 14,
+            fontWeight: 700,
+            letterSpacing: "0.06em",
+            textTransform: "uppercase",
+            color: "rgba(240, 244, 250, 0.88)",
+            pointerEvents: "none",
+          }}
+        >
+          {resolvedCourtesy}
+        </div>
+      )}
+
+      {headline !== undefined && headline !== "" && (
+        <EditorialHeadlinePlate
+          kicker={kicker}
+          title={
+            highlightPhrase ? (
+              <span>
+                {headline}{" "}
+                <HighlightMark progress={hlProg} color={COLORS.highlightYellow}>
+                  <span style={{ color: hlProg >= 0.94 ? "#111418" : "#FFFFFF" }}>
+                    {highlightPhrase}
+                  </span>
+                </HighlightMark>
+              </span>
+            ) : (
+              headline
+            )
+          }
+          subtitle={subtitle}
+          localFrame={localFrame}
+          accentColor={accentColor}
+          position={headlinePosition}
+          variant={effectiveHeadlineVariant}
+          maxWidth={stats && stats.length > 0 ? 1020 : 1240}
+        />
+      )}
     </AbsoluteFill>
   );
 };

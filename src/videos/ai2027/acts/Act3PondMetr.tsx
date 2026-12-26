@@ -6,7 +6,17 @@ import {
   EditorialPaperScene,
   Metaphor2DScene,
 } from "../components";
+import { getCueLocalRange } from "../timeline";
 import type { Ai2027Beat } from "../timeline";
+
+const POND_ASSETS = {
+  day1: "ai2027/img/pond_day1.jpg",
+  day15: "ai2027/img/pond_day15.jpg",
+  day28: "ai2027/img/pond_day28.jpg",
+  day29: "ai2027/img/pond_day29.jpg",
+  day30: "ai2027/img/pond_day30.jpg",
+  lilyCluster: "ai2027/img/lily_cluster.png",
+};
 
 export const renderAct3Beat = (
   beat: Ai2027Beat,
@@ -21,7 +31,8 @@ export const renderAct3Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           variant="lily-pond"
-          phaseHint="early"
+          pondStage="day1_to_8"
+          pondAssets={POND_ASSETS}
           kicker="THE EXPONENTIAL PARADOX"
           headline="ONE LILY PAD DOUBLES EVERY DAY"
           subtitle="1 -> 2 -> 4 -> 8 ... By Day 30, the entire pond is completely covered."
@@ -29,21 +40,24 @@ export const renderAct3Beat = (
         />
       );
 
-    case "a3_02_day29_half_full":
+    case "a3_02_day29_half_full": {
+      const day29Cue = getCueLocalRange(beat, 133).startLocal;
       return (
         <Metaphor2DScene
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
           variant="lily-pond"
-          phaseHint="mid"
+          pondStage="day15_to_29"
+          pondDay15To29CueFrame={day29Cue}
+          pondAssets={POND_ASSETS}
           kicker="STOP & GUESS"
           headline="ON WHAT DAY WAS THE POND HALF FULL?"
           subtitle="Intuition guesses Day 15. The mathematical answer is Day 29."
-          backdropVideoSrc="ai2027/video/pond_lake_aerial.mp4"
-          secondaryVideoSrc="ai2027/video/river_aerial.mp4"
+          backdropVideoSrc="ai2027/video/river_aerial.mp4"
         />
       );
+    }
 
     case "a3_03_day28_three_quarters":
       return (
@@ -52,7 +66,8 @@ export const renderAct3Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           variant="lily-pond"
-          phaseHint="late"
+          pondStage="day28_locked"
+          pondAssets={POND_ASSETS}
           kicker="THE ILLUSION OF TIME"
           headline="DAY 28: 75% WIDE OPEN WATER"
           subtitle="Standing at the edge on Day 28, you would laugh at anyone ringing alarm bells."
@@ -62,22 +77,17 @@ export const renderAct3Beat = (
 
     case "a3_04_exponential_curve":
       return (
-        <BrollMotionScene
+        <Metaphor2DScene
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
+          variant="lily-pond"
+          pondStage="day28_to_30"
+          pondAssets={POND_ASSETS}
           kicker="48 HOURS LATER: ZERO WATER LEFT"
-          headline="HUMAN BRAINS THINK IN"
-          highlightPhrase="STRAIGHT LINES"
+          headline="HUMAN BRAINS THINK IN STRAIGHT LINES"
           subtitle="We barely notice an exponential curve until Day 29 hits us in the face."
-          accentColor={COLORS.crimsonInk}
-          cuts={[
-            { type: "image", src: "ai2027/img/water_lily_photo.jpg", tag: "DAY 29 -> DAY 30", wash: "teal" },
-            { type: "video", src: "ai2027/video/pond_lake_aerial.mp4", tag: "100% SATURATION", wash: "crimson" },
-          ]}
-          stats={[
-            { label: "DAY 28 -> 30", value: "25% -> 100%", appearFrac: 0.2, color: COLORS.crimsonInk },
-          ]}
+          backdropVideoSrc="ai2027/video/pond_lake_aerial.mp4"
         />
       );
 
@@ -93,9 +103,9 @@ export const renderAct3Beat = (
           subtitle="Independent researchers evaluating frontier AI systems on real multi-step work."
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "video", src: "ai2027/video/supercomputer_sim.mp4", tag: "METR EVALUATION", wash: "dark" },
-            { type: "image", src: "ai2027/img/supercomputer_ibm.jpg", tag: "FRONTIER SYSTEMS", wash: "teal" },
-            { type: "video", src: "ai2027/video/control_room_screens.mp4", tag: "HARD BENCHMARKING", wash: "dark" },
+            { type: "image", src: "ai2027/img/supercomputer_ibm.jpg" },
+            { type: "video", src: "ai2027/video/code_conference.mp4" },
+            { type: "video", src: "ai2027/video/terminal_count_sim.mp4" },
           ]}
         />
       );
@@ -110,8 +120,9 @@ export const renderAct3Beat = (
           editionTag="BENCHMARK DEFINITION"
           headline="AUTONOMOUS TASK TIME HORIZON"
           quoteBody="How long of a real, multi-step software engineering task can an AI finish completely on its own,"
-          highlightText="from start to finish, at least 50% of the time"
+          highlightText="from start to finish, at least"
           circleWord="50%"
+          quoteAfter="of the time?"
           citation="METR Autonomous Task Length Benchmark (2023–2026)"
           cutawayImageSrc="ai2027/img/programmers_coding.jpg"
           cutawayCaption="MULTI-STEP SOFTWARE ENGINEERING"
@@ -130,7 +141,7 @@ export const renderAct3Beat = (
           kicker="METR TASK HORIZON (2023 → 2026)"
           title="FROM 4 MINUTES TO OVER 5 HOURS"
           subtitle="GPT-4 (2023): 4–5 min → Late 2025/2026 frontier models: 3.5 hrs to 5+ hours autonomous."
-          backdropVideoSrc="ai2027/video/supercomputer_sim.mp4"
+          backdropVideoSrc="ai2027/video/code_conference.mp4"
         />
       );
 
@@ -145,7 +156,7 @@ export const renderAct3Beat = (
           kicker="ACCELERATING DOUBLING RATE"
           title="DOUBLING TIME SHRANK FROM 7 MONTHS TO 89 DAYS"
           subtitle="Since 2024, autonomous capability has been doubling roughly every 3 months."
-          backdropVideoSrc="ai2027/video/datacenter_corridor.mp4"
+          backdropVideoSrc="ai2027/video/datacenter_racks_deep.mp4"
         />
       );
 
@@ -161,9 +172,9 @@ export const renderAct3Beat = (
           subtitle="Up to now, human engineers wrote the training code, debugged data, and designed chips."
           accentColor={COLORS.cyanTrace}
           cuts={[
-            { type: "image", src: "ai2027/img/programmers_coding.jpg", tag: "HUMAN TRAINING CODE", wash: "dark" },
-            { type: "video", src: "ai2027/video/fast_typing.mp4", tag: "DEBUGGING DATA", wash: "teal" },
-            { type: "image", src: "ai2027/img/wafer_cleanroom.jpg", tag: "CHIP DESIGN", wash: "amber" },
+            { type: "image", src: "ai2027/img/hackathon_devs.jpg" },
+            { type: "video", src: "ai2027/video/developer_workspace.mp4" },
+            { type: "image", src: "ai2027/img/wafer_cleanroom.jpg" },
           ]}
         />
       );
@@ -180,7 +191,7 @@ export const renderAct3Beat = (
           headline="RSI: RECURSIVE SELF-IMPROVEMENT"
           subtitle="AI models smart enough to design, test, and train the next generation faster than humans."
           backdropVideoSrc="ai2027/video/laser_cleanroom.mp4"
-          secondaryVideoSrc="ai2027/video/supercomputer_hall.mp4"
+          secondaryVideoSrc="ai2027/video/nasa_eng_team.mp4"
         />
       );
 
@@ -196,9 +207,9 @@ export const renderAct3Beat = (
           subtitle="Experimental models drafting chip layouts that outperformed older human designs."
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "video", src: "ai2027/video/cleanroom_aerospace.mp4", tag: "CHIP LAYOUT DESIGN", wash: "teal" },
-            { type: "video", src: "ai2027/video/laser_cleanroom.mp4", tag: "LAB WORKFLOW GAINS", wash: "dark" },
-            { type: "image", src: "ai2027/img/wafer_cleanroom.jpg", tag: "SILICON SIMULATION", wash: "amber" },
+            { type: "video", src: "ai2027/video/cleanroom_aerospace.mp4" },
+            { type: "video", src: "ai2027/video/cleanroom_satellite_tech.mp4" },
+            { type: "image", src: "ai2027/img/wafer_cleanroom.jpg" },
           ]}
           stats={[{ label: "STATUS", value: "EARLY RSI SPARKS", appearFrac: 0.3, color: COLORS.tungstenBright }]}
         />
@@ -217,7 +228,7 @@ export const renderAct3Beat = (
           headline="A SNOWBALL TEARING DOWN A MOUNTAIN"
           subtitle="Smarter AI builds even smarter AI — which builds even smarter AI."
           backdropVideoSrc="ai2027/video/snow_forest_aerial.mp4"
-          secondaryVideoSrc="ai2027/video/supercomputer_sim.mp4"
+          secondaryVideoSrc="ai2027/video/datacenter_power_tour.mp4"
         />
       );
   }

@@ -27,8 +27,8 @@ export const renderAct2Beat = (
           subtitle="You used to type a prompt and still do the actual work yourself."
           accentColor={COLORS.crimsonInk}
           cuts={[
-            { type: "video", src: "ai2027/video/typing_keyboard.mp4", tag: "OLD ERA · TEXT ONLY", wash: "dark" },
-            { type: "video", src: "ai2027/video/control_room_screens.mp4", tag: "NEW ERA · DIRECT ACTION", wash: "crimson" },
+            { type: "video", src: "ai2027/video/typing_keyboard.mp4" },
+            { type: "video", src: "ai2027/video/vscode_ai_agent.mp4" },
           ]}
           stamp={{ text: "WALL BROKEN", variant: "crimson", appearFrac: 0.52 }}
         />
@@ -44,7 +44,7 @@ export const renderAct2Beat = (
           kicker="AUTONOMOUS SCREEN CONTROL"
           headline="NO MOUSE. NO KEYBOARD. JUST VOICE."
           subtitle="Open a spreadsheet, pull figures from five emails, and watch the cursor fly."
-          backdropVideoSrc="ai2027/video/typing_keyboard.mp4"
+          backdropVideoSrc="ai2027/video/developer_workspace.mp4"
           secondaryVideoSrc="ai2027/video/fast_typing.mp4"
         />
       );
@@ -61,9 +61,9 @@ export const renderAct2Beat = (
           subtitle="Edit a video draft, translate a message, and dispatch to the exact contact autonomously."
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "video", src: "ai2027/video/fast_typing.mp4", tag: "MULTI-APP EXECUTION", wash: "teal" },
-            { type: "video", src: "ai2027/video/office_workspace.mp4", tag: "15x FASTER", wash: "amber" },
-            { type: "image", src: "ai2027/img/programmers_coding.jpg", tag: "CONTINUOUS AUTONOMY", wash: "dark" },
+            { type: "video", src: "ai2027/video/innovation_desk.mp4" },
+            { type: "video", src: "ai2027/video/office_collab_india.mp4" },
+            { type: "image", src: "ai2027/img/office_desk_modern.jpg" },
           ]}
           stats={[
             { label: "TRAINED WORKER", value: "30 MIN", appearFrac: 0.15, color: "#94A3B8" },
@@ -84,9 +84,9 @@ export const renderAct2Beat = (
           subtitle="Autonomy is no longer trapped behind glass screens."
           accentColor={COLORS.cyanTrace}
           cuts={[
-            { type: "video", src: "ai2027/video/robotic_arm.mp4", tag: "PHYSICAL ACTUATION", wash: "teal" },
-            { type: "video", src: "ai2027/video/piano_keys.mp4", tag: "59-NOTE BENCHMARK", wash: "dark" },
-            { type: "image", src: "ai2027/img/robot_hand_controller.jpg", tag: "DEXTEROUS HAND", wash: "amber" },
+            { type: "video", src: "ai2027/video/robotic_arm.mp4" },
+            { type: "video", src: "ai2027/video/piano_keys.mp4" },
+            { type: "image", src: "ai2027/img/robot_hand_controller.jpg" },
           ]}
         />
       );
@@ -107,6 +107,24 @@ export const renderAct2Beat = (
         />
       );
 
+    case "a2_05b_sb_robot_piano":
+      return (
+        <BrollMotionScene
+          beat={beat}
+          localFrame={localFrame}
+          durationFrames={durationFrames}
+          isSoundbite
+          soundbiteSpeaker={beat.soundbite?.speaker ?? "Dexterous Robotic Hand Piano Demo"}
+          soundbiteSource={beat.soundbite?.sourceLabel ?? "ROBOTICS LAB DEMO · ORIGINAL AUDIO"}
+          cuts={[
+            {
+              type: "video",
+              src: beat.soundbite?.videoSrc ?? "ai2027/video/sb_03_robot_piano.mp4",
+            },
+          ]}
+        />
+      );
+
     case "a2_06_basic_math":
       return (
         <Metaphor2DScene
@@ -117,7 +135,7 @@ export const renderAct2Beat = (
           kicker="THE BRUTAL ARITHMETIC"
           headline="1 PERSON = 10 PEOPLE'S OUTPUT"
           subtitle="What happens to the other nine desks moving information between apps?"
-          backdropVideoSrc="ai2027/video/office_workspace.mp4"
+          backdropVideoSrc="ai2027/video/office_meeting_team.mp4"
         />
       );
 
@@ -140,7 +158,7 @@ export const renderAct2Beat = (
               sublabel: "DIGITAL ECONOMY LAB",
               lat: 37.43,
               lon: -122.17,
-              zoom: 1.85,
+              zoom: 2.85,
               color: COLORS.tungstenBright,
               photoSrc: "ai2027/img/stanford_hoover.jpg",
             },
@@ -150,9 +168,9 @@ export const renderAct2Beat = (
               sublabel: "NATIONAL PAYROLL DATA",
               lat: 40.82,
               lon: -74.29,
-              zoom: 1.75,
+              zoom: 2.75,
               color: COLORS.crimsonInk,
-              photoSrc: "ai2027/img/erik_brynjolfsson.jpg",
+              photoSrc: "ai2027/img/office_meeting_team.jpg",
             },
           ]}
         />
@@ -174,7 +192,7 @@ export const renderAct2Beat = (
           portraitSrc="ai2027/img/erik_brynjolfsson.jpg"
           portraitName="Erik Brynjolfsson"
           portraitRole="Director, Stanford Digital Economy Lab"
-          cutawayVideoSrc="ai2027/video/office_workspace.mp4"
+          cutawayVideoSrc="ai2027/video/office_meeting_team.mp4"
           cutawayCaption="EXPERIENCED TIER (30s–40s)"
         />
       );
@@ -191,9 +209,9 @@ export const renderAct2Beat = (
           subtitle="Junior software developers, entry analysts, and customer support teams."
           accentColor={COLORS.crimsonInk}
           cuts={[
-            { type: "image", src: "ai2027/img/programmers_coding.jpg", tag: "JUNIOR SOFTWARE DEV", wash: "crimson" },
-            { type: "video", src: "ai2027/video/fast_typing.mp4", tag: "BASIC ANALYSIS", wash: "dark" },
-            { type: "video", src: "ai2027/video/airport_crowd.mp4", tag: "AGES 22–25 COHORT", wash: "crimson" },
+            { type: "image", src: "ai2027/img/hackathon_devs.jpg" },
+            { type: "video", src: "ai2027/video/fast_typing.mp4" },
+            { type: "video", src: "ai2027/video/airport_crowd.mp4" },
           ]}
           stats={[{ label: "AGE COHORT", value: "22 – 25 YRS", appearFrac: 0.25, color: COLORS.crimsonInk }]}
         />
@@ -227,8 +245,8 @@ export const renderAct2Beat = (
           subtitle="To be completely fair, economists still debate how much of that gap is purely AI."
           accentColor={COLORS.amberWarn}
           cuts={[
-            { type: "video", src: "ai2027/video/office_workspace.mp4", tag: "FROZEN ENTRY PIPELINE", wash: "dark" },
-            { type: "image", src: "ai2027/img/server_room_racks.jpg", tag: "AUTOMATION SUBSTITUTION", wash: "amber" },
+            { type: "image", src: "ai2027/img/office_desk_modern.jpg" },
+            { type: "image", src: "ai2027/img/office_collab_work.jpg" },
           ]}
           stamp={{ text: "HIRING FREEZE", variant: "amber", appearFrac: 0.3 }}
         />
@@ -236,28 +254,22 @@ export const renderAct2Beat = (
 
     case "a2_12_nyfed_counter":
       return (
-        <MapFlyover2D
+        <EditorialPaperScene
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          mapSrc="ai2027/img/us_map_relief.jpg"
-          kicker="BOTH SIDES · JUNE 2026"
+          masthead="FEDERAL RESERVE BANK OF NEW YORK"
+          editionTag="BOTH SIDES · JUNE 2026"
           headline="THE NEW YORK FED COUNTER-ARGUMENT"
-          subtitle="Remote work made junior employees harder to train, explaining part of early-career struggle."
-          accentColor={COLORS.cyanTrace}
-          statBadge={{ label: "COUNTER-FACTOR", value: "REMOTE TRAINING" }}
-          stops={[
-            {
-              id: "nyfed",
-              label: "FEDERAL RESERVE BANK OF NY",
-              sublabel: "JUNE 2026 REPORT",
-              lat: 40.71,
-              lon: -74.01,
-              zoom: 1.9,
-              color: COLORS.cyanTrace,
-              photoSrc: "ai2027/img/ny_fed.jpg",
-            },
-          ]}
+          quoteBody="Early-career struggle in entry roles may stem in part from"
+          highlightText="harder junior training under"
+          circleWord="REMOTE"
+          quoteAfter="work — not a total collapse yet."
+          citation="Federal Reserve Bank of New York Report (June 2026)"
+          cutawayImageSrc="ai2027/img/ny_fed.jpg"
+          cutawayCaption="NY FED · JUNE 2026 COUNTER-CASE"
+          stamp={{ text: "REMOTE FACTOR", variant: "amber" }}
+          deskTheme="dark"
         />
       );
 
@@ -267,7 +279,7 @@ export const renderAct2Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          mapSrc="ai2027/img/us_map_relief.jpg"
+          mapSrc="ai2027/img/us_northeast_map.jpg"
           kicker="CROSS-CHECKING THE DATA"
           headline="YALE BUDGET LAB & REMOTE-WORK ADJUSTMENTS"
           subtitle="Even after adjusting for remote work, Stanford's 19% gap refused to disappear."
@@ -279,7 +291,7 @@ export const renderAct2Beat = (
               sublabel: "NO TOTAL COLLAPSE YET",
               lat: 40.71,
               lon: -74.01,
-              zoom: 1.75,
+              zoom: 2.85,
               color: COLORS.cyanTrace,
               photoSrc: "ai2027/img/ny_fed.jpg",
               labelOffset: { dx: -275, dy: 28 },
@@ -290,7 +302,7 @@ export const renderAct2Beat = (
               sublabel: "GAP PERSISTS AFTER CONTROLS",
               lat: 41.31,
               lon: -72.92,
-              zoom: 2.0,
+              zoom: 2.85,
               color: COLORS.crimsonInk,
               photoSrc: "ai2027/img/yale_campus.jpg",
               labelOffset: { dx: 24, dy: -76 },
@@ -311,9 +323,9 @@ export const renderAct2Beat = (
           subtitle="First drafts, routine code, standard summaries — the ladder young workers used to climb."
           accentColor={COLORS.crimsonInk}
           cuts={[
-            { type: "video", src: "ai2027/video/classroom_students.mp4", tag: "TEXTBOOK KNOWLEDGE", wash: "dark" },
-            { type: "image", src: "ai2027/img/programmers_coding.jpg", tag: "ROUTINE CODE & DRAFTS", wash: "crimson" },
-            { type: "video", src: "ai2027/video/typing_keyboard.mp4", tag: "MISSING BOTTOM RUNGS", wash: "dark" },
+            { type: "video", src: "ai2027/video/stanford_lecture_hall.mp4" },
+            { type: "image", src: "ai2027/img/code_monitor_screen.jpg" },
+            { type: "video", src: "ai2027/video/typing_keyboard.mp4" },
           ]}
         />
       );
@@ -334,7 +346,7 @@ export const renderAct2Beat = (
           portraitSrc="ai2027/img/erik_brynjolfsson.jpg"
           portraitName="Early Warning Signal"
           portraitRole="19% Drop Before Exponential Takeoff"
-          cutawayVideoSrc="ai2027/video/pond_lake_aerial.mp4"
+          cutawayImageSrc="ai2027/img/natural_lily_pond_photo.jpg"
           cutawayCaption="NEXT: THE LILY POND PARADOX"
           stamp={{ text: "CANARY IN THE COAL MINE", variant: "amber" }}
         />

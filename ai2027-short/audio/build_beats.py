@@ -10,6 +10,24 @@ import os
 
 AUDIO_DIR = os.path.dirname(os.path.abspath(__file__))
 VO_INSPECT_PATH = os.path.join(AUDIO_DIR, "vo_inspect.json")
+SOUNDBITES_META_PATH = os.path.join(AUDIO_DIR, "soundbites", "soundbites_meta.json")
+
+ACT_BOUNDARY_PAUSE_BEATS = {
+    "a1_13_rules_broke": 0.40,
+    "a2_15_canary_setup_pond": 0.40,
+    "a3_12_snowball_loop": 0.40,
+    "a4_12_2030_loss_control": 0.40,
+    "a5_21_survival_playbook_intro": 0.40,
+}
+
+SOUNDBITE_LABELS = {
+    "sb_01_imf_warning": "Soundbite: IMF Job Tsunami Warning",
+    "sb_02_ai_video_2026": "Soundbite: 2026 AI Video Demo",
+    "sb_03_robot_piano": "Soundbite: Robotic Hand Piano Demo",
+    "sb_04_sam_altman": "Soundbite: Sam Altman Senate Testimony",
+    "sb_05_donald_trump": "Soundbite: Donald Trump AI Remarks",
+    "sb_06_control_hearing": "Soundbite: Senate AI Hearing Warning",
+}
 
 # Each entry: (act, id, label, chunk_start, chunk_end_inclusive, transitionIn, cueTexts, sfx)
 BEAT_SPECS = [
@@ -1443,12 +1461,18 @@ def main() -> int:
     chunks = vo["chunks"]
     n_chunks = len(chunks)
 
+    sb_by_after: dict = {}
+    if os.path.isfile(SOUNDBITES_META_PATH):
+        sb_meta = json.load(open(SOUNDBITES_META_PATH, encoding="utf-8")).get("soundbites", [])
+        for sb in sb_meta:
+            sb_by_after[sb["afterBeatId"]] = sb
+
     seen = []
     beats_out = []
     prev_end = -1
     over_cap = []
 
-    print(f"Building beats.json for {n_chunks} chunks...")
+    print(f"Building beats.json for {n_chunks} chunks (+ {len(sb_by_after)} soundbite beats)...")
     for bi, (act, bid, label, cs, ce, trans, cues, sfx) in enumerate(BEAT_SPECS):
         assert act == int(bid[1]), f"Act mismatch at {bid}: act={act} != {int(bid[1])}"
         assert cs == prev_end + 1, f"Non-contiguous at {bid}: expected {prev_end + 1}, got {cs}"
@@ -1463,7 +1487,16 @@ def main() -> int:
         if est_dur > 13.75:
             over_cap.append((bid, est_dur))
 
-        is_last = bi == len(BEAT_SPECS) - 1
+        is_last = bi == len(BEAT_SPECS) - 1 and bid not in sb_by_after
+        if is_last:
+            gap_after = 0.0
+        elif bid in sb_by_after:
+            gap_after = 0.08
+        elif bid in ACT_BOUNDARY_PAUSE_BEATS:
+            gap_after = ACT_BOUNDARY_PAUSE_BEATS[bid]
+        else:
+            gap_after = 0.16
+
         beats_out.append(
             {
                 "id": bid,
@@ -1473,19 +1506,53 @@ def main() -> int:
                 "transitionIn": trans,
                 "chunkIndices": idxs,
                 "cueTexts": cues,
-                "gapAfterSec": 0.0 if is_last else 0.16,
+                "gapAfterSec": gap_after,
                 "sfx": sfx,
             }
         )
+
+        if bid in sb_by_after:
+            sb = sb_by_after[bid]
+            sb_bid = sb["beatId"]
+            assert int(sb["act"]) == int(sb_bid[1]), f"Act mismatch at soundbite {sb_bid}"
+            beats_out.append(
+                {
+                    "id": sb_bid,
+                    "act": int(sb["act"]),
+                    "label": SOUNDBITE_LABELS.get(sb["id"], f"Soundbite: {sb['id']}"),
+                    "transcript": "",
+                    "transitionIn": "cut",
+                    "chunkIndices": [],
+                    "cueTexts": [],
+                    "gapAfterSec": 0.0,
+                    "sfx": [],
+                    "soundbite": {
+                        "id": sb["id"],
+                        "path": sb["wavPath"],
+                        "videoSrc": sb["videoSrc"],
+                        "speaker": sb["speaker"],
+                        "sourceLabel": sb["sourceLabel"],
+                        "prePadSec": float(sb["prePadSec"]),
+                        "postPadSec": float(sb["postPadSec"]),
+                        "gainDb": 0.0,
+                        "duckMusicDepth": float(sb.get("duckMusicDepth", 0.78)),
+                    },
+                }
+            )
 
     assert len(seen) == n_chunks and seen == list(range(n_chunks)), f"Missing/extra chunks: {len(seen)} vs {n_chunks}"
     if over_cap:
         raise SystemExit(f"Beats exceeding 14.0s: {over_cap}")
 
-    durs = [
-        (sum(chunks[i][3] for i in b["chunkIndices"]) + (len(b["chunkIndices"]) - 1) * 0.10 + 0.16, b["id"])
-        for b in beats_out
-    ]
+    durs = []
+    for b in beats_out:
+        if b.get("soundbite"):
+            sb = b["soundbite"]
+            # Approximate duration for summary print
+            d = float(sb["prePadSec"]) + float(sb["postPadSec"]) + 4.0
+        else:
+            d = sum(chunks[i][3] for i in b["chunkIndices"]) + max(0, len(b["chunkIndices"]) - 1) * 0.10 + b["gapAfterSec"]
+        durs.append((d, b["id"]))
     print(f"Total beats: {len(beats_out)} | min={min(durs)[0]:.2f}s ({min(durs)[1]}) | max={max(durs)[0]:.2f}s ({max(durs)[1]})")
 
     beats_json = {

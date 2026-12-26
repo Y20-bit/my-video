@@ -132,7 +132,7 @@ export const PlaybookCard2D: React.FC<PlaybookCard2DProps> = ({
           style={{
             position: "absolute",
             left: 72,
-            top: 56,
+            top: 88,
             padding: "12px 26px",
             borderRadius: 10,
             backgroundColor: "rgba(62, 10, 16, 0.92)",
@@ -241,7 +241,7 @@ export const PlaybookCard2D: React.FC<PlaybookCard2DProps> = ({
       {/* Two-column stage: Left Playbook Action Cards + Right Live Media Cutaway */}
       <AbsoluteFill
         style={{
-          padding: progressSteps ? "118px 68px 64px" : "64px 68px 64px",
+          padding: progressSteps ? "140px 68px 64px" : "92px 68px 64px",
           display: "grid",
           gridTemplateColumns: "1.15fr 0.85fr",
           gap: 38,
@@ -392,7 +392,7 @@ export const PlaybookCard2D: React.FC<PlaybookCard2DProps> = ({
           appearAt={Math.round(durationFrames * 0.54)}
           variant={stamp.variant ?? "emerald"}
           rotateDeg={-4}
-          position={{ right: 86, top: progressSteps ? 116 : 64 }}
+          position={{ right: 86, top: progressSteps ? 140 : 92 }}
         />
       )}
     </AbsoluteFill>

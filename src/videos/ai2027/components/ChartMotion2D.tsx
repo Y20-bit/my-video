@@ -107,7 +107,7 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
       {/* Chart Container Rig */}
       <AbsoluteFill
         style={{
-          padding: hasPip ? "56px 590px 64px 76px" : "56px 76px 64px",
+          padding: hasPip ? "92px 590px 64px 76px" : "92px 76px 64px",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -229,7 +229,7 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
           durationFrames={Math.max(30, durationFrames - s1)}
           accentColor={variant === "factcheck-miss" ? COLORS.crimsonInk : COLORS.tungstenBright}
           side="right"
-          top={64}
+          top={92}
           width={480}
           height={300}
           edgeOffset={56}
@@ -243,7 +243,7 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
           appearAt={s1}
           variant="crimson"
           rotateDeg={-5}
-          position={hasPip ? { right: 64, top: 416 } : { right: 92, top: 64 }}
+          position={hasPip ? { right: 64, top: 444 } : { right: 92, top: 92 }}
         />
       )}
       {variant === "factcheck-hit" && (
@@ -253,7 +253,7 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
           appearAt={s1}
           variant="emerald"
           rotateDeg={-4}
-          position={hasPip ? { right: 64, top: 416 } : { right: 92, top: 64 }}
+          position={hasPip ? { right: 64, top: 444 } : { right: 92, top: 92 }}
         />
       )}
     </AbsoluteFill>

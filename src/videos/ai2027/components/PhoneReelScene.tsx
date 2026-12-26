@@ -330,15 +330,22 @@ export const PhoneReelScene: React.FC<PhoneReelSceneProps> = ({
           alignItems: "center",
           justifyContent: mode === "single-left" ? "flex-end" : "center",
           paddingRight: mode === "single-left" ? 190 : 0,
+          paddingTop: mode === "twist-reveal" ? 34 : 0,
+          paddingBottom: mode === "twist-reveal" ? 96 : 0,
           gap: mode === "dual" ? 96 : 64,
         }}
       >
         {phones.slice(0, 2).map((phone, idx) => {
           const baseTilt = idx === 0 ? -4.2 : 3.6;
           const tilt = baseTilt + (idx === 0 ? 2.4 : -2.2) * revealPhase;
-          const yShift = (idx === 0 ? -16 : 16) + (idx === 0 ? 18 : -18) * (localFrame / Math.max(1, durationFrames));
+          const yShift = (idx === 0 ? -12 : 12) + (idx === 0 ? 14 : -14) * (localFrame / Math.max(1, durationFrames));
           const xShift = drift.x * (idx === 0 ? 0.6 : -0.6);
-          const phoneScale = mode === "twist-reveal" ? 0.94 + 0.05 * revealPhase : 0.96;
+          const phoneScale =
+            mode === "twist-reveal"
+              ? 0.74 + 0.04 * revealPhase
+              : mode === "dual"
+                ? 0.84
+                : 0.96;
 
           return (
             <PhoneDeviceFrame
@@ -362,35 +369,38 @@ export const PhoneReelScene: React.FC<PhoneReelSceneProps> = ({
           style={{
             position: "absolute",
             left: 68,
-            top: 54,
+            top: 88,
+            maxWidth: 660,
             zIndex: 35,
-            padding: "14px 24px",
+            padding: "11px 20px",
             borderRadius: 10,
             backgroundColor: "rgba(38, 10, 14, 0.92)",
             border: `2px solid ${COLORS.crimsonInk}`,
             display: "flex",
             alignItems: "center",
-            gap: 16,
+            gap: 14,
           }}
         >
           <span
             style={{
-              width: 12,
-              height: 12,
+              width: 11,
+              height: 11,
               borderRadius: "50%",
               backgroundColor: COLORS.crimsonInk,
+              flexShrink: 0,
             }}
           />
           <span
             style={{
               fontFamily: FONT_CONDENSED,
-              fontSize: 30,
+              fontSize: 24,
               fontWeight: 900,
-              letterSpacing: "0.08em",
+              letterSpacing: "0.06em",
               color: "#FFFFFF",
+              whiteSpace: "nowrap",
             }}
           >
-            SYNTHETIC PERSONA CHECK · 0 REAL HUMANS DETECTED
+            SYNTHETIC PERSONA CHECK · 0 REAL HUMANS
           </span>
         </div>
       )}
@@ -401,8 +411,8 @@ export const PhoneReelScene: React.FC<PhoneReelSceneProps> = ({
           localFrame={localFrame}
           appearAt={Math.round(durationFrames * (stamp.appearFrac ?? 0.38))}
           variant="crimson"
-          rotateDeg={-7}
-          position={{ right: 76, top: 64 }}
+          rotateDeg={-6}
+          position={{ right: 72, top: 88 }}
         />
       )}
 

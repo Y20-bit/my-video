@@ -20,6 +20,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import wave
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -274,7 +275,49 @@ def check_timeline_and_assets(slug: str) -> List[str]:
             if not os.path.isfile(pub_file) or os.path.getsize(pub_file) == 0:
                 errors.append(f"Missing or empty asset '{rel_asset}' referenced in {fp}")
 
+    # Validate timeline.json::soundbiteInserts[].videoSrc exists in public/ and media_manifest duration >= (endFrame - startFrame) / fps
+    soundbite_inserts = tl.get("soundbiteInserts", [])
+    if soundbite_inserts:
+        fps_val = float(tl.get("fps") or 60)
+        manifest_path = os.path.join("public", slug, "media_manifest.json")
+        media_manifest: Dict[str, Any] = {}
+        if not os.path.isfile(manifest_path):
+            errors.append(f"Missing media_manifest.json at {manifest_path} required for soundbiteInserts")
+        else:
+            with open(manifest_path, "r", encoding="utf-8") as f:
+                media_manifest = json.load(f)
+
+        for sb in soundbite_inserts:
+            sb_id = sb.get("id", sb.get("beatId", "unknown"))
+            v_src = sb.get("videoSrc", "")
+            if not v_src:
+                errors.append(f"soundbiteInsert '{sb_id}' missing videoSrc")
+                continue
+            pub_video = os.path.join("public", v_src)
+            if not os.path.isfile(pub_video) or os.path.getsize(pub_video) == 0:
+                errors.append(f"Missing or empty soundbite video '{v_src}' for '{sb_id}' at {pub_video}")
+            if media_manifest:
+                if v_src not in media_manifest:
+                    errors.append(f"soundbiteInsert '{sb_id}' videoSrc '{v_src}' missing from {manifest_path}")
+                else:
+                    entry = media_manifest[v_src]
+                    dur_s = entry.get("durationSec")
+                    needed_s = (int(sb.get("endFrame", 0)) - int(sb.get("startFrame", 0))) / max(1.0, fps_val)
+                    if dur_s is None or float(dur_s) + 1e-4 < needed_s:
+                        errors.append(
+                            f"soundbiteInsert '{sb_id}' video '{v_src}' duration {dur_s}s < beat duration {needed_s:.3f}s"
+                        )
+
     return errors
+
+
+def _write_pcm16_wav_slice(path: str, pcm_slice: np.ndarray, sr: int = 48000) -> None:
+    pcm = np.clip(pcm_slice * 32767.0, -32768.0, 32767.0).astype(np.int16)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(pcm.tobytes())
 
 
 def check_audio(slug: str, vo_tight_arg: Optional[str], verify_flac: bool = False) -> List[str]:
@@ -289,6 +332,8 @@ def check_audio(slug: str, vo_tight_arg: Optional[str], verify_flac: bool = Fals
     if not os.path.isfile(mix_path):
         errors.append(f"Missing mix.wav at {mix_path}")
         return errors
+
+    rep: Dict[str, Any] = {}
     if not os.path.isfile(report_path):
         errors.append(f"Missing audio_report.json at {report_path}")
     else:
@@ -311,16 +356,108 @@ def check_audio(slug: str, vo_tight_arg: Optional[str], verify_flac: bool = Fals
     if mix_sil:
         errors.append(f"mix.wav has {len(mix_sil)} silence spans > 0.25s at -40dB: {mix_sil}")
 
+    declared_windows: List[Dict[str, Any]] = rep.get("declaredVoPauseWindows") or []
+    undeclared_rep = rep.get("undeclaredVoSilencesOver250ms") or []
+    if undeclared_rep:
+        errors.append(f"audio_report.json has undeclaredVoSilencesOver250ms: {undeclared_rep}")
+
     vo_path = vo_tight_arg or os.path.join(f"{slug}-short", "audio", "stem_voice_tight.wav")
     if vo_tight_arg and not os.path.isfile(vo_path):
         errors.append(f"Specified --vo-tight not found: {vo_path}")
     elif os.path.isfile(vo_path):
         vo_sil = parse_silencedetect(vo_path, noise_db=-40.0, min_dur=0.25)
-        if vo_sil:
-            errors.append(f"VO tight ({vo_path}) has {len(vo_sil)} silence spans > 0.25s at -40dB: {vo_sil}")
-        print(f"  [audio] vo_tight={vo_path} silences(>0.25s)={len(vo_sil)}")
+        if not declared_windows:
+            if vo_sil:
+                errors.append(f"VO tight ({vo_path}) has {len(vo_sil)} silence spans > 0.25s at -40dB: {vo_sil}")
+            print(f"  [audio] vo_tight={vo_path} silences(>0.25s)={len(vo_sil)}")
+        else:
+            undeclared_vo = [
+                s
+                for s in vo_sil
+                if not any(
+                    s["startSec"] >= float(w["startSec"]) - 0.15
+                    and s["endSec"] <= float(w["endSec"]) + 0.15
+                    for w in declared_windows
+                )
+            ]
+            if undeclared_vo:
+                errors.append(
+                    f"VO tight ({vo_path}) has {len(undeclared_vo)} undeclared silence spans > 0.25s at -40dB: {undeclared_vo}"
+                )
+            print(
+                f"  [audio] vo_tight={vo_path} silences(>0.25s)={len(vo_sil)} "
+                f"(declared_windows={len(declared_windows)}, undeclared={len(undeclared_vo)})"
+            )
     else:
         print(f"  [audio] vo_tight={vo_path} not present locally (skipped; untracked intermediate)")
+
+    # Verify stem_soundbite.wav active audio per insert when untracked stem_soundbite.wav is present
+    soundbite_windows = [w for w in declared_windows if w.get("kind") == "soundbite"]
+    if soundbite_windows:
+        for w in soundbite_windows:
+            sb_lufs_rep = w.get("integratedLufs")
+            sb_sil_rep = w.get("maxInternalSilenceSec")
+            if sb_lufs_rep is not None and not (-24.0 <= float(sb_lufs_rep) <= -13.0):
+                errors.append(
+                    f"audio_report.json soundbite '{w.get('id')}' LUFS {sb_lufs_rep} outside [-24.0, -13.0]"
+                )
+            if sb_sil_rep is not None and float(sb_sil_rep) > 0.70:
+                errors.append(
+                    f"audio_report.json soundbite '{w.get('id')}' maxInternalSilenceSec {sb_sil_rep} > 0.70s"
+                )
+
+        sb_path_candidates: List[str] = []
+        if rep.get("soundbitePath"):
+            sb_path_candidates.append(str(rep["soundbitePath"]))
+        sb_path_candidates.append(os.path.join(f"{slug}-short", "audio", "stem_soundbite.wav"))
+        if vo_tight_arg:
+            sb_path_candidates.append(os.path.join(os.path.dirname(vo_tight_arg), "stem_soundbite.wav"))
+
+        sb_path = next((p for p in sb_path_candidates if p and os.path.isfile(p)), None)
+        if sb_path is None:
+            print("  [audio] stem_soundbite.wav not present locally (skipped; untracked intermediate)")
+        else:
+            sb_probe = ffprobe_wav(sb_path)
+            if sb_probe["sampleRate"] != 48000 or sb_probe["channels"] != 2:
+                errors.append(
+                    f"stem_soundbite.wav must be 48kHz stereo, got {sb_probe['sampleRate']}Hz {sb_probe['channels']}ch"
+                )
+            else:
+                with wave.open(sb_path, "rb") as w_sb:
+                    sb_frames = w_sb.getnframes()
+                    sb_raw = w_sb.readframes(sb_frames)
+                sb_arr = np.frombuffer(sb_raw, dtype=np.int16).reshape(sb_frames, 2).astype(np.float32) / 32767.0
+                for w in soundbite_windows:
+                    sb_id = w.get("id", w.get("beatId", "unknown"))
+                    s0 = max(0, int(round(float(w.get("speechStartSec", w["startSec"])) * 48000)))
+                    s1 = min(sb_frames, int(round(float(w.get("speechEndSec", w["endSec"])) * 48000)))
+                    sb_slice = sb_arr[s0:s1]
+                    if len(sb_slice) < int(0.5 * 48000):
+                        errors.append(f"Soundbite '{sb_id}' in {sb_path} shorter than 0.5s")
+                        continue
+                    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
+                        tmp_sb = tf.name
+                    try:
+                        _write_pcm16_wav_slice(tmp_sb, sb_slice, 48000)
+                        sb_eb = parse_ebur128(tmp_sb)
+                        sb_sils = parse_silencedetect(tmp_sb, noise_db=-40.0, min_dur=0.15)
+                        sb_dur_s = len(sb_slice) / 48000.0
+                        int_sils = [
+                            s for s in sb_sils if s["startSec"] > 0.08 and s["endSec"] < sb_dur_s - 0.08
+                        ]
+                        max_int_sil = max((s["durationSec"] for s in int_sils), default=0.0)
+                    finally:
+                        if os.path.exists(tmp_sb):
+                            os.remove(tmp_sb)
+                    if not (-24.0 <= sb_eb["integratedLufs"] <= -13.0):
+                        errors.append(
+                            f"Soundbite '{sb_id}' LUFS {sb_eb['integratedLufs']:.2f} outside [-24.0, -13.0]"
+                        )
+                    if max_int_sil > 0.70:
+                        errors.append(
+                            f"Soundbite '{sb_id}' max internal silence {max_int_sil:.3f}s > 0.70s"
+                        )
+                print(f"  [audio] stem_soundbite={sb_path} inserts={len(soundbite_windows)} verified")
 
     print(
         f"  [audio] mix={mix_path} I={ebur['integratedLufs']:.1f} LUFS LRA={ebur['lraLu']:.1f} LU "
@@ -352,11 +489,26 @@ def check_ts_and_eslint(slug: str) -> List[str]:
     return errors
 
 
+def _build_labeled_tile(img: Image.Image, label: str) -> Image.Image:
+    """Build a 480x294 tile with a non-overlapping 22px header bar above the 480x270 thumbnail."""
+    tile_w, thumb_h = 480, 270
+    header_h = 22
+    cell_h = 294
+    cell = Image.new("RGB", (tile_w, cell_h), (17, 19, 24))
+    draw = ImageDraw.Draw(cell)
+    draw.rectangle([0, 0, tile_w, header_h], fill=(12, 14, 19))
+    draw.text((8, 5), label[:76], fill=(240, 240, 240))
+    thumb = img.resize((tile_w, thumb_h), Image.Resampling.LANCZOS)
+    cell.paste(thumb, (0, cell_h - thumb_h))
+    return cell
+
+
 def _render_contact_sheet_image(tiles: List[Image.Image], out_path: str) -> None:
     cols = 4
     rows = math.ceil(len(tiles) / cols)
     pad = 10
-    tile_w, tile_h = 480, 270
+    tile_w = tiles[0].width if tiles else 480
+    tile_h = tiles[0].height if tiles else 294
     sheet = Image.new("RGB", (cols * tile_w + (cols + 1) * pad, rows * tile_h + (rows + 1) * pad), (17, 19, 24))
     for idx, tile in enumerate(tiles):
         r = idx // cols
@@ -444,13 +596,9 @@ def check_stills_and_contact_sheet(
             f"p95={p95_lum:.3f} contrast={local_contrast:.4f} -> {status}"
         )
 
-        # Build labeled contact sheet thumbnail (480x270)
-        thumb = img.resize((480, 270), Image.Resampling.LANCZOS)
-        draw = ImageDraw.Draw(thumb)
+        # Build non-overlapping labeled contact sheet tile (480x294: 22px header + 480x270 thumbnail)
         label = f"f{item['frame']} ({item['sec']}s) {item['beatId']} [{item['kind']}]"
-        draw.rectangle([4, 4, min(476, 10 + len(label) * 6), 24], fill=(10, 12, 16))
-        draw.text((8, 8), label, fill=(240, 240, 240))
-        tiles.append(thumb)
+        tiles.append(_build_labeled_tile(img, label))
 
     if tiles:
         out_root = os.path.join("out", slug)
@@ -628,6 +776,135 @@ def check_paired_frame_motion(
     return errors
 
 
+MAP_STAGE_FRACTIONS: List[Tuple[str, float]] = [
+    ("s1_pointA", 0.08),
+    ("s2_route", 0.40),
+    ("s3_pointB", 0.68),
+    ("s4_overview", 0.96),
+]
+
+
+def find_map_flyover_beat_ids(slug: str) -> List[str]:
+    """Identify every beat in src/videos/<slug>/acts/*.tsx rendering <MapFlyover2D ... />."""
+    acts_dir = os.path.join("src", "videos", slug, "acts")
+    if not os.path.isdir(acts_dir):
+        return []
+    case_pat = re.compile(r'case\s+["\']([^"\']+)["\']\s*:')
+    found: List[str] = []
+    seen = set()
+    for fn in sorted(os.listdir(acts_dir)):
+        if not fn.endswith(".tsx"):
+            continue
+        with open(os.path.join(acts_dir, fn), "r", encoding="utf-8") as f:
+            txt = f.read()
+        matches = list(case_pat.finditer(txt))
+        pending_ids: List[str] = []
+        for idx, m in enumerate(matches):
+            pending_ids.append(m.group(1))
+            start = m.end()
+            end = matches[idx + 1].start() if idx + 1 < len(matches) else len(txt)
+            body = txt[start:end]
+            if "return" not in body:
+                continue
+            if "<MapFlyover2D" in body:
+                for bid in pending_ids:
+                    if bid not in seen:
+                        seen.add(bid)
+                        found.append(bid)
+            pending_ids = []
+    return found
+
+
+def select_map_choreography_frames(slug: str) -> Tuple[List[Dict[str, Any]], List[str]]:
+    errors: List[str] = []
+    tl_path = os.path.join("public", slug, "timeline.json")
+    if not os.path.isfile(tl_path):
+        return [], [f"Missing timeline.json for map check: {tl_path}"]
+    with open(tl_path, "r", encoding="utf-8") as f:
+        tl = json.load(f)
+
+    map_beat_ids = set(find_map_flyover_beat_ids(slug))
+    if not map_beat_ids:
+        return [], [f"No MapFlyover2D beats found in src/videos/{slug}/acts/*.tsx"]
+
+    total_frames = int(tl.get("totalFrames", 0))
+    entries: List[Dict[str, Any]] = []
+    for b in tl.get("beats", []):
+        bid = b.get("id", "")
+        if bid not in map_beat_ids:
+            continue
+        sf = int(b["startFrame"])
+        ef = int(b["endFrame"])
+        dur = max(1, ef - sf)
+        for stage_tag, frac in MAP_STAGE_FRACTIONS:
+            fr = max(sf, min(total_frames - 1, ef - 1, sf + round(frac * dur)))
+            entries.append(
+                {
+                    "beatId": bid,
+                    "stage": stage_tag,
+                    "t": frac,
+                    "frame": fr,
+                }
+            )
+    if not entries:
+        errors.append(f"MapFlyover2D beats {sorted(map_beat_ids)} not found in {tl_path}")
+    return entries, errors
+
+
+def check_map_choreography(comp: str, slug: str) -> List[str]:
+    entries, errors = select_map_choreography_frames(slug)
+    if errors:
+        return errors
+
+    map_dir = os.path.join("out", slug, "map_stills")
+    map_manifest = os.path.join("out", slug, "map_manifest.json")
+    flat_frames = [str(e["frame"]) for e in entries]
+    cmd = [
+        "node",
+        "scripts/doc_pipeline/render_stills.mjs",
+        "--composition",
+        comp,
+        "--slug",
+        slug,
+        "--frames",
+        ",".join(flat_frames),
+        "--out-dir",
+        map_dir,
+        "--scale",
+        "0.5",
+        "--manifest-out",
+        map_manifest,
+    ]
+    print(f"  [map] Rendering {len(entries)} choreography stills ({len(entries) // 4} map beats)...")
+    r = subprocess.run(cmd)
+    if r.returncode != 0:
+        return [f"render_stills.mjs map check failed with exit code {r.returncode}"]
+
+    with open(map_manifest, "r", encoding="utf-8") as f:
+        manifest = json.load(f)
+    stills = manifest.get("stills", [])
+    frame_to_item = {int(s["frame"]): s for s in stills}
+
+    tiles: List[Image.Image] = []
+    for entry in entries:
+        item = frame_to_item.get(entry["frame"])
+        if not item or not os.path.isfile(item["path"]):
+            errors.append(
+                f"Missing map choreography still for {entry['beatId']} {entry['stage']} (f{entry['frame']})"
+            )
+            continue
+        img = Image.open(item["path"]).convert("RGB")
+        label = f"f{entry['frame']} {entry['beatId']} [{entry['stage']} t={entry['t']:.2f}]"
+        tiles.append(_build_labeled_tile(img, label))
+
+    if tiles:
+        sheet_path = os.path.join("out", slug, "map_choreography_sheet.png")
+        _render_contact_sheet_image(tiles, sheet_path)
+        print(f"  [map] Map choreography sheet saved -> {sheet_path}")
+
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate Nitish-style 60fps Documentary Composition")
     parser.add_argument("--composition", required=True, help="Remotion composition ID (e.g. KnightCapitalDoc)")
@@ -639,6 +916,7 @@ def main() -> int:
     parser.add_argument("--motion-check", action="store_true", help="Run lightweight paired-frame motion gate")
     parser.add_argument("--no-motion-check", action="store_true", help="Disable auto paired-frame motion gate")
     parser.add_argument("--motion-pairs", type=int, default=14, help="Number of 0.5s-spaced frame pairs for motion gate (12-16)")
+    parser.add_argument("--map-check", action="store_true", help="Render 4-stage MapFlyover2D choreography sheet")
     parser.add_argument("--skip-stills", action="store_true", help="Skip still rendering and contact-sheet gate")
     args = parser.parse_args()
 
@@ -684,6 +962,10 @@ def main() -> int:
                     args.composition, args.slug, num_pairs=args.motion_pairs
                 )
             )
+
+    if args.map_check:
+        print("Map Check: Rendering 4-stage MapFlyover2D choreography stills & sheet...")
+        all_errors.extend(check_map_choreography(args.composition, args.slug))
 
     if all_errors:
         print("\nVALIDATION FAILED:")

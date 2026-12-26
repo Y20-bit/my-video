@@ -29,6 +29,7 @@ export interface EditorialPaperSceneProps {
   headline: string;
   highlightText: string;
   circleWord?: string;
+  quoteAfter?: string;
   quoteBody: string;
   citation: string;
   portraitSrc?: string;
@@ -50,6 +51,7 @@ export const EditorialPaperScene: React.FC<EditorialPaperSceneProps> = ({
   headline,
   highlightText,
   circleWord,
+  quoteAfter,
   quoteBody,
   citation,
   portraitSrc,
@@ -224,15 +226,15 @@ export const EditorialPaperScene: React.FC<EditorialPaperSceneProps> = ({
             </span>
           </div>
 
-          {/* Main Grid: Editorial Column + Optional Portrait Card */}
+          {/* Main Grid: Editorial Column + Dedicated Right Column (Portrait & Non-Overlapping Cutaway) */}
           <div
             style={{
               position: "relative",
               zIndex: 2,
               flex: 1,
               display: "grid",
-              gridTemplateColumns: portraitSrc ? "1.45fr 0.75fr" : "1fr",
-              gap: 44,
+              gridTemplateColumns: portraitSrc || hasCutaway ? "1.42fr 0.78fr" : "1fr",
+              gap: 40,
               alignItems: "stretch",
             }}
           >
@@ -241,12 +243,12 @@ export const EditorialPaperScene: React.FC<EditorialPaperSceneProps> = ({
                 <div
                   style={{
                     fontFamily: FONT_CONDENSED,
-                    fontSize: 64,
+                    fontSize: 62,
                     fontWeight: 900,
                     lineHeight: 1.05,
                     color: COLORS.inkBlack,
                     textTransform: "uppercase",
-                    marginBottom: 26,
+                    marginBottom: 24,
                   }}
                 >
                   <InkUnderline progress={ulProg} color={COLORS.crimsonInk} strokeWidth={5}>
@@ -257,7 +259,7 @@ export const EditorialPaperScene: React.FC<EditorialPaperSceneProps> = ({
                 <div
                   style={{
                     fontFamily: FONT_SERIF,
-                    fontSize: 37,
+                    fontSize: 36,
                     fontWeight: 600,
                     lineHeight: 1.48,
                     color: "#1B1B1B",
@@ -265,12 +267,17 @@ export const EditorialPaperScene: React.FC<EditorialPaperSceneProps> = ({
                     paddingLeft: 26,
                   }}
                 >
-                  &ldquo;{quoteBody}{" "}
-                  <HighlightMark progress={hlProg} color={COLORS.highlightYellow}>
-                    <span style={{ fontWeight: 900, color: COLORS.inkBlack }}>
-                      {highlightText}
-                    </span>
-                  </HighlightMark>
+                  &ldquo;{quoteBody}
+                  {highlightText && (
+                    <>
+                      {" "}
+                      <HighlightMark progress={hlProg} color={COLORS.highlightYellow}>
+                        <span style={{ fontWeight: 900, color: COLORS.inkBlack }}>
+                          {highlightText}
+                        </span>
+                      </HighlightMark>
+                    </>
+                  )}
                   {circleWord && (
                     <>
                       {" "}
@@ -279,7 +286,7 @@ export const EditorialPaperScene: React.FC<EditorialPaperSceneProps> = ({
                       </InkCircle>
                     </>
                   )}
-                  &rdquo;
+                  {quoteAfter ? <> {quoteAfter}</> : null}&rdquo;
                 </div>
               </div>
 
@@ -301,137 +308,159 @@ export const EditorialPaperScene: React.FC<EditorialPaperSceneProps> = ({
               </div>
             </div>
 
-            {portraitSrc && (
+            {(portraitSrc || hasCutaway) && (
               <div
                 style={{
                   display: "flex",
                   flexDirection: "column",
-                  justifyContent: "center",
-                  transform: `scale(${(0.94 + 0.06 * portraitSnap).toFixed(4)}) rotate(1.4deg)`,
-                  opacity: clamp01(portraitSnap * 1.4),
+                  justifyContent: portraitSrc && hasCutaway ? "space-between" : "center",
+                  gap: 18,
                 }}
               >
-                <div
-                  style={{
-                    backgroundColor: "#F5F2EA",
-                    padding: "14px 14px 18px",
-                    border: "2px solid #222222",
-                    boxShadow: "0 18px 42px rgba(0, 0, 0, 0.38)",
-                  }}
-                >
-                  <div style={{ width: "100%", height: 430, overflow: "hidden", position: "relative" }}>
-                    <Img
-                      src={staticFile(portraitSrc)}
+                {portraitSrc && (
+                  <div
+                    style={{
+                      transform: `scale(${(0.94 + 0.06 * portraitSnap).toFixed(4)}) rotate(1.2deg)`,
+                      opacity: clamp01(portraitSnap * 1.4),
+                    }}
+                  >
+                    <div
+                      style={{
+                        backgroundColor: "#F5F2EA",
+                        padding: "12px 12px 14px",
+                        border: "2px solid #222222",
+                        boxShadow: "0 18px 42px rgba(0, 0, 0, 0.34)",
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: "100%",
+                          height: hasCutaway ? 286 : 410,
+                          overflow: "hidden",
+                          position: "relative",
+                        }}
+                      >
+                        <Img
+                          src={staticFile(portraitSrc)}
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "cover",
+                            objectPosition: "center top",
+                            filter: "contrast(1.06) saturate(0.94)",
+                          }}
+                        />
+                      </div>
+                      {portraitName && (
+                        <div
+                          style={{
+                            marginTop: 10,
+                            fontFamily: FONT_CONDENSED,
+                            fontSize: 28,
+                            fontWeight: 900,
+                            color: COLORS.inkBlack,
+                            textTransform: "uppercase",
+                          }}
+                        >
+                          {portraitName}
+                        </div>
+                      )}
+                      {portraitRole && (
+                        <div
+                          style={{
+                            fontFamily: FONT_BODY,
+                            fontSize: 17,
+                            fontWeight: 700,
+                            color: COLORS.crimsonPanel,
+                          }}
+                        >
+                          {portraitRole}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {hasCutaway && localFrame >= s2 - 12 && (
+                  <div
+                    style={{
+                      width: "100%",
+                      height: portraitSrc ? 248 : 320,
+                      borderRadius: 12,
+                      overflow: "hidden",
+                      backgroundColor: "#0D1017",
+                      border: `3px solid ${COLORS.tungstenBright}`,
+                      boxShadow: "0 22px 54px rgba(0, 0, 0, 0.68)",
+                      opacity: clamp01(cutawaySnap * 1.4),
+                      transform: `translateX(${cutawayTx.toFixed(1)}px) rotate(-1.2deg)`,
+                      marginTop: portraitSrc ? 0 : "auto",
+                    }}
+                  >
+                    <div
                       style={{
                         width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        objectPosition: "center top",
-                        filter: "contrast(1.08) saturate(0.92)",
+                        height: portraitSrc ? 198 : 268,
+                        position: "relative",
+                        overflow: "hidden",
                       }}
-                    />
+                    >
+                      {cutawayVideoSrc ? (
+                        <LoopingVideoClip
+                          src={cutawayVideoSrc}
+                          startLocal={Math.max(0, s2 - 12)}
+                          durationFrames={Math.max(30, durationFrames - (s2 - 12))}
+                        />
+                      ) : cutawayImageSrc ? (
+                        <Img
+                          src={staticFile(cutawayImageSrc)}
+                          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                        />
+                      ) : null}
+                    </div>
+                    <div
+                      style={{
+                        height: 50,
+                        padding: "0 16px",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        backgroundColor: "rgba(12, 14, 20, 0.96)",
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontFamily: FONT_MONO,
+                          fontSize: 15,
+                          fontWeight: 800,
+                          color: "#FFFFFF",
+                          letterSpacing: "0.06em",
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                        }}
+                      >
+                        {cutawayCaption}
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: FONT_MONO,
+                          fontSize: 13,
+                          fontWeight: 800,
+                          color: COLORS.tungstenBright,
+                          flexShrink: 0,
+                          marginLeft: 8,
+                        }}
+                      >
+                        ARCHIVE
+                      </span>
+                    </div>
                   </div>
-                  {portraitName && (
-                    <div
-                      style={{
-                        marginTop: 12,
-                        fontFamily: FONT_CONDENSED,
-                        fontSize: 30,
-                        fontWeight: 900,
-                        color: COLORS.inkBlack,
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {portraitName}
-                    </div>
-                  )}
-                  {portraitRole && (
-                    <div
-                      style={{
-                        fontFamily: FONT_BODY,
-                        fontSize: 18,
-                        fontWeight: 700,
-                        color: COLORS.crimsonPanel,
-                      }}
-                    >
-                      {portraitRole}
-                    </div>
-                  )}
-                </div>
+                )}
               </div>
             )}
           </div>
         </div>
       </AbsoluteFill>
-
-      {/* Sub-beat 3 B-roll / Photo Cutaway Inset so paper never holds static */}
-      {hasCutaway && localFrame >= s2 - 12 && (
-        <div
-          style={{
-            position: "absolute",
-            left: portraitSrc ? 480 : undefined,
-            right: portraitSrc ? undefined : 68,
-            bottom: portraitSrc ? 202 : 56,
-            width: portraitSrc ? 440 : 470,
-            height: portraitSrc ? 262 : 288,
-            borderRadius: 12,
-            overflow: "hidden",
-            backgroundColor: "#0D1017",
-            border: `3px solid ${COLORS.tungstenBright}`,
-            boxShadow: "0 26px 64px rgba(0, 0, 0, 0.88)",
-            opacity: clamp01(cutawaySnap * 1.4),
-            transform: `translateX(${cutawayTx.toFixed(1)}px) rotate(-1.5deg)`,
-            zIndex: 38,
-          }}
-        >
-          <div style={{ width: "100%", height: portraitSrc ? 212 : 236, position: "relative", overflow: "hidden" }}>
-            {cutawayVideoSrc ? (
-              <LoopingVideoClip
-                src={cutawayVideoSrc}
-                startLocal={Math.max(0, s2 - 12)}
-                durationFrames={Math.max(30, durationFrames - (s2 - 12))}
-              />
-            ) : cutawayImageSrc ? (
-              <Img
-                src={staticFile(cutawayImageSrc)}
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
-            ) : null}
-          </div>
-          <div
-            style={{
-              height: portraitSrc ? 50 : 52,
-              padding: "0 18px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              backgroundColor: "rgba(12, 14, 20, 0.96)",
-            }}
-          >
-            <span
-              style={{
-                fontFamily: FONT_MONO,
-                fontSize: 16,
-                fontWeight: 800,
-                color: "#FFFFFF",
-                letterSpacing: "0.08em",
-              }}
-            >
-              {cutawayCaption}
-            </span>
-            <span
-              style={{
-                fontFamily: FONT_MONO,
-                fontSize: 14,
-                fontWeight: 800,
-                color: COLORS.tungstenBright,
-              }}
-            >
-              FIELD VERIFICATION
-            </span>
-          </div>
-        </div>
-      )}
 
       {stamp && (
         <StampSlam
@@ -440,7 +469,7 @@ export const EditorialPaperScene: React.FC<EditorialPaperSceneProps> = ({
           appearAt={Math.round(durationFrames * 0.52)}
           variant={stamp.variant ?? "crimson"}
           rotateDeg={-6}
-          position={portraitSrc ? { left: 112, bottom: 210 } : { right: 168, top: 530 }}
+          position={portraitSrc ? { left: 118, bottom: 138 } : { right: 148, top: 206 }}
         />
       )}
     </AbsoluteFill>

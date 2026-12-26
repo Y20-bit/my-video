@@ -67,9 +67,9 @@ export const renderAct6Beat = (
               sublabel: "HIGH SCHOOL MATH COHORT",
               lat: 39.93,
               lon: 32.86,
-              zoom: 1.75,
+              zoom: 2.85,
               color: COLORS.tungstenBright,
-              photoSrc: "ai2027/img/classroom_photo.jpg",
+              photoSrc: "ai2027/img/students_library_study.jpg",
             },
             {
               id: "istanbul",
@@ -77,7 +77,7 @@ export const renderAct6Beat = (
               sublabel: "PUBLISHED IN PNAS",
               lat: 41.01,
               lon: 28.98,
-              zoom: 2.0,
+              zoom: 2.85,
               color: COLORS.cyanTrace,
               photoSrc: "ai2027/img/istanbul_turkey.jpg",
             },
@@ -96,8 +96,8 @@ export const renderAct6Beat = (
           kicker="WHARTON STUDY · PLAIN CHATGPT GROUP"
           title="+48% IN PRACTICE → -17% ON THE REAL EXAM"
           subtitle="When AI was removed for the real test, students scored 17% worse than kids who never touched AI."
-          backdropVideoSrc="ai2027/video/classroom_students.mp4"
-          pipVideoSrc="ai2027/video/classroom_students.mp4"
+          backdropVideoSrc="ai2027/video/math_symposium.mp4"
+          pipVideoSrc="ai2027/video/stanford_lecture_hall.mp4"
           pipCaption="EXAM WITHOUT AI ACCESS"
         />
       );
@@ -115,7 +115,7 @@ export const renderAct6Beat = (
           highlightText="that gave step-by-step hints instead of final answers"
           circleWord="HINTS"
           citation="Bastani et al., PNAS (Wharton Field Study)"
-          cutawayImageSrc="ai2027/img/classroom_photo.jpg"
+          cutawayImageSrc="ai2027/img/ohio_lecture_hall.jpg"
           cutawayCaption="STRICT COACH MODE"
           stamp={{ text: "COACH VS CRUTCH", variant: "amber" }}
         />
@@ -163,8 +163,8 @@ export const renderAct6Beat = (
             },
           ]}
           mediaCuts={[
-            { type: "video", src: "ai2027/video/classroom_students.mp4", caption: "ACTIVE RECALL WITH AI" },
-            { type: "video", src: "ai2027/video/typing_keyboard.mp4", caption: "LOGIC VERIFICATION" },
+            { type: "image", src: "ai2027/img/university_lecture_hall.jpg", caption: "ACTIVE RECALL WITH AI" },
+            { type: "image", src: "ai2027/img/students_library_study.jpg", caption: "LOGIC VERIFICATION" },
           ]}
         />
       );
@@ -195,7 +195,7 @@ export const renderAct6Beat = (
           ]}
           mediaCuts={[
             { type: "image", src: "ai2027/img/programmers_coding.jpg", caption: "SHIPPING REAL PROJECTS" },
-            { type: "video", src: "ai2027/video/office_workspace.mp4", caption: "INTERNSHIPS & COMMUNICATION" },
+            { type: "video", src: "ai2027/video/robot_package_handling.mp4", caption: "INTERNSHIPS & APPLIED SKILLS" },
           ]}
         />
       );
@@ -216,7 +216,7 @@ export const renderAct6Beat = (
           portraitSrc="ai2027/img/erik_brynjolfsson.jpg"
           portraitName="Erik Brynjolfsson"
           portraitRole="Stanford Digital Economy Lab"
-          cutawayVideoSrc="ai2027/video/office_workspace.mp4"
+          cutawayImageSrc="ai2027/img/office_desk_modern.jpg"
           cutawayCaption="TASK-BY-TASK WORKFLOW AUDIT"
         />
       );
@@ -233,8 +233,8 @@ export const renderAct6Beat = (
           subtitle="It is the bare minimum to show up — not job security."
           accentColor={COLORS.amberWarn}
           cuts={[
-            { type: "video", src: "ai2027/video/typing_keyboard.mp4", tag: "BARE MINIMUM SKILL", wash: "amber" },
-            { type: "video", src: "ai2027/video/office_workspace.mp4", tag: "NOT A CAREER MOAT", wash: "dark" },
+            { type: "image", src: "ai2027/img/office_collab_work.jpg" },
+            { type: "image", src: "ai2027/img/business_conference.jpg" },
           ]}
           stamp={{ text: "BARE MINIMUM", variant: "amber", appearFrac: 0.35 }}
         />
@@ -265,8 +265,8 @@ export const renderAct6Beat = (
             },
           ]}
           mediaCuts={[
-            { type: "video", src: "ai2027/video/fast_typing.mp4", caption: "AUTOMATE YOUR OWN ROUTINES" },
-            { type: "image", src: "ai2027/img/programmers_coding.jpg", caption: "REINVEST HOURS UPSTREAM" },
+            { type: "video", src: "ai2027/video/factory_assembly_line.mp4", caption: "AUTOMATE YOUR OWN ROUTINES" },
+            { type: "image", src: "ai2027/img/code_monitor_screen.jpg", caption: "REINVEST HOURS UPSTREAM" },
           ]}
         />
       );
@@ -302,7 +302,7 @@ export const renderAct6Beat = (
             },
           ]}
           mediaCuts={[
-            { type: "video", src: "ai2027/video/office_workspace.mp4", caption: "TRUST & ACCOUNTABILITY" },
+            { type: "image", src: "ai2027/img/business_conference.jpg", caption: "TRUST & ACCOUNTABILITY" },
             { type: "image", src: "ai2027/img/ny_wall_street.jpg", caption: "EMERGENCY RUNWAY BUFFER" },
           ]}
         />
@@ -318,8 +318,8 @@ export const renderAct6Beat = (
           kicker="GROUP 3 · BUSINESS OWNERS & OPERATORS"
           title="77% OF CORPORATE AI FAILURES AREN'T MODEL FLAWS"
           subtitle="Stop chasing flashy demos — Stanford business research points directly to messy data & broken workflows."
-          backdropVideoSrc="ai2027/video/office_workspace.mp4"
-          pipImageSrc="ai2027/img/server_room_racks.jpg"
+          backdropVideoSrc="ai2027/video/financial_briefing.mp4"
+          pipImageSrc="ai2027/img/business_conference.jpg"
           pipCaption="DATA & WORKFLOW BOTTLENECK"
         />
       );
@@ -349,8 +349,8 @@ export const renderAct6Beat = (
             },
           ]}
           mediaCuts={[
-            { type: "video", src: "ai2027/video/control_room_screens.mp4", caption: "CLEAN WORKFLOW AUTOMATION" },
-            { type: "image", src: "ai2027/img/server_room_racks.jpg", caption: "HUMAN-IN-THE-LOOP GUARDRAILS" },
+            { type: "video", src: "ai2027/video/autonomous_robot_arm.mp4", caption: "CLEAN WORKFLOW AUTOMATION" },
+            { type: "image", src: "ai2027/img/retail_checkout_store.jpg", caption: "HUMAN-IN-THE-LOOP GUARDRAILS" },
           ]}
         />
       );
@@ -380,8 +380,8 @@ export const renderAct6Beat = (
             },
           ]}
           mediaCuts={[
-            { type: "video", src: "ai2027/video/scooter_street.mp4", caption: "SYNTHETIC FEED REALITY" },
-            { type: "video", src: "ai2027/video/cityscape_dusk.mp4", caption: "PRIMARY SOURCE CHECK" },
+            { type: "image", src: "ai2027/img/tv_newsroom_studio.jpg", caption: "SYNTHETIC FEED REALITY" },
+            { type: "image", src: "ai2027/img/newsroom_editorial.jpg", caption: "PRIMARY SOURCE CHECK" },
           ]}
           stamp={{ text: "VERIFY SOURCE", variant: "amber" }}
         />
@@ -412,7 +412,7 @@ export const renderAct6Beat = (
             },
           ]}
           mediaCuts={[
-            { type: "video", src: "ai2027/video/capitol_dome.mp4", caption: "POLICY & GUARDRAILS" },
+            { type: "video", src: "ai2027/video/capitol_senate_remarks.mp4", caption: "POLICY & GUARDRAILS" },
             { type: "image", src: "ai2027/img/us_capitol.jpg", caption: "SMART SAFETY STANDARDS" },
           ]}
         />
@@ -430,9 +430,9 @@ export const renderAct6Beat = (
           subtitle="You cannot control when the next model drops. You completely control how you prepare."
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "video", src: "ai2027/video/river_aerial.mp4", tag: "THE EXPONENTIAL WAVE", wash: "teal" },
-            { type: "video", src: "ai2027/video/earth_orbit_4k.mp4", tag: "GLOBAL INFLECTION", wash: "dark" },
-            { type: "video", src: "ai2027/video/solar_energy_farm.mp4", tag: "BUILD & ADAPT", wash: "amber" },
+            { type: "video", src: "ai2027/video/solar_array_cleanroom.mp4" },
+            { type: "video", src: "ai2027/video/earth_orbit_4k.mp4" },
+            { type: "video", src: "ai2027/video/moorburg_power_plant.mp4" },
           ]}
         />
       );
@@ -450,7 +450,7 @@ export const renderAct6Beat = (
           items={[]}
           mediaCuts={[
             { type: "video", src: "ai2027/video/semiconductor_silicon.mp4", caption: "EUV LITHOGRAPHY" },
-            { type: "image", src: "ai2027/img/wafer_cleanroom.jpg", caption: "ONE FACTORY ON EARTH" },
+            { type: "image", src: "ai2027/img/wafer_removal.jpg", caption: "ONE FACTORY ON EARTH" },
             { type: "image", src: "ai2027/img/semiconductor_fab.jpg", caption: "TRILLION-DOLLAR BOTTLENECK" },
           ]}
         />

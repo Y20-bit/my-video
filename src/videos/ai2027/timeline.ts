@@ -3,12 +3,38 @@ import rawTimeline from "../../../public/ai2027/timeline.json";
 import type { DocBeat, DocSpeechCue, DocTimeline } from "../../lib/nitish-doc";
 import { clamp01 } from "../../lib/nitish-doc";
 
+export interface Ai2027SoundbiteMeta {
+  id: string;
+  videoSrc: string;
+  speaker: string;
+  sourceLabel: string;
+  prePadSec: number;
+  postPadSec: number;
+  soundbiteDurSec: number;
+}
+
+export interface Ai2027SoundbiteInsert {
+  id: string;
+  beatId: string;
+  startFrame: number;
+  endFrame: number;
+  speechStartSec: number;
+  speechEndSec: number;
+  prePadSec: number;
+  postPadSec: number;
+  videoSrc: string;
+  speaker: string;
+  sourceLabel: string;
+}
+
 export interface Ai2027Beat extends DocBeat {
   act?: number;
+  soundbite?: Ai2027SoundbiteMeta;
 }
 
 export interface Ai2027Timeline extends Omit<DocTimeline, "beats"> {
   beats: Ai2027Beat[];
+  soundbiteInserts?: Ai2027SoundbiteInsert[];
 }
 
 export interface MapBounds {
@@ -30,6 +56,8 @@ export interface MediaManifestEntry {
   bytes: number;
   tags: string[];
   mapBounds?: MapBounds;
+  speaker?: string;
+  sourceLabel?: string;
 }
 
 export const AI2027_TIMELINE: Ai2027Timeline = rawTimeline as unknown as Ai2027Timeline;

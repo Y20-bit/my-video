@@ -1,4 +1,1318 @@
 {
+  "ai2027/img/asml_hq.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 451255,
+    "tags": [
+      "asml",
+      "lithography",
+      "act6"
+    ]
+  },
+  "ai2027/img/beijing_skyline.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 1043372,
+    "tags": [
+      "beijing",
+      "china",
+      "deepcent",
+      "act4",
+      "act5"
+    ]
+  },
+  "ai2027/img/business_conference.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 447560,
+    "tags": [
+      "business",
+      "meeting",
+      "act6"
+    ]
+  },
+  "ai2027/img/cctv_surveillance.jpg": {
+    "type": "image",
+    "width": 1706,
+    "height": 960,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 324148,
+    "tags": [
+      "surveillance",
+      "cctv",
+      "road2",
+      "act5"
+    ]
+  },
+  "ai2027/img/cinema_camera_studio.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 453596,
+    "tags": [
+      "cinema",
+      "studio",
+      "ai_video",
+      "act1"
+    ]
+  },
+  "ai2027/img/classroom_photo.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 636154,
+    "tags": [
+      "classroom",
+      "students",
+      "act6"
+    ]
+  },
+  "ai2027/img/code_monitor_screen.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 488651,
+    "tags": [
+      "code",
+      "ide",
+      "software",
+      "act1",
+      "act3"
+    ]
+  },
+  "ai2027/img/crimson_desk.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 186823,
+    "tags": [
+      "texture",
+      "crimson",
+      "desk",
+      "warning"
+    ]
+  },
+  "ai2027/img/dark_grid_bg.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 277421,
+    "tags": [
+      "texture",
+      "grid",
+      "dark",
+      "blueprint"
+    ]
+  },
+  "ai2027/img/drone_uav.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 325417,
+    "tags": [
+      "drone",
+      "military",
+      "road2",
+      "act5"
+    ]
+  },
+  "ai2027/img/electrical_substation.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 536416,
+    "tags": [
+      "substation",
+      "power",
+      "grid",
+      "act5"
+    ]
+  },
+  "ai2027/img/erik_brynjolfsson.jpg": {
+    "type": "image",
+    "width": 1400,
+    "height": 933,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 274710,
+    "tags": [
+      "portrait",
+      "brynjolfsson",
+      "stanford",
+      "act2",
+      "act6"
+    ]
+  },
+  "ai2027/img/family_living_room.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 302749,
+    "tags": [
+      "living_room",
+      "home",
+      "smartphone",
+      "act1",
+      "act6"
+    ]
+  },
+  "ai2027/img/film_grain.png": {
+    "type": "image",
+    "width": 960,
+    "height": 540,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 720362,
+    "tags": [
+      "overlay",
+      "grain",
+      "atmosphere"
+    ]
+  },
+  "ai2027/img/gary_marcus.jpg": {
+    "type": "image",
+    "width": 1129,
+    "height": 1507,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 358819,
+    "tags": [
+      "portrait",
+      "gary_marcus",
+      "critic",
+      "act5"
+    ]
+  },
+  "ai2027/img/glitched_spaghetti_2023.jpg": {
+    "type": "image",
+    "width": 1280,
+    "height": 720,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 305880,
+    "tags": [
+      "editorial",
+      "glitch",
+      "spaghetti",
+      "2023",
+      "act1"
+    ]
+  },
+  "ai2027/img/hackathon_devs.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 415078,
+    "tags": [
+      "coding",
+      "developers",
+      "hackathon",
+      "act2",
+      "act3"
+    ]
+  },
+  "ai2027/img/humanoid_robot_lab.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 431260,
+    "tags": [
+      "robot",
+      "humanoid",
+      "act2",
+      "act5"
+    ]
+  },
+  "ai2027/img/istanbul_turkey.jpg": {
+    "type": "image",
+    "width": 1649,
+    "height": 928,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 571446,
+    "tags": [
+      "turkey",
+      "istanbul",
+      "act6"
+    ]
+  },
+  "ai2027/img/lily_cluster.png": {
+    "type": "image",
+    "width": 1024,
+    "height": 1024,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 199874,
+    "tags": [
+      "overlay",
+      "pond",
+      "lily",
+      "act3"
+    ]
+  },
+  "ai2027/img/medical_lab_photo.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 316631,
+    "tags": [
+      "medical",
+      "lab",
+      "road1",
+      "act5"
+    ]
+  },
+  "ai2027/img/natural_lily_pond_photo.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 411099,
+    "tags": [
+      "pond",
+      "lily",
+      "nature",
+      "act3"
+    ]
+  },
+  "ai2027/img/newsroom_editorial.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1079,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 422513,
+    "tags": [
+      "newsroom",
+      "journalism",
+      "act5",
+      "act6"
+    ]
+  },
+  "ai2027/img/nuclear_cooling_towers.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 329872,
+    "tags": [
+      "nuclear",
+      "power",
+      "energy",
+      "act5"
+    ]
+  },
+  "ai2027/img/ny_fed.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 933448,
+    "tags": [
+      "nyfed",
+      "economy",
+      "act2"
+    ]
+  },
+  "ai2027/img/ny_wall_street.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 689834,
+    "tags": [
+      "wallstreet",
+      "stocks",
+      "economy",
+      "act1",
+      "act5"
+    ]
+  },
+  "ai2027/img/nyse_entrance.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 557329,
+    "tags": [
+      "wallstreet",
+      "nyse",
+      "finance",
+      "act1",
+      "act5"
+    ]
+  },
+  "ai2027/img/office_collab_work.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 329695,
+    "tags": [
+      "office",
+      "collaboration",
+      "act2",
+      "act6"
+    ]
+  },
+  "ai2027/img/office_desk_modern.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 229608,
+    "tags": [
+      "office",
+      "desk",
+      "laptop",
+      "act2",
+      "act6"
+    ]
+  },
+  "ai2027/img/office_meeting_team.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 338550,
+    "tags": [
+      "office",
+      "meeting",
+      "collaboration",
+      "act2",
+      "act6"
+    ]
+  },
+  "ai2027/img/ohio_lecture_hall.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 438272,
+    "tags": [
+      "university",
+      "lecture",
+      "classroom",
+      "act6"
+    ]
+  },
+  "ai2027/img/openai_hq.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 752958,
+    "tags": [
+      "lab",
+      "frontier",
+      "act4"
+    ]
+  },
+  "ai2027/img/pacific_asia_map.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 406446,
+    "tags": [
+      "map",
+      "pacific",
+      "beijing",
+      "silicon_valley",
+      "openbrain",
+      "deepcent"
+    ],
+    "mapBounds": {
+      "lonEastMin": 80,
+      "lonEastMax": 270,
+      "latMin": 2,
+      "latMax": 58
+    }
+  },
+  "ai2027/img/paper_tex.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 616021,
+    "tags": [
+      "texture",
+      "paper",
+      "editorial"
+    ]
+  },
+  "ai2027/img/phone_frame.png": {
+    "type": "image",
+    "width": 900,
+    "height": 1800,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 11349,
+    "tags": [
+      "overlay",
+      "phone",
+      "mockup",
+      "act1"
+    ]
+  },
+  "ai2027/img/pond_day1.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 309398,
+    "tags": [
+      "editorial",
+      "pond",
+      "day1",
+      "act3"
+    ]
+  },
+  "ai2027/img/pond_day15.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 314385,
+    "tags": [
+      "editorial",
+      "pond",
+      "day15",
+      "act3"
+    ]
+  },
+  "ai2027/img/pond_day28.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 379913,
+    "tags": [
+      "editorial",
+      "pond",
+      "day28",
+      "act3"
+    ]
+  },
+  "ai2027/img/pond_day29.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 453411,
+    "tags": [
+      "editorial",
+      "pond",
+      "day29",
+      "act3"
+    ]
+  },
+  "ai2027/img/pond_day30.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 586627,
+    "tags": [
+      "editorial",
+      "pond",
+      "day30",
+      "act3"
+    ]
+  },
+  "ai2027/img/pond_water.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 112650,
+    "tags": [
+      "texture",
+      "pond",
+      "water",
+      "act3"
+    ]
+  },
+  "ai2027/img/power_grid_lines.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 829069,
+    "tags": [
+      "power",
+      "transmission",
+      "grid",
+      "act5"
+    ]
+  },
+  "ai2027/img/programmers_coding.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 389675,
+    "tags": [
+      "coding",
+      "agents",
+      "office",
+      "act2",
+      "act4"
+    ]
+  },
+  "ai2027/img/protest_photo.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 542840,
+    "tags": [
+      "protest",
+      "crowd",
+      "act5"
+    ]
+  },
+  "ai2027/img/retail_checkout_store.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 494970,
+    "tags": [
+      "retail",
+      "automation",
+      "store",
+      "act2",
+      "act6"
+    ]
+  },
+  "ai2027/img/robot_hand_controller.jpg": {
+    "type": "image",
+    "width": 1024,
+    "height": 576,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 51879,
+    "tags": [
+      "robot",
+      "hand",
+      "act2"
+    ]
+  },
+  "ai2027/img/semiconductor_fab.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 693241,
+    "tags": [
+      "fab",
+      "semiconductor",
+      "act6"
+    ]
+  },
+  "ai2027/img/server_room_racks.jpg": {
+    "type": "image",
+    "width": 1800,
+    "height": 1012,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 588987,
+    "tags": [
+      "servers",
+      "datacenter",
+      "act1",
+      "act5"
+    ]
+  },
+  "ai2027/img/silicon_valley_aerial.jpg": {
+    "type": "image",
+    "width": 1706,
+    "height": 960,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 617246,
+    "tags": [
+      "silicon_valley",
+      "openbrain",
+      "act4"
+    ]
+  },
+  "ai2027/img/solar_plant_photo.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 617604,
+    "tags": [
+      "solar",
+      "clean_energy",
+      "road1",
+      "act5"
+    ]
+  },
+  "ai2027/img/spaghetti_real.jpg": {
+    "type": "image",
+    "width": 1280,
+    "height": 720,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 221548,
+    "tags": [
+      "spaghetti",
+      "food",
+      "act1"
+    ]
+  },
+  "ai2027/img/stanford_hoover.jpg": {
+    "type": "image",
+    "width": 1400,
+    "height": 2333,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 1011817,
+    "tags": [
+      "stanford",
+      "campus",
+      "act2",
+      "act6"
+    ]
+  },
+  "ai2027/img/students_library_study.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 403131,
+    "tags": [
+      "library",
+      "students",
+      "studying",
+      "act6"
+    ]
+  },
+  "ai2027/img/supercomputer_ibm.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 522296,
+    "tags": [
+      "supercomputer",
+      "chips",
+      "act3",
+      "act4"
+    ]
+  },
+  "ai2027/img/trading_floor_cbot.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 654385,
+    "tags": [
+      "trading",
+      "finance",
+      "markets",
+      "act1",
+      "act5"
+    ]
+  },
+  "ai2027/img/turkey_europe_map.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 419122,
+    "tags": [
+      "map",
+      "turkey",
+      "ankara",
+      "istanbul",
+      "wharton",
+      "education"
+    ],
+    "mapBounds": {
+      "lonMin": 24,
+      "lonMax": 40,
+      "latMin": 35.5,
+      "latMax": 44.5
+    }
+  },
+  "ai2027/img/tv_newsroom_studio.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 630273,
+    "tags": [
+      "newsroom",
+      "media",
+      "broadcast",
+      "act5"
+    ]
+  },
+  "ai2027/img/university_lecture_hall.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 440844,
+    "tags": [
+      "university",
+      "lecture",
+      "education",
+      "act2",
+      "act6"
+    ]
+  },
+  "ai2027/img/us_capitol.jpg": {
+    "type": "image",
+    "width": 1811,
+    "height": 1019,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 401663,
+    "tags": [
+      "capitol",
+      "washington",
+      "oversight",
+      "act5"
+    ]
+  },
+  "ai2027/img/us_map_relief.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 500773,
+    "tags": [
+      "map",
+      "usa",
+      "stanford",
+      "adp"
+    ],
+    "mapBounds": {
+      "lonMin": -136,
+      "lonMax": -58,
+      "latMin": 20,
+      "latMax": 52
+    }
+  },
+  "ai2027/img/us_northeast_map.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 322219,
+    "tags": [
+      "map",
+      "northeast",
+      "nyfed",
+      "yale"
+    ],
+    "mapBounds": {
+      "lonMin": -78,
+      "lonMax": -69,
+      "latMin": 38.5,
+      "latMax": 43.5
+    }
+  },
+  "ai2027/img/utah_datacenter.jpg": {
+    "type": "image",
+    "width": 1498,
+    "height": 843,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 254688,
+    "tags": [
+      "datacenter",
+      "servers",
+      "act1",
+      "act4"
+    ]
+  },
+  "ai2027/img/wafer_cleanroom.jpg": {
+    "type": "image",
+    "width": 1536,
+    "height": 864,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 327601,
+    "tags": [
+      "wafer",
+      "cleanroom",
+      "lithography",
+      "act3",
+      "act6"
+    ]
+  },
+  "ai2027/img/wafer_removal.jpg": {
+    "type": "image",
+    "width": 1601,
+    "height": 901,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 174378,
+    "tags": [
+      "wafer",
+      "silicon",
+      "act6"
+    ]
+  },
+  "ai2027/img/water_lily_photo.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 218517,
+    "tags": [
+      "lily",
+      "pond",
+      "act3"
+    ]
+  },
+  "ai2027/img/wind_farm_photo.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 440532,
+    "tags": [
+      "wind",
+      "clean_energy",
+      "road1",
+      "act5"
+    ]
+  },
+  "ai2027/img/world_relief.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1094,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 558194,
+    "tags": [
+      "map",
+      "world",
+      "relief"
+    ]
+  },
+  "ai2027/img/world_satellite.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 960,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 287934,
+    "tags": [
+      "map",
+      "world",
+      "satellite"
+    ]
+  },
+  "ai2027/img/yale_campus.jpg": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 762706,
+    "tags": [
+      "yale",
+      "campus",
+      "act2"
+    ]
+  },
+  "ai2027/video/airport_crowd.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 10.0,
+    "frames": 300,
+    "bytes": 2258579,
+    "tags": [
+      "crowd",
+      "people",
+      "modern",
+      "act1",
+      "act2"
+    ]
+  },
+  "ai2027/video/autonomous_robot_arm.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 2710647,
+    "tags": [
+      "robot",
+      "lab",
+      "autonomous",
+      "act2",
+      "act5"
+    ]
+  },
+  "ai2027/video/capitol_dome.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 10.033,
+    "frames": 301,
+    "bytes": 2704549,
+    "tags": [
+      "capitol",
+      "washington",
+      "government",
+      "act5"
+    ]
+  },
+  "ai2027/video/capitol_senate_remarks.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 1503790,
+    "tags": [
+      "capitol",
+      "senate",
+      "hearing",
+      "act5"
+    ]
+  },
+  "ai2027/video/cimon_ai_assistant.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 1843095,
+    "tags": [
+      "ai",
+      "robot",
+      "assistant",
+      "act2",
+      "act4"
+    ]
+  },
+  "ai2027/video/city_hyperlapse.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 4044555,
+    "tags": [
+      "timelapse",
+      "city",
+      "speed",
+      "act4"
+    ]
+  },
+  "ai2027/video/cityscape_dusk.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 2099884,
+    "tags": [
+      "city",
+      "skyline",
+      "urban",
+      "act1",
+      "act5"
+    ]
+  },
+  "ai2027/video/classroom_students.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 10.0,
+    "frames": 300,
+    "bytes": 1101467,
+    "tags": [
+      "classroom",
+      "students",
+      "education",
+      "act6"
+    ]
+  },
+  "ai2027/video/cleanroom_aerospace.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.067,
+    "frames": 242,
+    "bytes": 1987999,
+    "tags": [
+      "cleanroom",
+      "hardware",
+      "chips",
+      "act3",
+      "act6"
+    ]
+  },
+  "ai2027/video/cleanroom_satellite_tech.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 2361675,
+    "tags": [
+      "cleanroom",
+      "hardware",
+      "engineering",
+      "act3",
+      "act6"
+    ]
+  },
+  "ai2027/video/code_conference.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.033,
+    "frames": 331,
+    "bytes": 795776,
+    "tags": [
+      "coding",
+      "software",
+      "terminal",
+      "act3",
+      "act6"
+    ]
+  },
+  "ai2027/video/control_room_screens.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 2166736,
+    "tags": [
+      "screens",
+      "control_room",
+      "agents",
+      "act2",
+      "act4",
+      "act5"
+    ]
+  },
+  "ai2027/video/datacenter_corridor.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 2406828,
+    "tags": [
+      "server",
+      "datacenter",
+      "racks",
+      "act1",
+      "act4",
+      "act5"
+    ]
+  },
+  "ai2027/video/datacenter_power_tour.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 1861706,
+    "tags": [
+      "datacenter",
+      "power",
+      "cooling",
+      "act1",
+      "act4"
+    ]
+  },
+  "ai2027/video/datacenter_racks_deep.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 2998461,
+    "tags": [
+      "datacenter",
+      "servers",
+      "racks",
+      "act4",
+      "act5"
+    ]
+  },
+  "ai2027/video/developer_workspace.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 1025934,
+    "tags": [
+      "developer",
+      "terminal",
+      "code",
+      "act2",
+      "act3"
+    ]
+  },
   "ai2027/video/earth_night_lights.mp4": {
     "type": "video",
     "width": 1280,
@@ -32,53 +1346,6 @@
       "act4"
     ]
   },
-  "ai2027/video/scooter_street.mp4": {
-    "type": "video",
-    "width": 1280,
-    "height": 720,
-    "fps": 30.0,
-    "durationSec": 11.066,
-    "frames": 332,
-    "bytes": 5079788,
-    "tags": [
-      "scooter",
-      "street",
-      "phone_clip",
-      "act1"
-    ]
-  },
-  "ai2027/video/cityscape_dusk.mp4": {
-    "type": "video",
-    "width": 1280,
-    "height": 720,
-    "fps": 30.0,
-    "durationSec": 11.0,
-    "frames": 330,
-    "bytes": 2099884,
-    "tags": [
-      "city",
-      "skyline",
-      "urban",
-      "act1",
-      "act5"
-    ]
-  },
-  "ai2027/video/airport_crowd.mp4": {
-    "type": "video",
-    "width": 1280,
-    "height": 720,
-    "fps": 30.0,
-    "durationSec": 10.0,
-    "frames": 300,
-    "bytes": 2258579,
-    "tags": [
-      "crowd",
-      "people",
-      "modern",
-      "act1",
-      "act2"
-    ]
-  },
   "ai2027/video/ever_moving_city.mp4": {
     "type": "video",
     "width": 1280,
@@ -91,23 +1358,22 @@
       "city",
       "crowd",
       "traffic",
-      "act1",
-      "act5"
+      "retired_watermark"
     ]
   },
-  "ai2027/video/typing_keyboard.mp4": {
+  "ai2027/video/factory_assembly_line.mp4": {
     "type": "video",
     "width": 1280,
     "height": 720,
     "fps": 30.0,
-    "durationSec": 10.067,
-    "frames": 302,
-    "bytes": 2921675,
+    "durationSec": 7.067,
+    "frames": 212,
+    "bytes": 3073190,
     "tags": [
-      "typing",
-      "keyboard",
-      "screen",
-      "act2"
+      "factory",
+      "automation",
+      "act2",
+      "act5"
     ]
   },
   "ai2027/video/fast_typing.mp4": {
@@ -125,69 +1391,249 @@
       "act2"
     ]
   },
-  "ai2027/video/supercomputer_hall.mp4": {
+  "ai2027/video/financial_briefing.mp4": {
     "type": "video",
     "width": 1280,
     "height": 720,
     "fps": 30.0,
-    "durationSec": 11.0,
-    "frames": 330,
-    "bytes": 2697861,
+    "durationSec": 10.0,
+    "frames": 300,
+    "bytes": 1472802,
     "tags": [
-      "server",
-      "datacenter",
-      "supercomputer",
-      "act1",
-      "act4"
+      "finance",
+      "economy",
+      "household",
+      "act5",
+      "act6"
     ]
   },
-  "ai2027/video/datacenter_corridor.mp4": {
+  "ai2027/video/innovation_desk.mp4": {
     "type": "video",
     "width": 1280,
     "height": 720,
     "fps": 30.0,
-    "durationSec": 11.0,
-    "frames": 330,
-    "bytes": 2406828,
+    "durationSec": 10.0,
+    "frames": 300,
+    "bytes": 648611,
     "tags": [
-      "server",
-      "datacenter",
-      "racks",
-      "act1",
-      "act4",
-      "act5"
-    ]
-  },
-  "ai2027/video/control_room_screens.mp4": {
-    "type": "video",
-    "width": 1280,
-    "height": 720,
-    "fps": 30.0,
-    "durationSec": 11.0,
-    "frames": 330,
-    "bytes": 2166736,
-    "tags": [
-      "screens",
-      "control_room",
-      "agents",
+      "desk",
+      "productivity",
+      "office",
       "act2",
-      "act4",
+      "act6"
+    ]
+  },
+  "ai2027/video/istanbul_skyline_timelapse.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 2173995,
+    "tags": [
+      "istanbul",
+      "turkey",
+      "city",
+      "act6"
+    ]
+  },
+  "ai2027/video/laser_cleanroom.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 2237808,
+    "tags": [
+      "cleanroom",
+      "laser",
+      "lithography",
+      "act3",
+      "act6"
+    ]
+  },
+  "ai2027/video/living_room_home.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 2971686,
+    "tags": [
+      "street",
+      "cafe",
+      "everyday",
+      "act1"
+    ]
+  },
+  "ai2027/video/math_symposium.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.033,
+    "frames": 331,
+    "bytes": 2150440,
+    "tags": [
+      "math",
+      "students",
+      "education",
+      "act6"
+    ]
+  },
+  "ai2027/video/medical_robotics_lab.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 10.0,
+    "frames": 300,
+    "bytes": 1842972,
+    "tags": [
+      "lab",
+      "medical",
+      "biology",
       "act5"
     ]
   },
-  "ai2027/video/robotic_arm.mp4": {
+  "ai2027/video/microscope_biology.mp4": {
     "type": "video",
     "width": 1280,
     "height": 720,
     "fps": 30.0,
     "durationSec": 10.033,
     "frames": 301,
-    "bytes": 1369017,
+    "bytes": 3756603,
     "tags": [
-      "robot",
-      "hand",
-      "hardware",
-      "act2"
+      "microscope",
+      "cells",
+      "medical",
+      "act5"
+    ]
+  },
+  "ai2027/video/moorburg_power_plant.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 2431253,
+    "tags": [
+      "power",
+      "grid",
+      "industrial",
+      "act5"
+    ]
+  },
+  "ai2027/video/nasa_control_briefing.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 1263943,
+    "tags": [
+      "control_room",
+      "briefing",
+      "team",
+      "act4",
+      "act5"
+    ]
+  },
+  "ai2027/video/nasa_eng_team.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 3358717,
+    "tags": [
+      "engineers",
+      "team",
+      "monitors",
+      "act3",
+      "act4"
+    ]
+  },
+  "ai2027/video/night_aerial_city.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 10.0,
+    "frames": 300,
+    "bytes": 1646186,
+    "tags": [
+      "night",
+      "aerial",
+      "drone",
+      "road2",
+      "act5"
+    ]
+  },
+  "ai2027/video/nuclear_plant_aerial.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 10.0,
+    "frames": 300,
+    "bytes": 1750369,
+    "tags": [
+      "nuclear",
+      "power",
+      "energy",
+      "act5"
+    ]
+  },
+  "ai2027/video/office_collab_india.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.067,
+    "frames": 332,
+    "bytes": 2704810,
+    "tags": [
+      "office",
+      "collaboration",
+      "team",
+      "act2",
+      "act6"
+    ]
+  },
+  "ai2027/video/office_meeting_team.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 916655,
+    "tags": [
+      "office",
+      "meeting",
+      "collaboration",
+      "act2",
+      "act6"
+    ]
+  },
+  "ai2027/video/office_workspace.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 10.0,
+    "frames": 300,
+    "bytes": 1610232,
+    "tags": [
+      "retired_from_acts"
     ]
   },
   "ai2027/video/piano_keys.mp4": {
@@ -221,127 +1667,33 @@
       "act3"
     ]
   },
-  "ai2027/video/river_aerial.mp4": {
+  "ai2027/video/power_plant_grid.mp4": {
     "type": "video",
     "width": 1280,
     "height": 720,
     "fps": 30.0,
     "durationSec": 10.0,
     "frames": 300,
-    "bytes": 5696176,
+    "bytes": 2175184,
     "tags": [
-      "water",
-      "aerial",
-      "nature",
-      "act3"
+      "power",
+      "substation",
+      "energy",
+      "act5"
     ]
   },
-  "ai2027/video/supercomputer_sim.mp4": {
-    "type": "video",
-    "width": 1280,
-    "height": 720,
-    "fps": 30.0,
-    "durationSec": 11.0,
-    "frames": 330,
-    "bytes": 2548880,
-    "tags": [
-      "simulation",
-      "supercomputer",
-      "metr",
-      "act3",
-      "act4"
-    ]
-  },
-  "ai2027/video/office_workspace.mp4": {
+  "ai2027/video/power_station_night.mp4": {
     "type": "video",
     "width": 1280,
     "height": 720,
     "fps": 30.0,
     "durationSec": 10.0,
     "frames": 300,
-    "bytes": 1610232,
+    "bytes": 1283646,
     "tags": [
-      "hardware",
-      "desk",
-      "tech",
-      "act2",
-      "act6"
-    ]
-  },
-  "ai2027/video/laser_cleanroom.mp4": {
-    "type": "video",
-    "width": 1280,
-    "height": 720,
-    "fps": 30.0,
-    "durationSec": 11.0,
-    "frames": 330,
-    "bytes": 2237808,
-    "tags": [
-      "cleanroom",
-      "laser",
-      "lithography",
-      "act3",
-      "act6"
-    ]
-  },
-  "ai2027/video/snow_forest_aerial.mp4": {
-    "type": "video",
-    "width": 1280,
-    "height": 720,
-    "fps": 30.0,
-    "durationSec": 10.0,
-    "frames": 300,
-    "bytes": 6971886,
-    "tags": [
-      "snow",
-      "snowball",
-      "aerial",
-      "act3"
-    ]
-  },
-  "ai2027/video/starlink_night_sky.mp4": {
-    "type": "video",
-    "width": 1280,
-    "height": 720,
-    "fps": 30.0,
-    "durationSec": 10.033,
-    "frames": 301,
-    "bytes": 3171035,
-    "tags": [
-      "space",
-      "satellites",
-      "asi",
-      "night",
-      "act4"
-    ]
-  },
-  "ai2027/video/city_hyperlapse.mp4": {
-    "type": "video",
-    "width": 1280,
-    "height": 720,
-    "fps": 30.0,
-    "durationSec": 11.0,
-    "frames": 330,
-    "bytes": 4044555,
-    "tags": [
-      "timelapse",
-      "city",
-      "speed",
-      "act4"
-    ]
-  },
-  "ai2027/video/capitol_dome.mp4": {
-    "type": "video",
-    "width": 1280,
-    "height": 720,
-    "fps": 30.0,
-    "durationSec": 10.033,
-    "frames": 301,
-    "bytes": 2704549,
-    "tags": [
-      "capitol",
-      "washington",
-      "government",
+      "power",
+      "grid",
+      "electricity",
       "act5"
     ]
   },
@@ -360,80 +1712,232 @@
       "act5"
     ]
   },
-  "ai2027/video/medical_robotics_lab.mp4": {
+  "ai2027/video/river_aerial.mp4": {
     "type": "video",
     "width": 1280,
     "height": 720,
     "fps": 30.0,
     "durationSec": 10.0,
     "frames": 300,
-    "bytes": 1842972,
+    "bytes": 5696176,
     "tags": [
-      "lab",
-      "medical",
-      "biology",
-      "act5"
+      "water",
+      "aerial",
+      "nature",
+      "act3"
     ]
   },
-  "ai2027/video/microscope_biology.mp4": {
+  "ai2027/video/robot_lab_baxter.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 10.0,
+    "frames": 300,
+    "bytes": 1956691,
+    "tags": [
+      "robot",
+      "automation",
+      "act2"
+    ]
+  },
+  "ai2027/video/robot_package_handling.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 7.567,
+    "frames": 227,
+    "bytes": 1628727,
+    "tags": [
+      "robot",
+      "logistics",
+      "automation",
+      "act2"
+    ]
+  },
+  "ai2027/video/robot_ur5e_lab.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.033,
+    "frames": 331,
+    "bytes": 2651835,
+    "tags": [
+      "robot",
+      "automation",
+      "lab",
+      "act2",
+      "act3"
+    ]
+  },
+  "ai2027/video/robotic_arm.mp4": {
     "type": "video",
     "width": 1280,
     "height": 720,
     "fps": 30.0,
     "durationSec": 10.033,
     "frames": 301,
-    "bytes": 3756603,
+    "bytes": 1369017,
     "tags": [
-      "microscope",
-      "cells",
-      "medical",
-      "act5"
+      "robot",
+      "hand",
+      "hardware",
+      "act2"
     ]
   },
-  "ai2027/video/solar_energy_farm.mp4": {
+  "ai2027/video/sb_01_imf_warning.mp4": {
     "type": "video",
     "width": 1280,
     "height": 720,
     "fps": 30.0,
-    "durationSec": 10.0,
-    "frames": 300,
-    "bytes": 3929869,
+    "durationSec": 6.867,
+    "frames": 206,
+    "bytes": 885284,
     "tags": [
-      "solar",
-      "clean_energy",
-      "road1",
-      "act5"
-    ]
+      "soundbite",
+      "a1_04b_sb_imf_warning",
+      "act1"
+    ],
+    "speaker": "Kristalina Georgieva \u00b7 IMF Managing Director",
+    "sourceLabel": "COURTESY: IMF / WEF ARCHIVE",
+    "sourceUrl": "https://www.youtube.com/watch?v=HnYc5QGElKE",
+    "licenseOrContext": "Brief news/conference excerpt for documentary commentary (fair use / editorial attribution)",
+    "trimRange": {
+      "srcStartSec": 3.93,
+      "missingPrePadSec": 0.0,
+      "durationSec": 6.867
+    }
   },
-  "ai2027/video/wind_turbine.mp4": {
+  "ai2027/video/sb_02_ai_video_2026.mp4": {
     "type": "video",
     "width": 1280,
     "height": 720,
     "fps": 30.0,
-    "durationSec": 10.0,
-    "frames": 300,
-    "bytes": 5854555,
+    "durationSec": 5.0,
+    "frames": 150,
+    "bytes": 1469357,
     "tags": [
-      "wind",
-      "clean_energy",
-      "road1",
-      "act5"
-    ]
+      "soundbite",
+      "a1_11b_sb_ai_video_2026",
+      "act1"
+    ],
+    "speaker": "2026 Generative AI Video Showcase",
+    "sourceLabel": "2026 AI VIDEO DEMO \u00b7 ORIGINAL AUDIO",
+    "sourceUrl": "https://www.youtube.com/watch?v=mCFMn0UkRt0",
+    "licenseOrContext": "Brief public AI video generation demo excerpt for documentary illustration",
+    "trimRange": {
+      "srcStartSec": 0.0,
+      "missingPrePadSec": 0.18,
+      "durationSec": 5.0
+    }
   },
-  "ai2027/video/night_aerial_city.mp4": {
+  "ai2027/video/sb_03_robot_piano.mp4": {
     "type": "video",
     "width": 1280,
     "height": 720,
     "fps": 30.0,
-    "durationSec": 10.0,
-    "frames": 300,
-    "bytes": 1646186,
+    "durationSec": 5.1,
+    "frames": 153,
+    "bytes": 1440048,
     "tags": [
-      "night",
-      "aerial",
-      "drone",
-      "road2",
+      "soundbite",
+      "a2_05b_sb_robot_piano",
+      "act2"
+    ],
+    "speaker": "Dexterous Robotic Hand Piano Demo",
+    "sourceLabel": "ROBOTICS LAB DEMO \u00b7 ORIGINAL AUDIO",
+    "sourceUrl": "https://www.youtube.com/watch?v=FcK1yvQYxwg",
+    "licenseOrContext": "Brief public robotics demonstration excerpt for documentary illustration",
+    "trimRange": {
+      "srcStartSec": 0.0,
+      "missingPrePadSec": 0.19,
+      "durationSec": 5.1
+    }
+  },
+  "ai2027/video/sb_04_sam_altman.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 3.933,
+    "frames": 118,
+    "bytes": 522092,
+    "tags": [
+      "soundbite",
+      "a4_02b_sb_sam_altman",
+      "act4"
+    ],
+    "speaker": "Sam Altman \u00b7 OpenAI CEO",
+    "sourceLabel": "COURTESY: C-SPAN / U.S. SENATE HEARING",
+    "sourceUrl": "https://www.youtube.com/watch?v=Pn-W41hC764",
+    "licenseOrContext": "U.S. Senate Judiciary Subcommittee testimony (public C-SPAN archive / editorial commentary)",
+    "trimRange": {
+      "srcStartSec": 23.18,
+      "missingPrePadSec": 0.0,
+      "durationSec": 3.933
+    }
+  },
+  "ai2027/video/sb_05_donald_trump.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 4.133,
+    "frames": 124,
+    "bytes": 706195,
+    "tags": [
+      "soundbite",
+      "a5_08b_sb_donald_trump",
       "act5"
+    ],
+    "speaker": "Donald Trump \u00b7 U.S. President",
+    "sourceLabel": "COURTESY: WHITE HOUSE ARCHIVE",
+    "sourceUrl": "https://www.youtube.com/watch?v=ebICSW2yVww",
+    "licenseOrContext": "White House official public remarks (U.S. Federal Government work / public archive)",
+    "trimRange": {
+      "srcStartSec": 29.5,
+      "missingPrePadSec": 0.0,
+      "durationSec": 4.133
+    }
+  },
+  "ai2027/video/sb_06_control_hearing.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 6.0,
+    "frames": 180,
+    "bytes": 1030881,
+    "tags": [
+      "soundbite",
+      "a5_10b_sb_control_hearing",
+      "act5"
+    ],
+    "speaker": "Sen. Josh Hawley \u00b7 U.S. Senate AI Hearing",
+    "sourceLabel": "COURTESY: C-SPAN / U.S. SENATE HEARING",
+    "sourceUrl": "https://www.youtube.com/watch?v=Qa5nJwmmQpc",
+    "licenseOrContext": "U.S. Senate Judiciary AI hearing remarks (public C-SPAN archive / editorial commentary)",
+    "trimRange": {
+      "srcStartSec": 13.46,
+      "missingPrePadSec": 0.0,
+      "durationSec": 6.0
+    }
+  },
+  "ai2027/video/scooter_street.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.066,
+    "frames": 332,
+    "bytes": 5079788,
+    "tags": [
+      "scooter",
+      "street",
+      "phone_clip",
+      "act1"
     ]
   },
   "ai2027/video/security_cctv.mp4": {
@@ -451,19 +1955,65 @@
       "act5"
     ]
   },
-  "ai2027/video/classroom_students.mp4": {
+  "ai2027/video/semiconductor_silicon.mp4": {
     "type": "video",
     "width": 1280,
     "height": 720,
     "fps": 30.0,
     "durationSec": 10.0,
     "frames": 300,
-    "bytes": 1101467,
+    "bytes": 1704262,
     "tags": [
-      "classroom",
-      "students",
-      "education",
+      "semiconductor",
+      "electronics",
+      "cleanroom",
       "act6"
+    ]
+  },
+  "ai2027/video/snow_forest_aerial.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 10.0,
+    "frames": 300,
+    "bytes": 6971886,
+    "tags": [
+      "snow",
+      "snowball",
+      "aerial",
+      "act3"
+    ]
+  },
+  "ai2027/video/solar_array_cleanroom.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 1704646,
+    "tags": [
+      "cleanroom",
+      "solar",
+      "engineering",
+      "act5",
+      "act6"
+    ]
+  },
+  "ai2027/video/solar_energy_farm.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 10.0,
+    "frames": 300,
+    "bytes": 3929869,
+    "tags": [
+      "solar",
+      "clean_energy",
+      "road1",
+      "act5"
     ]
   },
   "ai2027/video/spaghetti_cooking.mp4": {
@@ -481,676 +2031,159 @@
       "act1"
     ]
   },
-  "ai2027/video/robot_lab_baxter.mp4": {
+  "ai2027/video/stanford_lecture_hall.mp4": {
     "type": "video",
     "width": 1280,
     "height": 720,
     "fps": 30.0,
     "durationSec": 10.0,
     "frames": 300,
-    "bytes": 1956691,
+    "bytes": 2203512,
     "tags": [
-      "robot",
-      "automation",
-      "act2"
-    ]
-  },
-  "ai2027/video/cleanroom_aerospace.mp4": {
-    "type": "video",
-    "width": 1280,
-    "height": 720,
-    "fps": 30.0,
-    "durationSec": 8.067,
-    "frames": 242,
-    "bytes": 1987999,
-    "tags": [
-      "cleanroom",
-      "hardware",
-      "chips",
-      "act3",
-      "act6"
-    ]
-  },
-  "ai2027/video/semiconductor_silicon.mp4": {
-    "type": "video",
-    "width": 1280,
-    "height": 720,
-    "fps": 30.0,
-    "durationSec": 10.0,
-    "frames": 300,
-    "bytes": 1704262,
-    "tags": [
-      "semiconductor",
-      "electronics",
-      "cleanroom",
-      "act6"
-    ]
-  },
-  "ai2027/img/world_satellite.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 960,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 287934,
-    "tags": [
-      "map",
-      "world",
-      "satellite"
-    ]
-  },
-  "ai2027/img/world_relief.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1094,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 558194,
-    "tags": [
-      "map",
-      "world",
-      "relief"
-    ]
-  },
-  "ai2027/img/erik_brynjolfsson.jpg": {
-    "type": "image",
-    "width": 1400,
-    "height": 933,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 274710,
-    "tags": [
-      "portrait",
-      "brynjolfsson",
-      "stanford",
+      "university",
+      "lecture",
+      "auditorium",
       "act2",
       "act6"
     ]
   },
-  "ai2027/img/gary_marcus.jpg": {
-    "type": "image",
-    "width": 1129,
-    "height": 1507,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 358819,
+  "ai2027/video/starlink_night_sky.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 10.033,
+    "frames": 301,
+    "bytes": 3171035,
     "tags": [
-      "portrait",
-      "gary_marcus",
-      "critic",
-      "act5"
+      "space",
+      "satellites",
+      "asi",
+      "night",
+      "act4"
     ]
   },
-  "ai2027/img/stanford_hoover.jpg": {
-    "type": "image",
-    "width": 1400,
-    "height": 2333,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 1011817,
+  "ai2027/video/stock_exchange_floor.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.033,
+    "frames": 331,
+    "bytes": 3032006,
     "tags": [
-      "stanford",
-      "campus",
-      "act2",
-      "act6"
-    ]
-  },
-  "ai2027/img/ny_wall_street.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 689834,
-    "tags": [
-      "wallstreet",
+      "finance",
       "stocks",
-      "economy",
+      "trading",
       "act1",
       "act5"
     ]
   },
-  "ai2027/img/ny_fed.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 933448,
+  "ai2027/video/supercomputer_hall.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 2697861,
     "tags": [
-      "nyfed",
-      "economy",
-      "act2"
-    ]
-  },
-  "ai2027/img/yale_campus.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 762706,
-    "tags": [
-      "yale",
-      "campus",
-      "act2"
-    ]
-  },
-  "ai2027/img/us_capitol.jpg": {
-    "type": "image",
-    "width": 1811,
-    "height": 1019,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 401663,
-    "tags": [
-      "capitol",
-      "washington",
-      "oversight",
-      "act5"
-    ]
-  },
-  "ai2027/img/silicon_valley_aerial.jpg": {
-    "type": "image",
-    "width": 1706,
-    "height": 960,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 617246,
-    "tags": [
-      "silicon_valley",
-      "openbrain",
+      "server",
+      "datacenter",
+      "supercomputer",
+      "act1",
       "act4"
     ]
   },
-  "ai2027/img/beijing_skyline.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 1043372,
+  "ai2027/video/supercomputer_sim.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 2548880,
     "tags": [
-      "beijing",
-      "china",
-      "deepcent",
+      "retired_from_acts"
+    ]
+  },
+  "ai2027/video/tbilisi_street_life.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.033,
+    "frames": 331,
+    "bytes": 3145116,
+    "tags": [
+      "city",
+      "street",
+      "global",
+      "act1",
+      "act5"
+    ]
+  },
+  "ai2027/video/terminal_count_sim.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.067,
+    "frames": 332,
+    "bytes": 1868042,
+    "tags": [
+      "control_room",
+      "telemetry",
+      "monitors",
       "act4",
       "act5"
     ]
   },
-  "ai2027/img/openai_hq.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 752958,
+  "ai2027/video/typing_keyboard.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 10.067,
+    "frames": 302,
+    "bytes": 2921675,
     "tags": [
-      "lab",
-      "frontier",
-      "act4"
-    ]
-  },
-  "ai2027/img/utah_datacenter.jpg": {
-    "type": "image",
-    "width": 1498,
-    "height": 843,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 254688,
-    "tags": [
-      "datacenter",
-      "servers",
-      "act1",
-      "act4"
-    ]
-  },
-  "ai2027/img/server_room_racks.jpg": {
-    "type": "image",
-    "width": 1800,
-    "height": 1012,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 588987,
-    "tags": [
-      "servers",
-      "datacenter",
-      "act1",
-      "act5"
-    ]
-  },
-  "ai2027/img/supercomputer_ibm.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 522296,
-    "tags": [
-      "supercomputer",
-      "chips",
-      "act3",
-      "act4"
-    ]
-  },
-  "ai2027/img/programmers_coding.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 389675,
-    "tags": [
-      "coding",
-      "agents",
-      "office",
-      "act2",
-      "act4"
-    ]
-  },
-  "ai2027/img/robot_hand_controller.jpg": {
-    "type": "image",
-    "width": 1024,
-    "height": 576,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 51879,
-    "tags": [
-      "robot",
-      "hand",
+      "typing",
+      "keyboard",
+      "screen",
       "act2"
     ]
   },
-  "ai2027/img/water_lily_photo.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 218517,
+  "ai2027/video/vscode_ai_agent.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 11.0,
+    "frames": 330,
+    "bytes": 308835,
     "tags": [
-      "lily",
-      "pond",
-      "act3"
+      "coding",
+      "ide",
+      "agent",
+      "software",
+      "act1",
+      "act2"
     ]
   },
-  "ai2027/img/asml_hq.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 451255,
-    "tags": [
-      "asml",
-      "lithography",
-      "act6"
-    ]
-  },
-  "ai2027/img/semiconductor_fab.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 693241,
-    "tags": [
-      "fab",
-      "semiconductor",
-      "act6"
-    ]
-  },
-  "ai2027/img/wafer_cleanroom.jpg": {
-    "type": "image",
-    "width": 1536,
-    "height": 864,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 327601,
-    "tags": [
-      "wafer",
-      "cleanroom",
-      "lithography",
-      "act3",
-      "act6"
-    ]
-  },
-  "ai2027/img/wafer_removal.jpg": {
-    "type": "image",
-    "width": 1601,
-    "height": 901,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 174378,
-    "tags": [
-      "wafer",
-      "silicon",
-      "act6"
-    ]
-  },
-  "ai2027/img/medical_lab_photo.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 316631,
-    "tags": [
-      "medical",
-      "lab",
-      "road1",
-      "act5"
-    ]
-  },
-  "ai2027/img/solar_plant_photo.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 617604,
-    "tags": [
-      "solar",
-      "clean_energy",
-      "road1",
-      "act5"
-    ]
-  },
-  "ai2027/img/wind_farm_photo.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 440532,
+  "ai2027/video/wind_turbine.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 10.0,
+    "frames": 300,
+    "bytes": 5854555,
     "tags": [
       "wind",
       "clean_energy",
       "road1",
       "act5"
-    ]
-  },
-  "ai2027/img/cctv_surveillance.jpg": {
-    "type": "image",
-    "width": 1706,
-    "height": 960,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 324148,
-    "tags": [
-      "surveillance",
-      "cctv",
-      "road2",
-      "act5"
-    ]
-  },
-  "ai2027/img/drone_uav.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 325417,
-    "tags": [
-      "drone",
-      "military",
-      "road2",
-      "act5"
-    ]
-  },
-  "ai2027/img/classroom_photo.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 636154,
-    "tags": [
-      "classroom",
-      "students",
-      "act6"
-    ]
-  },
-  "ai2027/img/istanbul_turkey.jpg": {
-    "type": "image",
-    "width": 1649,
-    "height": 928,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 571446,
-    "tags": [
-      "turkey",
-      "istanbul",
-      "act6"
-    ]
-  },
-  "ai2027/img/protest_photo.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 542840,
-    "tags": [
-      "protest",
-      "crowd",
-      "act5"
-    ]
-  },
-  "ai2027/img/spaghetti_real.jpg": {
-    "type": "image",
-    "width": 1280,
-    "height": 720,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 221548,
-    "tags": [
-      "spaghetti",
-      "food",
-      "act1"
-    ]
-  },
-  "ai2027/img/us_map_relief.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 276401,
-    "tags": [
-      "map",
-      "usa",
-      "stanford",
-      "nyfed",
-      "yale",
-      "adp"
-    ],
-    "mapBounds": {
-      "lonMin": -130,
-      "lonMax": -62,
-      "latMin": 20,
-      "latMax": 52
-    }
-  },
-  "ai2027/img/pacific_asia_map.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 206666,
-    "tags": [
-      "map",
-      "pacific",
-      "beijing",
-      "silicon_valley",
-      "openbrain",
-      "deepcent"
-    ],
-    "mapBounds": {
-      "lonEastMin": 95,
-      "lonEastMax": 255,
-      "latMin": 2,
-      "latMax": 58
-    }
-  },
-  "ai2027/img/turkey_europe_map.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 341458,
-    "tags": [
-      "map",
-      "turkey",
-      "europe",
-      "wharton",
-      "education"
-    ],
-    "mapBounds": {
-      "lonMin": -12,
-      "lonMax": 54,
-      "latMin": 28,
-      "latMax": 59
-    }
-  },
-  "ai2027/img/paper_tex.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 616021,
-    "tags": [
-      "texture",
-      "paper",
-      "editorial"
-    ]
-  },
-  "ai2027/img/dark_grid_bg.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 277421,
-    "tags": [
-      "texture",
-      "grid",
-      "dark",
-      "blueprint"
-    ]
-  },
-  "ai2027/img/crimson_desk.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 186823,
-    "tags": [
-      "texture",
-      "crimson",
-      "desk",
-      "warning"
-    ]
-  },
-  "ai2027/img/film_grain.png": {
-    "type": "image",
-    "width": 960,
-    "height": 540,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 720362,
-    "tags": [
-      "overlay",
-      "grain",
-      "atmosphere"
-    ]
-  },
-  "ai2027/img/pond_water.jpg": {
-    "type": "image",
-    "width": 1920,
-    "height": 1080,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 92717,
-    "tags": [
-      "texture",
-      "pond",
-      "water",
-      "act3"
-    ]
-  },
-  "ai2027/img/phone_frame.png": {
-    "type": "image",
-    "width": 900,
-    "height": 1800,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 11349,
-    "tags": [
-      "overlay",
-      "phone",
-      "mockup",
-      "act1"
-    ]
-  },
-  "ai2027/img/glitched_spaghetti_2023.jpg": {
-    "type": "image",
-    "width": 1280,
-    "height": 720,
-    "fps": null,
-    "durationSec": null,
-    "frames": null,
-    "bytes": 305880,
-    "tags": [
-      "editorial",
-      "glitch",
-      "spaghetti",
-      "2023",
-      "act1"
     ]
   }
 }

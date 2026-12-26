@@ -113,7 +113,7 @@
         "and 60% in advanced economies",
         "sit directly in its path."
       ],
-      "gapAfterSec": 0.16,
+      "gapAfterSec": 0.08,
       "sfx": [
         {
           "kind": "boom",
@@ -128,6 +128,28 @@
           "amp": 0.82
         }
       ]
+    },
+    {
+      "id": "a1_04b_sb_imf_warning",
+      "act": 1,
+      "label": "Soundbite: IMF Job Tsunami Warning",
+      "transcript": "",
+      "transitionIn": "cut",
+      "chunkIndices": [],
+      "cueTexts": [],
+      "gapAfterSec": 0.0,
+      "sfx": [],
+      "soundbite": {
+        "id": "sb_01_imf_warning",
+        "path": "ai2027-short/audio/soundbites/sb_01_imf_warning.wav",
+        "videoSrc": "ai2027/video/sb_01_imf_warning.mp4",
+        "speaker": "Kristalina Georgieva \u00b7 IMF Managing Director",
+        "sourceLabel": "COURTESY: IMF / WEF ARCHIVE",
+        "prePadSec": 0.22,
+        "postPadSec": 0.25,
+        "gainDb": 0.0,
+        "duckMusicDepth": 0.78
+      }
     },
     {
       "id": "a1_05_next_12_months",
@@ -362,7 +384,7 @@
         "natural hand physics,",
         "realistic sound effects."
       ],
-      "gapAfterSec": 0.16,
+      "gapAfterSec": 0.08,
       "sfx": [
         {
           "kind": "whoosh",
@@ -377,6 +399,28 @@
           "amp": 0.65
         }
       ]
+    },
+    {
+      "id": "a1_11b_sb_ai_video_2026",
+      "act": 1,
+      "label": "Soundbite: 2026 AI Video Demo",
+      "transcript": "",
+      "transitionIn": "cut",
+      "chunkIndices": [],
+      "cueTexts": [],
+      "gapAfterSec": 0.0,
+      "sfx": [],
+      "soundbite": {
+        "id": "sb_02_ai_video_2026",
+        "path": "ai2027-short/audio/soundbites/sb_02_ai_video_2026.wav",
+        "videoSrc": "ai2027/video/sb_02_ai_video_2026.mp4",
+        "speaker": "2026 Generative AI Video Showcase",
+        "sourceLabel": "2026 AI VIDEO DEMO \u00b7 ORIGINAL AUDIO",
+        "prePadSec": 0.2,
+        "postPadSec": 0.22,
+        "gainDb": 0.0,
+        "duckMusicDepth": 0.8
+      }
     },
     {
       "id": "a1_12_3_years_appetizer",
@@ -418,7 +462,7 @@
         "and inside real job markets",
         "is the exact moment the rules of the economy broke."
       ],
-      "gapAfterSec": 0.16,
+      "gapAfterSec": 0.4,
       "sfx": [
         {
           "kind": "boom",
@@ -601,7 +645,7 @@
         "Now,",
         "pause and do the basic math."
       ],
-      "gapAfterSec": 0.16,
+      "gapAfterSec": 0.08,
       "sfx": [
         {
           "kind": "piano_note",
@@ -616,6 +660,28 @@
           "amp": 0.95
         }
       ]
+    },
+    {
+      "id": "a2_05b_sb_robot_piano",
+      "act": 2,
+      "label": "Soundbite: Robotic Hand Piano Demo",
+      "transcript": "",
+      "transitionIn": "cut",
+      "chunkIndices": [],
+      "cueTexts": [],
+      "gapAfterSec": 0.0,
+      "sfx": [],
+      "soundbite": {
+        "id": "sb_03_robot_piano",
+        "path": "ai2027-short/audio/soundbites/sb_03_robot_piano.wav",
+        "videoSrc": "ai2027/video/sb_03_robot_piano.mp4",
+        "speaker": "Dexterous Robotic Hand Piano Demo",
+        "sourceLabel": "ROBOTICS LAB DEMO \u00b7 ORIGINAL AUDIO",
+        "prePadSec": 0.2,
+        "postPadSec": 0.22,
+        "gainDb": 0.0,
+        "duckMusicDepth": 0.82
+      }
     },
     {
       "id": "a2_06_basic_math",
@@ -907,7 +973,7 @@
         "To understand why 2027 looks completely different,",
         "you need to picture a single pond."
       ],
-      "gapAfterSec": 0.16,
+      "gapAfterSec": 0.4,
       "sfx": [
         {
           "kind": "boom",
@@ -1320,7 +1386,7 @@
         "which builds even smarter AI,",
         "like a snowball tearing down a mountain."
       ],
-      "gapAfterSec": 0.16,
+      "gapAfterSec": 0.4,
       "sfx": [
         {
           "kind": "sub_drop",
@@ -1380,7 +1446,7 @@
         "at or above the level of a well-educated human.",
         "Many engineers believe we are already standing right at that doorstep."
       ],
-      "gapAfterSec": 0.16,
+      "gapAfterSec": 0.08,
       "sfx": [
         {
           "kind": "boom",
@@ -1389,6 +1455,28 @@
           "amp": 0.8
         }
       ]
+    },
+    {
+      "id": "a4_02b_sb_sam_altman",
+      "act": 4,
+      "label": "Soundbite: Sam Altman Senate Testimony",
+      "transcript": "",
+      "transitionIn": "cut",
+      "chunkIndices": [],
+      "cueTexts": [],
+      "gapAfterSec": 0.0,
+      "sfx": [],
+      "soundbite": {
+        "id": "sb_04_sam_altman",
+        "path": "ai2027-short/audio/soundbites/sb_04_sam_altman.wav",
+        "videoSrc": "ai2027/video/sb_04_sam_altman.mp4",
+        "speaker": "Sam Altman \u00b7 OpenAI CEO",
+        "sourceLabel": "COURTESY: C-SPAN / U.S. SENATE HEARING",
+        "prePadSec": 0.22,
+        "postPadSec": 0.25,
+        "gainDb": 0.0,
+        "duckMusicDepth": 0.8
+      }
     },
     {
       "id": "a4_03_asi_superintelligence",
@@ -1722,7 +1810,7 @@
         "and by 2030,",
         "humanity permanently loses control."
       ],
-      "gapAfterSec": 0.16,
+      "gapAfterSec": 0.4,
       "sfx": [
         {
           "kind": "sub_drop",
@@ -1999,7 +2087,7 @@
         "Even without taking any sci-fi scenario literally,",
         "there is a very real reason top AI executives have been flying to Washington calling for government oversight,"
       ],
-      "gapAfterSec": 0.16,
+      "gapAfterSec": 0.08,
       "sfx": [
         {
           "kind": "shutter",
@@ -2008,6 +2096,28 @@
           "amp": 0.78
         }
       ]
+    },
+    {
+      "id": "a5_08b_sb_donald_trump",
+      "act": 5,
+      "label": "Soundbite: Donald Trump AI Remarks",
+      "transcript": "",
+      "transitionIn": "cut",
+      "chunkIndices": [],
+      "cueTexts": [],
+      "gapAfterSec": 0.0,
+      "sfx": [],
+      "soundbite": {
+        "id": "sb_05_donald_trump",
+        "path": "ai2027-short/audio/soundbites/sb_05_donald_trump.wav",
+        "videoSrc": "ai2027/video/sb_05_donald_trump.mp4",
+        "speaker": "Donald Trump \u00b7 U.S. President",
+        "sourceLabel": "COURTESY: WHITE HOUSE ARCHIVE",
+        "prePadSec": 0.22,
+        "postPadSec": 0.25,
+        "gainDb": 0.0,
+        "duckMusicDepth": 0.8
+      }
     },
     {
       "id": "a5_09_control_problem",
@@ -2055,7 +2165,7 @@
         "advanced agents given broad goals",
         "have tried to preserve their own access,"
       ],
-      "gapAfterSec": 0.16,
+      "gapAfterSec": 0.08,
       "sfx": [
         {
           "kind": "alarm_riser",
@@ -2070,6 +2180,28 @@
           "amp": 0.78
         }
       ]
+    },
+    {
+      "id": "a5_10b_sb_control_hearing",
+      "act": 5,
+      "label": "Soundbite: Senate AI Hearing Warning",
+      "transcript": "",
+      "transitionIn": "cut",
+      "chunkIndices": [],
+      "cueTexts": [],
+      "gapAfterSec": 0.0,
+      "sfx": [],
+      "soundbite": {
+        "id": "sb_06_control_hearing",
+        "path": "ai2027-short/audio/soundbites/sb_06_control_hearing.wav",
+        "videoSrc": "ai2027/video/sb_06_control_hearing.mp4",
+        "speaker": "Sen. Josh Hawley \u00b7 U.S. Senate AI Hearing",
+        "sourceLabel": "COURTESY: C-SPAN / U.S. SENATE HEARING",
+        "prePadSec": 0.22,
+        "postPadSec": 0.25,
+        "gainDb": 0.0,
+        "duckMusicDepth": 0.8
+      }
     },
     {
       "id": "a5_11_workarounds_servers",
@@ -2397,7 +2529,7 @@
         "Here is the exact, data-backed survival playbook",
         "for 2027."
       ],
-      "gapAfterSec": 0.16,
+      "gapAfterSec": 0.4,
       "sfx": [
         {
           "kind": "boom",

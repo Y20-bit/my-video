@@ -1,18 +1,14 @@
 {
   "slug": "ai2027",
   "passed": true,
-  "sourceAudio": [
-    "C:\\Users\\yoges\\.gemini\\antigravity\\brain\\7b4c99b7-55ae-460f-a9cf-5330185c61cd\\.user_uploaded\\uploaded_media_1_1798227953748.mp3",
-    "C:\\Users\\yoges\\.gemini\\antigravity\\brain\\7b4c99b7-55ae-460f-a9cf-5330185c61cd\\.user_uploaded\\uploaded_media_2_1798227953748.mp3",
-    "C:\\Users\\yoges\\.gemini\\antigravity\\brain\\7b4c99b7-55ae-460f-a9cf-5330185c61cd\\.user_uploaded\\uploaded_media_0_1798227953748.mp3"
-  ],
+  "sourceAudio": "ai2027-short/audio/vo_concat_raw.wav",
   "sourceDurationSec": 1082.9698,
   "sourceChunkCount": 418,
   "sourcePauseCount": 417,
   "mixPath": "public/ai2027\\mix.wav",
   "voTightPath": "ai2027-short/audio\\stem_voice_tight.wav",
   "mixProbe": {
-    "durationSec": 988.373604,
+    "durationSec": 1018.85275,
     "sampleRate": 48000,
     "channels": 2,
     "codec": "pcm_s16le"
@@ -24,45 +20,185 @@
   },
   "voTightEbur128": {
     "integratedLufs": -15.7,
-    "lraLu": 2.0,
+    "lraLu": 2.1,
     "truePeakDbfs": -0.7
   },
   "mixSilencesOver250ms": [],
-  "voTightSilencesOver250ms": [],
-  "totalFrames": 59303,
-  "fps": 60,
-  "voicePartMetrics": [
+  "voTightSilencesOver250ms": [
     {
-      "path": "C:\\Users\\yoges\\.gemini\\antigravity\\brain\\7b4c99b7-55ae-460f-a9cf-5330185c61cd\\.user_uploaded\\uploaded_media_1_1798227953748.mp3",
-      "rawLufs": -24.7,
-      "durationSec": 327.6278,
-      "gainDb": 1.2,
-      "targetLufs": -23.5
+      "startSec": 39.2421,
+      "endSec": 45.9419,
+      "durationSec": 6.6997
     },
     {
-      "path": "C:\\Users\\yoges\\.gemini\\antigravity\\brain\\7b4c99b7-55ae-460f-a9cf-5330185c61cd\\.user_uploaded\\uploaded_media_2_1798227953748.mp3",
-      "rawLufs": -23.5,
-      "durationSec": 550.0343,
-      "gainDb": 0.0,
-      "targetLufs": -23.5
+      "startSec": 122.6023,
+      "endSec": 127.4453,
+      "durationSec": 4.843
     },
     {
-      "path": "C:\\Users\\yoges\\.gemini\\antigravity\\brain\\7b4c99b7-55ae-460f-a9cf-5330185c61cd\\.user_uploaded\\uploaded_media_0_1798227953748.mp3",
-      "rawLufs": -23.2,
-      "durationSec": 204.7478,
-      "gainDb": -0.3,
-      "targetLufs": -23.5
+      "startSec": 142.0746,
+      "endSec": 142.4872,
+      "durationSec": 0.4126
+    },
+    {
+      "startSec": 200.1357,
+      "endSec": 205.0841,
+      "durationSec": 4.9485
+    },
+    {
+      "startSec": 317.4054,
+      "endSec": 317.8143,
+      "durationSec": 0.409
+    },
+    {
+      "startSec": 459.0855,
+      "endSec": 459.4978,
+      "durationSec": 0.4124
+    },
+    {
+      "startSec": 476.9624,
+      "endSec": 480.7679,
+      "durationSec": 3.8055
+    },
+    {
+      "startSec": 598.0146,
+      "endSec": 598.4301,
+      "durationSec": 0.4154
+    },
+    {
+      "startSec": 686.7232,
+      "endSec": 690.7165,
+      "durationSec": 3.9933
+    },
+    {
+      "startSec": 712.6769,
+      "endSec": 718.5344,
+      "durationSec": 5.8576
+    },
+    {
+      "startSec": 833.1702,
+      "endSec": 833.579,
+      "durationSec": 0.4088
     }
   ],
-  "mixSampleCount": 47441933,
+  "declaredVoPauseWindows": [
+    {
+      "kind": "soundbite",
+      "id": "sb_01_imf_warning",
+      "beatId": "a1_04b_sb_imf_warning",
+      "startSec": 39.3181,
+      "endSec": 45.9281,
+      "speechStartSec": 39.5367,
+      "speechEndSec": 45.6767,
+      "integratedLufs": -16.9,
+      "maxInternalSilenceSec": 0.3553
+    },
+    {
+      "kind": "soundbite",
+      "id": "sb_02_ai_video_2026",
+      "beatId": "a1_11b_sb_ai_video_2026",
+      "startSec": 122.68,
+      "endSec": 127.43,
+      "speechStartSec": 122.8833,
+      "speechEndSec": 127.2133,
+      "integratedLufs": -17.0,
+      "maxInternalSilenceSec": 0.0
+    },
+    {
+      "kind": "soundbite",
+      "id": "sb_03_robot_piano",
+      "beatId": "a2_05b_sb_robot_piano",
+      "startSec": 200.2118,
+      "endSec": 205.0718,
+      "speechStartSec": 200.4167,
+      "speechEndSec": 204.8567,
+      "integratedLufs": -16.8,
+      "maxInternalSilenceSec": 0.0
+    },
+    {
+      "kind": "soundbite",
+      "id": "sb_04_sam_altman",
+      "beatId": "a4_02b_sb_sam_altman",
+      "startSec": 477.0455,
+      "endSec": 480.7555,
+      "speechStartSec": 477.27,
+      "speechEndSec": 480.51,
+      "integratedLufs": -16.6,
+      "maxInternalSilenceSec": 0.2231
+    },
+    {
+      "kind": "soundbite",
+      "id": "sb_05_donald_trump",
+      "beatId": "a5_08b_sb_donald_trump",
+      "startSec": 686.7982,
+      "endSec": 690.7082,
+      "speechStartSec": 687.02,
+      "speechEndSec": 690.46,
+      "integratedLufs": -16.5,
+      "maxInternalSilenceSec": 0.0
+    },
+    {
+      "kind": "soundbite",
+      "id": "sb_06_control_hearing",
+      "beatId": "a5_10b_sb_control_hearing",
+      "startSec": 712.7546,
+      "endSec": 718.5246,
+      "speechStartSec": 712.97,
+      "speechEndSec": 718.27,
+      "integratedLufs": -16.5,
+      "maxInternalSilenceSec": 0.0
+    },
+    {
+      "kind": "actPause",
+      "beatId": "a1_13_rules_broke",
+      "startSec": 142.0736,
+      "endSec": 142.4736,
+      "musicRmsDbfs": -24.99
+    },
+    {
+      "kind": "actPause",
+      "beatId": "a2_15_canary_setup_pond",
+      "startSec": 317.4036,
+      "endSec": 317.8036,
+      "musicRmsDbfs": -31.15
+    },
+    {
+      "kind": "actPause",
+      "beatId": "a3_12_snowball_loop",
+      "startSec": 459.0864,
+      "endSec": 459.4864,
+      "musicRmsDbfs": -30.98
+    },
+    {
+      "kind": "actPause",
+      "beatId": "a4_12_2030_loss_control",
+      "startSec": 598.0173,
+      "endSec": 598.4173,
+      "musicRmsDbfs": -26.23
+    },
+    {
+      "kind": "actPause",
+      "beatId": "a5_21_survival_playbook_intro",
+      "startSec": 833.17,
+      "endSec": 833.57,
+      "musicRmsDbfs": -32.01
+    }
+  ],
+  "undeclaredVoSilencesOver250ms": [],
+  "totalFrames": 61132,
+  "fps": 60,
+  "soundbitePath": "ai2027-short/audio\\stem_soundbite.wav",
+  "mixSampleCount": 48904932,
   "splitParts": [
     "mix_p1.flac",
     "mix_p2.flac",
-    "mix_p3.flac"
+    "mix_p3.flac",
+    "mix_p4.flac"
   ],
   "splitPartSizes": {
-    "mix_p1.flac": 21465715,
-    "mix_p2.flac": 22377858,
-    "mix_p3.flac": 22186447
+    "mix_p1.flac": 16794557,
+    "mix_p2.flac": 16757065,
+    "mix_p3.flac": 17666527,
+    "mix_p4.flac": 17303557
   }
 }

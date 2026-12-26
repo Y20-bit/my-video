@@ -75,10 +75,10 @@ export const Ai2027Doc: React.FC<Ai2027DocProps> = ({ withAudio = true }) => {
 
       <DocAtmosphere
         grainSrc="ai2027/img/film_grain.png"
-        grainOpacity={0.075}
-        vignetteStrength={0.68}
-        dustCount={26}
-        warmGlow={0.44}
+        grainOpacity={0.025}
+        vignetteStrength={0.14}
+        dustCount={0}
+        warmGlow={0.06}
       />
     </AbsoluteFill>
   );

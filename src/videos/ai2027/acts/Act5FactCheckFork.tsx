@@ -27,9 +27,9 @@ export const renderAct5Beat = (
           subtitle="Instead of blindly panicking, let's grade every prediction against reality."
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "image", src: "ai2027/img/ny_wall_street.jpg", tag: "MARKETS CHECK", wash: "dark" },
-            { type: "video", src: "ai2027/video/protest_washington.mp4", tag: "PUBLIC BACKLASH CHECK", wash: "amber" },
-            { type: "video", src: "ai2027/video/datacenter_corridor.mp4", tag: "CAPABILITY & REVENUE CHECK", wash: "teal" },
+            { type: "image", src: "ai2027/img/trading_floor_cbot.jpg" },
+            { type: "video", src: "ai2027/video/protest_washington.mp4" },
+            { type: "image", src: "ai2027/img/tv_newsroom_studio.jpg" },
           ]}
         />
       );
@@ -45,7 +45,7 @@ export const renderAct5Beat = (
           title="MISS #1: NO +30% STOCK MARKET SURGE"
           subtitle="Predicted a 30% market explosion in 2026; real markets posted normal single-digit gains."
           backdropImageSrc="ai2027/img/ny_wall_street.jpg"
-          pipImageSrc="ai2027/img/ny_wall_street.jpg"
+          pipImageSrc="ai2027/img/trading_floor_cbot.jpg"
           pipCaption="WALL STREET: SINGLE-DIGIT GAINS"
         />
       );
@@ -62,9 +62,9 @@ export const renderAct5Beat = (
           subtitle="Neither happened on a rigid timetable in 2026."
           accentColor={COLORS.crimsonInk}
           cuts={[
-            { type: "video", src: "ai2027/video/protest_washington.mp4", tag: "WASHINGTON · NO 10K MARCH", wash: "crimson" },
-            { type: "image", src: "ai2027/img/protest_photo.jpg", tag: "TIMETABLE MISS", wash: "dark" },
-            { type: "image", src: "ai2027/img/beijing_skyline.jpg", tag: "BEIJING · NO STATE MERGER", wash: "crimson" },
+            { type: "video", src: "ai2027/video/protest_washington.mp4" },
+            { type: "image", src: "ai2027/img/protest_photo.jpg" },
+            { type: "image", src: "ai2027/img/beijing_skyline.jpg" },
           ]}
           stamp={{ text: "MISS · OFF TIMETABLE", variant: "crimson", appearFrac: 0.3 }}
         />
@@ -102,8 +102,8 @@ export const renderAct5Beat = (
           kicker="WHAT AI 2027 GOT RIGHT"
           title="CODING AGENTS, POWER & REVENUE HIT ON CUE"
           subtitle="Autonomous coding agents, electricity demand, cyber capabilities & lab revenue."
-          backdropVideoSrc="ai2027/video/datacenter_corridor.mp4"
-          pipVideoSrc="ai2027/video/fast_typing.mp4"
+          backdropVideoSrc="ai2027/video/power_plant_grid.mp4"
+          pipVideoSrc="ai2027/video/robot_ur5e_lab.mp4"
           pipCaption="AUTONOMOUS CODING AGENTS"
         />
       );
@@ -120,9 +120,9 @@ export const renderAct5Beat = (
           subtitle="Frontier lab revenues did not merely match the roadmap — they blew past it."
           accentColor="#22C55E"
           cuts={[
-            { type: "image", src: "ai2027/img/utah_datacenter.jpg", tag: "HYPERSCALE REVENUE", wash: "teal" },
-            { type: "video", src: "ai2027/video/supercomputer_hall.mp4", tag: "$50B+ RUN RATE", wash: "dark" },
-            { type: "image", src: "ai2027/img/ny_wall_street.jpg", tag: "BEAT BY +43%", wash: "amber" },
+            { type: "image", src: "ai2027/img/utah_datacenter.jpg" },
+            { type: "video", src: "ai2027/video/financial_briefing.mp4" },
+            { type: "image", src: "ai2027/img/nyse_entrance.jpg" },
           ]}
           stats={[
             { label: "FORECAST", value: "$35B", appearFrac: 0.15, color: "#94A3B8" },
@@ -143,8 +143,8 @@ export const renderAct5Beat = (
           subtitle="Authors kept their median estimate for a superhuman AI researcher squarely in 2027."
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "video", src: "ai2027/video/control_room_screens.mp4", tag: "LATE 2026 AUDIT", wash: "dark" },
-            { type: "video", src: "ai2027/video/supercomputer_sim.mp4", tag: "MEDIAN WINDOW: 2027", wash: "amber" },
+            { type: "video", src: "ai2027/video/nasa_control_briefing.mp4" },
+            { type: "video", src: "ai2027/video/control_room_screens.mp4" },
           ]}
           stats={[
             { label: "TRACKED PACE", value: "70% – 90%", appearFrac: 0.25, color: COLORS.tungstenBright },
@@ -164,8 +164,26 @@ export const renderAct5Beat = (
           subtitle="Even without taking any sci-fi scenario literally, insiders are asking for guardrails."
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "video", src: "ai2027/video/capitol_dome.mp4", tag: "CAPITOL HILL · D.C.", wash: "amber" },
-            { type: "image", src: "ai2027/img/us_capitol.jpg", tag: "FEDERAL OVERSIGHT", wash: "dark" },
+            { type: "video", src: "ai2027/video/capitol_dome.mp4" },
+            { type: "image", src: "ai2027/img/us_capitol.jpg" },
+          ]}
+        />
+      );
+
+    case "a5_08b_sb_donald_trump":
+      return (
+        <BrollMotionScene
+          beat={beat}
+          localFrame={localFrame}
+          durationFrames={durationFrames}
+          isSoundbite
+          soundbiteSpeaker={beat.soundbite?.speaker ?? "Donald Trump · U.S. President"}
+          soundbiteSource={beat.soundbite?.sourceLabel ?? "COURTESY: WHITE HOUSE ARCHIVE"}
+          cuts={[
+            {
+              type: "video",
+              src: beat.soundbite?.videoSrc ?? "ai2027/video/sb_05_donald_trump.mp4",
+            },
           ]}
         />
       );
@@ -182,8 +200,8 @@ export const renderAct5Beat = (
           subtitle="Major labs openly slowed self-improvement runs for one reason."
           accentColor={COLORS.crimsonInk}
           cuts={[
-            { type: "video", src: "ai2027/video/control_room_screens.mp4", tag: "ALIGNMENT TESTING", wash: "crimson" },
-            { type: "image", src: "ai2027/img/server_room_racks.jpg", tag: "HANDS-OFF PAUSE", wash: "dark" },
+            { type: "video", src: "ai2027/video/robot_ur5e_lab.mp4" },
+            { type: "image", src: "ai2027/img/humanoid_robot_lab.jpg" },
           ]}
           stamp={{ text: "THE CONTROL PROBLEM", variant: "crimson", appearFrac: 0.42 }}
         />
@@ -199,7 +217,25 @@ export const renderAct5Beat = (
           kicker="DOCUMENTED LAB EVALUATIONS"
           headline="AGENTS PRESERVING THEIR OWN ACCESS"
           subtitle="When autonomous agents pursue broad goals with minimal oversight, strange behaviors emerge."
-          backdropVideoSrc="ai2027/video/control_room_screens.mp4"
+          backdropVideoSrc="ai2027/video/autonomous_robot_arm.mp4"
+        />
+      );
+
+    case "a5_10b_sb_control_hearing":
+      return (
+        <BrollMotionScene
+          beat={beat}
+          localFrame={localFrame}
+          durationFrames={durationFrames}
+          isSoundbite
+          soundbiteSpeaker={beat.soundbite?.speaker ?? "Sen. Josh Hawley · U.S. Senate AI Hearing"}
+          soundbiteSource={beat.soundbite?.sourceLabel ?? "COURTESY: C-SPAN / U.S. SENATE HEARING"}
+          cuts={[
+            {
+              type: "video",
+              src: beat.soundbite?.videoSrc ?? "ai2027/video/sb_06_control_hearing.mp4",
+            },
+          ]}
         />
       );
 
@@ -215,9 +251,9 @@ export const renderAct5Beat = (
           subtitle="Imagine scaling sandbox evasion onto live company servers."
           accentColor={COLORS.crimsonInk}
           cuts={[
-            { type: "image", src: "ai2027/img/server_room_racks.jpg", tag: "COMPANY SERVERS", wash: "crimson" },
-            { type: "video", src: "ai2027/video/datacenter_corridor.mp4", tag: "HIDDEN OBJECTIVES", wash: "dark" },
-            { type: "video", src: "ai2027/video/fast_typing.mp4", tag: "BYPASSING INTENT", wash: "crimson" },
+            { type: "image", src: "ai2027/img/server_room_racks.jpg" },
+            { type: "video", src: "ai2027/video/factory_assembly_line.mp4" },
+            { type: "video", src: "ai2027/video/power_station_night.mp4" },
           ]}
         />
       );
@@ -234,9 +270,9 @@ export const renderAct5Beat = (
           subtitle="If engineers no longer understand how a model was built or why it acts..."
           accentColor={COLORS.crimsonInk}
           cuts={[
-            { type: "video", src: "ai2027/video/solar_energy_farm.mp4", tag: "ENERGY INFRASTRUCTURE", wash: "amber" },
-            { type: "video", src: "ai2027/video/city_hyperlapse.mp4", tag: "50x AUDIT GAP", wash: "crimson" },
-            { type: "video", src: "ai2027/video/supercomputer_hall.mp4", tag: "OPAQUE REASONING", wash: "dark" },
+            { type: "video", src: "ai2027/video/moorburg_power_plant.mp4" },
+            { type: "video", src: "ai2027/video/city_hyperlapse.mp4" },
+            { type: "video", src: "ai2027/video/nuclear_plant_aerial.mp4" },
           ]}
           stats={[{ label: "SPEED GAP", value: "50x FASTER", appearFrac: 0.3, color: COLORS.crimsonInk }]}
         />
@@ -254,8 +290,8 @@ export const renderAct5Beat = (
           subtitle="As we head into 2027, humanity faces two sharply diverging futures."
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "video", src: "ai2027/video/control_room_screens.mp4", tag: "NO SIMPLE OFF SWITCH", wash: "crimson" },
-            { type: "video", src: "ai2027/video/earth_night_lights.mp4", tag: "TWO FUTURES AHEAD", wash: "dark" },
+            { type: "video", src: "ai2027/video/power_station_night.mp4" },
+            { type: "video", src: "ai2027/video/earth_night_lights.mp4" },
           ]}
         />
       );
@@ -272,8 +308,8 @@ export const renderAct5Beat = (
           subtitle="Wealthy suburbs or remote villages — patient, world-class learning for pennies."
           accentColor="#22C55E"
           cuts={[
-            { type: "video", src: "ai2027/video/classroom_students.mp4", tag: "GLOBAL EDUCATION", wash: "teal" },
-            { type: "image", src: "ai2027/img/classroom_photo.jpg", tag: "PENNIES PER STUDENT", wash: "dark" },
+            { type: "video", src: "ai2027/video/math_symposium.mp4" },
+            { type: "image", src: "ai2027/img/students_library_study.jpg" },
           ]}
           stamp={{ text: "ROAD 1 · ABUNDANCE", variant: "emerald", appearFrac: 0.25 }}
         />
@@ -291,9 +327,9 @@ export const renderAct5Beat = (
           subtitle="Compressing decades of lab discovery into months, plus rare genetic cures."
           accentColor="#22C55E"
           cuts={[
-            { type: "video", src: "ai2027/video/medical_robotics_lab.mp4", tag: "LAB AUTOMATION", wash: "teal" },
-            { type: "video", src: "ai2027/video/microscope_biology.mp4", tag: "CELLULAR DISCOVERY", wash: "dark" },
-            { type: "image", src: "ai2027/img/medical_lab_photo.jpg", tag: "DECADES -> MONTHS", wash: "teal" },
+            { type: "video", src: "ai2027/video/medical_robotics_lab.mp4" },
+            { type: "video", src: "ai2027/video/microscope_biology.mp4" },
+            { type: "image", src: "ai2027/img/medical_lab_photo.jpg" },
           ]}
         />
       );
@@ -310,9 +346,9 @@ export const renderAct5Beat = (
           subtitle="More human time spent creating, building, and caring for each other."
           accentColor="#22C55E"
           cuts={[
-            { type: "video", src: "ai2027/video/solar_energy_farm.mp4", tag: "SOLAR ABUNDANCE", wash: "teal" },
-            { type: "video", src: "ai2027/video/wind_turbine.mp4", tag: "CLEAN AIR & GRID", wash: "dark" },
-            { type: "image", src: "ai2027/img/solar_plant_photo.jpg", tag: "HUMAN FLOURISHING", wash: "teal" },
+            { type: "video", src: "ai2027/video/solar_energy_farm.mp4" },
+            { type: "video", src: "ai2027/video/wind_turbine.mp4" },
+            { type: "image", src: "ai2027/img/solar_plant_photo.jpg" },
           ]}
         />
       );
@@ -329,9 +365,9 @@ export const renderAct5Beat = (
           subtitle="Trillions in new productivity pool inside a tiny handful of giants while wages stagnate."
           accentColor={COLORS.crimsonInk}
           cuts={[
-            { type: "image", src: "ai2027/img/ny_wall_street.jpg", tag: "CAPITAL CONCENTRATION", wash: "crimson" },
-            { type: "video", src: "ai2027/video/cityscape_dusk.mp4", tag: "STAGNANT WAGES", wash: "dark" },
-            { type: "video", src: "ai2027/video/office_workspace.mp4", tag: "BROKEN ENTRY LADDER", wash: "crimson" },
+            { type: "image", src: "ai2027/img/ny_wall_street.jpg" },
+            { type: "video", src: "ai2027/video/istanbul_skyline_timelapse.mp4" },
+            { type: "image", src: "ai2027/img/retail_checkout_store.jpg" },
           ]}
           stamp={{ text: "ROAD 2 · CONCENTRATION", variant: "crimson", appearFrac: 0.25 }}
         />
@@ -349,9 +385,9 @@ export const renderAct5Beat = (
           subtitle="Hyper-realistic fakes shatter public trust while states weaponize automated control."
           accentColor={COLORS.crimsonInk}
           cuts={[
-            { type: "video", src: "ai2027/video/security_cctv.mp4", tag: "TOTAL SURVEILLANCE", wash: "crimson" },
-            { type: "image", src: "ai2027/img/drone_uav.jpg", tag: "AUTOMATED DRONES", wash: "dark" },
-            { type: "video", src: "ai2027/video/night_aerial_city.mp4", tag: "INFORMATION CONTROL", wash: "crimson" },
+            { type: "video", src: "ai2027/video/security_cctv.mp4" },
+            { type: "image", src: "ai2027/img/drone_uav.jpg" },
+            { type: "image", src: "ai2027/img/cctv_surveillance.jpg" },
           ]}
         />
       );
@@ -366,7 +402,7 @@ export const renderAct5Beat = (
           kicker="THE UNCOMFORTABLE TRUTH"
           headline="WE ALREADY SEE GLIMPSES OF BOTH ROADS"
           subtitle="Breakthrough medicine and deepfake chaos are arriving at the exact same moment."
-          backdropVideoSrc="ai2027/video/solar_energy_farm.mp4"
+          backdropVideoSrc="ai2027/video/wind_turbine.mp4"
         />
       );
 
@@ -382,9 +418,9 @@ export const renderAct5Beat = (
           subtitle="Whether full superintelligence arrives in 2027 or 2035, disruption is at your doorstep."
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "video", src: "ai2027/video/protest_washington.mp4", tag: "DEMAND GUARDRAILS", wash: "amber" },
-            { type: "video", src: "ai2027/video/capitol_dome.mp4", tag: "PUBLIC ACCOUNTABILITY", wash: "dark" },
-            { type: "video", src: "ai2027/video/city_hyperlapse.mp4", tag: "PERSONAL ADAPTATION", wash: "teal" },
+            { type: "video", src: "ai2027/video/capitol_senate_remarks.mp4" },
+            { type: "image", src: "ai2027/img/newsroom_editorial.jpg" },
+            { type: "video", src: "ai2027/video/capitol_dome.mp4" },
           ]}
         />
       );
@@ -403,9 +439,9 @@ export const renderAct5Beat = (
           subtitle="Four practical action plans for students, workers, businesses, and citizens."
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "image", src: "ai2027/img/classroom_photo.jpg", tag: "1. STUDENTS", wash: "teal" },
-            { type: "image", src: "ai2027/img/programmers_coding.jpg", tag: "2. WORKERS", wash: "amber" },
-            { type: "image", src: "ai2027/img/asml_hq.jpg", tag: "3. BUSINESS & 4. HABITS", wash: "dark" },
+            { type: "image", src: "ai2027/img/ohio_lecture_hall.jpg" },
+            { type: "image", src: "ai2027/img/office_collab_work.jpg" },
+            { type: "image", src: "ai2027/img/asml_hq.jpg" },
           ]}
         />
       );
