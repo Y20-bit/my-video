@@ -5,6 +5,7 @@ import {
   FONT_BODY,
   FONT_CONDENSED,
   FONT_MONO,
+  FONT_SERIF,
   clamp01,
   continuousDrift,
   easeInOutCubic,
@@ -41,6 +42,90 @@ export interface ChartMotion2DProps {
   highlightMode?: "part1" | "part2" | "full";
 }
 
+interface EditorialPalette {
+  isDark: boolean;
+  bg: string;
+  ink: string;
+  muted: string;
+  rule: string;
+  grid: string;
+  accent: string;
+  accentSoft: string;
+  secondary: string;
+  positive: string;
+}
+
+const getPalette = (variant: ChartVariant): EditorialPalette => {
+  const isDark =
+    variant === "metr-exponential" ||
+    variant === "factcheck-miss" ||
+    variant === "factcheck-hit";
+  if (isDark) {
+    const isHit = variant === "factcheck-hit";
+    return {
+      isDark: true,
+      bg: "#121418",
+      ink: "#F4EFE6",
+      muted: "#A1A7B3",
+      rule: "rgba(244, 239, 230, 0.34)",
+      grid: "rgba(244, 239, 230, 0.14)",
+      accent: isHit ? "#22C55E" : variant === "factcheck-miss" ? "#DC2626" : "#D97706",
+      accentSoft: isHit ? "rgba(34,197,94,0.16)" : "rgba(220,38,38,0.15)",
+      secondary: "#64748B",
+      positive: "#22C55E",
+    };
+  }
+  return {
+    isDark: false,
+    bg: "#F4EFE6", // Warm FT / archival editorial paper
+    ink: "#14161A",
+    muted: "#57534E",
+    rule: "rgba(20, 22, 26, 0.42)",
+    grid: "rgba(20, 22, 26, 0.14)",
+    accent: variant === "business-donut" ? "#B45309" : "#B91C1C",
+    accentSoft: "rgba(185, 28, 28, 0.10)",
+    secondary: "#52525B",
+    positive: "#166534",
+  };
+};
+
+const getProofStamp = (variant: ChartVariant, highlightMode: "part1" | "part2" | "full"): string => {
+  switch (variant) {
+    case "imf-split-bar":
+      return "60% EXPOSED";
+    case "adp-divergence":
+      return "-19% GAP";
+    case "metr-exponential":
+      return highlightMode === "part2" ? "89 DAYS" : "5+ HOURS";
+    case "factcheck-miss":
+      return "OFF SCHEDULE";
+    case "factcheck-hit":
+      return "70–90% PACE";
+    case "wharton-bars":
+      return highlightMode === "part1" ? "-17% EXAM" : "+127% COACH";
+    case "business-donut":
+      return "77% WORKFLOW";
+  }
+};
+
+const getSourceLine = (variant: ChartVariant): string => {
+  switch (variant) {
+    case "imf-split-bar":
+      return "SOURCE: IMF Staff Discussion Note · Gen-AI & the Future of Work";
+    case "adp-divergence":
+      return "SOURCE: Stanford Digital Economy Lab · ADP Payroll Records (Aug 2026)";
+    case "metr-exponential":
+      return "SOURCE: METR Autonomous Task Time Horizon Benchmark (2023–2026)";
+    case "factcheck-miss":
+    case "factcheck-hit":
+      return "SOURCE: AI 2027 Scenario (Apr 2025) vs. Observed Late-2026 Outcomes";
+    case "wharton-bars":
+      return "SOURCE: Bastani et al., PNAS · Wharton Field Study (~1,000 Students)";
+    case "business-donut":
+      return "SOURCE: Stanford Business AI Deployment Review";
+  }
+};
+
 export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
   beat,
   localFrame,
@@ -50,80 +135,216 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
   title,
   subtitle,
   backdropVideoSrc,
-  backdropImageSrc = "ai2027/img/dark_grid_bg.jpg",
+  backdropImageSrc,
   pipImageSrc,
   pipVideoSrc,
   pipCaption,
   highlightMode = "full",
 }) => {
   const { fps } = useVideoConfig();
-  const splits = getSubBeatSplits(beat, durationFrames, 3);
-  const s1 = splits[1] ?? Math.round(durationFrames * 0.34);
-  const s2 = splits[2] ?? Math.round(durationFrames * 0.68);
-
-  const drift = continuousDrift(localFrame, Math.max(1, durationFrames), {
-    scaleFrom: 1.0,
-    scaleTo: 1.045,
-    xFrom: -10,
-    xTo: 12,
-    yFrom: 6,
-    yTo: -6,
-  });
+  const safeDur = Math.max(1, durationFrames);
+  const splits = getSubBeatSplits(beat, safeDur, 3);
+  const s1 = splits[1] ?? Math.round(safeDur * 0.34);
+  const s2 = splits[2] ?? Math.round(safeDur * 0.68);
+  const pal = getPalette(variant);
 
   const hasPip = Boolean(pipImageSrc || pipVideoSrc);
-  const headSnap = springSnap(localFrame, 0, fps, { damping: 16, stiffness: 260 });
-  const phase1 = 0.20 + 0.80 * easeOutCubic(seg(localFrame, 0, Math.max(50, s1)));
-  const phase2 = easeOutCubic(seg(localFrame, s1, Math.max(s1 + 40, s2)));
-  const phase3 = easeOutCubic(seg(localFrame, s2, Math.max(s2 + 35, durationFrames - 15)));
-  const sweepPct = ((localFrame % 120) / 120) * 140 - 20;
+  const headSnap = springSnap(localFrame, 0, fps, { damping: 20, stiffness: 260 });
+
+  // Progressive scaffolded phases aligned with narration
+  const phase1 = 0.24 + 0.76 * easeOutCubic(seg(localFrame, 0, Math.max(38, s1)));
+  const phase2 = easeOutCubic(seg(localFrame, s1, Math.max(s1 + 32, s2)));
+  const phase3 = easeOutCubic(seg(localFrame, s2, Math.max(s2 + 28, safeDur - 12)));
+
+  // Automatic 2.1–2.4s full-bleed cinema proof cutaway (eliminates 10–13s static chart holds!)
+  const proofStart = Math.round(safeDur * 0.60);
+  const proofEnd = Math.min(safeDur - 48, proofStart + Math.round(Math.min(138, safeDur * 0.20)));
+  const canProofCut =
+    !hasPip &&
+    safeDur >= 360 &&
+    Boolean(backdropVideoSrc || (backdropImageSrc && backdropImageSrc !== "ai2027/img/dark_grid_bg.jpg"));
+  const inProofCut = canProofCut && localFrame >= proofStart && localFrame < proofEnd;
+  const proofDur = Math.max(1, proofEnd - proofStart);
+  const proofLocal = Math.max(0, localFrame - proofStart);
+
+  // Subtle virtual editorial camera push/pan (zooms into active data during Stage 2!)
+  const drift = continuousDrift(localFrame, safeDur, {
+    scaleFrom: 1.0,
+    scaleTo: 1.035,
+    xFrom: -6,
+    xTo: 8,
+    yFrom: 4,
+    yTo: -4,
+  });
+  const stage2Zoom =
+    variant === "adp-divergence" || variant === "metr-exponential"
+      ? easeInOutCubic(seg(localFrame, s1, Math.max(s1 + 42, proofStart - 10))) *
+        (1 - easeInOutCubic(seg(localFrame, proofEnd, proofEnd + 18))) *
+        0.026
+      : easeInOutCubic(seg(localFrame, s1, s1 + 42)) * 0.018;
+  const stage2ShiftX = 0;
+
+  // Snap-in arrival (6–8f exponential ease + tiny blur clear)
+  const enterT = easeOutCubic(seg(localFrame, 0, 8));
+  const enterBlur = (1 - enterT) * 3.0;
+
+  // Full-bleed cinema proof cutaway (breaks chart monotony just like Vox / FT / Dhruv!)
+  if (inProofCut) {
+    const pDrift = continuousDrift(proofLocal, proofDur, {
+      scaleFrom: 1.03,
+      scaleTo: 1.11,
+      xFrom: -10,
+      xTo: 10,
+    });
+    const pSnap = springSnap(proofLocal, 0, fps, { damping: 18, stiffness: 250 });
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#07090D", overflow: "hidden" }} data-beat-id={beat.id}>
+        <div
+          style={{
+            position: "absolute",
+            inset: -24,
+            transform: `scale(${pDrift.scale.toFixed(4)}) translateX(${pDrift.x.toFixed(1)}px)`,
+          }}
+        >
+          {backdropVideoSrc ? (
+            <LoopingVideoClip
+              src={backdropVideoSrc}
+              startLocal={proofStart}
+              durationFrames={proofDur}
+              style={{ filter: "contrast(1.06) saturate(1.06) brightness(0.95)" }}
+            />
+          ) : (
+            <Img
+              src={staticFile(backdropImageSrc!)}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                filter: "contrast(1.06) saturate(1.06)",
+              }}
+            />
+          )}
+        </div>
+        <AbsoluteFill
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.06) 40%, rgba(0,0,0,0.34) 100%)",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: 84,
+            top: 72,
+            transform: `translateY(${((1 - pSnap) * 18).toFixed(1)}px)`,
+            opacity: clamp01(0.35 + pSnap * 0.65),
+          }}
+        >
+          <div
+            style={{
+              fontFamily: FONT_MONO,
+              fontSize: 18,
+              fontWeight: 800,
+              letterSpacing: "0.18em",
+              color: "#F8FAFC",
+              textShadow: "0 2px 12px rgba(0,0,0,0.92)",
+              marginBottom: 4,
+            }}
+          >
+            {kicker}
+          </div>
+          <div
+            style={{
+              fontFamily: FONT_SERIF,
+              fontSize: 98,
+              fontWeight: 900,
+              color: "#FFFFFF",
+              letterSpacing: "-0.01em",
+              lineHeight: 0.96,
+              textShadow: "0 4px 18px rgba(0,0,0,0.92), 0 12px 36px rgba(0,0,0,0.7)",
+            }}
+          >
+            {getProofStamp(variant, highlightMode)}
+          </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#0C1018", overflow: "hidden" }} data-beat-id={beat.id}>
-      {/* Motion Backdrop */}
-      {backdropVideoSrc ? (
-        <AbsoluteFill style={{ opacity: 0.36 }}>
-          <LoopingVideoClip src={backdropVideoSrc} startLocal={0} durationFrames={durationFrames} />
-        </AbsoluteFill>
-      ) : (
-        <AbsoluteFill style={{ opacity: 0.38 }}>
-          <Img
-            src={staticFile(backdropImageSrc)}
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              transform: `scale(${drift.scale.toFixed(4)})`,
-            }}
-          />
-        </AbsoluteFill>
-      )}
-      <AbsoluteFill
+    <AbsoluteFill
+      style={{
+        backgroundColor: pal.bg,
+        overflow: "hidden",
+        filter: enterBlur > 0.2 ? `blur(${enterBlur.toFixed(1)}px)` : undefined,
+      }}
+      data-beat-id={beat.id}
+    >
+      {/* Subtle archival paper texture / grain unifier (NO glowing neon backdrop boxes!) */}
+      <Img
+        src={staticFile("ai2027/img/paper_tex.jpg")}
         style={{
-          background:
-            "radial-gradient(ellipse 90% 85% at 50% 45%, rgba(16, 24, 38, 0.40) 0%, rgba(8, 10, 16, 0.82) 100%)",
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          opacity: pal.isDark ? 0.08 : 0.28,
+          mixBlendMode: pal.isDark ? "screen" : "multiply",
+          pointerEvents: "none",
         }}
       />
 
-      {/* Chart Container Rig */}
+      {/* Restrained editorial vignette */}
+      <AbsoluteFill
+        style={{
+          background: pal.isDark
+            ? "radial-gradient(ellipse 96% 92% at 50% 48%, rgba(255,255,255,0.0) 58%, rgba(0,0,0,0.42) 100%)"
+            : "radial-gradient(ellipse 96% 92% at 50% 48%, rgba(255,255,255,0.0) 64%, rgba(62,48,32,0.14) 100%)",
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* Top accent editorial bar (classic FT / Economist print signature) */}
+      <div
+        style={{
+          position: "absolute",
+          left: 76,
+          right: hasPip ? 590 : 76,
+          top: 54,
+          height: 5,
+          backgroundColor: pal.accent,
+        }}
+      />
+
+      {/* Full-bleed print-editorial chart canvas (no rounded glass card or plastic sheen) */}
       <AbsoluteFill
         style={{
           padding: hasPip ? "92px 590px 64px 76px" : "92px 76px 64px",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          opacity: clamp01(0.78 + headSnap * 0.22),
-          transform: `translate3d(${drift.x.toFixed(1)}px, ${drift.y.toFixed(1)}px, 0) scale(${(0.98 + 0.02 * headSnap).toFixed(4)})`,
+          opacity: clamp01(0.75 + headSnap * 0.25),
+          transform: `translate3d(${(drift.x + stage2ShiftX).toFixed(1)}px, ${drift.y.toFixed(1)}px, 0) scale(${(drift.scale + stage2Zoom).toFixed(4)})`,
+          transformOrigin: "center center",
         }}
       >
-        {/* Header */}
-        <div>
+        {/* Editorial Serif Takeaway Header */}
+        <div
+          style={{
+            paddingBottom: 18,
+            borderBottom: `1.5px solid ${pal.rule}`,
+            paddingRight:
+              !hasPip && (variant === "factcheck-miss" || variant === "factcheck-hit") ? 580 : undefined,
+          }}
+        >
           <div
             style={{
               fontFamily: FONT_MONO,
-              fontSize: 20,
+              fontSize: 17,
               fontWeight: 800,
-              letterSpacing: "0.14em",
-              color: COLORS.tungstenBright,
+              letterSpacing: "0.16em",
+              color: pal.accent,
               textTransform: "uppercase",
               marginBottom: 8,
             }}
@@ -132,13 +353,12 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
           </div>
           <div
             style={{
-              fontFamily: FONT_CONDENSED,
-              fontSize: hasPip ? 56 : 64,
+              fontFamily: FONT_SERIF,
+              fontSize: hasPip ? 52 : 60,
               fontWeight: 900,
               lineHeight: 1.04,
-              color: "#FFFFFF",
-              textShadow: "0 4px 18px rgba(0,0,0,0.8)",
-              paddingRight: !hasPip && (variant === "factcheck-miss" || variant === "factcheck-hit") ? 530 : undefined,
+              letterSpacing: "-0.015em",
+              color: pal.ink,
             }}
           >
             {title}
@@ -147,10 +367,11 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
             <div
               style={{
                 fontFamily: FONT_BODY,
-                fontSize: hasPip ? 23 : 26,
-                fontWeight: 600,
-                color: "rgba(220, 230, 245, 0.85)",
+                fontSize: hasPip ? 22 : 25,
+                fontWeight: 500,
+                color: pal.muted,
                 marginTop: 8,
+                maxWidth: 1320,
               }}
             >
               {subtitle}
@@ -158,41 +379,25 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
           )}
         </div>
 
-        {/* Chart Body */}
+        {/* Clean Unboxed Data Plot Stage */}
         <div
           style={{
             flex: 1,
-            marginTop: 24,
-            borderRadius: 16,
-            backgroundColor: "rgba(13, 17, 26, 0.88)",
-            border: "1.5px solid rgba(255, 255, 255, 0.16)",
-            boxShadow: "0 26px 70px rgba(0, 0, 0, 0.78)",
-            padding: hasPip ? "30px 38px" : "36px 46px",
-            position: "relative",
-            overflow: "hidden",
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
+            padding: "18px 0",
           }}
         >
-          {/* Subtle continuous scanline / glow sweep across chart */}
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              background: `linear-gradient(105deg, transparent ${(sweepPct - 18).toFixed(1)}%, rgba(255, 255, 255, 0.055) ${sweepPct.toFixed(1)}%, transparent ${(sweepPct + 18).toFixed(1)}%)`,
-              pointerEvents: "none",
-              zIndex: 1,
-            }}
-          />
           {variant === "imf-split-bar" && (
-            <ImfSplitBarView phase1={phase1} phase2={phase2} phase3={phase3} />
+            <ImfSplitBarView pal={pal} phase1={phase1} phase2={phase2} phase3={phase3} />
           )}
           {variant === "adp-divergence" && (
-            <AdpDivergenceView phase1={phase1} phase2={phase2} phase3={phase3} />
+            <AdpDivergenceView pal={pal} phase1={phase1} phase2={phase2} phase3={phase3} />
           )}
           {variant === "metr-exponential" && (
             <MetrExponentialView
+              pal={pal}
               phase1={phase1}
               phase2={phase2}
               phase3={phase3}
@@ -200,14 +405,14 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
             />
           )}
           {variant === "factcheck-miss" && (
-            <FactCheckLedgerView mode="miss" phase1={phase1} phase2={phase2} phase3={phase3} />
+            <FactCheckLedgerView pal={pal} mode="miss" phase1={phase1} phase2={phase2} phase3={phase3} />
           )}
           {variant === "factcheck-hit" && (
-            <FactCheckLedgerView mode="hit" phase1={phase1} phase2={phase2} phase3={phase3} />
+            <FactCheckLedgerView pal={pal} mode="hit" phase1={phase1} phase2={phase2} phase3={phase3} />
           )}
           {variant === "wharton-bars" && (
             <WhartonBarsView
-              localFrame={localFrame}
+              pal={pal}
               phase1={phase1}
               phase2={phase2}
               phase3={phase3}
@@ -215,8 +420,27 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
             />
           )}
           {variant === "business-donut" && (
-            <BusinessDonutView phase1={phase1} phase2={phase2} phase3={phase3} />
+            <BusinessDonutView pal={pal} phase1={phase1} phase2={phase2} phase3={phase3} />
           )}
+        </div>
+
+        {/* Editorial Source Footnote */}
+        <div
+          style={{
+            borderTop: `1px solid ${pal.grid}`,
+            paddingTop: 12,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            fontFamily: FONT_MONO,
+            fontSize: 15,
+            fontWeight: 600,
+            letterSpacing: "0.04em",
+            color: pal.muted,
+          }}
+        >
+          <span>{getSourceLine(variant)}</span>
+          <span style={{ opacity: 0.72 }}>DATA DESK</span>
         </div>
       </AbsoluteFill>
 
@@ -227,7 +451,7 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
           caption={pipCaption ?? "EVIDENCE CUTAWAY"}
           localFrame={localFrame}
           startLocal={s1}
-          durationFrames={Math.max(30, durationFrames - s1)}
+          durationFrames={Math.max(30, safeDur - s1)}
           accentColor={variant === "factcheck-miss" ? COLORS.crimsonInk : COLORS.tungstenBright}
           side="right"
           top={92}
@@ -243,8 +467,8 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
           localFrame={localFrame}
           appearAt={s1}
           variant="crimson"
-          rotateDeg={-4}
-          position={hasPip ? { right: 64, top: 444 } : { right: 72, top: 96 }}
+          rotateDeg={-3}
+          position={hasPip ? { right: 64, top: 444 } : { right: 76, top: 96 }}
         />
       )}
       {variant === "factcheck-hit" && (
@@ -253,8 +477,8 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
           localFrame={localFrame}
           appearAt={s1}
           variant="emerald"
-          rotateDeg={-4}
-          position={hasPip ? { right: 64, top: 444 } : { right: 72, top: 96 }}
+          rotateDeg={-3}
+          position={hasPip ? { right: 64, top: 444 } : { right: 76, top: 96 }}
         />
       )}
     </AbsoluteFill>
@@ -262,598 +486,837 @@ export const ChartMotion2D: React.FC<ChartMotion2DProps> = ({
 };
 
 /* -------------------------------------------------------------------------- */
-/* Sub-Charts                                                                 */
+/* 1. IMF Split Exposure — True 0–100% Editorial Horizontal Axis              */
 /* -------------------------------------------------------------------------- */
 
-const ImfSplitBarView: React.FC<{ phase1: number; phase2: number; phase3: number }> = ({
-  phase1,
-  phase2,
-  phase3,
-}) => {
-  const globalPct = Math.round(40 * phase1);
-  const advPct = Math.round(60 * phase2);
+const ImfSplitBarView: React.FC<{
+  pal: EditorialPalette;
+  phase1: number;
+  phase2: number;
+  phase3: number;
+}> = ({ pal, phase1, phase2, phase3 }) => {
+  const ticks = [0, 20, 40, 60, 80, 100];
+  const w1 = 40 * phase1;
+  const w2 = 60 * phase2;
+
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 42 }}>
-      <div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 16, marginBottom: 12 }}>
-          <span style={{ fontFamily: FONT_CONDENSED, fontSize: 32, fontWeight: 900, color: "#FFFFFF" }}>
-            WORLDWIDE JOBS EXPOSED TO AI
-          </span>
-          <span style={{ fontFamily: FONT_CONDENSED, fontSize: 44, fontWeight: 900, color: COLORS.tungstenBright, flexShrink: 0 }}>
-            {globalPct}%
-          </span>
+    <div style={{ display: "flex", flexDirection: "column", gap: 38, position: "relative" }}>
+      <div style={{ position: "relative", paddingTop: 12, paddingBottom: 34 }}>
+        {/* Vertical hairline grid ticks (0% to 100%) */}
+        <div style={{ position: "absolute", inset: "0 0 0 0", pointerEvents: "none" }}>
+          {ticks.map((t) => (
+            <div
+              key={t}
+              style={{
+                position: "absolute",
+                left: `${t}%`,
+                top: 0,
+                bottom: 0,
+                borderLeft: t === 0 ? `2px solid ${pal.ink}` : `1px solid ${pal.grid}`,
+              }}
+            >
+              <span
+                style={{
+                  position: "absolute",
+                  bottom: 0,
+                  left: 0,
+                  transform: "translateX(-50%)",
+                  fontFamily: FONT_MONO,
+                  fontSize: 16,
+                  fontWeight: 700,
+                  color: pal.muted,
+                }}
+              >
+                {t}%
+              </span>
+            </div>
+          ))}
         </div>
-        <div style={{ height: 50, borderRadius: 10, backgroundColor: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
+
+        {/* Bar 1 — Worldwide (Muted Slate) */}
+        <div style={{ position: "relative", marginBottom: 46, paddingTop: 8 }}>
           <div
             style={{
-              width: `${(40 * phase1).toFixed(1)}%`,
-              height: "100%",
-              background: `linear-gradient(90deg, ${COLORS.tungsten} 0%, ${COLORS.tungstenBright} 100%)`,
-              boxShadow: "0 0 28px rgba(240, 192, 96, 0.45)",
+              fontFamily: FONT_BODY,
+              fontSize: 28,
+              fontWeight: 700,
+              color: pal.ink,
+              marginBottom: 12,
             }}
-          />
+          >
+            Global workforce exposed to AI
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+            <div style={{ flex: 1, height: 68, position: "relative" }}>
+              <div
+                style={{
+                  width: `${w1.toFixed(2)}%`,
+                  height: "100%",
+                  backgroundColor: pal.secondary,
+                }}
+              />
+              <span
+                style={{
+                  position: "absolute",
+                  left: `calc(${w1.toFixed(2)}% + 18px)`,
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  fontFamily: FONT_SERIF,
+                  fontSize: 54,
+                  fontWeight: 900,
+                  color: pal.ink,
+                }}
+              >
+                {Math.round(w1)}%
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Bar 2 — Advanced Economies (Single FT Crimson Accent) */}
+        <div style={{ position: "relative", marginBottom: 18 }}>
+          <div
+            style={{
+              fontFamily: FONT_BODY,
+              fontSize: 28,
+              fontWeight: 700,
+              color: pal.ink,
+              marginBottom: 12,
+            }}
+          >
+            Advanced economies (US, EU, UK, Japan)
+          </div>
+          <div style={{ display: "flex", alignItems: "center" }}>
+            <div style={{ flex: 1, height: 68, position: "relative" }}>
+              <div
+                style={{
+                  width: `${w2.toFixed(2)}%`,
+                  height: "100%",
+                  backgroundColor: pal.accent,
+                }}
+              />
+              <span
+                style={{
+                  position: "absolute",
+                  left: `calc(${w2.toFixed(2)}% + 18px)`,
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  fontFamily: FONT_SERIF,
+                  fontSize: 58,
+                  fontWeight: 900,
+                  color: pal.accent,
+                }}
+              >
+                {Math.round(w2)}%
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 16, marginBottom: 12 }}>
-          <span style={{ fontFamily: FONT_CONDENSED, fontSize: 32, fontWeight: 900, color: "#FFFFFF" }}>
-            ADVANCED ECONOMIES (US / EU / UK / JAPAN)
-          </span>
-          <span style={{ fontFamily: FONT_CONDENSED, fontSize: 44, fontWeight: 900, color: COLORS.crimsonInk, flexShrink: 0 }}>
-            {advPct}%
-          </span>
-        </div>
-        <div style={{ height: 50, borderRadius: 10, backgroundColor: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
-          <div
-            style={{
-              width: `${(60 * phase2).toFixed(1)}%`,
-              height: "100%",
-              background: `linear-gradient(90deg, #9C1118 0%, ${COLORS.crimsonInk} 100%)`,
-              boxShadow: "0 0 28px rgba(225, 14, 14, 0.55)",
-            }}
-          />
-        </div>
-      </div>
-
+      {/* Clean pull-quote rule (NO glowing pill box!) */}
       <div
         style={{
           opacity: phase3,
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: 18,
-          padding: "16px 22px",
-          borderRadius: 10,
-          backgroundColor: "rgba(225, 14, 14, 0.14)",
-          border: `1.5px solid ${COLORS.crimsonInk}`,
-          fontFamily: FONT_MONO,
-          fontSize: 19,
-          fontWeight: 800,
-          color: "#FFE4E6",
+          borderLeft: `4px solid ${pal.accent}`,
+          paddingLeft: 24,
+          paddingTop: 4,
+          paddingBottom: 4,
         }}
       >
-        <span>IMF MANAGING DIRECTOR ASSESSMENT</span>
-        <span style={{ textAlign: "right" }}>&ldquo;A TSUNAMI HITTING THE LABOR MARKET&rdquo;</span>
+        <div style={{ fontFamily: FONT_SERIF, fontStyle: "italic", fontSize: 32, color: pal.ink }}>
+          &ldquo;AI will hit the global labor market like a tsunami.&rdquo;
+        </div>
+        <div style={{ fontFamily: FONT_MONO, fontSize: 16, fontWeight: 700, color: pal.muted, marginTop: 4 }}>
+          KRISTALINA GEORGIEVA · IMF MANAGING DIRECTOR
+        </div>
       </div>
     </div>
   );
 };
 
-const AdpDivergenceView: React.FC<{ phase1: number; phase2: number; phase3: number }> = ({
-  phase1,
-  phase2,
-  phase3,
-}) => {
-  // SVG space: width=1520, height=440
-  const steadyPath = "M 100 180 L 420 172 L 760 165 L 1120 156 L 1420 148";
-  const dropPath = "M 100 180 L 420 198 L 760 255 L 1060 322 L 1420 385";
-  const len = 1480;
+/* -------------------------------------------------------------------------- */
+/* 2. ADP Payroll Divergence — Print Line Chart with Direct Endpoint Labels   */
+/* -------------------------------------------------------------------------- */
+
+const AdpDivergenceView: React.FC<{
+  pal: EditorialPalette;
+  phase1: number;
+  phase2: number;
+  phase3: number;
+}> = ({ pal, phase1, phase2, phase3 }) => {
+  const steadyPath = "M 100 165 L 400 158 L 720 152 L 1060 144 L 1320 136";
+  const dropPath = "M 100 165 L 400 185 L 720 245 L 1020 322 L 1320 390";
+  const len = 1400;
   const steadyReveal = easeInOutCubic(phase1);
-  const dropReveal = easeInOutCubic(clamp01(phase1 * 0.4 + phase2 * 0.8));
+  const dropReveal = easeInOutCubic(clamp01(phase1 * 0.35 + phase2 * 0.85));
 
   return (
-    <div style={{ position: "relative", width: "100%", height: 500 }}>
-      <svg width="100%" height="440" viewBox="0 0 1520 440">
-        {[90, 180, 270, 360].map((y) => (
-          <line
-            key={y}
-            x1={90}
-            y1={y}
-            x2={1460}
-            y2={y}
-            stroke="rgba(255,255,255,0.12)"
-            strokeWidth={1.5}
-            strokeDasharray="6 8"
-          />
+    <div style={{ position: "relative", width: "100%" }}>
+      <svg width="100%" height="500" viewBox="0 0 1640 500">
+        {/* Clean hairline horizontal rules only */}
+        {[
+          { y: 165, label: "0%", bold: true },
+          { y: 240, label: "-5%" },
+          { y: 315, label: "-10%" },
+          { y: 390, label: "-19%" },
+        ].map((g) => (
+          <g key={g.label}>
+            <line
+              x1={92}
+              y1={g.y}
+              x2={1340}
+              y2={g.y}
+              stroke={g.bold ? pal.ink : pal.grid}
+              strokeWidth={g.bold ? 2.2 : 1.2}
+            />
+            <text
+              x={74}
+              y={g.y + 6}
+              textAnchor="end"
+              fill={g.label === "-19%" ? pal.accent : pal.muted}
+              fontFamily={FONT_MONO}
+              fontSize={20}
+              fontWeight={g.bold || g.label === "-19%" ? 800 : 600}
+            >
+              {g.label}
+            </text>
+          </g>
         ))}
-        <text x={20} y={185} fill="#94A3B8" fontFamily={FONT_MONO} fontSize={18} fontWeight={700}>
-          0%
-        </text>
-        <text x={14} y={328} fill={COLORS.amberWarn} fontFamily={FONT_MONO} fontSize={18} fontWeight={700}>
-          -15%
-        </text>
-        <text x={14} y={392} fill={COLORS.crimsonInk} fontFamily={FONT_MONO} fontSize={18} fontWeight={700}>
-          -19%
-        </text>
 
-        {/* 30s-40s steady line */}
+        {/* X-axis period labels */}
+        {[
+          { x: 100, t: "2022" },
+          { x: 400, t: "2023" },
+          { x: 720, t: "2024" },
+          { x: 1020, t: "2025" },
+          { x: 1320, t: "AUG 2026" },
+        ].map((x) => (
+          <text
+            key={x.t}
+            x={x.x}
+            y={462}
+            textAnchor="middle"
+            fill={pal.muted}
+            fontFamily={FONT_MONO}
+            fontSize={19}
+            fontWeight={700}
+          >
+            {x.t}
+          </text>
+        ))}
+
+        {/* Shaded divergence gap */}
+        {phase2 > 0.25 && (
+          <path
+            d="M 100 165 L 400 158 L 720 152 L 1060 144 L 1320 136 L 1320 390 L 1020 322 L 720 245 L 400 185 Z"
+            fill={pal.accentSoft}
+            opacity={clamp01((phase2 - 0.25) * 1.4)}
+          />
+        )}
+
+        {/* Muted Series A — Ages 30–49 */}
         <path
           d={steadyPath}
           fill="none"
-          stroke={COLORS.cyanTrace}
-          strokeWidth={6}
+          stroke={pal.secondary}
+          strokeWidth={5}
           strokeLinecap="round"
           strokeDasharray={len}
           strokeDashoffset={(1 - steadyReveal) * len}
         />
 
-        {/* 22-25yo exposed drop line */}
+        {/* Hero Series B — Ages 22–25 Exposed (Single Crimson Accent) */}
         <path
           d={dropPath}
           fill="none"
-          stroke={COLORS.crimsonInk}
+          stroke={pal.accent}
           strokeWidth={7}
           strokeLinecap="round"
           strokeDasharray={len}
           strokeDashoffset={(1 - dropReveal) * len}
         />
 
-        {/* -15% and -19% callout dots */}
-        {phase2 > 0.35 && (
-          <g opacity={clamp01((phase2 - 0.35) * 2.5)}>
-            <circle cx={1060} cy={322} r={10} fill={COLORS.amberWarn} />
-            <text x={1020} y={300} fill={COLORS.amberWarn} fontFamily={FONT_CONDENSED} fontSize={28} fontWeight={900}>
-              -15% (PRIOR YR)
+        {/* Direct Endpoint Labels (NO separate legend box!) */}
+        {steadyReveal > 0.7 && (
+          <g opacity={clamp01((steadyReveal - 0.7) * 3.3)}>
+            <circle cx={1320} cy={136} r={7} fill={pal.secondary} />
+            <text x={1346} y={132} fill={pal.ink} fontFamily={FONT_BODY} fontSize={26} fontWeight={700}>
+              Ages 30–49
+            </text>
+            <text x={1346} y={162} fill={pal.muted} fontFamily={FONT_MONO} fontSize={20} fontWeight={700}>
+              Steady / growing
             </text>
           </g>
         )}
-        {phase3 > 0.15 && (
+
+        {phase2 > 0.35 && (
+          <g opacity={clamp01((phase2 - 0.35) * 2.5)}>
+            <circle cx={1020} cy={322} r={8} fill={pal.accent} />
+            <text x={968} y={362} textAnchor="middle" fill={pal.accent} fontFamily={FONT_MONO} fontSize={21} fontWeight={800}>
+              -15% (prior yr)
+            </text>
+          </g>
+        )}
+
+        {phase3 > 0.12 && (
           <g opacity={clamp01(phase3 * 1.8)}>
-            <circle cx={1420} cy={385} r={13} fill={COLORS.crimsonInk} stroke="#FFFFFF" strokeWidth={3} />
-            <text x={1255} y={425} fill="#FFFFFF" fontFamily={FONT_CONDENSED} fontSize={34} fontWeight={900}>
-              -19% ENTRY-LEVEL GAP
+            <circle cx={1320} cy={390} r={10} fill={pal.accent} stroke={pal.bg} strokeWidth={3} />
+            <text x={1346} y={386} fill={pal.accent} fontFamily={FONT_SERIF} fontSize={46} fontWeight={900}>
+              -19%
+            </text>
+            <text x={1346} y={416} fill={pal.ink} fontFamily={FONT_BODY} fontSize={22} fontWeight={700}>
+              Ages 22–25 (AI-exposed)
+            </text>
+          </g>
+        )}
+      </svg>
+    </div>
+  );
+};
+
+/* -------------------------------------------------------------------------- */
+/* 3. METR Exponential Task Horizon — Matte Charcoal Editorial Curve          */
+/* -------------------------------------------------------------------------- */
+
+const MetrExponentialView: React.FC<{
+  pal: EditorialPalette;
+  phase1: number;
+  phase2: number;
+  phase3: number;
+  highlightMode: "part1" | "part2" | "full";
+}> = ({ pal, phase1, phase2, phase3, highlightMode }) => {
+  const curvePath = "M 110 410 C 420 406, 700 388, 920 322 C 1090 270, 1210 155, 1330 56";
+  const curveLen = 1520;
+  const drawProg =
+    highlightMode === "part1"
+      ? phase1 * 0.65 + phase2 * 0.35
+      : clamp01(0.42 + phase1 * 0.38 + phase2 * 0.25);
+
+  const doublingDays = Math.round(
+    interpolate(phase2, [0, 1], [210, 89], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+  );
+
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "1.45fr 0.55fr", gap: 48, alignItems: "center" }}>
+      <svg width="100%" height="500" viewBox="0 0 1440 500">
+        {[
+          { y: 410, label: "5 min" },
+          { y: 295, label: "1 hr" },
+          { y: 175, label: "3.5 hr" },
+          { y: 56, label: "5+ hr", hero: true },
+        ].map((g) => (
+          <g key={g.label}>
+            <line
+              x1={105}
+              y1={g.y}
+              x2={1360}
+              y2={g.y}
+              stroke={g.label === "5 min" ? pal.rule : pal.grid}
+              strokeWidth={g.label === "5 min" ? 2 : 1.2}
+            />
+            <text
+              x={88}
+              y={g.y + 6}
+              textAnchor="end"
+              fill={g.hero ? pal.accent : pal.muted}
+              fontFamily={FONT_MONO}
+              fontSize={20}
+              fontWeight={g.hero ? 900 : 600}
+            >
+              {g.label}
+            </text>
+          </g>
+        ))}
+
+        {/* Human straight-line intuition baseline */}
+        <line
+          x1={110}
+          y1={410}
+          x2={1330}
+          y2={315}
+          stroke={pal.secondary}
+          strokeWidth={2.5}
+          strokeDasharray="10 10"
+        />
+        <text x={1125} y={302} fill={pal.muted} fontFamily={FONT_MONO} fontSize={18} fontWeight={600}>
+          Linear expectation
+        </text>
+
+        {/* Exponential Curve (single matte ochre accent) */}
+        <path
+          d={curvePath}
+          fill="none"
+          stroke={pal.accent}
+          strokeWidth={7}
+          strokeLinecap="round"
+          strokeDasharray={curveLen}
+          strokeDashoffset={(1 - drawProg) * curveLen}
+        />
+
+        {/* Milestone points */}
+        <circle cx={380} cy={406} r={8} fill={pal.ink} />
+        <text x={380} y={452} textAnchor="middle" fill={pal.muted} fontFamily={FONT_MONO} fontSize={19} fontWeight={700}>
+          2023 · GPT-4 (4–5m)
+        </text>
+
+        {drawProg > 0.55 && (
+          <g>
+            <circle cx={1120} cy={220} r={9} fill={pal.accent} />
+            <text x={1092} y={200} textAnchor="end" fill={pal.ink} fontFamily={FONT_MONO} fontSize={21} fontWeight={800}>
+              Late 2025 · 3.5 hr
+            </text>
+          </g>
+        )}
+
+        {drawProg > 0.85 && (
+          <g>
+            <circle cx={1330} cy={56} r={11} fill={pal.accent} stroke={pal.bg} strokeWidth={3} />
+            <text x={1305} y={42} textAnchor="end" fill={pal.ink} fontFamily={FONT_SERIF} fontSize={40} fontWeight={900}>
+              2026 · 5+ hours
             </text>
           </g>
         )}
       </svg>
 
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 10, marginTop: 10 }}>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 22 }}>
-          <span style={{ fontFamily: FONT_MONO, fontSize: 18, fontWeight: 800, color: COLORS.cyanTrace }}>
-            ● AGES 30–49 EXPERIENCED: STEADY / GROWING
-          </span>
-          <span style={{ fontFamily: FONT_MONO, fontSize: 18, fontWeight: 800, color: COLORS.crimsonInk }}>
-            ● AGES 22–25 AI-EXPOSED: -15% → -19%
-          </span>
-        </div>
-        <span style={{ fontFamily: FONT_MONO, fontSize: 15, color: "rgba(220,230,242,0.75)" }}>
-          SOURCE: STANFORD DIGITAL ECONOMY LAB · ADP PAYROLL (AUG 2026)
-        </span>
-      </div>
-    </div>
-  );
-};
-
-const MetrExponentialView: React.FC<{
-  phase1: number;
-  phase2: number;
-  phase3: number;
-  highlightMode: "part1" | "part2" | "full";
-}> = ({ phase1, phase2, phase3, highlightMode }) => {
-  const curvePath = "M 110 385 C 420 382, 720 368, 960 308 C 1140 262, 1290 155, 1420 58";
-  const curveLen = 1520;
-  const drawProg = highlightMode === "part1" ? phase1 * 0.65 + phase2 * 0.35 : clamp01(0.35 + phase1 * 0.4 + phase2 * 0.25);
-
-  // Doubling gauge: 7 mo (210d) -> 89d
-  const doublingDays = Math.round(interpolate(phase2, [0, 1], [210, 89], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
-
-  return (
-    <div style={{ display: "grid", gridTemplateColumns: "1.45fr 0.75fr", gap: 36, alignItems: "center" }}>
-      <div>
-        <svg width="100%" height="440" viewBox="0 0 1500 440">
-          {[80, 180, 280, 380].map((y) => (
-            <line
-              key={y}
-              x1={100}
-              y1={y}
-              x2={1450}
-              y2={y}
-              stroke="rgba(255,255,255,0.12)"
-              strokeWidth={1.5}
-              strokeDasharray="8 8"
-            />
-          ))}
-          <text x={12} y={388} fill="#94A3B8" fontFamily={FONT_MONO} fontSize={20} fontWeight={700}>
-            5 MIN
-          </text>
-          <text x={12} y={248} fill="#94A3B8" fontFamily={FONT_MONO} fontSize={20} fontWeight={700}>
-            1 HR
-          </text>
-          <text x={12} y={140} fill={COLORS.tungstenBright} fontFamily={FONT_MONO} fontSize={20} fontWeight={800}>
-            3.5 HR
-          </text>
-          <text x={12} y={64} fill={COLORS.crimsonInk} fontFamily={FONT_MONO} fontSize={20} fontWeight={900}>
-            5+ HR
-          </text>
-
-          {/* Linear human intuition dashed reference */}
-          <line
-            x1={110}
-            y1={385}
-            x2={1420}
-            y2={290}
-            stroke="rgba(148, 163, 184, 0.45)"
-            strokeWidth={3}
-            strokeDasharray="10 10"
-          />
-
-          {/* Exponential METR curve */}
-          <path
-            d={curvePath}
-            fill="none"
-            stroke={COLORS.tungstenBright}
-            strokeWidth={8}
-            strokeLinecap="round"
-            strokeDasharray={curveLen}
-            strokeDashoffset={(1 - drawProg) * curveLen}
-          />
-
-          {/* Key milestones */}
-          <circle cx={420} cy={380} r={10} fill="#38BDF8" />
-          <text x={355} y={422} fill="#38BDF8" fontFamily={FONT_MONO} fontSize={20} fontWeight={800}>
-            2023 · 4–5m
-          </text>
-
-          {drawProg > 0.55 && (
-            <g>
-              <circle cx={1185} cy={195} r={11} fill={COLORS.tungstenBright} />
-              <text x={1010} y={175} fill={COLORS.tungstenBright} fontFamily={FONT_MONO} fontSize={22} fontWeight={900}>
-                LATE 2025 · 3.5h
-              </text>
-            </g>
-          )}
-          {drawProg > 0.85 && (
-            <g>
-              <circle cx={1420} cy={58} r={14} fill={COLORS.crimsonInk} stroke="#FFFFFF" strokeWidth={3} />
-              <text x={1210} y={44} fill="#FFFFFF" fontFamily={FONT_CONDENSED} fontSize={32} fontWeight={900}>
-                2026 · 5+ HOURS
-              </text>
-            </g>
-          )}
-        </svg>
-      </div>
-
-      {/* Right side Doubling Time Compression Card */}
+      {/* Clean unboxed typographic callout column (NO glowing red card!) */}
       <div
         style={{
-          padding: "28px 30px",
-          borderRadius: 14,
-          backgroundColor: "rgba(22, 14, 18, 0.9)",
-          border: `2px solid ${COLORS.crimsonInk}`,
+          borderLeft: `3px solid ${pal.accent}`,
+          paddingLeft: 32,
           display: "flex",
           flexDirection: "column",
           gap: 18,
         }}
       >
-        <div style={{ fontFamily: FONT_MONO, fontSize: 18, fontWeight: 800, color: COLORS.tungstenBright }}>
-          AUTONOMOUS HORIZON DOUBLING
+        <div style={{ fontFamily: FONT_MONO, fontSize: 16, fontWeight: 800, letterSpacing: "0.14em", color: pal.accent }}>
+          DOUBLING TIME
         </div>
-        <div style={{ fontFamily: FONT_CONDENSED, fontSize: 84, fontWeight: 900, color: "#FFFFFF", lineHeight: 0.95 }}>
-          {doublingDays} DAYS
+        <div style={{ fontFamily: FONT_SERIF, fontSize: 112, fontWeight: 900, color: pal.ink, lineHeight: 0.9 }}>
+          {doublingDays}
+          <span style={{ fontSize: 38, color: pal.muted, marginLeft: 8, fontFamily: FONT_MONO }}>DAYS</span>
         </div>
-        <div style={{ fontFamily: FONT_BODY, fontSize: 22, color: "rgba(235, 240, 248, 0.85)", lineHeight: 1.35 }}>
-          Tightened from <strong style={{ color: COLORS.cyanTrace }}>~7 months</strong> (2019–2025) down to{" "}
-          <strong style={{ color: COLORS.crimsonInk }}>~3 months</strong> since 2024.
+        <div style={{ fontFamily: FONT_BODY, fontSize: 23, color: pal.muted, lineHeight: 1.4 }}>
+          Shrank from <strong style={{ color: pal.ink }}>~7 months</strong> (2019–2025) down to{" "}
+          <strong style={{ color: pal.accent }}>~89 days</strong> since 2024.
         </div>
         <div
           style={{
-            marginTop: 6,
-            padding: "10px 14px",
-            borderRadius: 8,
-            backgroundColor: "rgba(225, 14, 14, 0.2)",
+            marginTop: 8,
+            paddingTop: 14,
+            borderTop: `1px solid ${pal.grid}`,
             fontFamily: FONT_MONO,
-            fontSize: 17,
-            fontWeight: 800,
-            color: "#FECACA",
-            opacity: clamp01(0.4 + phase3 * 0.6),
+            fontSize: 16,
+            fontWeight: 700,
+            color: pal.ink,
+            opacity: clamp01(0.35 + phase3 * 0.65),
           }}
         >
-          NEXT THRESHOLD: HUMAN AI RESEARCHER
+          50% success threshold · multi-step software tasks
         </div>
       </div>
     </div>
   );
 };
 
+/* -------------------------------------------------------------------------- */
+/* 4. Fact-Check Ledger — Honest ✓ / ✗ Journalistic Table (ZERO Fake Bars!)   */
+/* -------------------------------------------------------------------------- */
+
 const FactCheckLedgerView: React.FC<{
+  pal: EditorialPalette;
   mode: "miss" | "hit";
   phase1: number;
   phase2: number;
   phase3: number;
-}> = ({ mode, phase1, phase2, phase3 }) => {
+}> = ({ pal, mode, phase1, phase2, phase3 }) => {
   const rows =
     mode === "miss"
       ? [
           {
-            claim: "US Stock Market +30% Surge",
+            claim: "US stock market +30% surge",
+            forecast: "+30% spike",
             actual: "Single-digit normal gains",
-            pct: 22,
+            verdict: "MISS",
             prog: phase1,
           },
           {
-            claim: "10,000 Protesters in Washington",
-            actual: "Did not materialize on schedule",
-            pct: 12,
+            claim: "10,000 protesters in Washington",
+            forecast: "10,000 march",
+            actual: "Did not happen on cue",
+            verdict: "MISS",
             prog: phase2,
           },
           {
-            claim: "China Formal State Lab Merger",
-            actual: "No rigid timetable merger",
-            pct: 18,
+            claim: "China formal state lab merger",
+            forecast: "Rigid merger",
+            actual: "No formal merger on schedule",
+            verdict: "MISS",
             prog: phase3,
           },
         ]
       : [
           {
-            claim: "Autonomous Coding Agents Explosion",
-            actual: "Arrived right on cue across labs",
-            pct: 92,
+            claim: "Autonomous coding agents wave",
+            forecast: "Major breakout",
+            actual: "Shipped across frontier labs",
+            verdict: "HIT",
             prog: phase1,
           },
           {
-            claim: "Grid Power & Cyber Capabilities",
+            claim: "Grid power & cyber capabilities",
+            forecast: "Sharp climb",
             actual: "Tracked forecast closely",
-            pct: 84,
+            verdict: "HIT",
             prog: phase2,
           },
           {
-            claim: "Frontier Lab Revenue ($35B Forecast)",
-            actual: "Shattered -> $50B+ Annualized",
-            pct: 100,
+            claim: "Top frontier lab revenue (2026)",
+            forecast: "$35B / yr",
+            actual: "$50B+ annualized",
+            verdict: "EXCEEDED",
             prog: phase3,
           },
         ];
 
-  const barColor = mode === "miss" ? COLORS.crimsonInk : "#22C55E";
+  const vColor = mode === "miss" ? "#EF4444" : "#22C55E";
+  const sym = mode === "miss" ? "✗" : "✓";
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 24, position: "relative", zIndex: 2 }}>
+    <div style={{ width: "100%", display: "flex", flexDirection: "column" }}>
+      {/* Editorial Table Column Headers */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1.45fr 0.6fr 1.05fr 0.62fr",
+          gap: 24,
+          paddingBottom: 14,
+          borderBottom: `2px solid ${pal.rule}`,
+          fontFamily: FONT_MONO,
+          fontSize: 16,
+          fontWeight: 800,
+          letterSpacing: "0.14em",
+          color: pal.muted,
+          textTransform: "uppercase",
+        }}
+      >
+        <span>Scenario Claim (Apr 2025)</span>
+        <span>Forecast</span>
+        <span>Observed (Late 2026)</span>
+        <span style={{ textAlign: "right" }}>Status</span>
+      </div>
+
       {rows.map((r, i) => (
         <div
           key={i}
           style={{
-            padding: "18px 24px",
-            borderRadius: 12,
-            backgroundColor: "rgba(255, 255, 255, 0.04)",
-            border: `1.5px solid ${barColor}66`,
+            display: "grid",
+            gridTemplateColumns: "1.45fr 0.6fr 1.05fr 0.62fr",
+            gap: 24,
+            alignItems: "center",
+            padding: "36px 0",
+            borderBottom: `1px solid ${pal.grid}`,
+            opacity: clamp01(0.2 + r.prog * 0.8),
+            transform: `translateY(${((1 - r.prog) * 14).toFixed(1)}px)`,
           }}
         >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 18, marginBottom: 12 }}>
-            <span style={{ fontFamily: FONT_CONDENSED, fontSize: 29, fontWeight: 900, color: "#FFFFFF" }}>
-              {r.claim}
-            </span>
-            <span style={{ fontFamily: FONT_MONO, fontSize: 19, fontWeight: 800, color: barColor, flexShrink: 0, textAlign: "right" }}>
-              {r.actual}
-            </span>
-          </div>
-          <div style={{ height: 20, borderRadius: 10, backgroundColor: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
-            <div
-              style={{
-                width: `${(r.pct * r.prog).toFixed(1)}%`,
-                height: "100%",
-                backgroundColor: barColor,
-              }}
-            />
-          </div>
+          <span style={{ fontFamily: FONT_SERIF, fontSize: 34, fontWeight: 700, color: pal.ink }}>
+            {r.claim}
+          </span>
+          <span style={{ fontFamily: FONT_MONO, fontSize: 22, fontWeight: 700, color: pal.muted }}>
+            {r.forecast}
+          </span>
+          <span style={{ fontFamily: FONT_BODY, fontSize: 25, fontWeight: 700, color: pal.ink }}>
+            {r.actual}
+          </span>
+          <span
+            style={{
+              textAlign: "right",
+              fontFamily: FONT_CONDENSED,
+              fontSize: 34,
+              fontWeight: 900,
+              letterSpacing: "0.06em",
+              color: vColor,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {sym} {r.verdict}
+          </span>
         </div>
       ))}
     </div>
   );
 };
 
+/* -------------------------------------------------------------------------- */
+/* 5. Wharton Field Study — Real Zero-Baseline Vertical Bar Chart (-17%!)     */
+/* -------------------------------------------------------------------------- */
+
 const WhartonBarsView: React.FC<{
-  localFrame: number;
+  pal: EditorialPalette;
   phase1: number;
   phase2: number;
   phase3: number;
   highlightMode: "part1" | "part2" | "full";
-}> = ({ localFrame, phase1, phase2, phase3, highlightMode }) => {
+}> = ({ pal, phase1, phase2, phase3, highlightMode }) => {
   const showCoach = highlightMode !== "part1";
-  const coachReveal = highlightMode === "full" ? phase2 : phase1;
-  const barGlowX = ((localFrame % 75) / 75) * 140 - 20;
+  const baseZeroY = 368; // Crisp 0% baseline axis with generous room below for -17% + group label!
+  const pxPerPct = 2.08; // +127% -> 264px up (y=104); -17% -> 35px down (y=403)
 
   const groups = [
     {
-      name: "NO AI (CONTROL)",
-      practice: "BASELINE",
-      exam: "0% DROP",
-      practiceW: 45 * phase1,
-      examW: 45 * phase1,
-      color: "#94A3B8",
+      label: "No AI (Control)",
+      sub: "Textbook study only",
+      practice: 0,
+      exam: 0,
+      pProg: phase1,
+      eProg: phase1,
+      color: pal.secondary,
+      x: 240,
       visible: true,
     },
     {
-      name: "PLAIN CHATGPT",
-      practice: "+48% PRACTICE",
-      exam: "-17% REAL EXAM",
-      practiceW: 68 * phase1,
-      examW: 32 * phase2,
-      color: COLORS.crimsonInk,
+      label: "Plain ChatGPT",
+      sub: "Instant final answers",
+      practice: 48,
+      exam: -17,
+      pProg: phase1,
+      eProg: phase2,
+      color: pal.accent,
+      x: 690,
       visible: true,
     },
     {
-      name: "AI COACH (HINTS ONLY)",
-      practice: "+127% PRACTICE",
-      exam: "0% EXAM DROP",
-      practiceW: 96 * coachReveal,
-      examW: 82 * (highlightMode === "full" ? phase3 : phase2),
-      color: "#22C55E",
+      label: "AI Coach (Hints)",
+      sub: "Step-by-step guidance",
+      practice: 127,
+      exam: 0,
+      pProg: highlightMode === "full" ? phase2 : phase1,
+      eProg: highlightMode === "full" ? phase3 : phase2,
+      color: pal.positive,
+      x: 1140,
       visible: showCoach,
     },
   ];
 
+  const barW = 104;
+
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 26, position: "relative", zIndex: 2 }}>
-      {groups
-        .filter((g) => g.visible)
-        .map((g, idx) => (
-          <div key={idx} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
-              <span style={{ fontFamily: FONT_CONDENSED, fontSize: 30, fontWeight: 900, color: "#FFFFFF" }}>
-                {g.name}
-              </span>
-              <span style={{ fontFamily: FONT_MONO, fontSize: 19, fontWeight: 900, color: g.color, flexShrink: 0, textAlign: "right" }}>
-                {g.practice} · {g.exam}
-              </span>
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 18 }}>
-              <div style={{ position: "relative", height: 34, borderRadius: 8, backgroundColor: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
-                <div
-                  style={{
-                    width: `${g.practiceW.toFixed(1)}%`,
-                    height: "100%",
-                    background: `linear-gradient(90deg, ${g.color} 0%, ${g.color}dd 100%)`,
-                    position: "relative",
-                    overflow: "hidden",
-                  }}
+    <div style={{ width: "100%" }}>
+      <svg width="100%" height="536" viewBox="0 0 1560 540">
+        {/* Hairline Y-axis ticks */}
+        {[120, 80, 40, 0, -20].map((v) => {
+          const y = baseZeroY - v * pxPerPct;
+          return (
+            <g key={v}>
+              <line
+                x1={110}
+                y1={y}
+                x2={1460}
+                y2={y}
+                stroke={v === 0 ? pal.ink : pal.grid}
+                strokeWidth={v === 0 ? 2.6 : 1.2}
+              />
+              <text
+                x={92}
+                y={y + 6}
+                textAnchor="end"
+                fill={v < 0 ? pal.accent : pal.muted}
+                fontFamily={FONT_MONO}
+                fontSize={19}
+                fontWeight={v === 0 ? 800 : 600}
+              >
+                {v > 0 ? `+${v}%` : `${v}%`}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Legend (top-right, well above +127% peak!) */}
+        <g transform="translate(1060, 14)">
+          <rect x={0} y={0} width={18} height={18} fill={pal.secondary} opacity={0.45} />
+          <text x={28} y={15} fill={pal.ink} fontFamily={FONT_MONO} fontSize={18} fontWeight={700}>
+            PRACTICE SCORE
+          </text>
+          <rect x={210} y={0} width={18} height={18} fill={pal.accent} />
+          <text x={238} y={15} fill={pal.ink} fontFamily={FONT_MONO} fontSize={18} fontWeight={700}>
+            REAL EXAM
+          </text>
+        </g>
+
+        {groups
+          .filter((g) => g.visible)
+          .map((g, idx) => {
+            const pVal = g.practice * g.pProg;
+            const eVal = g.exam * g.eProg;
+            const pH = Math.max(g.practice === 0 ? 4 : 0, Math.abs(pVal) * pxPerPct);
+            const eH = Math.max(g.exam === 0 ? 4 : 0, Math.abs(eVal) * pxPerPct);
+            const pY = pVal >= 0 ? baseZeroY - pH : baseZeroY;
+            const eY = eVal >= 0 ? baseZeroY - eH : baseZeroY;
+
+            return (
+              <g key={idx}>
+                {/* Practice Bar (muted fill) */}
+                <rect x={g.x} y={pY} width={barW} height={pH} fill={g.color} opacity={0.42} />
+                <text
+                  x={g.x + barW / 2}
+                  y={pY - 12}
+                  textAnchor="middle"
+                  fill={pal.ink}
+                  fontFamily={FONT_SERIF}
+                  fontSize={34}
+                  fontWeight={900}
                 >
-                  <div
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      background: `linear-gradient(90deg, transparent ${(barGlowX - 24).toFixed(1)}%, rgba(255,255,255,0.34) ${barGlowX.toFixed(1)}%, transparent ${(barGlowX + 24).toFixed(1)}%)`,
-                    }}
-                  />
-                </div>
-              </div>
-              <div style={{ position: "relative", height: 34, borderRadius: 8, backgroundColor: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
-                <div
-                  style={{
-                    width: `${g.examW.toFixed(1)}%`,
-                    height: "100%",
-                    backgroundColor: idx === 1 ? COLORS.amberWarn : g.color,
-                    position: "relative",
-                    overflow: "hidden",
-                  }}
+                  {g.practice === 0 ? "0%" : `+${Math.round(pVal)}%`}
+                </text>
+
+                {/* Real Exam Bar (solid high-contrast ink) */}
+                <rect x={g.x + barW + 18} y={eY} width={barW} height={eH} fill={g.color} />
+                <text
+                  x={g.x + barW + 18 + barW / 2}
+                  y={eVal < 0 ? eY + eH + 34 : eY - 12}
+                  textAnchor="middle"
+                  fill={eVal < 0 ? pal.accent : g.exam === 0 && g.label.includes("Coach") ? pal.positive : pal.ink}
+                  fontFamily={FONT_SERIF}
+                  fontSize={34}
+                  fontWeight={900}
                 >
-                  <div
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      background: `linear-gradient(90deg, transparent ${(barGlowX - 24).toFixed(1)}%, rgba(255,255,255,0.34) ${barGlowX.toFixed(1)}%, transparent ${(barGlowX + 24).toFixed(1)}%)`,
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        ))}
+                  {g.exam < 0 ? `${Math.round(eVal)}%` : "0% drop"}
+                </text>
+
+                {/* Group Label (safely below -17% readout!) */}
+                <text
+                  x={g.x + barW + 9}
+                  y={490}
+                  textAnchor="middle"
+                  fill={pal.ink}
+                  fontFamily={FONT_BODY}
+                  fontSize={24}
+                  fontWeight={800}
+                >
+                  {g.label}
+                </text>
+                <text
+                  x={g.x + barW + 9}
+                  y={516}
+                  textAnchor="middle"
+                  fill={pal.muted}
+                  fontFamily={FONT_MONO}
+                  fontSize={16}
+                  fontWeight={600}
+                >
+                  {g.sub}
+                </text>
+              </g>
+            );
+          })}
+      </svg>
     </div>
   );
 };
 
-const BusinessDonutView: React.FC<{ phase1: number; phase2: number; phase3: number }> = ({
-  phase1,
-  phase2,
-  phase3,
-}) => {
-  const r = 148;
+/* -------------------------------------------------------------------------- */
+/* 6. Corporate AI Failures — Flat Matte Archival Donut (ZERO Neon Glow!)     */
+/* -------------------------------------------------------------------------- */
+
+const BusinessDonutView: React.FC<{
+  pal: EditorialPalette;
+  phase1: number;
+  phase2: number;
+  phase3: number;
+}> = ({ pal, phase1, phase2, phase3 }) => {
+  const r = 152;
   const c = 2 * Math.PI * r;
   const pct = Math.round(77 * phase1);
   const dash = c * (0.77 * phase1);
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "0.8fr 1.2fr", gap: 32, alignItems: "center", position: "relative", zIndex: 2 }}>
-      <div style={{ display: "flex", justifyContent: "center", alignItems: "center", position: "relative" }}>
-        <svg width={320} height={320} viewBox="0 0 360 360">
-          <circle cx={180} cy={180} r={r} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth={34} />
+    <div style={{ display: "grid", gridTemplateColumns: "0.75fr 1.25fr", gap: 56, alignItems: "center" }}>
+      <div style={{ display: "flex", justifyContent: "center" }}>
+        <svg width={380} height={380} viewBox="0 0 380 380">
+          <circle cx={190} cy={190} r={r} fill="none" stroke={pal.grid} strokeWidth={36} />
           <circle
-            cx={180}
-            cy={180}
+            cx={190}
+            cy={190}
             r={r}
             fill="none"
-            stroke={COLORS.crimsonInk}
-            strokeWidth={34}
-            strokeLinecap="round"
+            stroke={pal.accent}
+            strokeWidth={36}
+            strokeLinecap="butt"
             strokeDasharray={`${dash.toFixed(1)} ${c.toFixed(1)}`}
-            transform="rotate(-90 180 180)"
+            transform="rotate(-90 190 190)"
           />
           <text
-            x={180}
-            y={178}
+            x={190}
+            y={192}
             textAnchor="middle"
-            fill="#FFFFFF"
-            fontFamily={FONT_CONDENSED}
-            fontSize={86}
+            fill={pal.ink}
+            fontFamily={FONT_SERIF}
+            fontSize={96}
             fontWeight={900}
           >
             {pct}%
           </text>
           <text
-            x={180}
-            y={222}
+            x={190}
+            y={236}
             textAnchor="middle"
-            fill={COLORS.tungstenBright}
+            fill={pal.muted}
             fontFamily={FONT_MONO}
-            fontSize={20}
+            fontSize={17}
             fontWeight={800}
+            letterSpacing="0.08em"
           >
             DATA &amp; WORKFLOW
           </text>
         </svg>
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-        <div
-          style={{
-            padding: "16px 22px",
-            borderRadius: 12,
-            backgroundColor: "rgba(225, 14, 14, 0.14)",
-            border: `1.5px solid ${COLORS.crimsonInk}`,
-            opacity: clamp01(0.3 + phase1 * 0.7),
-          }}
-        >
-          <div style={{ fontFamily: FONT_CONDENSED, fontSize: 30, fontWeight: 900, color: "#FFFFFF" }}>
-            77% MESSY DATA &amp; BROKEN WORKFLOWS
+      {/* Crisp hairline-separated editorial list (NO rounded neon boxes!) */}
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        {[
+          {
+            k: "01 · ROOT CAUSE",
+            t: "77% stem from messy data & broken workflows",
+            d: "Failures rarely come from the AI model itself.",
+            color: pal.accent,
+            op: clamp01(0.25 + phase1 * 0.75),
+          },
+          {
+            k: "02 · FIRST MOVE",
+            t: "Fix one boring bottleneck first",
+            d: "Invoices, bookkeeping checks, and routine customer triage.",
+            color: pal.ink,
+            op: phase2,
+          },
+          {
+            k: "03 · GUARDRAIL",
+            t: "Keep humans over money & client trust",
+            d: "Software executes; humans sign off on accountability.",
+            color: pal.positive,
+            op: phase3,
+          },
+        ].map((row, idx) => (
+          <div
+            key={idx}
+            style={{
+              padding: "24px 0",
+              borderBottom: idx < 2 ? `1px solid ${pal.grid}` : "none",
+              opacity: row.op,
+              transform: `translateY(${((1 - row.op) * 10).toFixed(1)}px)`,
+            }}
+          >
+            <div style={{ fontFamily: FONT_MONO, fontSize: 15, fontWeight: 800, letterSpacing: "0.14em", color: row.color }}>
+              {row.k}
+            </div>
+            <div style={{ fontFamily: FONT_SERIF, fontSize: 34, fontWeight: 800, color: pal.ink, marginTop: 4 }}>
+              {row.t}
+            </div>
+            <div style={{ fontFamily: FONT_BODY, fontSize: 22, color: pal.muted, marginTop: 4 }}>
+              {row.d}
+            </div>
           </div>
-          <div style={{ fontFamily: FONT_BODY, fontSize: 19, color: "#FECACA", marginTop: 4 }}>
-            Stanford business research: failures rarely come from the AI model itself.
-          </div>
-        </div>
-
-        <div
-          style={{
-            padding: "16px 22px",
-            borderRadius: 12,
-            backgroundColor: "rgba(20, 214, 198, 0.12)",
-            border: `1.5px solid ${COLORS.cyanTrace}`,
-            opacity: phase2,
-          }}
-        >
-          <div style={{ fontFamily: FONT_CONDENSED, fontSize: 30, fontWeight: 900, color: "#FFFFFF" }}>
-            PICK 1 BORING BOTTLENECK FIRST
-          </div>
-          <div style={{ fontFamily: FONT_BODY, fontSize: 19, color: "#CCFBF1", marginTop: 4 }}>
-            Invoice checks · Bookkeeping errors · Basic customer triage
-          </div>
-        </div>
-
-        <div
-          style={{
-            padding: "14px 22px",
-            borderRadius: 10,
-            backgroundColor: "rgba(240, 192, 96, 0.14)",
-            border: `1.5px solid ${COLORS.tungstenBright}`,
-            fontFamily: FONT_MONO,
-            fontSize: 18,
-            fontWeight: 800,
-            color: COLORS.tungstenBright,
-            opacity: phase3,
-          }}
-        >
-          RULE: KEEP REAL HUMANS IN CHARGE OF MONEY &amp; TRUST
-        </div>
+        ))}
       </div>
     </div>
   );

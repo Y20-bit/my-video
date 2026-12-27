@@ -54,7 +54,7 @@ export const renderAct2Beat = (
           headlineVariant="hero-center"
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "video", src: "ai2027/video/innovation_desk.mp4" },
+            { type: "video", src: "ai2027/video/developer_workspace.mp4" },
             { type: "video", src: "ai2027/video/office_collab_india.mp4" },
           ]}
         />

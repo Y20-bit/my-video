@@ -87,6 +87,50 @@ export const PlaybookCard2D: React.FC<PlaybookCard2DProps> = ({
     xTo: 12,
   });
 
+  // Full-bleed ~2.1s un-obscured footage cutaway on non-CTA Playbook cards (kills 10–13s single-card holds!)
+  const safeDur = Math.max(1, durationFrames);
+  const breathStart = Math.round(safeDur * 0.62);
+  const breathEnd = Math.min(safeDur - 40, breathStart + Math.round(Math.min(126, safeDur * 0.18)));
+  const inMediaBreath = !isWatchNextCta && safeDur >= 340 && localFrame >= breathStart && localFrame < breathEnd;
+  if (inMediaBreath) {
+    const bLocal = localFrame - breathStart;
+    const bDur = Math.max(1, breathEnd - breathStart);
+    const bCut = safeCuts[Math.min(safeCuts.length - 1, 1)];
+    const bDrift = continuousDrift(bLocal, bDur, { scaleFrom: 1.03, scaleTo: 1.10 });
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#07090D", overflow: "hidden" }} data-beat-id={beat.id}>
+        <div style={{ position: "absolute", inset: -24, transform: `scale(${bDrift.scale.toFixed(4)})` }}>
+          {bCut.type === "video" ? (
+            <LoopingVideoClip
+              key={`${beat.id}-breath`}
+              src={bCut.src}
+              startLocal={breathStart}
+              durationFrames={bDur}
+            />
+          ) : (
+            <Img src={staticFile(bCut.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          )}
+        </div>
+        <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.08) 55%, rgba(0,0,0,0.58) 100%)" }} />
+        <div
+          style={{
+            position: "absolute",
+            left: 76,
+            bottom: 58,
+            fontFamily: FONT_MONO,
+            fontSize: 22,
+            fontWeight: 900,
+            letterSpacing: "0.14em",
+            color: "#FFFFFF",
+            textShadow: "0 2px 14px rgba(0,0,0,0.92)",
+          }}
+        >
+          {bCut.caption}
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
   if (isWatchNextCta) {
     const pulse = 0.5 + 0.5 * Math.sin((localFrame / Math.max(1, fps)) * Math.PI * 3.0);
     const ctaSnap = springSnap(localFrame, Math.round(durationFrames * 0.25), fps, {
@@ -339,14 +383,13 @@ export const PlaybookCard2D: React.FC<PlaybookCard2DProps> = ({
                   flex: `0 1 ${cardBasis}`,
                   minWidth: 340,
                   padding: "30px 32px",
-                  borderRadius: 16,
-                  backgroundColor: `rgba(12, 16, 26, ${(0.80 + activeHighlight).toFixed(2)})`,
-                  backdropFilter: "blur(8px)",
-                  borderTop: `5px solid ${accent}`,
-                  borderLeft: "1px solid rgba(255,255,255,0.14)",
-                  borderRight: "1px solid rgba(255,255,255,0.14)",
-                  borderBottom: "1px solid rgba(255,255,255,0.12)",
-                  boxShadow: `0 22px 60px rgba(0,0,0,0.78), 0 0 28px ${accent}22`,
+                  borderRadius: 4,
+                  backgroundColor: `rgba(14, 16, 22, ${(0.88 + activeHighlight * 0.6).toFixed(2)})`,
+                  borderTop: `4px solid ${accent}`,
+                  borderLeft: "1px solid rgba(255,255,255,0.12)",
+                  borderRight: "1px solid rgba(255,255,255,0.12)",
+                  borderBottom: "1px solid rgba(255,255,255,0.10)",
+                  boxShadow: "0 18px 46px rgba(0,0,0,0.72)",
                   opacity: clamp01(0.24 + snap * 0.76),
                   transform: `translateY(${ty.toFixed(1)}px) scale(${(0.95 + 0.05 * snap).toFixed(4)})`,
                   display: "flex",

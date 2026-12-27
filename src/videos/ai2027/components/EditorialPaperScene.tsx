@@ -79,10 +79,24 @@ export const EditorialPaperScene: React.FC<EditorialPaperSceneProps> = ({
     rotateToDeg: 0.7,
   });
 
-  // Dynamic sub-beat camera shift so paper card moves noticeably at s1 and s2
-  const zoomBoost = easeInOutCubic(seg(localFrame, s1, s1 + 42)) * 0.055;
-  const panShiftX = easeInOutCubic(seg(localFrame, s1, s1 + 42)) * -28;
-  const panShiftY = easeInOutCubic(seg(localFrame, s2, s2 + 40)) * -18;
+  // Dynamic sub-beat camera shift so paper card moves noticeably at s1 and s2 (snap-in zoom onto highlight!)
+  const enterT = easeOutCubic(seg(localFrame, 0, 8));
+  const enterBlur = (1 - enterT) * 3.0;
+  const zoomBoost = easeInOutCubic(seg(localFrame, s1 - 8, s1 + 32)) * 0.11;
+  const panShiftX = easeInOutCubic(seg(localFrame, s1 - 8, s1 + 32)) * -32;
+  const panShiftY = easeInOutCubic(seg(localFrame, s2, s2 + 34)) * -20;
+
+  // Full-bleed ~2.1s archival cutaway flash to eliminate 10–13s single-card holds
+  const safeDur = Math.max(1, durationFrames);
+  const flashStart = Math.round(safeDur * 0.60);
+  const flashEnd = Math.min(safeDur - 42, flashStart + Math.round(Math.min(130, safeDur * 0.19)));
+  const inFullCutaway =
+    Boolean(cutawayVideoSrc || cutawayImageSrc) &&
+    safeDur >= 340 &&
+    localFrame >= flashStart &&
+    localFrame < flashEnd;
+  const flashDur = Math.max(1, flashEnd - flashStart);
+  const flashLocal = Math.max(0, localFrame - flashStart);
 
   const ulProg = easeOutCubic(seg(localFrame, 14, Math.max(36, s1)));
   const hlProg = easeOutCubic(seg(localFrame, s1 - 8, s1 + 36));
@@ -100,6 +114,58 @@ export const EditorialPaperScene: React.FC<EditorialPaperSceneProps> = ({
 
   const portraitSnap = springSnap(localFrame, 10, fps, { damping: 18, stiffness: 210 });
 
+  if (inFullCutaway) {
+    const fDrift = continuousDrift(flashLocal, flashDur, { scaleFrom: 1.03, scaleTo: 1.11, xFrom: -12, xTo: 12 });
+    const fEnter = easeOutCubic(seg(flashLocal, 0, 8));
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#07090D", overflow: "hidden" }}>
+        <div
+          style={{
+            position: "absolute",
+            inset: -24,
+            transform: `scale(${fDrift.scale.toFixed(4)}) translateX(${fDrift.x.toFixed(1)}px)`,
+            filter: fEnter < 0.96 ? `blur(${((1 - fEnter) * 4).toFixed(1)}px)` : undefined,
+          }}
+        >
+          {cutawayVideoSrc ? (
+            <LoopingVideoClip
+              src={cutawayVideoSrc}
+              startLocal={flashStart}
+              durationFrames={flashDur}
+              style={{ filter: "contrast(1.06) saturate(1.05)" }}
+            />
+          ) : (
+            <Img
+              src={staticFile(cutawayImageSrc!)}
+              style={{ width: "100%", height: "100%", objectFit: "cover", filter: "contrast(1.06) saturate(1.05)" }}
+            />
+          )}
+        </div>
+        <AbsoluteFill
+          style={{
+            background: "linear-gradient(180deg, rgba(0,0,0,0.08) 45%, rgba(0,0,0,0.62) 100%)",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: 76,
+            bottom: 58,
+            borderLeft: `4px solid ${COLORS.tungstenBright}`,
+            paddingLeft: 18,
+          }}
+        >
+          <div style={{ fontFamily: FONT_MONO, fontSize: 16, fontWeight: 800, letterSpacing: "0.16em", color: COLORS.tungstenBright }}>
+            {editionTag}
+          </div>
+          <div style={{ fontFamily: FONT_SERIF, fontSize: 42, fontWeight: 900, color: "#FFFFFF", textShadow: "0 2px 14px rgba(0,0,0,0.92)" }}>
+            {cutawayCaption}
+          </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
   return (
     <AbsoluteFill
       style={{
@@ -108,6 +174,7 @@ export const EditorialPaperScene: React.FC<EditorialPaperSceneProps> = ({
             ? "radial-gradient(ellipse 90% 85% at 50% 48%, #5D1418 0%, #3E0C0F 58%, #1C0608 100%)"
             : "radial-gradient(ellipse 90% 85% at 50% 48%, #1B2230 0%, #11151E 62%, #0A0C12 100%)",
         overflow: "hidden",
+        filter: enterBlur > 0.2 ? `blur(${enterBlur.toFixed(1)}px)` : undefined,
       }}
     >
       {/* Textured desk background */}

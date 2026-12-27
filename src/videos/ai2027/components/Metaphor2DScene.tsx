@@ -198,6 +198,50 @@ export const Metaphor2DScene: React.FC<Metaphor2DSceneProps> = ({
   const hasOpaqueFullBleedStage =
     variant === "lily-pond" || variant === "road-fork" || variant === "two-endings-fork";
 
+  // Full-bleed ~2.1s real-footage breath cutaway on long non-opaque metaphor stages (kills 11–14s static holds!)
+  const safeDur = Math.max(1, durationFrames);
+  const mBreathStart = Math.round(safeDur * 0.58);
+  const mBreathEnd = Math.min(safeDur - 42, mBreathStart + Math.round(Math.min(126, safeDur * 0.19)));
+  const inMetaphorBreath = !hasOpaqueFullBleedStage && safeDur >= 340 && localFrame >= mBreathStart && localFrame < mBreathEnd;
+  if (inMetaphorBreath) {
+    const mbLocal = localFrame - mBreathStart;
+    const mbDur = Math.max(1, mBreathEnd - mBreathStart);
+    const mbVid = secondaryVideoSrc ?? bgVid;
+    const mbDrift = continuousDrift(mbLocal, mbDur, { scaleFrom: 1.03, scaleTo: 1.11 });
+    return (
+      <AbsoluteFill style={{ backgroundColor: "#07090D", overflow: "hidden" }} data-beat-id={beat.id}>
+        <div style={{ position: "absolute", inset: -24, transform: `scale(${mbDrift.scale.toFixed(4)})` }}>
+          <LoopingVideoClip
+            key={`${beat.id}-mbreath`}
+            src={mbVid}
+            startLocal={mBreathStart}
+            durationFrames={mbDur}
+            style={{ filter: "contrast(1.06) saturate(1.06)" }}
+          />
+        </div>
+        <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.05) 45%, rgba(0,0,0,0.48) 100%)" }} />
+        <div
+          style={{
+            position: "absolute",
+            left: 78,
+            bottom: 64,
+            fontFamily: FONT_MONO,
+            fontSize: 22,
+            fontWeight: 900,
+            letterSpacing: "0.14em",
+            color: "#FFFFFF",
+            textShadow: "0 2px 14px rgba(0,0,0,0.92)",
+          }}
+        >
+          {kicker || headline}
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  // Dynamic stage zoom shifting smoothly at s1 so metaphor graphics feel actively directed
+  const metaZoomBoost = hasOpaqueFullBleedStage ? 0 : easeInOutCubic(seg(localFrame, s1, s1 + 40)) * 0.065;
+
   return (
     <AbsoluteFill style={{ backgroundColor: "#0C1018", overflow: "hidden" }} data-beat-id={beat.id}>
       {!hasOpaqueFullBleedStage && (
@@ -222,7 +266,7 @@ export const Metaphor2DScene: React.FC<Metaphor2DSceneProps> = ({
       {/* Interactive 2D Metaphor Stage */}
       <AbsoluteFill
         style={{
-          transform: `translate3d(${drift.x.toFixed(1)}px, ${drift.y.toFixed(1)}px, 0) scale(${drift.scale.toFixed(4)})`,
+          transform: `translate3d(${drift.x.toFixed(1)}px, ${drift.y.toFixed(1)}px, 0) scale(${(drift.scale + metaZoomBoost).toFixed(4)})`,
         }}
       >
         {variant === "cursor-workspace" && (
@@ -323,10 +367,10 @@ const CursorWorkspaceStage: React.FC<{
               top: app.y,
               width: 440,
               height: 220,
-              borderRadius: 12,
-              backgroundColor: active ? "rgba(16, 22, 34, 0.94)" : "rgba(14, 18, 26, 0.72)",
-              border: `2.5px solid ${idx === targetIdx ? app.color : "rgba(255,255,255,0.18)"}`,
-              boxShadow: idx === targetIdx ? `0 20px 52px rgba(0,0,0,0.8), 0 0 28px ${app.color}44` : "0 16px 38px rgba(0,0,0,0.65)",
+              borderRadius: 4,
+              backgroundColor: active ? "rgba(14, 18, 26, 0.94)" : "rgba(14, 16, 22, 0.78)",
+              border: `2px solid ${idx === targetIdx ? app.color : "rgba(255,255,255,0.16)"}`,
+              boxShadow: "0 16px 38px rgba(0,0,0,0.68)",
               padding: "18px 22px",
               opacity: clamp01(0.75 + p1 * 0.25),
               transform: `scale(${(idx === targetIdx ? 1.02 + 0.015 * Math.sin(localFrame * 0.14) : 1).toFixed(4)})`,
@@ -863,10 +907,10 @@ const RsiLoopStage: React.FC<{
               top: n.y,
               width: 520,
               padding: "24px 30px",
-              borderRadius: 14,
-              backgroundColor: active ? "rgba(62, 12, 18, 0.94)" : "rgba(12, 16, 26, 0.9)",
-              border: `2.5px solid ${active ? COLORS.crimsonInk : COLORS.tungstenBright}`,
-              boxShadow: active ? "0 20px 56px rgba(225,14,14,0.38)" : "0 18px 46px rgba(0,0,0,0.78)",
+              borderRadius: 4,
+              backgroundColor: active ? "rgba(56, 14, 18, 0.94)" : "rgba(14, 16, 22, 0.92)",
+              border: `2px solid ${active ? COLORS.crimsonInk : COLORS.tungstenBright}`,
+              boxShadow: "0 18px 46px rgba(0,0,0,0.78)",
               opacity: clamp01(0.75 + p1 * 0.25),
             }}
           >
@@ -951,10 +995,10 @@ const CapabilityLadderStage: React.FC<{
             style={{
               marginLeft: i * 110,
               padding: "24px 36px",
-              borderRadius: 14,
-              backgroundColor: r.active ? "rgba(16, 20, 32, 0.94)" : "rgba(14, 18, 28, 0.78)",
-              border: `2.5px solid ${r.active ? r.color : "rgba(255,255,255,0.28)"}`,
-              boxShadow: r.active ? `0 20px 54px rgba(0,0,0,0.82), 0 0 28px ${r.color}33` : "0 12px 32px rgba(0,0,0,0.5)",
+              borderRadius: 4,
+              backgroundColor: r.active ? "rgba(16, 18, 26, 0.95)" : "rgba(14, 16, 22, 0.80)",
+              border: `2px solid ${r.active ? r.color : "rgba(255,255,255,0.22)"}`,
+              boxShadow: "0 16px 40px rgba(0,0,0,0.70)",
               opacity: clamp01(0.75 + p1 * 0.25),
             }}
           >
