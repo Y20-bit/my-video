@@ -121,7 +121,7 @@ export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }
       transitionIn: "cut",
       render: (lf, d) => (
         <AiPromptBoxV4
-          backdropVideoSrc="ai2027/video/flow_a1_04_digital_worker.mp4"
+          backdropVideoSrc="ai2027/video/developer_workspace.mp4"
           promptText="Analyze Q4 finances, draft the deck, and email the team"
           localFrame={lf}
           durationFrames={d}
@@ -190,7 +190,7 @@ export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }
       transitionFrames: 10,
       render: (lf, d) => (
         <AuthenticPressCard
-          backdropVideoSrc="ai2027/video/flow_a1_03_stock_crash.mp4"
+          backdropVideoSrc="ai2027/video/control_room_screens.mp4"
           localFrame={lf}
           durationFrames={d}
           theme="light"
@@ -220,7 +220,7 @@ export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }
           variant="imf-split-bar"
           kicker="IMF ANALYSIS"
           title="GLOBAL JOB EXPOSURE TO AI"
-          backdropVideoSrc="ai2027/video/flow_a1_03_stock_crash.mp4"
+          backdropVideoSrc="ai2027/video/earth_night_lights.mp4"
         />
       ),
     },
@@ -258,11 +258,11 @@ export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }
       transitionIn: "cut",
       render: (lf, d) => (
         <FullBleedVideoShot
-          src="ai2027/video/flow_a1_04_digital_worker.mp4"
+          src="ai2027/video/innovation_desk.mp4"
           localFrame={lf}
           durationFrames={d}
-          scaleFrom={1.06}
-          scaleTo={1.12}
+          scaleFrom={1.04}
+          scaleTo={1.10}
           bareWord={{ text: "12 MONTHS", font: "serif", size: 88, position: "top-left", appearLocal: 4 }}
         />
       ),
@@ -307,11 +307,11 @@ export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }
       transitionIn: "cut",
       render: (lf, d) => (
         <FullBleedVideoShot
-          src="ai2027/video/flow_a1_06_window_future.mp4"
+          src="ai2027/video/city_hyperlapse.mp4"
           localFrame={lf}
           durationFrames={d}
-          scaleFrom={1.04}
-          scaleTo={1.12}
+          scaleFrom={1.02}
+          scaleTo={1.10}
         />
       ),
     },
@@ -518,11 +518,11 @@ export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }
       transitionIn: "cut",
       render: (lf, d) => (
         <FullBleedVideoShot
-          src="ai2027/video/flow_a1_11_thumb_scroll.mp4"
+          src="ai2027/video/cityscape_dusk.mp4"
           localFrame={lf}
           durationFrames={d}
-          scaleFrom={1.06}
-          scaleTo={1.14}
+          scaleFrom={1.02}
+          scaleTo={1.10}
         />
       ),
     },
@@ -689,7 +689,7 @@ export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }
       transitionFrames: 10,
       render: (lf, d) => (
         <FullBleedVideoShot
-          src="ai2027/video/flow_a1_04_digital_worker.mp4"
+          src="ai2027/video/datacenter_corridor.mp4"
           localFrame={lf}
           durationFrames={d}
           scaleFrom={1.0}
@@ -705,11 +705,11 @@ export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }
       transitionIn: "cut",
       render: (lf, d) => (
         <FullBleedVideoShot
-          src="ai2027/video/flow_a1_03_stock_crash.mp4"
+          src="ai2027/video/night_aerial_city.mp4"
           localFrame={lf}
           durationFrames={d}
-          scaleFrom={1.08}
-          scaleTo={1.15}
+          scaleFrom={1.04}
+          scaleTo={1.12}
         />
       ),
     },
@@ -722,12 +722,12 @@ export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }
       transitionFrames: 10,
       render: (lf, d) => (
         <FullBleedVideoShot
-          src="ai2027/video/flow_a1_01_monolith.mp4"
+          src="ai2027/video/earth_orbit_4k.mp4"
           localFrame={lf}
           durationFrames={d}
-          scaleFrom={1.06}
-          scaleTo={1.16}
-          bareWord={{ text: "ACT I", font: "serif", size: 96, position: "center", appearLocal: 68 }}
+          scaleFrom={1.02}
+          scaleTo={1.10}
+          bareWord={{ text: "ACT I", font: "serif", size: 112, position: "center", appearLocal: 68 }}
         />
       ),
     },
