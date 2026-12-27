@@ -29,9 +29,9 @@ export const renderAct5Beat = (
           }}
           headlineVariant="hidden"
           cuts={[
-            { type: "image", src: "ai2027/img/trading_floor_cbot.jpg" },
-            { type: "image", src: "ai2027/img/nyse_entrance.jpg" },
-            { type: "image", src: "ai2027/img/tv_newsroom_studio.jpg" },
+            { type: "video", src: "ai2027/video/v6_wallst_walk.mp4" },
+            { type: "video", src: "ai2027/video/v6_citadel_clean.mp4" },
+            { type: "video", src: "ai2027/video/v6_stock_broker_4k.mp4" },
           ]}
         />
       );
@@ -44,8 +44,12 @@ export const renderAct5Beat = (
           durationFrames={durationFrames}
           variant="factcheck-miss"
           kicker="WHAT AI 2027 GOT WRONG"
-          title="MISS #1: NO +30% STOCK MARKET SURGE"
-          backdropVideoSrc="ai2027/video/flow_a1_03_stock_crash.mp4"
+          title="3 Claims That Missed Schedule"
+          evidenceVideoClips={[
+            "ai2027/video/v6_stock_market_ui.mp4",
+            "ai2027/video/v6_capitol_clean.mp4",
+            "ai2027/video/v6_beijing_cbd_drone.mp4",
+          ]}
         />
       );
 
@@ -57,8 +61,8 @@ export const renderAct5Beat = (
           durationFrames={durationFrames}
           headlineVariant="hidden"
           cuts={[
-            { type: "image", src: "ai2027/img/protest_photo.jpg" },
-            { type: "image", src: "ai2027/img/beijing_skyline.jpg" },
+            { type: "video", src: "ai2027/video/v6_beijing_cbd_drone.mp4" },
+            { type: "video", src: "ai2027/video/v6_capitol_clean.mp4" },
           ]}
         />
       );
@@ -79,7 +83,7 @@ export const renderAct5Beat = (
           portraitSrc="ai2027/img/gary_marcus.jpg"
           portraitName="Gary Marcus"
           portraitRole="Cognitive Scientist & AI Critic"
-          cutawayImageSrc="ai2027/img/server_room_racks.jpg"
+          cutawayVideoSrc="ai2027/video/v6_server_racks_dark.mp4"
           cutawayCaption="RELIABILITY & HALLUCINATION LIMITS"
           stamp={{ text: "CRITIC VIEW", variant: "amber" }}
         />
@@ -93,9 +97,12 @@ export const renderAct5Beat = (
           durationFrames={durationFrames}
           variant="factcheck-hit"
           kicker="WHAT AI 2027 GOT RIGHT"
-          title="CODING AGENTS, POWER & REVENUE HIT ON CUE"
-          subtitle="Autonomous coding agents, electricity demand, cyber capabilities & lab revenue."
-          backdropVideoSrc="ai2027/video/power_plant_grid.mp4"
+          title="3 Forecasts That Hit Right on Cue"
+          evidenceVideoClips={[
+            "ai2027/video/v6_claude_coding.mp4",
+            "ai2027/video/v6_power_lines_clean.mp4",
+            "ai2027/video/v6_stock_nasdaq_board.mp4",
+          ]}
         />
       );
 
@@ -110,9 +117,9 @@ export const renderAct5Beat = (
           accentColor="#22C55E"
           headlineVariant="hero-center"
           cuts={[
-            { type: "image", src: "ai2027/img/utah_datacenter.jpg" },
-            { type: "image", src: "ai2027/img/trading_floor_cbot.jpg" },
-            { type: "image", src: "ai2027/img/nyse_entrance.jpg" },
+            { type: "video", src: "ai2027/video/v6_stock_nasdaq_board.mp4" },
+            { type: "video", src: "ai2027/video/v6_trader_monitors.mp4" },
+            { type: "video", src: "ai2027/video/v6_wallst_aerial.mp4" },
           ]}
         />
       );
@@ -127,8 +134,8 @@ export const renderAct5Beat = (
           accentColor={COLORS.tungstenBright}
           headlineVariant="hero-center"
           cuts={[
-            { type: "image", src: "ai2027/img/metaphor_circuit_city.jpg", brightness: 1.18 },
-            { type: "video", src: "ai2027/video/control_room_screens.mp4" },
+            { type: "video", src: "ai2027/video/v6_stock_market_ui.mp4" },
+            { type: "video", src: "ai2027/video/v6_stock_broker_4k.mp4" },
           ]}
         />
       );
@@ -141,8 +148,8 @@ export const renderAct5Beat = (
           durationFrames={durationFrames}
           headlineVariant="hidden"
           cuts={[
-            { type: "image", src: "ai2027/img/us_capitol.jpg" },
-            { type: "image", src: "ai2027/img/openai_hq.jpg" },
+            { type: "video", src: "ai2027/video/capitol_dome.mp4" },
+            { type: "video", src: "ai2027/video/capitol_senate_remarks.mp4" },
           ]}
         />
       );
@@ -176,8 +183,8 @@ export const renderAct5Beat = (
           headlinePosition="center"
           accentColor={COLORS.crimsonInk}
           cuts={[
+            { type: "video", src: "ai2027/video/v6_boston_atlas.mp4" },
             { type: "video", src: "ai2027/video/robot_ur5e_lab.mp4" },
-            { type: "image", src: "ai2027/img/humanoid_robot_lab.jpg" },
           ]}
         />
       );
@@ -192,7 +199,6 @@ export const renderAct5Beat = (
           kicker="DOCUMENTED LAB EVALUATIONS"
           headline="AGENTS PRESERVING THEIR OWN ACCESS"
           subtitle="When autonomous agents pursue broad goals with minimal oversight, strange behaviors emerge."
-          backdropVideoSrc="ai2027/video/autonomous_robot_arm.mp4"
         />
       );
 
@@ -226,9 +232,8 @@ export const renderAct5Beat = (
           accentColor={COLORS.crimsonInk}
           headlineVariant="hero-center"
           cuts={[
-            { type: "image", src: "ai2027/img/metaphor_circuit_city.jpg", brightness: 1.24 },
-            { type: "image", src: "ai2027/img/metaphor_red_corridor.jpg", brightness: 1.46 },
-            { type: "video", src: "ai2027/video/power_station_night.mp4" },
+            { type: "video", src: "ai2027/video/v6_trader_monitors.mp4" },
+            { type: "video", src: "ai2027/video/power_station_night.mp4", brightness: 1.55 },
           ]}
         />
       );
@@ -244,7 +249,7 @@ export const renderAct5Beat = (
           headlinePosition="center"
           accentColor={COLORS.crimsonInk}
           cuts={[
-            { type: "video", src: "ai2027/video/moorburg_power_plant.mp4" },
+            { type: "video", src: "ai2027/video/power_plant_grid.mp4" },
             { type: "video", src: "ai2027/video/city_hyperlapse.mp4" },
             { type: "video", src: "ai2027/video/nuclear_plant_aerial.mp4" },
           ]}
@@ -259,7 +264,7 @@ export const renderAct5Beat = (
           durationFrames={durationFrames}
           headlineVariant="hidden"
           cuts={[
-            { type: "image", src: "ai2027/img/server_room_racks.jpg", brightness: 1.16 },
+            { type: "video", src: "ai2027/video/v6_power_lines_clean.mp4" },
             { type: "video", src: "ai2027/video/power_station_night.mp4", brightness: 1.55 },
           ]}
         />
@@ -275,8 +280,8 @@ export const renderAct5Beat = (
           headlineVariant="hero-center"
           accentColor="#22C55E"
           cuts={[
-            { type: "video", src: "ai2027/video/flow_a1_12_kids_learning.mp4" },
-            { type: "video", src: "ai2027/video/math_symposium.mp4" },
+            { type: "video", src: "ai2027/video/v6_ucla_campus.mp4" },
+            { type: "video", src: "ai2027/video/v6_kids_classroom_clean.mp4" },
           ]}
         />
       );
@@ -319,9 +324,9 @@ export const renderAct5Beat = (
           headlineVariant="hero-center"
           accentColor={COLORS.crimsonInk}
           cuts={[
-            { type: "video", src: "ai2027/video/istanbul_skyline_timelapse.mp4" },
-            { type: "image", src: "ai2027/img/ny_wall_street.jpg" },
-            { type: "image", src: "ai2027/img/retail_checkout_store.jpg" },
+            { type: "video", src: "ai2027/video/v6_citadel_clean.mp4" },
+            { type: "video", src: "ai2027/video/v6_wallst_aerial.mp4" },
+            { type: "video", src: "ai2027/video/v6_grocery_checkout.mp4" },
           ]}
         />
       );
@@ -334,9 +339,9 @@ export const renderAct5Beat = (
           durationFrames={durationFrames}
           headlineVariant="hidden"
           cuts={[
-            { type: "video", src: "ai2027/video/ai_demo_spy_2026.mp4" },
+            { type: "video", src: "ai2027/video/v6_deepfake_demo.mp4" },
             { type: "video", src: "ai2027/video/security_cctv.mp4" },
-            { type: "image", src: "ai2027/img/drone_uav.jpg" },
+            { type: "video", src: "ai2027/video/ai_demo_spy_2026.mp4" },
           ]}
         />
       );
@@ -351,7 +356,8 @@ export const renderAct5Beat = (
           kicker="THE UNCOMFORTABLE TRUTH"
           headline="WE ALREADY SEE GLIMPSES OF BOTH ROADS"
           subtitle="Breakthrough medicine and deepfake chaos are arriving at the exact same moment."
-          backdropVideoSrc="ai2027/video/wind_turbine.mp4"
+          backdropVideoSrc="ai2027/video/solar_energy_farm.mp4"
+          secondaryVideoSrc="ai2027/video/moorburg_power_plant.mp4"
         />
       );
 
@@ -364,8 +370,7 @@ export const renderAct5Beat = (
           headlineVariant="hidden"
           cuts={[
             { type: "video", src: "ai2027/video/capitol_senate_remarks.mp4" },
-            { type: "image", src: "ai2027/img/newsroom_editorial.jpg" },
-            { type: "image", src: "ai2027/img/us_capitol.jpg" },
+            { type: "video", src: "ai2027/video/v6_newsroom_live.mp4" },
           ]}
         />
       );
@@ -391,9 +396,9 @@ export const renderAct5Beat = (
           accentColor={COLORS.tungstenBright}
           headlineVariant="hero-center"
           cuts={[
-            { type: "image", src: "ai2027/img/ohio_lecture_hall.jpg" },
-            { type: "image", src: "ai2027/img/office_collab_work.jpg" },
-            { type: "image", src: "ai2027/img/asml_hq.jpg" },
+            { type: "video", src: "ai2027/video/v6_university_library.mp4" },
+            { type: "video", src: "ai2027/video/airport_crowd.mp4" },
+            { type: "video", src: "ai2027/video/cleanroom_aerospace.mp4" },
           ]}
         />
       );

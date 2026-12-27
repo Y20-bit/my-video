@@ -166,13 +166,16 @@ export const EditorialPaperScene: React.FC<EditorialPaperSceneProps> = ({
     );
   }
 
+  // Subtle warm dark studio desk backdrop (replaces loud muddy crimson vignette)
+  const deskBg =
+    deskTheme === "crimson"
+      ? "radial-gradient(ellipse 92% 86% at 50% 48%, #26191B 0%, #160F11 58%, #0B080A 100%)"
+      : "radial-gradient(ellipse 92% 86% at 50% 48%, #1C2330 0%, #11151E 62%, #090B10 100%)";
+
   return (
     <AbsoluteFill
       style={{
-        background:
-          deskTheme === "crimson"
-            ? "radial-gradient(ellipse 90% 85% at 50% 48%, #5D1418 0%, #3E0C0F 58%, #1C0608 100%)"
-            : "radial-gradient(ellipse 90% 85% at 50% 48%, #1B2230 0%, #11151E 62%, #0A0C12 100%)",
+        background: deskBg,
         overflow: "hidden",
         filter: enterBlur > 0.2 ? `blur(${enterBlur.toFixed(1)}px)` : undefined,
       }}

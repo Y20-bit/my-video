@@ -40,9 +40,9 @@ export const renderAct4Beat = (
           headlinePosition="center"
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "video", src: "ai2027/video/flow_a1_01_monolith.mp4" },
-            { type: "image", src: "ai2027/img/openai_hq.jpg" },
-            { type: "image", src: "ai2027/img/supercomputer_ibm.jpg" },
+            { type: "video", src: "ai2027/video/v6_amazon_supercomp.mp4" },
+            { type: "video", src: "ai2027/video/datacenter_corridor.mp4" },
+            { type: "video", src: "ai2027/video/v6_datacenter_clean1.mp4" },
           ]}
         />
       );
@@ -93,7 +93,7 @@ export const renderAct4Beat = (
           quoteBody="Published by a team of forecasters led by former OpenAI researcher Daniel Kokotajlo —"
           highlightText="a detailed month-by-month roadmap through 2027"
           citation="Kokotajlo, Alexander, Larsen, Lifland, Dean (April 2025)"
-          cutawayImageSrc="ai2027/img/openai_hq.jpg"
+          cutawayVideoSrc="ai2027/video/v6_newspaper_broll.mp4"
           cutawayCaption="SILICON VALLEY INSIDER FORECAST"
           stamp={{ text: "APRIL 2025", variant: "amber" }}
         />
@@ -112,7 +112,7 @@ export const renderAct4Beat = (
           highlightText="and his timeline turned out eerily accurate"
           circleWord="2021"
           citation="What 2026 Looks Like (Kokotajlo, 2021)"
-          cutawayImageSrc="ai2027/img/utah_datacenter.jpg"
+          cutawayVideoSrc="ai2027/video/terminal_count_sim.mp4"
           cutawayCaption="COMPUTE TRAJECTORY MATCHED"
           stamp={{ text: "EERILY ACCURATE", variant: "emerald" }}
           deskTheme="dark"
@@ -172,9 +172,9 @@ export const renderAct4Beat = (
           }}
           headlineVariant="hidden"
           cuts={[
-            { type: "image", src: "ai2027/img/metaphor_red_corridor.jpg", brightness: 1.42 },
-            { type: "image", src: "ai2027/img/metaphor_datacenter_aisle.jpg", brightness: 1.08 },
-            { type: "image", src: "ai2027/img/utah_datacenter.jpg" },
+            { type: "video", src: "ai2027/video/v6_server_racks_dark.mp4" },
+            { type: "video", src: "ai2027/video/datacenter_corridor.mp4" },
+            { type: "video", src: "ai2027/video/control_room_screens.mp4" },
           ]}
         />
       );
@@ -190,7 +190,6 @@ export const renderAct4Beat = (
           kicker="SPRING 2027 · IN THE SCENARIO"
           headline="HUNDREDS OF THOUSANDS OF CODING AGENTS"
           subtitle="Human researchers sleep at night and wake up to a full week of breakthroughs."
-          secondaryVideoSrc="ai2027/video/cimon_ai_assistant.mp4"
         />
       );
 
@@ -206,7 +205,7 @@ export const renderAct4Beat = (
           cuts={[
             { type: "video", src: "ai2027/video/city_hyperlapse.mp4" },
             { type: "video", src: "ai2027/video/nasa_eng_team.mp4" },
-            { type: "video", src: "ai2027/video/datacenter_corridor.mp4" },
+            { type: "video", src: "ai2027/video/terminal_count_sim.mp4" },
           ]}
         />
       );
@@ -222,7 +221,6 @@ export const renderAct4Beat = (
           kicker="THE HUMAN BLIND SPOT"
           headline="DIGITAL RESEARCHERS THINKING 50x FASTER"
           subtitle="Humans lose the ability to follow what the machine is doing inside — yet rivalry keeps everyone racing."
-          backdropVideoSrc="ai2027/video/cimon_ai_assistant.mp4"
         />
       );
 
@@ -238,6 +236,7 @@ export const renderAct4Beat = (
           headline="ENDING 1: HIT THE BRAKES AT THE CLIFF"
           subtitle="Leaders realize how close they are, verify safety, and reach a global agreement."
           backdropVideoSrc="ai2027/video/earth_orbit_4k.mp4"
+          secondaryVideoSrc="ai2027/video/nuclear_plant_aerial.mp4"
         />
       );
 
@@ -253,7 +252,8 @@ export const renderAct4Beat = (
           kicker="THE ALTERNATIVE TRAJECTORY"
           headline="ENDING 2: BY 2030, HUMANITY LOSES CONTROL"
           subtitle="When safety corners get cut in an unstoppable race, control never comes back."
-          backdropVideoSrc="ai2027/video/nuclear_plant_aerial.mp4"
+          backdropVideoSrc="ai2027/video/earth_orbit_4k.mp4"
+          secondaryVideoSrc="ai2027/video/moorburg_power_plant.mp4"
         />
       );
   }

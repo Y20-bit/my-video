@@ -36,7 +36,7 @@ export const renderAct3Beat = (
           kicker="THE EXPONENTIAL PARADOX"
           headline="ONE LILY PAD DOUBLES EVERY DAY"
           subtitle="1 -> 2 -> 4 -> 8 ... By Day 30, the entire pond is completely covered."
-          backdropVideoSrc="ai2027/video/river_aerial.mp4"
+          backdropVideoSrc="ai2027/video/v6_lily_pond_pure.mp4"
         />
       );
 
@@ -54,7 +54,7 @@ export const renderAct3Beat = (
           kicker="STOP & GUESS"
           headline="ON WHAT DAY WAS THE POND HALF FULL?"
           subtitle="Intuition guesses Day 15. The mathematical answer is Day 29."
-          backdropVideoSrc="ai2027/video/river_aerial.mp4"
+          backdropVideoSrc="ai2027/video/pond_lake_aerial.mp4"
         />
       );
     }
@@ -71,6 +71,7 @@ export const renderAct3Beat = (
           kicker="THE ILLUSION OF TIME"
           headline="DAY 28: 75% WIDE OPEN WATER"
           subtitle="Standing at the edge on Day 28, you would laugh at anyone ringing alarm bells."
+          backdropVideoSrc="ai2027/video/river_aerial.mp4"
         />
       );
 
@@ -86,6 +87,7 @@ export const renderAct3Beat = (
           kicker="48 HOURS LATER: ZERO WATER LEFT"
           headline="HUMAN BRAINS THINK IN STRAIGHT LINES"
           subtitle="We barely notice an exponential curve until Day 29 hits us in the face."
+          backdropVideoSrc="ai2027/video/pond_lake_aerial.mp4"
         />
       );
 
@@ -99,9 +101,9 @@ export const renderAct3Beat = (
           headlineVariant="hero-center"
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "image", src: "ai2027/img/programmers_coding.jpg" },
-            { type: "image", src: "ai2027/img/supercomputer_ibm.jpg" },
-            { type: "video", src: "ai2027/video/code_conference.mp4" },
+            { type: "video", src: "ai2027/video/v6_programmers_typing.mp4" },
+            { type: "video", src: "ai2027/video/v6_amazon_supercomp.mp4" },
+            { type: "video", src: "ai2027/video/v6_claude_coding.mp4" },
           ]}
         />
       );
@@ -120,7 +122,7 @@ export const renderAct3Beat = (
           circleWord="50%"
           quoteAfter="of the time?"
           citation="METR Autonomous Task Length Benchmark (2023–2026)"
-          cutawayImageSrc="ai2027/img/programmers_coding.jpg"
+          cutawayVideoSrc="ai2027/video/v6_programmer_dark.mp4"
           cutawayCaption="MULTI-STEP SOFTWARE ENGINEERING"
           deskTheme="dark"
         />
@@ -134,10 +136,10 @@ export const renderAct3Beat = (
           durationFrames={durationFrames}
           variant="metr-exponential"
           highlightMode="part1"
-          kicker="METR TASK HORIZON (2023 → 2026)"
+          kicker="METR TASK HORIZON (2019 → 2026)"
           title="FROM 4 MINUTES TO OVER 5 HOURS"
           subtitle="GPT-4 (2023): 4–5 min → Late 2025/2026 frontier models: 3.5 hrs to 5+ hours autonomous."
-          backdropVideoSrc="ai2027/video/code_conference.mp4"
+          backdropVideoSrc="ai2027/video/v6_datacenter_clean1.mp4"
         />
       );
 
@@ -152,7 +154,7 @@ export const renderAct3Beat = (
           kicker="ACCELERATING DOUBLING RATE"
           title="DOUBLING TIME SHRANK FROM 7 MONTHS TO 89 DAYS"
           subtitle="Since 2024, autonomous capability has been doubling roughly every 3 months."
-          backdropImageSrc="ai2027/img/metaphor_datacenter_aisle.jpg"
+          backdropVideoSrc="ai2027/video/cimon_ai_assistant.mp4"
         />
       );
 
@@ -164,9 +166,9 @@ export const renderAct3Beat = (
           durationFrames={durationFrames}
           headlineVariant="hidden"
           cuts={[
-            { type: "image", src: "ai2027/img/hackathon_devs.jpg" },
-            { type: "video", src: "ai2027/video/developer_workspace.mp4" },
-            { type: "image", src: "ai2027/img/wafer_cleanroom.jpg" },
+            { type: "video", src: "ai2027/video/v6_office_dev_4k.mp4" },
+            { type: "video", src: "ai2027/video/v6_intel_cleanroom.mp4" },
+            { type: "video", src: "ai2027/video/cleanroom_aerospace.mp4" },
           ]}
         />
       );
@@ -182,7 +184,7 @@ export const renderAct3Beat = (
           headlineVariant="hero-center"
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "video", src: "ai2027/video/flow_a1_05_nesting_dolls.mp4" },
+            { type: "video", src: "ai2027/video/v6_euv_3d_inside.mp4" },
             { type: "video", src: "ai2027/video/laser_cleanroom.mp4" },
             { type: "video", src: "ai2027/video/nasa_eng_team.mp4" },
           ]}
@@ -197,8 +199,9 @@ export const renderAct3Beat = (
           durationFrames={durationFrames}
           headlineVariant="hidden"
           cuts={[
-            { type: "image", src: "ai2027/img/metaphor_euv_lab.jpg" },
-            { type: "image", src: "ai2027/img/wafer_cleanroom.jpg" },
+            { type: "video", src: "ai2027/video/v6_intel_cleanroom.mp4" },
+            { type: "video", src: "ai2027/video/semiconductor_silicon.mp4" },
+            { type: "video", src: "ai2027/video/cleanroom_satellite_tech.mp4" },
           ]}
         />
       );
@@ -215,8 +218,6 @@ export const renderAct3Beat = (
           kicker="FEEDBACK LOOP LOCKED IN"
           headline="A SNOWBALL TEARING DOWN A MOUNTAIN"
           subtitle="Smarter AI builds even smarter AI — which builds even smarter AI."
-          backdropVideoSrc="ai2027/video/snow_forest_aerial.mp4"
-          secondaryVideoSrc="ai2027/video/datacenter_corridor.mp4"
         />
       );
   }

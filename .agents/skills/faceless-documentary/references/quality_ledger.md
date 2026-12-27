@@ -9,14 +9,13 @@ Read **before** every new documentary, Short, or V+1 remake. Update **after** ev
 - **Charts:** Zero AI-box rounded neon cards, zero `sweepPct` plastic sheen, zero invented progress bars — FT/Vox matte editorial styling + direct annotations + source footer + camera zoom/pan along data.
 - **3D:** Cinema-grade only (volumetric lighting, PBR materials, depth-of-field, curved camera easing); never cheap/toy primitives.
 
-## Open Next-Video Targets (Beat V4 Full `97b096f`)
-1. **Replace `ChartMotion2D.tsx` AI-box charts with an FT/Vox print-editorial chart engine:** Matte warm paper (`#F4EFE6`) or matte charcoal (`#111317`) + subtle grain, hairline horizontal gridlines, 1 accent color, direct curve annotations, serif takeaway headline, `Source:` footer, honest `✓ / ✗` tables (no invented `pct` bars), and progressive camera zoom/pan + `2–3 s` proof cutaways.
-2. **Eliminate `> 5 s` single-template holds (`46.9%` in V4 → target `0%`):** Break every `8–14 s` chart, press card, playbook card, and metaphor beat into `3–4` dynamic visual states / sub-cuts matching Act 1 V4's `3.7 s` pace.
-3. **True whole-film zero-repeat B-roll:** Eliminate cross-act echoes (`flow_a1_01/03/04/05/06/12` played 2× in V4) with additional unique verified clips (and/or cinema-grade 3D shots where appropriate, e.g., EUV lithography cutaway).
-4. **Higher micro-soundbite & forward-tease cadence:** Move from 6 longer soundbites + 1 black reset toward **12–15+ crisp `2–6 s` real-audio inserts** (`~30–60 s` apart), Title/Thumbnail **Power Transfer** packaging verified before scripting, and explicit `~2 min` forward-teasing open loops.
-5. **Automate pre-flight guards in `test_pipeline.py`:** Enforce `rejected_media.md` exclusion, whole-film clip uniqueness (incl. `Ai2027PilotV4.tsx`), `> 5 s` unsplit hold warnings, and banned chart patterns (`sweepPct`, glowing box-shadow).
-6. **Upgrade mix mastering & visual cohesion (from `craft_playbook.md`):** Hit **`-14.0 LUFS` / `-1.0 dBTP`** (V4 inherits `-16 LUFS` pipeline target), apply **`1.5–3 kHz` EQ carving (`-2 to -4 dB`)** on music bus instead of heavy volume ducking, use `0.5–1.5 s` J/L-cuts, global fine film-grain unifier, snap-in photo easing (`6–8 f` blur→sharp), and test a `2–4` word curiosity-gap Thumbnail+Title pair before scripting.
-7. **Cinema-grade 3D pilot shot (optional showcase):** For hardware/map beats (e.g., `$380M EUV` machine cutaway or extruded geopolitical map), prototype one `@remotion/three` shot using `ACESFilmicToneMapping` + HDR `PMREM` `<Environment>` + `<DepthOfField>` + `useCurrentFrame()` determinism and verify on contact-sheet QA before full render.
+## Open Next-Video Targets (Beat V5 Full `fb10c82`)
+1. **True whole-film zero-repeat B-roll:** Eliminate cross-act echoes (`flow_a1_01/03/04/05/06/12` played 2× across 17 min) with additional unique verified clips (and/or cinema-grade 3D shots).
+2. **Higher micro-soundbite & forward-tease cadence:** Move from 6 longer soundbites + 1 black reset toward **12–15+ crisp `2–6 s` real-audio inserts** (`~30–60 s` apart), Title/Thumbnail **Power Transfer** packaging verified before scripting, and explicit `~2 min` forward-teasing open loops.
+3. **Broadcast audio mastering (`craft_playbook.md`):** Hit **`-14.0 LUFS` / `-1.0 dBTP`** (currently `-16 LUFS` pipeline target), **`1.5–3 kHz` EQ carving (`-2 to -4 dB`)** on music bus, `0.5–1.5 s` J/L-cuts, and subtle global film-grain unifier across all scenes.
+4. **Cinema-grade 3D pilot shot:** For hardware/map beats (e.g., `$380M EUV` machine cutaway or extruded geopolitical map), prototype one `@remotion/three` shot using `ACESFilmicToneMapping` + HDR `PMREM` `<Environment>` + `<DepthOfField>` + `useCurrentFrame()` determinism and verify via `read_file` before full render.
+5. **Minor V5 polish note caught on `02_imf_ft_chart.jpg`:** Left edge `"0%"` tick label sits directly on top of the dark vertical baseline stroke — nudge tick label `left: -4` / `transform: translateX(-100%)` on future `ImfSplitBarView` renders.
+6. **YouTube Studio feedback loop:** Log CTR, Swipe Ratio, AVD, and exact retention drop-point timestamps once published; promote any recurring defect into `audit_v5.py` / `test_pipeline.py`.
 
 ---
 
@@ -32,6 +31,20 @@ Read **before** every new documentary, Short, or V+1 remake. Update **after** ev
 - **Output:** `E:\documentry\Ai2027PilotV4_act1.mp4` (`96.3 MB`, `8,548` frames, `142.47s`, avg **`3.7 s`/cut** across `38` cuts)
 - **User Critique:** Approved quality (`"it good"`), flagged repeated B-roll (`"you uses same b role multiple time"`).
 - **Fixes Promoted:** Eliminated all non-callback repeats in Act 1 (`38c2ffb`, 24 unique clips); offset `dmPopups` away from `sidePost`; re-extracted eyes-open `kristalina_portrait.jpg` without News9 bar.
+
+### `Ai2027Doc` V5 Full — `fb10c82` (Run `52164617300`, 2026-12-28)
+- **Output:** `E:\documentry\Ai2027Doc_v5_final.mp4` (`965.7 MB`, `1920x1080 @ 60 fps`, `61,132` frames, `1018.87s`, AAC `48 kHz` stereo, render `37m 19s`, download `24m 03s`)
+- **Automated Checks:** `audit_v5.py PASSED` (`0` rejected clips, `0` banned chart patterns, `4/4` multi-stage cutaway engines active), `tsc=0`, `eslint=0`, `test_pipeline.py=13/13 OK`.
+- **Pre-Push QA Catches Fixed:**
+  1. `audit_v5.py` immediately caught leftover rejected `innovation_desk.mp4` in `Act2AgentsCanary.tsx` (`a2_03`) → swapped to `developer_workspace.mp4`.
+  2. `f24310` (`METR`) camera pan clipped left headline edge → toned `stage2Zoom` to `0.026` with `stage2ShiftX=0`.
+  3. `f37196` / `f39231` (`FactCheck`) `StampSlam` grazed wrapped titles & `✓ EXCEEDED` wrapped → widened header `paddingRight: 580`, widened Status column `0.62fr`, `whiteSpace: "nowrap"`.
+  4. `f51527` / `f53156` (`Wharton`) `-17%` overlapped `"Plain ChatGPT"` → raised `baseZeroY` (`395→368`), scaled `pxPerPct` (`2.45→2.08`), pushed labels to `y=490/516`.
+- **Delta vs. V4:** Replaced **all 7 AI-box chart variants** with FT/Vox matte archival paper (`#F4EFE6`) and matte charcoal (`#121418`) editorial charts (`1 px` hairlines, zero-baseline ticks incl. `-17%` below `0%`, direct labels, serif takeaway headlines, `Source:` footnotes, honest `✗ MISS / ✓ HIT / ✓ EXCEEDED` table, zero neon/plastic sheen); added internal **`~2.1–2.2 s` full-bleed proof/media breath cutaways** across `ChartMotion2D`, `EditorialPaperScene`, `PlaybookCard2D`, and `Metaphor2DScene`; stripped remaining neon glows from metaphor/playbook cards; deleted temp `E:\documentry\_ref_tmp`.
+- **Minor Observation for Next Video:** In `02_imf_ft_chart.jpg`, nudge the `"0%"` tick label slightly right/below the left baseline stroke.
+- **YouTube Studio Metrics:** *Pending publish — paste CTR, AVD, and drop-point timestamps here after uploading.*
+
+---
 
 ### `Ai2027Doc` V4 Full — `97b096f` (Run `52146571992`, 2026-12-27)
 - **Output:** `E:\documentry\Ai2027Doc_v4_final.mp4` (`943.6 MB`, `1920x1080 @ 60 fps`, `61,132` frames, `1018.87s`, AAC `48 kHz` stereo, render `36m 20s`, download `9m 58s`)

@@ -28,6 +28,19 @@ REJECTED = [
     "ai2027/video/office_workspace.mp4",
     "ai2027/video/supercomputer_sim.mp4",
     "ai2027/video/flow_a1_09_drama_arguing.mp4",
+    # V6 visual-audit rejections (mismatched / low-res / baked-in UI)
+    "ai2027/video/classroom_students.mp4",
+    "ai2027/video/office_collab_india.mp4",
+    "ai2027/video/night_aerial_city.mp4",
+    "ai2027/video/stanford_lecture_hall.mp4",
+    "ai2027/video/math_symposium.mp4",
+    "ai2027/video/istanbul_skyline_timelapse.mp4",
+    "ai2027/video/stock_exchange_floor.mp4",
+    "ai2027/video/developer_workspace.mp4",
+    "ai2027/video/robotic_arm.mp4",
+    "ai2027/video/piano_keys.mp4",
+    "ai2027/video/code_conference.mp4",
+    "ai2027/video/v6_empty_office.mp4",
 ]
 
 errs = []
@@ -36,6 +49,12 @@ for rel in ACTIVE_FILES:
     for bad in REJECTED:
         if bad in txt:
             errs.append(f"REJECTED asset referenced: {rel} -> {bad}")
+    # V6 zero-still B-roll law: disallow .jpg inside BrollMotionScene cuts, PlaybookCard2D mediaCuts, or Chart/Editorial cutawayImageSrc!
+    if rel.startswith("src/videos/ai2027/acts/"):
+        for m in re.finditer(r'type:\s*"image",\s*src:\s*"([^"]+)"', txt):
+            errs.append(f"STILL IMAGE B-ROLL banned in V6: {rel} -> {m.group(1)}")
+        for m in re.finditer(r'(?:cutawayImageSrc|backdropImageSrc)=["\']([^"\']+)["\']', txt):
+            errs.append(f"STILL IMAGE CUTAWAY/BACKDROP banned in V6: {rel} -> {m.group(1)}")
 
 chart_txt = open(os.path.join(ROOT, "src/videos/ai2027/components/ChartMotion2D.tsx"), encoding="utf-8").read()
 for banned in ("sweepPct", "barGlowX", "0 0 28px"):

@@ -24,7 +24,7 @@ export const renderAct6Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           groupLabel="GROUP 1 · STUDENTS & PARENTS"
-          headline="STOP TREATING AI LIKE A HOMEWORK VENDING MACHINE"
+          headline="Stop Treating AI Like a Homework Vending Machine"
           progressSteps={PLAYBOOK_STEPS}
           activeStep={0}
           items={[
@@ -42,8 +42,8 @@ export const renderAct6Beat = (
             },
           ]}
           mediaCuts={[
-            { type: "video", src: "ai2027/video/classroom_students.mp4", caption: "CLASSROOM LEARNING SHIFT" },
-            { type: "image", src: "ai2027/img/classroom_photo.jpg", caption: "ACTIVE VS PASSIVE STUDY" },
+            { type: "video", src: "ai2027/video/v6_highschool_study.mp4", caption: "CLASSROOM LEARNING SHIFT" },
+            { type: "video", src: "ai2027/video/v6_students_study.mp4", caption: "ACTIVE VS PASSIVE STUDY" },
           ]}
         />
       );
@@ -96,7 +96,7 @@ export const renderAct6Beat = (
           kicker="WHARTON STUDY · PLAIN CHATGPT GROUP"
           title="+48% IN PRACTICE → -17% ON THE REAL EXAM"
           subtitle="When AI was removed for the real test, students scored 17% worse than kids who never touched AI."
-          backdropVideoSrc="ai2027/video/math_symposium.mp4"
+          backdropVideoSrc="ai2027/video/v6_turkey_istanbul_aerial.mp4"
         />
       );
 
@@ -113,8 +113,8 @@ export const renderAct6Beat = (
           highlightText="that gave step-by-step hints instead of final answers"
           circleWord="HINTS"
           citation="Bastani et al., PNAS (Wharton Field Study)"
-          cutawayImageSrc="ai2027/img/ohio_lecture_hall.jpg"
-          cutawayCaption="STRICT COACH MODE"
+          cutawayVideoSrc="ai2027/video/v6_turkey_istanbul_aerial.mp4"
+          cutawayCaption="TURKEY FIELD STUDY · COACH MODE"
           stamp={{ text: "COACH VS CRUTCH", variant: "amber" }}
         />
       );
@@ -130,7 +130,7 @@ export const renderAct6Beat = (
           kicker="SAME AI · OPPOSITE RESULT"
           title="COACH MODE: +127% PRACTICE & ZERO EXAM DROP"
           subtitle="Guided hints built lasting problem-solving ability that survived when AI was turned off."
-          backdropVideoSrc="ai2027/video/classroom_students.mp4"
+          backdropVideoSrc="ai2027/video/v6_kids_classroom_clean.mp4"
         />
       );
 
@@ -141,7 +141,7 @@ export const renderAct6Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           groupLabel="GROUP 1 · HOW TO STUDY IN 2027"
-          headline="DEMAND QUIZZES — NOT FINAL ANSWERS"
+          headline="Demand Quizzes — Not Final Answers"
           progressSteps={PLAYBOOK_STEPS}
           activeStep={0}
           items={[
@@ -159,8 +159,8 @@ export const renderAct6Beat = (
             },
           ]}
           mediaCuts={[
-            { type: "image", src: "ai2027/img/university_lecture_hall.jpg", caption: "ACTIVE RECALL WITH AI" },
-            { type: "image", src: "ai2027/img/students_library_study.jpg", caption: "LOGIC VERIFICATION" },
+            { type: "video", src: "ai2027/video/v6_university_library.mp4", caption: "ACTIVE RECALL WITH AI" },
+            { type: "video", src: "ai2027/video/v6_ucla_campus.mp4", caption: "LOGIC VERIFICATION" },
           ]}
         />
       );
@@ -172,7 +172,7 @@ export const renderAct6Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           groupLabel="GROUP 1 · PROOF OF SKILL"
-          headline="BUILD REAL PROJECTS & CATCH HALLUCINATIONS"
+          headline="Build Real Projects & Catch Hallucinations"
           progressSteps={PLAYBOOK_STEPS}
           activeStep={0}
           items={[
@@ -190,8 +190,8 @@ export const renderAct6Beat = (
             },
           ]}
           mediaCuts={[
-            { type: "image", src: "ai2027/img/programmers_coding.jpg", caption: "SHIPPING REAL PROJECTS" },
-            { type: "video", src: "ai2027/video/robot_package_handling.mp4", caption: "INTERNSHIPS & APPLIED SKILLS" },
+            { type: "video", src: "ai2027/video/v6_programmer_dark.mp4", caption: "SHIPPING REAL PROJECTS" },
+            { type: "video", src: "ai2027/video/factory_assembly_line.mp4", caption: "INTERNSHIPS & APPLIED SKILLS" },
           ]}
         />
       );
@@ -212,7 +212,7 @@ export const renderAct6Beat = (
           portraitSrc="ai2027/img/erik_brynjolfsson.jpg"
           portraitName="Erik Brynjolfsson"
           portraitRole="Stanford Digital Economy Lab"
-          cutawayImageSrc="ai2027/img/office_desk_modern.jpg"
+          cutawayVideoSrc="ai2027/video/v6_office_team_4k.mp4"
           cutawayCaption="TASK-BY-TASK WORKFLOW AUDIT"
         />
       );
@@ -227,8 +227,8 @@ export const renderAct6Beat = (
           headlineVariant="hero-center"
           accentColor={COLORS.amberWarn}
           cuts={[
-            { type: "image", src: "ai2027/img/office_collab_work.jpg" },
-            { type: "image", src: "ai2027/img/business_conference.jpg" },
+            { type: "video", src: "ai2027/video/v6_office_diverse.mp4" },
+            { type: "video", src: "ai2027/video/v6_exec_meeting_4k.mp4" },
           ]}
         />
       );
@@ -240,7 +240,7 @@ export const renderAct6Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           groupLabel="GROUP 2 · THIS WEEK'S AUDIT"
-          headline="AUTOMATE ROUTINE WORK YOURSELF FIRST"
+          headline="Automate Routine Work Yourself First"
           progressSteps={PLAYBOOK_STEPS}
           activeStep={1}
           items={[
@@ -259,7 +259,7 @@ export const renderAct6Beat = (
           ]}
           mediaCuts={[
             { type: "video", src: "ai2027/video/robot_package_handling.mp4", caption: "AUTOMATE YOUR OWN ROUTINES" },
-            { type: "image", src: "ai2027/img/code_monitor_screen.jpg", caption: "REINVEST HOURS UPSTREAM" },
+            { type: "video", src: "ai2027/video/typing_keyboard.mp4", caption: "REINVEST HOURS UPSTREAM" },
           ]}
         />
       );
@@ -271,7 +271,7 @@ export const renderAct6Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           groupLabel="GROUP 2 · THREE HUMAN MOATS"
-          headline="OWN WHAT SOFTWARE CANNOT OWN"
+          headline="Own What Software Cannot Own"
           progressSteps={PLAYBOOK_STEPS}
           activeStep={1}
           items={[
@@ -295,8 +295,8 @@ export const renderAct6Beat = (
             },
           ]}
           mediaCuts={[
-            { type: "image", src: "ai2027/img/business_conference.jpg", caption: "TRUST & ACCOUNTABILITY" },
-            { type: "image", src: "ai2027/img/ny_wall_street.jpg", caption: "EMERGENCY RUNWAY BUFFER" },
+            { type: "video", src: "ai2027/video/v6_biz_presentation.mp4", caption: "TRUST & ACCOUNTABILITY" },
+            { type: "video", src: "ai2027/video/v6_wallst_walk.mp4", caption: "EMERGENCY RUNWAY BUFFER" },
           ]}
         />
       );
@@ -311,7 +311,7 @@ export const renderAct6Beat = (
           kicker="GROUP 3 · BUSINESS OWNERS & OPERATORS"
           title="77% OF CORPORATE AI FAILURES AREN'T MODEL FLAWS"
           subtitle="Stop chasing flashy demos — Stanford business research points directly to messy data & broken workflows."
-          backdropImageSrc="ai2027/img/metaphor_wall_street_floor.jpg"
+          backdropVideoSrc="ai2027/video/v6_biz_presentation.mp4"
         />
       );
 
@@ -322,7 +322,7 @@ export const renderAct6Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           groupLabel="GROUP 3 · OPERATIONAL FIX"
-          headline="FIX ONE BORING BOTTLENECK CLEANLY"
+          headline="Fix One Boring Bottleneck Cleanly"
           progressSteps={PLAYBOOK_STEPS}
           activeStep={2}
           items={[
@@ -341,7 +341,7 @@ export const renderAct6Beat = (
           ]}
           mediaCuts={[
             { type: "video", src: "ai2027/video/autonomous_robot_arm.mp4", caption: "CLEAN WORKFLOW AUTOMATION" },
-            { type: "image", src: "ai2027/img/retail_checkout_store.jpg", caption: "HUMAN-IN-THE-LOOP GUARDRAILS" },
+            { type: "video", src: "ai2027/video/v6_grocery_checkout.mp4", caption: "HUMAN-IN-THE-LOOP GUARDRAILS" },
           ]}
         />
       );
@@ -353,7 +353,7 @@ export const renderAct6Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           groupLabel="GROUP 4 · TWO PERMANENT HABITS"
-          headline="HABIT 1: VERIFY THE PRIMARY SOURCE EVERY TIME"
+          headline="Habit 1: Verify the Primary Source Every Time"
           progressSteps={PLAYBOOK_STEPS}
           activeStep={3}
           items={[
@@ -371,8 +371,8 @@ export const renderAct6Beat = (
             },
           ]}
           mediaCuts={[
-            { type: "image", src: "ai2027/img/tv_newsroom_studio.jpg", caption: "SYNTHETIC FEED REALITY" },
-            { type: "image", src: "ai2027/img/newsroom_editorial.jpg", caption: "PRIMARY SOURCE CHECK" },
+            { type: "video", src: "ai2027/video/v6_newspaper_broll.mp4", caption: "SYNTHETIC FEED REALITY" },
+            { type: "video", src: "ai2027/video/v6_newsroom_live.mp4", caption: "PRIMARY SOURCE CHECK" },
           ]}
           stamp={{ text: "VERIFY SOURCE", variant: "amber" }}
         />
@@ -385,7 +385,7 @@ export const renderAct6Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           groupLabel="GROUP 4 · CIVIC PRESSURE"
-          headline="HABIT 2: DEMAND SMART SAFETY RULES NOW"
+          headline="Habit 2: Demand Smart Safety Rules Now"
           progressSteps={PLAYBOOK_STEPS}
           activeStep={3}
           items={[
@@ -403,8 +403,8 @@ export const renderAct6Beat = (
             },
           ]}
           mediaCuts={[
-            { type: "video", src: "ai2027/video/capitol_senate_remarks.mp4", caption: "POLICY & GUARDRAILS" },
-            { type: "image", src: "ai2027/img/us_capitol.jpg", caption: "SMART SAFETY STANDARDS" },
+            { type: "video", src: "ai2027/video/capitol_dome.mp4", caption: "POLICY & GUARDRAILS" },
+            { type: "video", src: "ai2027/video/v6_exec_meeting_4k.mp4", caption: "SMART SAFETY STANDARDS" },
           ]}
         />
       );
@@ -420,9 +420,9 @@ export const renderAct6Beat = (
           headlinePosition="center"
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "video", src: "ai2027/video/flow_a1_06_window_future.mp4" },
-            { type: "video", src: "ai2027/video/earth_orbit_4k.mp4" },
-            { type: "video", src: "ai2027/video/moorburg_power_plant.mp4" },
+            { type: "video", src: "ai2027/video/cimon_ai_assistant.mp4" },
+            { type: "video", src: "ai2027/video/wind_turbine.mp4" },
+            { type: "video", src: "ai2027/video/solar_array_cleanroom.mp4" },
           ]}
         />
       );
@@ -439,9 +439,9 @@ export const renderAct6Beat = (
           headline="THE $380M MACHINE CONTROLLING AI"
           items={[]}
           mediaCuts={[
-            { type: "image", src: "ai2027/img/metaphor_euv_lab.jpg", caption: "EUV LITHOGRAPHY" },
+            { type: "video", src: "ai2027/video/v6_euv_3d_inside.mp4", caption: "EUV LITHOGRAPHY" },
             { type: "video", src: "ai2027/video/semiconductor_silicon.mp4", caption: "ONE FACTORY ON EARTH" },
-            { type: "image", src: "ai2027/img/wafer_removal.jpg", caption: "TRILLION-DOLLAR BOTTLENECK" },
+            { type: "video", src: "ai2027/video/cleanroom_satellite_tech.mp4", caption: "TRILLION-DOLLAR BOTTLENECK" },
           ]}
         />
       );

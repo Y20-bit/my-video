@@ -24,7 +24,7 @@ export const renderAct2Beat = (
           headlineVariant="hidden"
           cuts={[
             { type: "video", src: "ai2027/video/typing_keyboard.mp4" },
-            { type: "image", src: "ai2027/img/hackathon_devs.jpg" },
+            { type: "video", src: "ai2027/video/v6_coding_4k_clean.mp4" },
           ]}
         />
       );
@@ -38,8 +38,8 @@ export const renderAct2Beat = (
           variant="cursor-workspace"
           kicker=""
           headline=""
-          backdropVideoSrc="ai2027/video/flow_a1_04_digital_worker.mp4"
-          secondaryVideoSrc="ai2027/video/fast_typing.mp4"
+          backdropVideoSrc="ai2027/video/v6_claude_screen2.mp4"
+          secondaryVideoSrc="ai2027/video/v6_openai_operator.mp4"
         />
       );
 
@@ -54,8 +54,8 @@ export const renderAct2Beat = (
           headlineVariant="hero-center"
           accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "video", src: "ai2027/video/developer_workspace.mp4" },
-            { type: "video", src: "ai2027/video/office_collab_india.mp4" },
+            { type: "video", src: "ai2027/video/v6_office_dev_4k.mp4" },
+            { type: "video", src: "ai2027/video/v6_claude_screen2.mp4" },
           ]}
         />
       );
@@ -68,8 +68,8 @@ export const renderAct2Beat = (
           durationFrames={durationFrames}
           headlineVariant="hidden"
           cuts={[
-            { type: "video", src: "ai2027/video/robotic_arm.mp4" },
-            { type: "video", src: "ai2027/video/piano_keys.mp4" },
+            { type: "video", src: "ai2027/video/v6_robot_piano_demo.mp4" },
+            { type: "video", src: "ai2027/video/robot_lab_baxter.mp4" },
           ]}
         />
       );
@@ -83,10 +83,9 @@ export const renderAct2Beat = (
           variant="piano-roll"
           phaseHint="mid"
           kicker="20 MINUTES OF AUTONOMOUS PRACTICE"
-          headline="12 MISSED NOTES → ZERO MISTAKES"
+          headline="12 Missed Notes → Zero Mistakes"
           subtitle="Now pause and do the basic math on white-collar screen work."
-          backdropVideoSrc="ai2027/video/piano_keys.mp4"
-          secondaryVideoSrc="ai2027/video/robot_lab_baxter.mp4"
+          backdropVideoSrc="ai2027/video/v6_robot_piano_demo.mp4"
         />
       );
 
@@ -118,6 +117,7 @@ export const renderAct2Beat = (
           kicker="THE BRUTAL ARITHMETIC"
           headline="1 PERSON = 10 PEOPLE'S OUTPUT"
           subtitle="What happens to the other nine desks moving information between apps?"
+          backdropVideoSrc="ai2027/video/fast_typing.mp4"
         />
       );
 
@@ -174,6 +174,8 @@ export const renderAct2Beat = (
           portraitSrc="ai2027/img/erik_brynjolfsson.jpg"
           portraitName="Erik Brynjolfsson"
           portraitRole="Director, Stanford Digital Economy Lab"
+          cutawayVideoSrc="ai2027/video/v6_stanford_campus.mp4"
+          cutawayCaption="STANFORD UNIVERSITY · DIGITAL ECONOMY LAB"
         />
       );
 
@@ -189,9 +191,9 @@ export const renderAct2Beat = (
           headlineVariant="hero-center"
           accentColor={COLORS.crimsonInk}
           cuts={[
-            { type: "image", src: "ai2027/img/hackathon_devs.jpg" },
+            { type: "video", src: "ai2027/video/v6_programmers_typing.mp4" },
             { type: "video", src: "ai2027/video/fast_typing.mp4" },
-            { type: "image", src: "ai2027/img/silicon_valley_aerial.jpg" },
+            { type: "video", src: "ai2027/video/v6_office_diverse.mp4" },
           ]}
         />
       );
@@ -205,7 +207,7 @@ export const renderAct2Beat = (
           variant="adp-divergence"
           kicker="ADP REAL PAYROLL DATA"
           title="19% EMPLOYMENT DROP · AGES 22–25"
-          backdropImageSrc="ai2027/img/dark_grid_bg.jpg"
+          backdropVideoSrc="ai2027/video/v6_stanford_campus.mp4"
         />
       );
 
@@ -219,8 +221,8 @@ export const renderAct2Beat = (
           headlineVariant="hero-center"
           accentColor={COLORS.amberWarn}
           cuts={[
-            { type: "image", src: "ai2027/img/office_desk_modern.jpg" },
-            { type: "image", src: "ai2027/img/office_collab_work.jpg" },
+            { type: "video", src: "ai2027/video/v6_office_team_4k.mp4" },
+            { type: "video", src: "ai2027/video/airport_crowd.mp4" },
           ]}
         />
       );
@@ -239,8 +241,8 @@ export const renderAct2Beat = (
           circleWord="REMOTE"
           quoteAfter="work — not a total collapse yet."
           citation="Federal Reserve Bank of New York Report (June 2026)"
-          cutawayImageSrc="ai2027/img/ny_fed.jpg"
-          cutawayCaption="NY FED · JUNE 2026 COUNTER-CASE"
+          cutawayVideoSrc="ai2027/video/v6_ny_fed_walk.mp4"
+          cutawayCaption="FEDERAL RESERVE BANK OF NEW YORK"
           stamp={{ text: "REMOTE FACTOR", variant: "amber" }}
           deskTheme="dark"
         />
@@ -292,9 +294,9 @@ export const renderAct2Beat = (
           durationFrames={durationFrames}
           headlineVariant="hidden"
           cuts={[
-            { type: "video", src: "ai2027/video/stanford_lecture_hall.mp4" },
-            { type: "image", src: "ai2027/img/code_monitor_screen.jpg" },
-            { type: "video", src: "ai2027/video/typing_keyboard.mp4" },
+            { type: "video", src: "ai2027/video/v6_highschool_study.mp4" },
+            { type: "video", src: "ai2027/video/v6_students_study.mp4" },
+            { type: "video", src: "ai2027/video/v6_coding_4k_clean.mp4" },
           ]}
         />
       );
@@ -315,7 +317,7 @@ export const renderAct2Beat = (
           portraitSrc="ai2027/img/erik_brynjolfsson.jpg"
           portraitName="Early Warning Signal"
           portraitRole="19% Drop Before Exponential Takeoff"
-          cutawayImageSrc="ai2027/img/natural_lily_pond_photo.jpg"
+          cutawayVideoSrc="ai2027/video/v6_lily_pond_pure.mp4"
           cutawayCaption="NEXT: THE LILY POND PARADOX"
           stamp={{ text: "CANARY IN THE COAL MINE", variant: "amber" }}
         />

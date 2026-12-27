@@ -121,7 +121,7 @@ export const buildAct1V4Scenes = (): TransitionSceneItem[] => {
       transitionIn: "cut",
       render: (lf, d) => (
         <AiPromptBoxV4
-          backdropVideoSrc="ai2027/video/developer_workspace.mp4"
+          backdropVideoSrc="ai2027/video/v6_coding_4k_clean.mp4"
           promptText="Analyze Q4 finances, draft the deck, and email the team"
           localFrame={lf}
           durationFrames={d}
@@ -137,11 +137,11 @@ export const buildAct1V4Scenes = (): TransitionSceneItem[] => {
       transitionFrames: 8,
       render: (lf, d) => (
         <FullBleedVideoShot
-          src="ai2027/video/flow_a1_04_digital_worker.mp4"
+          src="ai2027/video/v6_claude_screen2.mp4"
           localFrame={lf}
           durationFrames={d}
           scaleFrom={1.0}
-          scaleTo={1.09}
+          scaleTo={1.06}
         />
       ),
     },
@@ -220,7 +220,7 @@ export const buildAct1V4Scenes = (): TransitionSceneItem[] => {
           variant="imf-split-bar"
           kicker="IMF ANALYSIS"
           title="GLOBAL JOB EXPOSURE TO AI"
-          backdropVideoSrc="ai2027/video/night_aerial_city.mp4"
+          backdropVideoSrc="ai2027/video/v6_wallst_aerial.mp4"
         />
       ),
     },
@@ -258,7 +258,7 @@ export const buildAct1V4Scenes = (): TransitionSceneItem[] => {
       transitionIn: "cut",
       render: (lf, d) => (
         <FullBleedVideoShot
-          src="ai2027/video/office_collab_india.mp4"
+          src="ai2027/video/v6_office_dev_4k.mp4"
           localFrame={lf}
           durationFrames={d}
           scaleFrom={1.04}
@@ -275,7 +275,7 @@ export const buildAct1V4Scenes = (): TransitionSceneItem[] => {
       transitionIn: "cut",
       render: (lf, d) => (
         <FullBleedVideoShot
-          src="ai2027/video/flow_a1_12_kids_learning.mp4"
+          src="ai2027/video/v6_ucla_campus.mp4"
           localFrame={lf}
           durationFrames={d}
           scaleFrom={1.02}
@@ -324,7 +324,7 @@ export const buildAct1V4Scenes = (): TransitionSceneItem[] => {
       transitionFrames: 10,
       render: (lf, d) => (
         <FullBleedVideoShot
-          src="ai2027/video/flow_a1_11_thumb_scroll.mp4"
+          src="ai2027/video/v6_phone_scroll_real.mp4"
           localFrame={lf}
           durationFrames={d}
           scaleFrom={1.0}
@@ -707,7 +707,7 @@ export const buildAct1V4Scenes = (): TransitionSceneItem[] => {
       transitionIn: "cut",
       render: (lf, d) => (
         <FullBleedVideoShot
-          src="ai2027/video/night_aerial_city.mp4"
+          src="ai2027/video/v6_stock_nasdaq_board.mp4"
           localFrame={lf}
           durationFrames={d}
           scaleFrom={1.04}

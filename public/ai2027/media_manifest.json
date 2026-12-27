@@ -2655,5 +2655,551 @@
       "road1",
       "act5"
     ]
+  },
+  "ai2027/video/v6_amazon_supercomp.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 3318481,
+    "tags": [
+      "v6_real_footage",
+      "amazon_supercomp"
+    ]
+  },
+  "ai2027/video/v6_beijing_cbd_drone.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 2226640,
+    "tags": [
+      "v6_real_footage",
+      "beijing_cbd_drone"
+    ]
+  },
+  "ai2027/video/v6_biz_presentation.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 1052243,
+    "tags": [
+      "v6_real_footage",
+      "biz_presentation"
+    ]
+  },
+  "ai2027/video/v6_boston_atlas.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 793869,
+    "tags": [
+      "v6_real_footage",
+      "boston_atlas"
+    ]
+  },
+  "ai2027/video/v6_capitol_clean.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.5,
+    "frames": 255,
+    "bytes": 1316311,
+    "tags": [
+      "v6_real_footage",
+      "capitol_clean"
+    ]
+  },
+  "ai2027/video/v6_citadel_clean.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.5,
+    "frames": 255,
+    "bytes": 1944438,
+    "tags": [
+      "v6_real_footage",
+      "citadel_clean"
+    ]
+  },
+  "ai2027/video/v6_claude_coding.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 346939,
+    "tags": [
+      "v6_real_footage",
+      "claude_coding"
+    ]
+  },
+  "ai2027/video/v6_claude_screen2.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 5.0,
+    "frames": 150,
+    "bytes": 228803,
+    "tags": [
+      "v6_real_footage",
+      "claude_screen2"
+    ]
+  },
+  "ai2027/video/v6_coding_4k_clean.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.5,
+    "frames": 255,
+    "bytes": 196977,
+    "tags": [
+      "v6_real_footage",
+      "coding_4k_clean"
+    ]
+  },
+  "ai2027/video/v6_datacenter_clean1.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.0,
+    "frames": 240,
+    "bytes": 2511611,
+    "tags": [
+      "v6_real_footage",
+      "datacenter_clean1"
+    ]
+  },
+  "ai2027/video/v6_deepfake_demo.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 710923,
+    "tags": [
+      "v6_real_footage",
+      "deepfake_demo"
+    ]
+  },
+  "ai2027/video/v6_euv_3d_inside.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.5,
+    "frames": 255,
+    "bytes": 1388532,
+    "tags": [
+      "v6_real_footage",
+      "euv_3d_inside"
+    ]
+  },
+  "ai2027/video/v6_exec_meeting_4k.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 1243686,
+    "tags": [
+      "v6_real_footage",
+      "exec_meeting_4k"
+    ]
+  },
+  "ai2027/video/v6_grocery_checkout.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 2335810,
+    "tags": [
+      "v6_real_footage",
+      "grocery_checkout"
+    ]
+  },
+  "ai2027/video/v6_highschool_study.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 6.2,
+    "frames": 186,
+    "bytes": 355240,
+    "tags": [
+      "v6_real_footage",
+      "highschool_study"
+    ]
+  },
+  "ai2027/video/v6_intel_cleanroom.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 2086967,
+    "tags": [
+      "v6_real_footage",
+      "intel_cleanroom"
+    ]
+  },
+  "ai2027/video/v6_kids_classroom_clean.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.5,
+    "frames": 255,
+    "bytes": 1433829,
+    "tags": [
+      "v6_real_footage",
+      "kids_classroom_clean"
+    ]
+  },
+  "ai2027/video/v6_lily_pond_pure.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.5,
+    "frames": 255,
+    "bytes": 2060231,
+    "tags": [
+      "v6_real_footage",
+      "lily_pond_pure"
+    ]
+  },
+  "ai2027/video/v6_newspaper_broll.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.5,
+    "frames": 255,
+    "bytes": 4019300,
+    "tags": [
+      "v6_real_footage",
+      "newspaper_broll"
+    ]
+  },
+  "ai2027/video/v6_newsroom_live.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 1284695,
+    "tags": [
+      "v6_real_footage",
+      "newsroom_live"
+    ]
+  },
+  "ai2027/video/v6_ny_fed_walk.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.5,
+    "frames": 255,
+    "bytes": 2209012,
+    "tags": [
+      "v6_real_footage",
+      "ny_fed_walk"
+    ]
+  },
+  "ai2027/video/v6_office_dev_4k.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.0,
+    "frames": 240,
+    "bytes": 1678694,
+    "tags": [
+      "v6_real_footage",
+      "office_dev_4k"
+    ]
+  },
+  "ai2027/video/v6_office_diverse.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.5,
+    "frames": 255,
+    "bytes": 1329835,
+    "tags": [
+      "v6_real_footage",
+      "office_diverse"
+    ]
+  },
+  "ai2027/video/v6_office_team_4k.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 985045,
+    "tags": [
+      "v6_real_footage",
+      "office_team_4k"
+    ]
+  },
+  "ai2027/video/v6_openai_operator.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.5,
+    "frames": 255,
+    "bytes": 73455,
+    "tags": [
+      "v6_real_footage",
+      "openai_operator"
+    ]
+  },
+  "ai2027/video/v6_phone_scroll_real.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 1046935,
+    "tags": [
+      "v6_real_footage",
+      "phone_scroll_real"
+    ]
+  },
+  "ai2027/video/v6_power_lines_clean.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.5,
+    "frames": 255,
+    "bytes": 2550131,
+    "tags": [
+      "v6_real_footage",
+      "power_lines_clean"
+    ]
+  },
+  "ai2027/video/v6_programmer_dark.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 949560,
+    "tags": [
+      "v6_real_footage",
+      "programmer_dark"
+    ]
+  },
+  "ai2027/video/v6_programmers_typing.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 880376,
+    "tags": [
+      "v6_real_footage",
+      "programmers_typing"
+    ]
+  },
+  "ai2027/video/v6_robot_piano_demo.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 874511,
+    "tags": [
+      "v6_real_footage",
+      "robot_piano_demo"
+    ]
+  },
+  "ai2027/video/v6_server_racks_dark.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 650823,
+    "tags": [
+      "v6_real_footage",
+      "server_racks_dark"
+    ]
+  },
+  "ai2027/video/v6_stanford_campus.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.5,
+    "frames": 255,
+    "bytes": 2132082,
+    "tags": [
+      "v6_real_footage",
+      "stanford_campus"
+    ]
+  },
+  "ai2027/video/v6_stock_broker_4k.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.5,
+    "frames": 255,
+    "bytes": 664078,
+    "tags": [
+      "v6_real_footage",
+      "stock_broker_4k"
+    ]
+  },
+  "ai2027/video/v6_stock_market_ui.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 2207725,
+    "tags": [
+      "v6_real_footage",
+      "stock_market_ui"
+    ]
+  },
+  "ai2027/video/v6_stock_nasdaq_board.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 7.433,
+    "frames": 223,
+    "bytes": 2425110,
+    "tags": [
+      "v6_real_footage",
+      "stock_nasdaq_board"
+    ]
+  },
+  "ai2027/video/v6_students_study.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 650792,
+    "tags": [
+      "v6_real_footage",
+      "students_study"
+    ]
+  },
+  "ai2027/video/v6_trader_monitors.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.5,
+    "frames": 255,
+    "bytes": 371597,
+    "tags": [
+      "v6_real_footage",
+      "trader_monitors"
+    ]
+  },
+  "ai2027/video/v6_turkey_istanbul_aerial.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 2039684,
+    "tags": [
+      "v6_real_footage",
+      "turkey_istanbul_aerial"
+    ]
+  },
+  "ai2027/video/v6_ucla_campus.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 1031073,
+    "tags": [
+      "v6_real_footage",
+      "ucla_campus"
+    ]
+  },
+  "ai2027/video/v6_university_library.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 1747286,
+    "tags": [
+      "v6_real_footage",
+      "university_library"
+    ]
+  },
+  "ai2027/video/v6_wallst_aerial.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.5,
+    "frames": 255,
+    "bytes": 2478520,
+    "tags": [
+      "v6_real_footage",
+      "wallst_aerial"
+    ]
+  },
+  "ai2027/video/v6_wallst_walk.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 9.0,
+    "frames": 270,
+    "bytes": 4974640,
+    "tags": [
+      "v6_real_footage",
+      "wallst_walk"
+    ]
   }
 }
