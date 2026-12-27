@@ -47,6 +47,8 @@ export interface FullBleedVideoShotProps {
   courtesy?: string;
   /** Optional bare 1-3 word overlay (NO rectangular dark box!) */
   bareWord?: BareWordOverlay;
+  /** True for 9:16 vertical clips shown in 16:9 without cropping faces (blurred fill + crisp centered portrait) */
+  verticalFrame?: boolean;
   /** Optional lip-synced soundbite mode (non-looped) */
   isSoundbite?: boolean;
   soundbiteSpeaker?: string;
@@ -65,6 +67,7 @@ export const FullBleedVideoShot: React.FC<FullBleedVideoShotProps> = ({
   filter = "contrast(1.04) saturate(1.05)",
   courtesy,
   bareWord,
+  verticalFrame = false,
   isSoundbite = false,
   soundbiteSpeaker,
   soundbiteRole,
@@ -78,27 +81,61 @@ export const FullBleedVideoShot: React.FC<FullBleedVideoShotProps> = ({
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#07090D", overflow: "hidden" }}>
-      <div
-        style={{
-          position: "absolute",
-          inset: isSoundbite ? 0 : -16,
-          transform: `scale(${(drift.scale + entryScale).toFixed(4)})`,
-          transformOrigin: "center center",
-          filter: entryBlur > 0.2 ? `blur(${entryBlur.toFixed(1)}px)` : undefined,
-        }}
-      >
-        {isSoundbite ? (
-          <SoundbiteVideoClip src={src} durationFrames={safeDur} style={{ filter }} />
-        ) : (
-          <LoopingVideoClip
-            src={src}
-            startLocal={startLocal}
-            durationFrames={safeDur}
-            playbackRate={playbackRate}
-            style={{ filter }}
-          />
-        )}
-      </div>
+      {verticalFrame ? (
+        <>
+          <AbsoluteFill style={{ opacity: 0.55 }}>
+            <LoopingVideoClip
+              src={src}
+              startLocal={startLocal}
+              durationFrames={safeDur}
+              playbackRate={playbackRate}
+              style={{ filter: "blur(28px) brightness(0.62) saturate(1.15)", transform: "scale(1.14)" }}
+            />
+          </AbsoluteFill>
+          <AbsoluteFill style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div
+              style={{
+                height: "100%",
+                aspectRatio: "9 / 16",
+                position: "relative",
+                overflow: "hidden",
+                boxShadow: "0 0 80px rgba(0,0,0,0.88)",
+                transform: `scale(${(drift.scale * 0.96).toFixed(4)})`,
+              }}
+            >
+              <LoopingVideoClip
+                src={src}
+                startLocal={startLocal}
+                durationFrames={safeDur}
+                playbackRate={playbackRate}
+                style={{ filter }}
+              />
+            </div>
+          </AbsoluteFill>
+        </>
+      ) : (
+        <div
+          style={{
+            position: "absolute",
+            inset: isSoundbite ? 0 : -16,
+            transform: `scale(${(drift.scale + entryScale).toFixed(4)})`,
+            transformOrigin: "center center",
+            filter: entryBlur > 0.2 ? `blur(${entryBlur.toFixed(1)}px)` : undefined,
+          }}
+        >
+          {isSoundbite ? (
+            <SoundbiteVideoClip src={src} durationFrames={safeDur} style={{ filter }} />
+          ) : (
+            <LoopingVideoClip
+              src={src}
+              startLocal={startLocal}
+              durationFrames={safeDur}
+              playbackRate={playbackRate}
+              style={{ filter }}
+            />
+          )}
+        </div>
+      )}
 
       {/* Bare 1-3 word floating text — NO box, NO subtitle bar */}
       {bareWord && localFrame >= (bareWord.appearLocal ?? 0) && (() => {

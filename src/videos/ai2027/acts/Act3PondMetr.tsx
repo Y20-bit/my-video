@@ -95,15 +95,13 @@ export const renderAct3Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="HARD EMPIRICAL DATA"
-          headline="NOT A THEORY:"
-          highlightPhrase="THE METR BENCHMARK"
-          subtitle="Independent researchers evaluating frontier AI systems on real multi-step work."
+          headline="METR"
+          headlineVariant="hero-center"
           accentColor={COLORS.tungstenBright}
           cuts={[
+            { type: "image", src: "ai2027/img/programmers_coding.jpg" },
             { type: "image", src: "ai2027/img/supercomputer_ibm.jpg" },
             { type: "video", src: "ai2027/video/code_conference.mp4" },
-            { type: "image", src: "ai2027/img/programmers_coding.jpg" },
           ]}
         />
       );
@@ -164,11 +162,7 @@ export const renderAct3Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="THE FINAL HUMAN BOTTLENECK"
-          headline="ONE MORE THRESHOLD"
-          highlightPhrase="ON THE CURVE"
-          subtitle="Up to now, human engineers wrote the training code, debugged data, and designed chips."
-          accentColor={COLORS.cyanTrace}
+          headlineVariant="hidden"
           cuts={[
             { type: "image", src: "ai2027/img/hackathon_devs.jpg" },
             { type: "video", src: "ai2027/video/developer_workspace.mp4" },
@@ -179,17 +173,19 @@ export const renderAct3Beat = (
 
     case "a3_10_recursive_self_improvement":
       return (
-        <Metaphor2DScene
+        <BrollMotionScene
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          variant="rsi-loop"
-          phaseHint="mid"
-          kicker="THE CROSSOVER POINT"
-          headline="RSI: RECURSIVE SELF-IMPROVEMENT"
-          subtitle="AI models smart enough to design, test, and train the next generation faster than humans."
-          backdropVideoSrc="ai2027/video/laser_cleanroom.mp4"
-          secondaryVideoSrc="ai2027/video/nasa_eng_team.mp4"
+          headline="RECURSIVE"
+          highlightPhrase="SELF-IMPROVEMENT"
+          headlineVariant="hero-center"
+          accentColor={COLORS.tungstenBright}
+          cuts={[
+            { type: "video", src: "ai2027/video/flow_a1_05_nesting_dolls.mp4" },
+            { type: "video", src: "ai2027/video/laser_cleanroom.mp4" },
+            { type: "video", src: "ai2027/video/nasa_eng_team.mp4" },
+          ]}
         />
       );
 
@@ -199,14 +195,9 @@ export const renderAct3Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="EARLY SPARKS"
-          headline="SELF-DESIGNING"
-          highlightPhrase="CHIPS"
-          accentColor={COLORS.tungstenBright}
-          headlineVariant="hero-center"
+          headlineVariant="hidden"
           cuts={[
             { type: "image", src: "ai2027/img/metaphor_euv_lab.jpg" },
-            { type: "image", src: "ai2027/img/metaphor_nesting_dolls.jpg" },
             { type: "image", src: "ai2027/img/wafer_cleanroom.jpg" },
           ]}
         />

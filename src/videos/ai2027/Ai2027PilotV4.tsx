@@ -42,7 +42,7 @@ export interface Ai2027PilotV4Props {
  * full-screen 16:9 multi-shot family drama, YouTube comments over real Will Smith 2023,
  * live prompt-typing box, circular red AI GENERATED stamps, and Film Burn flashes.
  */
-export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }) => {
+export const buildAct1V4Scenes = (): TransitionSceneItem[] => {
   const imfBeat = getAi2027Beat("a1_04_imf_tsunami");
 
   const scenes: TransitionSceneItem[] = [
@@ -220,7 +220,7 @@ export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }
           variant="imf-split-bar"
           kicker="IMF ANALYSIS"
           title="GLOBAL JOB EXPOSURE TO AI"
-          backdropVideoSrc="ai2027/video/earth_night_lights.mp4"
+          backdropVideoSrc="ai2027/video/night_aerial_city.mp4"
         />
       ),
     },
@@ -258,7 +258,7 @@ export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }
       transitionIn: "cut",
       render: (lf, d) => (
         <FullBleedVideoShot
-          src="ai2027/video/innovation_desk.mp4"
+          src="ai2027/video/office_collab_india.mp4"
           localFrame={lf}
           durationFrames={d}
           scaleFrom={1.04}
@@ -470,8 +470,9 @@ export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }
           localFrame={lf}
           durationFrames={d}
           punchEntry={false}
-          scaleFrom={1.15}
-          scaleTo={1.20}
+          verticalFrame
+          scaleFrom={1.02}
+          scaleTo={1.06}
         />
       ),
     },
@@ -487,8 +488,9 @@ export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }
           localFrame={lf}
           durationFrames={d}
           punchEntry={false}
-          scaleFrom={1.18}
-          scaleTo={1.24}
+          verticalFrame
+          scaleFrom={1.02}
+          scaleTo={1.06}
         />
       ),
     },
@@ -733,7 +735,7 @@ export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }
     },
   ];
 
-  const wrapped: TransitionSceneItem[] = scenes.map((s) => ({
+  return scenes.map((s) => ({
     ...s,
     render: (lf, d) => (
       <LocalScope localFrame={lf} durationFrames={d}>
@@ -741,6 +743,10 @@ export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }
       </LocalScope>
     ),
   }));
+};
+
+export const Ai2027PilotV4: React.FC<Ai2027PilotV4Props> = ({ withAudio = true }) => {
+  const wrapped = buildAct1V4Scenes();
 
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.obsidian, overflow: "hidden" }}>

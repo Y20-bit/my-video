@@ -21,16 +21,11 @@ export const renderAct2Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="EXITING THE CHATBOX"
-          headline="THE WALL BETWEEN PROMPT & ACTION"
-          highlightPhrase="IS GONE"
-          subtitle="You used to type a prompt and still do the actual work yourself."
-          accentColor={COLORS.crimsonInk}
+          headlineVariant="hidden"
           cuts={[
             { type: "video", src: "ai2027/video/typing_keyboard.mp4" },
             { type: "image", src: "ai2027/img/hackathon_devs.jpg" },
           ]}
-          stamp={{ text: "WALL BROKEN", variant: "crimson", appearFrac: 0.52 }}
         />
       );
 
@@ -41,10 +36,9 @@ export const renderAct2Beat = (
           localFrame={localFrame}
           durationFrames={durationFrames}
           variant="cursor-workspace"
-          kicker="AUTONOMOUS SCREEN CONTROL"
-          headline="NO MOUSE. NO KEYBOARD. JUST VOICE."
-          subtitle="Open a spreadsheet, pull figures from five emails, and watch the cursor fly."
-          backdropVideoSrc="ai2027/video/developer_workspace.mp4"
+          kicker=""
+          headline=""
+          backdropVideoSrc="ai2027/video/flow_a1_04_digital_worker.mp4"
           secondaryVideoSrc="ai2027/video/fast_typing.mp4"
         />
       );
@@ -55,19 +49,13 @@ export const renderAct2Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="WORKFLOW COMPRESSION"
-          headline="30 MINUTES OF OFFICE WORK"
-          highlightPhrase="IN UNDER 2 MINUTES"
-          subtitle="Edit a video draft, translate a message, and dispatch to the exact contact autonomously."
+          kicker=""
+          headline="30 MIN → 2 MIN"
+          headlineVariant="hero-center"
           accentColor={COLORS.tungstenBright}
           cuts={[
             { type: "video", src: "ai2027/video/innovation_desk.mp4" },
             { type: "video", src: "ai2027/video/office_collab_india.mp4" },
-            { type: "image", src: "ai2027/img/office_desk_modern.jpg" },
-          ]}
-          stats={[
-            { label: "TRAINED WORKER", value: "30 MIN", appearFrac: 0.15, color: "#94A3B8" },
-            { label: "AI AGENT", value: "< 2 MIN", appearFrac: 0.48, color: COLORS.tungstenBright },
           ]}
         />
       );
@@ -78,15 +66,10 @@ export const renderAct2Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="SPILLING INTO PHYSICAL ROBOTS"
-          headline="ROBOTIC HAND ASSIGNED A"
-          highlightPhrase="59-NOTE PIANO SONG"
-          subtitle="Autonomy is no longer trapped behind glass screens."
-          accentColor={COLORS.cyanTrace}
+          headlineVariant="hidden"
           cuts={[
             { type: "video", src: "ai2027/video/robotic_arm.mp4" },
             { type: "video", src: "ai2027/video/piano_keys.mp4" },
-            { type: "image", src: "ai2027/img/robot_hand_controller.jpg" },
           ]}
         />
       );
@@ -200,17 +183,16 @@ export const renderAct2Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="ZOOM IN ON AGES 22–25"
-          headline="ENTRY-LEVEL ROLES IN"
-          highlightPhrase="AI-EXPOSED CAREERS"
-          subtitle="Junior software developers, entry analysts, and customer support teams."
+          kicker="AGES 22–25"
+          headline="ENTRY-LEVEL"
+          highlightPhrase="EXPOSED"
+          headlineVariant="hero-center"
           accentColor={COLORS.crimsonInk}
           cuts={[
             { type: "image", src: "ai2027/img/hackathon_devs.jpg" },
             { type: "video", src: "ai2027/video/fast_typing.mp4" },
             { type: "image", src: "ai2027/img/silicon_valley_aerial.jpg" },
           ]}
-          stats={[{ label: "AGE COHORT", value: "22 – 25 YRS", appearFrac: 0.25, color: COLORS.crimsonInk }]}
         />
       );
 
@@ -222,8 +204,7 @@ export const renderAct2Beat = (
           durationFrames={durationFrames}
           variant="adp-divergence"
           kicker="ADP REAL PAYROLL DATA"
-          title="19% EMPLOYMENT DROP FOR 22–25 YEAR OLDS"
-          subtitle="Widening sharply from a 15% gap just one year earlier vs non-exposed peers."
+          title="19% EMPLOYMENT DROP · AGES 22–25"
           backdropImageSrc="ai2027/img/dark_grid_bg.jpg"
         />
       );
@@ -234,16 +215,13 @@ export const renderAct2Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="SILENT CONTRACTION"
-          headline="NO DRAMATIC PRESS RELEASES."
-          highlightPhrase="THEY JUST STOPPED HIRING."
-          subtitle="To be completely fair, economists still debate how much of that gap is purely AI."
+          headline="HIRING FREEZE"
+          headlineVariant="hero-center"
           accentColor={COLORS.amberWarn}
           cuts={[
             { type: "image", src: "ai2027/img/office_desk_modern.jpg" },
             { type: "image", src: "ai2027/img/office_collab_work.jpg" },
           ]}
-          stamp={{ text: "HIRING FREEZE", variant: "amber", appearFrac: 0.3 }}
         />
       );
 
@@ -312,11 +290,7 @@ export const renderAct2Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="WHY ENTRY-LEVEL?"
-          headline="AI SWALLOWS"
-          highlightPhrase="BEGINNER RUNGS FIRST"
-          subtitle="First drafts, routine code, standard summaries — the ladder young workers used to climb."
-          accentColor={COLORS.crimsonInk}
+          headlineVariant="hidden"
           cuts={[
             { type: "video", src: "ai2027/video/stanford_lecture_hall.mp4" },
             { type: "image", src: "ai2027/img/code_monitor_screen.jpg" },

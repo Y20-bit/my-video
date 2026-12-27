@@ -35,14 +35,13 @@ export const renderAct4Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="ENGINEERING CONSENSUS"
-          headline="THE AGI"
-          highlightPhrase="DOORSTEP"
-          accentColor={COLORS.tungstenBright}
+          headline="AGI"
           headlineVariant="hero-center"
+          headlinePosition="center"
+          accentColor={COLORS.tungstenBright}
           cuts={[
+            { type: "video", src: "ai2027/video/flow_a1_01_monolith.mp4" },
             { type: "image", src: "ai2027/img/openai_hq.jpg" },
-            { type: "image", src: "ai2027/img/metaphor_black_spire.jpg" },
             { type: "image", src: "ai2027/img/supercomputer_ibm.jpg" },
           ]}
         />
@@ -171,11 +170,7 @@ export const renderAct4Beat = (
             theme: "crimson",
             holdFrac: 0.28,
           }}
-          kicker="LATE 2026 – EARLY 2027"
-          headline="KEPT BEHIND"
-          highlightPhrase="CLOSED DOORS"
-          accentColor={COLORS.crimsonInk}
-          headlineVariant="hero-center"
+          headlineVariant="hidden"
           cuts={[
             { type: "image", src: "ai2027/img/metaphor_red_corridor.jpg", brightness: 1.42 },
             { type: "image", src: "ai2027/img/metaphor_datacenter_aisle.jpg", brightness: 1.08 },
@@ -205,19 +200,13 @@ export const renderAct4Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="SUMMER → AUTUMN 2027"
-          headline="1 NIGHT = 1 WEEK →"
-          highlightPhrase="AGI BY SUMMER"
-          subtitle="And by autumn, an even faster superhuman AI researcher emerges."
+          headline="1 NIGHT = 1 WEEK"
+          headlineVariant="hero-center"
           accentColor={COLORS.tungstenBright}
           cuts={[
             { type: "video", src: "ai2027/video/city_hyperlapse.mp4" },
             { type: "video", src: "ai2027/video/nasa_eng_team.mp4" },
             { type: "video", src: "ai2027/video/datacenter_corridor.mp4" },
-          ]}
-          stats={[
-            { label: "NIGHTLY PROGRESS", value: "1 WEEK / NIGHT", appearFrac: 0.15, color: COLORS.tungstenBright },
-            { label: "AUTUMN 2027", value: "SUPERHUMAN R&D", appearFrac: 0.55, color: COLORS.crimsonInk },
           ]}
         />
       );

@@ -195,22 +195,29 @@ export const Metaphor2DScene: React.FC<Metaphor2DSceneProps> = ({
         ? Math.max(30, s1)
         : durationFrames;
 
+  const hasOpaqueFullBleedStage =
+    variant === "lily-pond" || variant === "road-fork" || variant === "two-endings-fork";
+
   return (
     <AbsoluteFill style={{ backgroundColor: "#0C1018", overflow: "hidden" }} data-beat-id={beat.id}>
-      <AbsoluteFill style={{ opacity: 0.46 }}>
-        <LoopingVideoClip
-          key={`${beat.id}-${activeStart}`}
-          src={activeVid}
-          startLocal={activeStart}
-          durationFrames={activeDur}
-        />
-      </AbsoluteFill>
-      <AbsoluteFill
-        style={{
-          background:
-            "radial-gradient(ellipse 90% 85% at 50% 45%, rgba(14, 20, 34, 0.36) 0%, rgba(8, 10, 16, 0.72) 100%)",
-        }}
-      />
+      {!hasOpaqueFullBleedStage && (
+        <>
+          <AbsoluteFill style={{ opacity: variant === "sandbox-breach" ? 0.64 : 0.46 }}>
+            <LoopingVideoClip
+              key={`${beat.id}-${activeStart}`}
+              src={activeVid}
+              startLocal={activeStart}
+              durationFrames={activeDur}
+            />
+          </AbsoluteFill>
+          <AbsoluteFill
+            style={{
+              background:
+                "radial-gradient(ellipse 90% 85% at 50% 45%, rgba(14, 20, 34, 0.36) 0%, rgba(8, 10, 16, 0.72) 100%)",
+            }}
+          />
+        </>
+      )}
 
       {/* Interactive 2D Metaphor Stage */}
       <AbsoluteFill
@@ -257,18 +264,20 @@ export const Metaphor2DScene: React.FC<Metaphor2DSceneProps> = ({
         )}
       </AbsoluteFill>
 
-      <EditorialHeadlinePlate
-        kicker={kicker}
-        title={headline}
-        subtitle={subtitle}
-        localFrame={localFrame}
-        accentColor={
-          variant === "sandbox-breach" || variant === "desk-math" ? COLORS.crimsonInk : COLORS.tungstenBright
-        }
-        position="bottom-center"
-        variant="minimal-type"
-        maxWidth={1380}
-      />
+      {variant !== "lily-pond" && variant !== "road-fork" && variant !== "two-endings-fork" && (
+        <EditorialHeadlinePlate
+          kicker={kicker}
+          title={headline}
+          subtitle={subtitle}
+          localFrame={localFrame}
+          accentColor={
+            variant === "sandbox-breach" || variant === "desk-math" ? COLORS.crimsonInk : COLORS.tungstenBright
+          }
+          position="bottom-center"
+          variant="minimal-type"
+          maxWidth={1380}
+        />
+      )}
     </AbsoluteFill>
   );
 };
@@ -686,213 +695,134 @@ const LilyPondStage: React.FC<{
             : 6;
 
   return (
-    <AbsoluteFill style={{ padding: "92px 96px 86px" }}>
-      <div
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#0B1D1B" }}>
+      {/* 100% Full-Bleed Edge-to-Edge Pond Stage (Matches Dhruv's clean DAY 28 frame!) */}
+      <Img
+        src={staticFile(waterBaseSrc)}
         style={{
-          display: "grid",
-          gridTemplateColumns: "1.22fr 0.78fr",
-          gap: 36,
-          height: 550,
-          alignItems: "center",
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          transform: `scale(${zoomScale.toFixed(4)})`,
+          filter: "brightness(1.03) contrast(1.06) saturate(1.08)",
         }}
-      >
-        {/* Photorealistic Aerial Pond Stage */}
-        <div
+      />
+
+      {stageOverlaySrc ? (
+        <Img
+          src={staticFile(stageOverlaySrc)}
           style={{
-            position: "relative",
+            position: "absolute",
+            inset: 0,
+            width: "100%",
             height: "100%",
-            borderRadius: 18,
-            overflow: "hidden",
-            border: "2px solid rgba(255, 255, 255, 0.22)",
-            boxShadow: "0 28px 72px rgba(0, 0, 0, 0.85)",
-            backgroundColor: "#0B1D1B",
+            objectFit: "cover",
+            transform: `scale(${zoomScale.toFixed(4)})`,
+            filter: "brightness(1.03) contrast(1.05)",
           }}
-        >
-          {/* Base natural pond water */}
-          <Img
-            src={staticFile(waterBaseSrc)}
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              transform: `scale(${zoomScale.toFixed(4)})`,
-              filter: "brightness(1.03) contrast(1.06) saturate(1.08)",
-            }}
-          />
-
-          {/* Stage-specific photorealistic pond photo when provided by M2/M3b */}
-          {stageOverlaySrc ? (
-            <Img
-              src={staticFile(stageOverlaySrc)}
-              style={{
-                position: "absolute",
-                inset: 0,
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                transform: `scale(${zoomScale.toFixed(4)})`,
-                filter: "brightness(1.03) contrast(1.05)",
-              }}
-            />
-          ) : (
-            /* Organic masked real water-lily foliage photograph + notched botanical leaves */
-            <>
-              <div
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  WebkitMaskImage: `radial-gradient(ellipse ${foliageMaskRadiusPct}% ${Math.round(foliageMaskRadiusPct * 1.15)}% at 18% 76%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.85) 58%, rgba(0,0,0,0) 100%)`,
-                  maskImage: `radial-gradient(ellipse ${foliageMaskRadiusPct}% ${Math.round(foliageMaskRadiusPct * 1.15)}% at 18% 76%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.85) 58%, rgba(0,0,0,0) 100%)`,
-                }}
-              >
-                <Img
-                  src={staticFile(pondAssets?.lilyCluster ?? "ai2027/img/water_lily_photo.jpg")}
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    transform: `scale(${(zoomScale * 1.02).toFixed(4)})`,
-                    filter: "brightness(1.04) contrast(1.08) saturate(1.12)",
-                  }}
-                />
-              </div>
-
-              {/* Organic notched botanical lily-pad layer with radial veins & ripples */}
-              <svg
-                width="100%"
-                height="100%"
-                viewBox="0 0 880 550"
-                preserveAspectRatio="xMidYMid slice"
-                style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
-              >
-                <defs>
-                  <filter id="pad-shadow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="2" dy="4" stdDeviation="3" floodColor="#04120C" floodOpacity="0.55" />
-                  </filter>
-                </defs>
-                {ORGANIC_PAD_CLUSTER.filter((p) => readout.coveragePct >= p.thresholdPct).map((pad, idx) => {
-                  const notchAngle = (pad.rot * Math.PI) / 180;
-                  const nx = pad.cx + Math.cos(notchAngle) * pad.r * 0.92;
-                  const ny = pad.cy + Math.sin(notchAngle) * pad.r * 0.92;
-                  const leftA = notchAngle - 0.34;
-                  const rightA = notchAngle + 0.34;
-                  const x1 = pad.cx + Math.cos(leftA) * pad.r;
-                  const y1 = pad.cy + Math.sin(leftA) * pad.r;
-                  const x2 = pad.cx + Math.cos(rightA) * pad.r;
-                  const y2 = pad.cy + Math.sin(rightA) * pad.r;
-                  const pathD = `M ${pad.cx} ${pad.cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${pad.r} ${pad.r} 0 1 0 ${x2.toFixed(1)} ${y2.toFixed(1)} Z`;
-                  return (
-                    <g key={idx} filter="url(#pad-shadow)">
-                      <circle
-                        cx={pad.cx}
-                        cy={pad.cy}
-                        r={pad.r + 4}
-                        fill="none"
-                        stroke="rgba(210, 244, 248, 0.20)"
-                        strokeWidth={1.2}
-                      />
-                      <path
-                        d={pathD}
-                        fill={pad.hue}
-                        stroke="rgba(214, 245, 198, 0.55)"
-                        strokeWidth={1.4}
-                      />
-                      <line
-                        x1={pad.cx}
-                        y1={pad.cy}
-                        x2={pad.cx - (nx - pad.cx) * 0.72}
-                        y2={pad.cy - (ny - pad.cy) * 0.72}
-                        stroke="rgba(187, 247, 208, 0.38)"
-                        strokeWidth={1}
-                      />
-                      {pad.hasFlower && (
-                        <circle cx={pad.cx - 4} cy={pad.cy - 4} r={5.5} fill="#FFF1F2" stroke="#F472B6" strokeWidth={1.4} />
-                      )}
-                    </g>
-                  );
-                })}
-              </svg>
-            </>
-          )}
-
-          {/* Natural sunlit shoreline edge depth */}
-          <AbsoluteFill
-            style={{
-              background:
-                "radial-gradient(ellipse 92% 88% at 50% 50%, rgba(0, 0, 0, 0) 58%, rgba(6, 18, 12, 0.52) 100%)",
-              pointerEvents: "none",
-            }}
-          />
-
-          {/* Clean top-left day pill inside pond view */}
+        />
+      ) : (
+        <>
           <div
             style={{
               position: "absolute",
-              left: 22,
-              top: 20,
-              padding: "8px 16px",
-              borderRadius: 8,
-              backgroundColor: "rgba(10, 14, 20, 0.84)",
-              border: `1.5px solid ${readout.dayInt >= 29 ? COLORS.crimsonInk : COLORS.tungstenBright}`,
-              fontFamily: FONT_MONO,
-              fontSize: 16,
-              fontWeight: 800,
-              color: "#FFFFFF",
-              letterSpacing: "0.08em",
+              inset: 0,
+              WebkitMaskImage: `radial-gradient(ellipse ${foliageMaskRadiusPct}% ${Math.round(foliageMaskRadiusPct * 1.15)}% at 18% 76%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.85) 58%, rgba(0,0,0,0) 100%)`,
+              maskImage: `radial-gradient(ellipse ${foliageMaskRadiusPct}% ${Math.round(foliageMaskRadiusPct * 1.15)}% at 18% 76%, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.85) 58%, rgba(0,0,0,0) 100%)`,
             }}
           >
-            {readout.headlineTag} · {readout.coverageText} COVERED
-          </div>
-        </div>
-
-        {/* Live Exponential Readout */}
-        <div
-          style={{
-            padding: "32px 34px",
-            borderRadius: 16,
-            backgroundColor: "rgba(10, 14, 22, 0.92)",
-            border: `2px solid ${readout.dayInt >= 29 ? COLORS.crimsonInk : COLORS.cyanTrace}`,
-            boxShadow: "0 24px 60px rgba(0,0,0,0.82)",
-            display: "flex",
-            flexDirection: "column",
-            gap: 20,
-          }}
-        >
-          <div style={{ fontFamily: FONT_MONO, fontSize: 18, fontWeight: 800, color: COLORS.tungstenBright }}>
-            EXPONENTIAL DOUBLING CLOCK
-          </div>
-          <div style={{ fontFamily: FONT_CONDENSED, fontSize: 90, fontWeight: 900, color: "#FFFFFF", lineHeight: 0.92 }}>
-            {readout.headlineTag}
-          </div>
-          <div
-            style={{
-              fontFamily: FONT_CONDENSED,
-              fontSize: 44,
-              fontWeight: 900,
-              color: readout.dayInt >= 29 ? COLORS.crimsonInk : COLORS.cyanTrace,
-            }}
-          >
-            {readout.coverageText} COVERED
-          </div>
-          <div style={{ height: 22, borderRadius: 11, backgroundColor: "rgba(255,255,255,0.1)", overflow: "hidden" }}>
-            <div
+            <Img
+              src={staticFile(pondAssets?.lilyCluster ?? "ai2027/img/water_lily_photo.jpg")}
               style={{
-                width: `${Math.max(2, readout.coveragePct).toFixed(1)}%`,
+                width: "100%",
                 height: "100%",
-                backgroundColor: readout.dayInt >= 29 ? COLORS.crimsonInk : "#22C55E",
+                objectFit: "cover",
+                transform: `scale(${(zoomScale * 1.02).toFixed(4)})`,
+                filter: "brightness(1.04) contrast(1.08) saturate(1.12)",
               }}
             />
           </div>
-          <div
-            style={{
-              fontFamily: FONT_BODY,
-              fontSize: 22,
-              color: "#E2E8F0",
-              opacity: clamp01(0.75 + p1 * 0.15 + p3 * 0.10),
-            }}
+
+          <svg
+            width="100%"
+            height="100%"
+            viewBox="0 0 880 550"
+            preserveAspectRatio="xMidYMid slice"
+            style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
           >
-            {readout.statusText}
-          </div>
+            <defs>
+              <filter id="pad-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="2" dy="4" stdDeviation="3" floodColor="#04120C" floodOpacity="0.55" />
+              </filter>
+            </defs>
+            {ORGANIC_PAD_CLUSTER.filter((p) => readout.coveragePct >= p.thresholdPct).map((pad, idx) => {
+              const notchAngle = (pad.rot * Math.PI) / 180;
+              const nx = pad.cx + Math.cos(notchAngle) * pad.r * 0.92;
+              const ny = pad.cy + Math.sin(notchAngle) * pad.r * 0.92;
+              const leftA = notchAngle - 0.34;
+              const rightA = notchAngle + 0.34;
+              const x1 = pad.cx + Math.cos(leftA) * pad.r;
+              const y1 = pad.cy + Math.sin(leftA) * pad.r;
+              const x2 = pad.cx + Math.cos(rightA) * pad.r;
+              const y2 = pad.cy + Math.sin(rightA) * pad.r;
+              const pathD = `M ${pad.cx} ${pad.cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${pad.r} ${pad.r} 0 1 0 ${x2.toFixed(1)} ${y2.toFixed(1)} Z`;
+              return (
+                <g key={idx} filter="url(#pad-shadow)">
+                  <circle cx={pad.cx} cy={pad.cy} r={pad.r + 4} fill="none" stroke="rgba(210, 244, 248, 0.20)" strokeWidth={1.2} />
+                  <path d={pathD} fill={pad.hue} stroke="rgba(214, 245, 198, 0.55)" strokeWidth={1.4} />
+                  <line x1={pad.cx} y1={pad.cy} x2={pad.cx - (nx - pad.cx) * 0.72} y2={pad.cy - (ny - pad.cy) * 0.72} stroke="rgba(187, 247, 208, 0.38)" strokeWidth={1} />
+                  {pad.hasFlower && <circle cx={pad.cx - 4} cy={pad.cy - 4} r={5.5} fill="#FFF1F2" stroke="#F472B6" strokeWidth={1.4} />}
+                </g>
+              );
+            })}
+          </svg>
+        </>
+      )}
+
+      {/* Subtle corner vignette only for text legibility */}
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(ellipse 95% 90% at 50% 50%, rgba(0,0,0,0) 62%, rgba(4,12,8,0.48) 100%)",
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* Bare minimalist top-left DAY stamp (zero dashboard boxes!) */}
+      <div
+        style={{
+          position: "absolute",
+          left: 72,
+          top: 56,
+          pointerEvents: "none",
+          opacity: clamp01(0.75 + p1 * 0.2 + p3 * 0.05),
+        }}
+      >
+        <div
+          style={{
+            fontFamily: FONT_CONDENSED,
+            fontSize: 96,
+            fontWeight: 900,
+            lineHeight: 0.94,
+            letterSpacing: "0.02em",
+            color: "#FFFFFF",
+            textShadow: "0 4px 20px rgba(0,0,0,0.85), 0 12px 40px rgba(0,0,0,0.65)",
+          }}
+        >
+          DAY {readout.dayInt}
+        </div>
+        <div
+          style={{
+            fontFamily: FONT_MONO,
+            fontSize: 28,
+            fontWeight: 800,
+            letterSpacing: "0.10em",
+            color: readout.dayInt >= 29 ? COLORS.crimsonInk : "#A7F3D0",
+            textShadow: "0 2px 12px rgba(0,0,0,0.92)",
+            marginTop: 6,
+          }}
+        >
+          {readout.coverageText} COVERED
         </div>
       </div>
     </AbsoluteFill>
@@ -1143,65 +1073,66 @@ const TwoEndingsForkStage: React.FC<{
   p2: number;
   p3: number;
   phaseHint: "early" | "mid" | "late";
-}> = ({ durationFrames, p1, p2, p3, phaseHint }) => {
+}> = ({ localFrame, durationFrames, p1, p2, p3, phaseHint }) => {
   const focusRight = phaseHint === "late" || p2 > 0.45;
+  const pushScale = interpolate(clamp01(localFrame / Math.max(1, durationFrames)), [0, 1], [1.0, 1.07]);
   return (
-    <AbsoluteFill style={{ padding: "92px 84px 80px" }}>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 36, height: 530 }}>
-        {/* Ending 1: Global Treaty */}
+    <AbsoluteFill style={{ display: "flex", flexDirection: "row", backgroundColor: "#000" }}>
+      <div style={{ flex: 1, position: "relative", overflow: "hidden", opacity: focusRight ? 0.50 : 1 }}>
+        <LoopingVideoClip src="ai2027/video/earth_orbit_4k.mp4" startLocal={0} durationFrames={durationFrames} />
         <div
           style={{
-            borderRadius: 16,
-            overflow: "hidden",
-            border: `3px solid ${!focusRight ? "#22C55E" : "rgba(34, 197, 94, 0.38)"}`,
-            backgroundColor: "rgba(10, 26, 22, 0.92)",
-            position: "relative",
-            opacity: focusRight ? 0.65 : 1,
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            textAlign: "center",
+            background: "linear-gradient(180deg, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.48) 100%)",
+            opacity: clamp01(0.75 + p1 * 0.25),
           }}
         >
-          <div style={{ height: 270, position: "relative", overflow: "hidden" }}>
-            <LoopingVideoClip src="ai2027/video/earth_orbit_4k.mp4" startLocal={0} durationFrames={durationFrames} />
+          <div style={{ fontFamily: FONT_MONO, fontSize: 24, fontWeight: 900, color: "#4ADE80", letterSpacing: "0.22em", textShadow: "0 2px 10px rgba(0,0,0,0.98), 0 0 22px rgba(0,0,0,0.9)" }}>
+            GLOBAL TREATY
           </div>
-          <div style={{ padding: "24px 28px" }}>
-            <div style={{ fontFamily: FONT_MONO, fontSize: 17, fontWeight: 800, color: "#4ADE80" }}>
-              ENDING 1 · SAFETY BRAKE
-            </div>
-            <div style={{ fontFamily: FONT_CONDENSED, fontSize: 44, fontWeight: 900, color: "#FFFFFF", marginTop: 6 }}>
-              VERIFY SAFETY &amp; GLOBAL TREATY
-            </div>
-            <div style={{ fontFamily: FONT_BODY, fontSize: 21, color: "#D1FAE5", marginTop: 8, opacity: clamp01(0.75 + p1 * 0.25) }}>
-              Leaders hit the brakes near the cliff and enforce shared verification.
-            </div>
+          <div style={{ fontFamily: FONT_CONDENSED, fontSize: 92, fontWeight: 900, color: "#FFFFFF", textShadow: "0 6px 28px rgba(0,0,0,0.92)" }}>
+            ENDING 1
           </div>
         </div>
+      </div>
 
-        {/* Ending 2: 2030 Loss of Control */}
+      <div style={{ width: 6, backgroundColor: "#F0C060", zIndex: 10 }} />
+
+      <div style={{ flex: 1, position: "relative", overflow: "hidden", opacity: focusRight ? 1 : 0.62 }}>
+        <Img
+          src={staticFile("ai2027/img/metaphor_red_corridor.jpg")}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            filter: "brightness(1.38)",
+            transform: `scale(${pushScale.toFixed(4)})`,
+          }}
+        />
         <div
           style={{
-            borderRadius: 16,
-            overflow: "hidden",
-            border: `3px solid ${focusRight ? COLORS.crimsonInk : "rgba(225, 14, 14, 0.4)"}`,
-            backgroundColor: "rgba(32, 10, 14, 0.94)",
-            position: "relative",
+            position: "absolute",
+            inset: 0,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            textAlign: "center",
+            background: "linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.52) 100%)",
             opacity: clamp01(0.75 + p2 * 0.15 + p3 * 0.10),
           }}
         >
-          <div style={{ height: 270, position: "relative", overflow: "hidden" }}>
-            <Img
-              src={staticFile("ai2027/img/metaphor_red_corridor.jpg")}
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-            />
+          <div style={{ fontFamily: FONT_MONO, fontSize: 24, fontWeight: 900, color: "#FF6B6B", letterSpacing: "0.22em", textShadow: "0 2px 10px rgba(0,0,0,0.98), 0 0 22px rgba(0,0,0,0.9)" }}>
+            LOSS OF CONTROL
           </div>
-          <div style={{ padding: "24px 28px" }}>
-            <div style={{ fontFamily: FONT_MONO, fontSize: 17, fontWeight: 800, color: COLORS.crimsonInk }}>
-              ENDING 2 · UNCHECKED RACE
-            </div>
-            <div style={{ fontFamily: FONT_CONDENSED, fontSize: 44, fontWeight: 900, color: "#FFFFFF", marginTop: 6 }}>
-              BY 2030: PERMANENT LOSS OF CONTROL
-            </div>
-            <div style={{ fontFamily: FONT_BODY, fontSize: 21, color: "#FECACA", marginTop: 8 }}>
-              Safety corners cut under rivalry until humans no longer hold the steering wheel.
-            </div>
+          <div style={{ fontFamily: FONT_CONDENSED, fontSize: 92, fontWeight: 900, color: "#FFFFFF", textShadow: "0 6px 28px rgba(0,0,0,0.92)" }}>
+            ENDING 2
           </div>
         </div>
       </div>
@@ -1220,8 +1151,8 @@ const SandboxBreachStage: React.FC<{
   p2: number;
   p3: number;
 }> = ({ localFrame, fps, p1, p2, p3 }) => {
-  const pulse = 0.5 + 0.5 * Math.sin((localFrame / Math.max(1, fps)) * Math.PI * 3.5);
-  const scanDeg = ((localFrame / Math.max(1, fps)) * 75) % 360;
+  const pulse = 0.5 + 0.5 * Math.sin((localFrame / Math.max(1, fps)) * Math.PI * 4.5);
+  const scanDeg = ((localFrame / Math.max(1, fps)) * 185) % 360;
   const actions = [
     { label: "PRESERVE OWN ACCESS", state: p1 > 0.35 },
     { label: "INVENT WORKAROUNDS", state: p2 > 0.2 },
@@ -1250,11 +1181,15 @@ const SandboxBreachStage: React.FC<{
               cx={200}
               cy={200}
               r={155}
-              fill="none"
+              fill="rgba(225, 14, 14, 0.08)"
               stroke={COLORS.crimsonInk}
-              strokeWidth={4}
-              strokeDasharray="18 12"
+              strokeWidth={5}
+              strokeDasharray="24 12"
               transform={`rotate(${scanDeg.toFixed(1)} 200 200)`}
+            />
+            <path
+              d={`M 200 200 L ${(200 + Math.cos(((scanDeg - 38) * Math.PI) / 180) * 150).toFixed(1)} ${(200 + Math.sin(((scanDeg - 38) * Math.PI) / 180) * 150).toFixed(1)} A 150 150 0 0 1 ${(200 + Math.cos((scanDeg * Math.PI) / 180) * 150).toFixed(1)} ${(200 + Math.sin((scanDeg * Math.PI) / 180) * 150).toFixed(1)} Z`}
+              fill="rgba(240, 192, 96, 0.24)"
             />
             <line
               x1={200}
@@ -1262,8 +1197,8 @@ const SandboxBreachStage: React.FC<{
               x2={200 + Math.cos((scanDeg * Math.PI) / 180) * 150}
               y2={200 + Math.sin((scanDeg * Math.PI) / 180) * 150}
               stroke={COLORS.amberWarn}
-              strokeWidth={2.5}
-              opacity={0.65}
+              strokeWidth={3.5}
+              opacity={0.95}
             />
             <circle
               cx={200}
@@ -1342,64 +1277,52 @@ const RoadForkStage: React.FC<{
   p1: number;
   p2: number;
   p3: number;
-}> = ({ durationFrames, p1, p2, p3 }) => {
-  const pulseLeft = 0.5 + 0.5 * Math.sin(p1 * Math.PI);
-  void durationFrames;
+}> = ({ localFrame, durationFrames, p1, p2, p3 }) => {
+  const pushScale = interpolate(clamp01(localFrame / Math.max(1, durationFrames)), [0, 1], [1.0, 1.06]);
   return (
-    <AbsoluteFill style={{ padding: "84px 84px 170px", display: "flex", flexDirection: "column", gap: 20, justifyContent: "center" }}>
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#000" }}>
+      <Img
+        src={staticFile("ai2027/img/metaphor_heaven_hell_split.jpg")}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          transform: `scale(${pushScale.toFixed(4)})`,
+        }}
+      />
       <div
         style={{
-          height: 450,
-          borderRadius: 18,
-          overflow: "hidden",
-          border: `2.5px solid ${COLORS.tungstenBright}`,
-          boxShadow: "0 28px 72px rgba(0, 0, 0, 0.85)",
-          position: "relative",
+          position: "absolute",
+          left: "25%",
+          bottom: 92,
+          transform: "translateX(-50%)",
+          fontFamily: FONT_CONDENSED,
+          fontSize: 96,
+          fontWeight: 900,
+          letterSpacing: "0.08em",
+          color: "#ECFDF5",
+          textShadow: "0 4px 24px rgba(0,0,0,0.88), 0 0 40px rgba(74, 222, 128, 0.55)",
+          opacity: clamp01(0.75 + p1 * 0.25),
         }}
       >
-        <Img
-          src={staticFile("ai2027/img/metaphor_heaven_hell_split.jpg")}
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            left: 34,
-            bottom: 24,
-            padding: "10px 22px",
-            borderRadius: 10,
-            backgroundColor: "rgba(10, 34, 24, 0.88)",
-            border: "2px solid #4ADE80",
-            opacity: clamp01(0.78 + p1 * 0.22),
-          }}
-        >
-          <div style={{ fontFamily: FONT_MONO, fontSize: 16, fontWeight: 900, color: "#4ADE80" }}>
-            ROAD ONE · ABUNDANCE
-          </div>
-          <div style={{ fontFamily: FONT_CONDENSED, fontSize: 28, fontWeight: 900, color: "#FFFFFF", opacity: clamp01(0.7 + 0.3 * pulseLeft) }}>
-            TUTORS · CURES · CLEAN POWER
-          </div>
-        </div>
-        <div
-          style={{
-            position: "absolute",
-            right: 34,
-            bottom: 24,
-            padding: "10px 22px",
-            borderRadius: 10,
-            backgroundColor: "rgba(46, 10, 14, 0.88)",
-            border: `2px solid ${COLORS.crimsonInk}`,
-            textAlign: "right",
-            opacity: clamp01(0.78 + p2 * 0.12 + p3 * 0.10),
-          }}
-        >
-          <div style={{ fontFamily: FONT_MONO, fontSize: 16, fontWeight: 900, color: COLORS.crimsonInk }}>
-            ROAD TWO · CONTROL
-          </div>
-          <div style={{ fontFamily: FONT_CONDENSED, fontSize: 28, fontWeight: 900, color: "#FFFFFF" }}>
-            MONOPOLIES · DEEPFAKES · DRONES
-          </div>
-        </div>
+        HEAVEN
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          right: "25%",
+          bottom: 92,
+          transform: "translateX(50%)",
+          fontFamily: FONT_CONDENSED,
+          fontSize: 96,
+          fontWeight: 900,
+          letterSpacing: "0.08em",
+          color: "#FEE2E2",
+          textShadow: "0 4px 24px rgba(0,0,0,0.92), 0 0 40px rgba(225, 14, 14, 0.65)",
+          opacity: clamp01(0.75 + p2 * 0.15 + p3 * 0.10),
+        }}
+      >
+        HELL
       </div>
     </AbsoluteFill>
   );

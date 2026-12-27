@@ -20,15 +20,17 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          ribbon={{ label: "2026 FACT-CHECK", sublabel: "HITS VS MISSES" }}
-          kicker="SKEPTICAL AUDIT"
-          headline="FACT-CHECKING AI 2027"
-          highlightPhrase="AGAINST REAL 2026"
-          subtitle="Instead of blindly panicking, let's grade every prediction against reality."
-          accentColor={COLORS.tungstenBright}
+          chapterIntro={{
+            eyebrow: "SKEPTICAL AUDIT",
+            title: "2026 FACT-CHECK",
+            subtitle: "What AI 2027 got right — and wrong.",
+            theme: "slate",
+            holdFrac: 0.28,
+          }}
+          headlineVariant="hidden"
           cuts={[
             { type: "image", src: "ai2027/img/trading_floor_cbot.jpg" },
-            { type: "video", src: "ai2027/video/protest_washington.mp4" },
+            { type: "image", src: "ai2027/img/nyse_entrance.jpg" },
             { type: "image", src: "ai2027/img/tv_newsroom_studio.jpg" },
           ]}
         />
@@ -43,8 +45,7 @@ export const renderAct5Beat = (
           variant="factcheck-miss"
           kicker="WHAT AI 2027 GOT WRONG"
           title="MISS #1: NO +30% STOCK MARKET SURGE"
-          subtitle="Predicted a 30% market explosion in 2026; real markets posted normal single-digit gains."
-          backdropImageSrc="ai2027/img/ny_wall_street.jpg"
+          backdropVideoSrc="ai2027/video/flow_a1_03_stock_crash.mp4"
         />
       );
 
@@ -54,17 +55,11 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="MISS #2 & MISS #3"
-          headline="NO 10,000 D.C. PROTESTERS"
-          highlightPhrase="OR CHINA LAB MERGER"
-          subtitle="Neither happened on a rigid timetable in 2026."
-          accentColor={COLORS.crimsonInk}
+          headlineVariant="hidden"
           cuts={[
-            { type: "video", src: "ai2027/video/protest_washington.mp4" },
             { type: "image", src: "ai2027/img/protest_photo.jpg" },
             { type: "image", src: "ai2027/img/beijing_skyline.jpg" },
           ]}
-          stamp={{ text: "MISS · OFF TIMETABLE", variant: "crimson", appearFrac: 0.3 }}
         />
       );
 
@@ -110,7 +105,6 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="REVENUE SHATTERED FORECAST"
           headline="$35B →"
           highlightPhrase="$50B+"
           accentColor="#22C55E"
@@ -129,13 +123,11 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="TRACKED REAL-WORLD PACE"
           headline="70% – 90%"
-          highlightPhrase="ON SCHEDULE"
           accentColor={COLORS.tungstenBright}
           headlineVariant="hero-center"
           cuts={[
-            { type: "image", src: "ai2027/img/metaphor_circuit_city.jpg" },
+            { type: "image", src: "ai2027/img/metaphor_circuit_city.jpg", brightness: 1.18 },
             { type: "video", src: "ai2027/video/control_room_screens.mp4" },
           ]}
         />
@@ -147,11 +139,7 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="WASHINGTON BRIEFINGS"
-          headline="CONGRESS &"
-          highlightPhrase="GUARDRAILS"
-          accentColor={COLORS.tungstenBright}
-          headlineVariant="hero-center"
+          headlineVariant="hidden"
           cuts={[
             { type: "image", src: "ai2027/img/us_capitol.jpg" },
             { type: "image", src: "ai2027/img/openai_hq.jpg" },
@@ -183,16 +171,14 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="WHY LABS PAUSED HANDS-OFF EXPERIMENTS"
-          headline="ONE SIMPLE PROBLEM:"
-          highlightPhrase="CONTROL"
-          subtitle="Major labs openly slowed self-improvement runs for one reason."
+          headline="CONTROL"
+          headlineVariant="hero-center"
+          headlinePosition="center"
           accentColor={COLORS.crimsonInk}
           cuts={[
             { type: "video", src: "ai2027/video/robot_ur5e_lab.mp4" },
             { type: "image", src: "ai2027/img/humanoid_robot_lab.jpg" },
           ]}
-          stamp={{ text: "THE CONTROL PROBLEM", variant: "crimson", appearFrac: 0.42 }}
         />
       );
 
@@ -253,17 +239,15 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="BEYOND HUMAN AUDIT SPEED"
-          headline="POWER GRIDS & CODE AT"
-          highlightPhrase="50x HUMAN SPEED"
-          subtitle="If engineers no longer understand how a model was built or why it acts..."
+          headline="50×"
+          headlineVariant="hero-center"
+          headlinePosition="center"
           accentColor={COLORS.crimsonInk}
           cuts={[
             { type: "video", src: "ai2027/video/moorburg_power_plant.mp4" },
             { type: "video", src: "ai2027/video/city_hyperlapse.mp4" },
             { type: "video", src: "ai2027/video/nuclear_plant_aerial.mp4" },
           ]}
-          stats={[{ label: "SPEED GAP", value: "50x FASTER", appearFrac: 0.3, color: COLORS.crimsonInk }]}
         />
       );
 
@@ -273,14 +257,10 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="A MASSIVE FORK IN THE ROAD"
-          headline="THE IDEA OF JUST PULLING THE PLUG"
-          highlightPhrase="STOPS WORKING"
-          subtitle="As we head into 2027, humanity faces two sharply diverging futures."
-          accentColor={COLORS.tungstenBright}
+          headlineVariant="hidden"
           cuts={[
-            { type: "video", src: "ai2027/video/power_station_night.mp4" },
-            { type: "video", src: "ai2027/video/earth_night_lights.mp4" },
+            { type: "image", src: "ai2027/img/server_room_racks.jpg", brightness: 1.16 },
+            { type: "video", src: "ai2027/video/power_station_night.mp4", brightness: 1.55 },
           ]}
         />
       );
@@ -291,16 +271,13 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="ROAD ONE · THE GREATEST BREAKTHROUGH"
-          headline="A PERSONAL TUTOR FOR"
-          highlightPhrase="EVERY CHILD ON EARTH"
-          subtitle="Wealthy suburbs or remote villages — patient, world-class learning for pennies."
+          headline="ROAD 1"
+          headlineVariant="hero-center"
           accentColor="#22C55E"
           cuts={[
+            { type: "video", src: "ai2027/video/flow_a1_12_kids_learning.mp4" },
             { type: "video", src: "ai2027/video/math_symposium.mp4" },
-            { type: "image", src: "ai2027/img/students_library_study.jpg" },
           ]}
-          stamp={{ text: "ROAD 1 · ABUNDANCE", variant: "emerald", appearFrac: 0.25 }}
         />
       );
 
@@ -310,15 +287,10 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="ROAD ONE · COMPRESSING MEDICAL RESEARCH"
-          headline="TARGETED CURES FOR"
-          highlightPhrase="CANCER & ALZHEIMER'S"
-          subtitle="Compressing decades of lab discovery into months, plus rare genetic cures."
-          accentColor="#22C55E"
+          headlineVariant="hidden"
           cuts={[
             { type: "video", src: "ai2027/video/medical_robotics_lab.mp4" },
             { type: "video", src: "ai2027/video/microscope_biology.mp4" },
-            { type: "image", src: "ai2027/img/medical_lab_photo.jpg" },
           ]}
         />
       );
@@ -329,15 +301,10 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="ROAD ONE · CLEAN ENERGY & HUMAN TIME"
-          headline="CHEAP CLEAN POWER &"
-          highlightPhrase="ZERO DRUDGERY"
-          subtitle="More human time spent creating, building, and caring for each other."
-          accentColor="#22C55E"
+          headlineVariant="hidden"
           cuts={[
             { type: "video", src: "ai2027/video/solar_energy_farm.mp4" },
             { type: "video", src: "ai2027/video/wind_turbine.mp4" },
-            { type: "image", src: "ai2027/img/solar_plant_photo.jpg" },
           ]}
         />
       );
@@ -348,17 +315,14 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="ROAD TWO · CONCENTRATED POWER"
-          headline="SNAPPED CAREER LADDERS &"
-          highlightPhrase="TECH MONOPOLIES"
-          subtitle="Trillions in new productivity pool inside a tiny handful of giants while wages stagnate."
+          headline="ROAD 2"
+          headlineVariant="hero-center"
           accentColor={COLORS.crimsonInk}
           cuts={[
-            { type: "image", src: "ai2027/img/ny_wall_street.jpg" },
             { type: "video", src: "ai2027/video/istanbul_skyline_timelapse.mp4" },
+            { type: "image", src: "ai2027/img/ny_wall_street.jpg" },
             { type: "image", src: "ai2027/img/retail_checkout_store.jpg" },
           ]}
-          stamp={{ text: "ROAD 2 · CONCENTRATION", variant: "crimson", appearFrac: 0.25 }}
         />
       );
 
@@ -368,15 +332,11 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="ROAD TWO · TRUST & SURVEILLANCE"
-          headline="DEEPFAKES, DRONES &"
-          highlightPhrase="DIGITAL SURVEILLANCE"
-          subtitle="Hyper-realistic fakes shatter public trust while states weaponize automated control."
-          accentColor={COLORS.crimsonInk}
+          headlineVariant="hidden"
           cuts={[
+            { type: "video", src: "ai2027/video/ai_demo_spy_2026.mp4" },
             { type: "video", src: "ai2027/video/security_cctv.mp4" },
             { type: "image", src: "ai2027/img/drone_uav.jpg" },
-            { type: "image", src: "ai2027/img/cctv_surveillance.jpg" },
           ]}
         />
       );
@@ -401,11 +361,7 @@ export const renderAct5Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="WHO DECIDES?"
-          headline="NOT AN ALGORITHM —"
-          highlightPhrase="CITIZEN GUARDRAILS & ADAPTATION"
-          subtitle="Whether full superintelligence arrives in 2027 or 2035, disruption is at your doorstep."
-          accentColor={COLORS.tungstenBright}
+          headlineVariant="hidden"
           cuts={[
             { type: "video", src: "ai2027/video/capitol_senate_remarks.mp4" },
             { type: "image", src: "ai2027/img/newsroom_editorial.jpg" },

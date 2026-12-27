@@ -223,16 +223,13 @@ export const renderAct6Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="THE NEW BASELINE"
-          headline="TYPING PROMPTS IN 2027 ="
-          highlightPhrase="SENDING EMAIL IN 2005"
-          subtitle="It is the bare minimum to show up — not job security."
+          headline="PROMPTS = EMAIL"
+          headlineVariant="hero-center"
           accentColor={COLORS.amberWarn}
           cuts={[
             { type: "image", src: "ai2027/img/office_collab_work.jpg" },
             { type: "image", src: "ai2027/img/business_conference.jpg" },
           ]}
-          stamp={{ text: "BARE MINIMUM", variant: "amber", appearFrac: 0.35 }}
         />
       );
 
@@ -418,13 +415,12 @@ export const renderAct6Beat = (
           beat={beat}
           localFrame={localFrame}
           durationFrames={durationFrames}
-          kicker="YOUR CHOICE IN 2027"
-          headline="RIDE"
-          highlightPhrase="THE WAVE"
-          accentColor={COLORS.tungstenBright}
+          headline="RIDE THE WAVE"
           headlineVariant="hero-center"
+          headlinePosition="center"
+          accentColor={COLORS.tungstenBright}
           cuts={[
-            { type: "image", src: "ai2027/img/metaphor_window_future.jpg" },
+            { type: "video", src: "ai2027/video/flow_a1_06_window_future.mp4" },
             { type: "video", src: "ai2027/video/earth_orbit_4k.mp4" },
             { type: "video", src: "ai2027/video/moorburg_power_plant.mp4" },
           ]}
