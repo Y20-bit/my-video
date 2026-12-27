@@ -285,6 +285,20 @@
       "act6"
     ]
   },
+  "ai2027/img/kristalina_portrait.jpg": {
+    "type": "image",
+    "width": 512,
+    "height": 512,
+    "fps": null,
+    "durationSec": null,
+    "frames": null,
+    "bytes": 18732,
+    "tags": [
+      "imf",
+      "portrait",
+      "act1"
+    ]
+  },
   "ai2027/img/lily_cluster.png": {
     "type": "image",
     "width": 1024,
@@ -1262,6 +1276,21 @@
       "act2"
     ]
   },
+  "ai2027/video/ai_demo_spy_2026.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.0,
+    "frames": 240,
+    "bytes": 1945611,
+    "tags": [
+      "demo",
+      "2026",
+      "ai_video",
+      "act1"
+    ]
+  },
   "ai2027/video/airport_crowd.mp4": {
     "type": "video",
     "width": 1280,
@@ -1608,6 +1637,212 @@
       "household",
       "act5",
       "act6"
+    ]
+  },
+  "ai2027/video/flow_a1_01_monolith.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.0,
+    "frames": 240,
+    "bytes": 2899117,
+    "tags": [
+      "flow",
+      "hook",
+      "2027",
+      "act1"
+    ]
+  },
+  "ai2027/video/flow_a1_02_war_chaos.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.0,
+    "frames": 240,
+    "bytes": 1315479,
+    "tags": [
+      "flow",
+      "war",
+      "hook",
+      "act1"
+    ]
+  },
+  "ai2027/video/flow_a1_03_stock_crash.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.0,
+    "frames": 240,
+    "bytes": 4545644,
+    "tags": [
+      "flow",
+      "stocks",
+      "crash",
+      "act1"
+    ]
+  },
+  "ai2027/video/flow_a1_04_digital_worker.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.0,
+    "frames": 240,
+    "bytes": 2101169,
+    "tags": [
+      "flow",
+      "agent",
+      "worker",
+      "act1"
+    ]
+  },
+  "ai2027/video/flow_a1_05_nesting_dolls.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.0,
+    "frames": 240,
+    "bytes": 3165276,
+    "tags": [
+      "flow",
+      "rsi",
+      "metaphor",
+      "act1"
+    ]
+  },
+  "ai2027/video/flow_a1_06_window_future.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.0,
+    "frames": 240,
+    "bytes": 4022142,
+    "tags": [
+      "flow",
+      "future",
+      "window",
+      "act1"
+    ]
+  },
+  "ai2027/video/flow_a1_07_scooter.mp4": {
+    "type": "video",
+    "width": 720,
+    "height": 1280,
+    "fps": 30.0,
+    "durationSec": 8.0,
+    "frames": 240,
+    "bytes": 6759643,
+    "tags": [
+      "flow",
+      "phone1",
+      "vertical",
+      "act1"
+    ]
+  },
+  "ai2027/video/flow_a1_08_phone_dinner.mp4": {
+    "type": "video",
+    "width": 720,
+    "height": 1280,
+    "fps": 30.0,
+    "durationSec": 8.0,
+    "frames": 240,
+    "bytes": 2889445,
+    "tags": [
+      "flow",
+      "phone1",
+      "vertical",
+      "act1"
+    ]
+  },
+  "ai2027/video/flow_a1_09_drama_arguing.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.0,
+    "frames": 240,
+    "bytes": 2135042,
+    "tags": [
+      "flow",
+      "drama",
+      "act1"
+    ]
+  },
+  "ai2027/video/flow_a1_09a_drama_wide.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 3.9333,
+    "frames": 118,
+    "bytes": 1147230,
+    "tags": [
+      "flow",
+      "drama",
+      "act1"
+    ]
+  },
+  "ai2027/video/flow_a1_09b_drama_closeup.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 4.0,
+    "frames": 120,
+    "bytes": 944267,
+    "tags": [
+      "flow",
+      "drama",
+      "act1"
+    ]
+  },
+  "ai2027/video/flow_a1_10_drama_walkout.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.0,
+    "frames": 240,
+    "bytes": 3108224,
+    "tags": [
+      "flow",
+      "drama",
+      "act1"
+    ]
+  },
+  "ai2027/video/flow_a1_11_thumb_scroll.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.0,
+    "frames": 240,
+    "bytes": 2210504,
+    "tags": [
+      "flow",
+      "phone",
+      "scroll",
+      "act1"
+    ]
+  },
+  "ai2027/video/flow_a1_12_kids_learning.mp4": {
+    "type": "video",
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "durationSec": 8.0,
+    "frames": 240,
+    "bytes": 3361031,
+    "tags": [
+      "flow",
+      "classroom",
+      "kids",
+      "act1"
     ]
   },
   "ai2027/video/innovation_desk.mp4": {

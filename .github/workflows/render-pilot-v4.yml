@@ -1,0 +1,134 @@
+name: Render Ai2027PilotV4 (Act 1 1080p60 Proof)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render_chunk:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        chunk:
+          - { index: "00", start: 0, end: 4273 }
+          - { index: "01", start: 4274, end: 8547 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg & headless Chromium deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu-core libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+          mkdir -p /tmp/remotion-tmp
+
+      - name: Install Node packages & ensure Remotion browser
+        run: |
+          npm ci
+          npx remotion browser ensure
+
+      - name: Reconstruct mix.wav from split FLAC parts
+        run: |
+          python - <<'PY'
+          import glob, os, re, wave, subprocess
+          pub = os.path.join("public", "ai2027")
+          mix = os.path.join(pub, "mix.wav")
+          parts = sorted(
+              glob.glob(os.path.join(pub, "mix_p*.flac")),
+              key=lambda p: (int(re.search(r"mix_p(\d+)\.flac$", p).group(1)), p),
+          )
+          total = 0
+          with wave.open(mix, "wb") as w:
+              w.setnchannels(2)
+              w.setsampwidth(2)
+              w.setframerate(48000)
+              for part in parts:
+                  pcm = subprocess.check_output(
+                      ["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", part, "-f", "s16le", "-ar", "48000", "-ac", "2", "pipe:1"]
+                  )
+                  total += len(pcm) // 4
+                  w.writeframes(pcm)
+          print(f"Reconstructed {mix} ({total} samples)")
+          PY
+
+      - name: Render chunk
+        env:
+          TEMP: /tmp/remotion-tmp
+          TMP: /tmp/remotion-tmp
+          REMOTION_TMP: /tmp/remotion-tmp
+        run: |
+          mkdir -p out/chunks
+          npx remotion render src/index.ts Ai2027PilotV4 "out/chunks/chunk_${{ matrix.chunk.index }}.mp4" \
+            --frames=${{ matrix.chunk.start }}-${{ matrix.chunk.end }} \
+            --codec=h264 --crf=19 --pixel-format=yuv420p --muted \
+            --concurrency=2 --gl=swangle --timeout=120000
+
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: pilot-chunk-${{ matrix.chunk.index }}
+          path: out/chunks/chunk_${{ matrix.chunk.index }}.mp4
+          retention-days: 3
+
+  assemble:
+    needs: render_chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Ensure FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+
+      - name: Download chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: pilot-chunk-*
+          path: out/chunks
+          merge-multiple: true
+
+      - name: Reconstruct mix.wav & assemble 1080p60 MP4
+        run: |
+          python - <<'PY'
+          import glob, os, re, wave, subprocess
+          pub = os.path.join("public", "ai2027")
+          mix = os.path.join(pub, "mix.wav")
+          parts = sorted(
+              glob.glob(os.path.join(pub, "mix_p*.flac")),
+              key=lambda p: (int(re.search(r"mix_p(\d+)\.flac$", p).group(1)), p),
+          )
+          with wave.open(mix, "wb") as w:
+              w.setnchannels(2)
+              w.setsampwidth(2)
+              w.setframerate(48000)
+              for part in parts:
+                  pcm = subprocess.check_output(
+                      ["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", part, "-f", "s16le", "-ar", "48000", "-ac", "2", "pipe:1"]
+                  )
+                  w.writeframes(pcm)
+          PY
+          printf "file '%s/out/chunks/chunk_00.mp4'\nfile '%s/out/chunks/chunk_01.mp4'\n" "$PWD" "$PWD" > out/chunks/list.txt
+          ffmpeg -y -hide_banner -f concat -safe 0 -i out/chunks/list.txt -c copy out/video_only.mp4
+          ffmpeg -y -hide_banner -i out/video_only.mp4 -t 142.466667 -i public/ai2027/mix.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -shortest -movflags +faststart \
+            out/Ai2027PilotV4.mp4
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_read_frames -of default=noprint_wrappers=1 out/Ai2027PilotV4.mp4
+
+      - name: Upload Ai2027PilotV4 render
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ai2027PilotV4-render
+          path: out/Ai2027PilotV4.mp4
+          retention-days: 7

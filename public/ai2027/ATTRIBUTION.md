@@ -136,3 +136,9 @@ All external video and photography assets below are sourced from unauthenticated
 - `ai2027/video/willsmith_2023.mp4` & `ai2027/img/willsmith_2023_poster.jpg` — Iconic viral 2023 ModelScope Will Smith Eating Spaghetti benchmark clip (cropped 768x720, zero commentary/host face).
 - `ai2027/video/willsmith_2026.mp4` & `ai2027/img/willsmith_2026_poster.jpg` — 2026 photorealistic Will Smith Eating Spaghetti AI video benchmark clip (1280x720, zero commentary/host face).
 - `ai2027/img/metaphor_*.jpg` (11 plates) — Original custom editorial illustrations generated for this documentary (`black_spire`, `circuit_city`, `datacenter_aisle`, `euv_lab`, `heaven_hell_split`, `living_room_drama`, `nesting_dolls`, `pond_fisherman`, `red_corridor`, `wall_street_floor`, `window_future`).
+
+## V4 Moving Video Overhaul (Act 1 Pilot)
+
+- `ai2027/video/flow_a1_*.mp4` (14 clips) — Bespoke moving AI video clips generated in Google Flow (`Veo 3.1 - Lite` & `Omni 1.2 Flash`) for `Ai2027PilotV4`.
+- `ai2027/video/ai_demo_spy_2026.mp4` — 2026 generative AI cinema demo clip (`QYnJ3qJ5qJQ.mp4`, already in project sources).
+- `ai2027/img/kristalina_portrait.jpg` — Frame extracted from `sb_01_imf_warning.mp4` (IMF / WEF archive).
