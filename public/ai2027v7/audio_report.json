@@ -1,0 +1,28 @@
+{
+  "slug": "ai2027v7",
+  "mixSampleCount": 29795401,
+  "durationSec": 620.738,
+  "sampleRate": 48000,
+  "channels": 2,
+  "ebur128": {
+    "integratedLufs": -15.1,
+    "lraLu": 6.6,
+    "truePeakDbfs": -1.9
+  },
+  "silencesGt250ms": 13,
+  "longestSilenceSec": 0.994,
+  "flacParts": [
+    {
+      "file": "mix_p1.flac",
+      "mb": 14.25
+    },
+    {
+      "file": "mix_p2.flac",
+      "mb": 18.72
+    },
+    {
+      "file": "mix_p3.flac",
+      "mb": 15.55
+    }
+  ]
+}

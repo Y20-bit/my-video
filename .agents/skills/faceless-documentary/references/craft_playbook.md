@@ -6,17 +6,20 @@ Read selectively during **Phase 0 & Phase 1** when building or upgrading any sce
 
 ---
 
-## 1. Empirical Benchmark Numbers (Real Measured Targets)
+## 1. Empirical Benchmark Numbers (Updated from 10-Video Dhruv Rathee Study, `275.4M+` Views)
+
+Full forensic data & YouTube heatmaps live in [dhruv_10_forensic_bible.md](./dhruv_10_forensic_bible.md). Automated comparator: `scripts/doc_pipeline/benchmark_compare.py`.
 
 | Benchmark | Source | Key Measured Spec |
 | :--- | :--- | :--- |
-| **Long-Form Cold Open (`0–60 s`)** | Nitish Rajput (*Article 370*, `46.3M`, `4K60`) | `9.0` hard cuts/min (`11.0` w/ transitions), `3.5 s` median shot, `0.4–1.2 s` evidence flashes, `0:46–0:48` bass-drop silence (`-21 → -45.4 dB`) |
-| **Long-Form Visual Mix** | Nitish Rajput (`168` frames) / Faceless Adaptation | `70.2%` graphics/maps/docs/charts (faceless = **`100%`** visual storytelling, zero A-roll) |
-| **Short-Form Motion Energy** | Nitish Rajput (*Nepal Floods*, `50.3M`, `47.5 s`) | `mean_frame_diff = 0.0843` (**1.94×** higher than long-form body via continuous camera flight), `0` unintentional pauses |
-| **Zero-Text B-Roll & Soundbite Cadence** | Dhruv Rathee (*2027 Will Be Brutal*, `24:12`) | `~80–90%` clean full-bleed B-roll, bare `1–3` word stamps, `15+` real audio/demo inserts (`~30–60 s` apart), `9+` music mood shifts, outro callback montage (`15–20 s`) |
-| **Shorts Algorithm (`40/40/20`)** | *Gen-Z Way* (`34:53`) | `40%` Swipe/Stayed (`70–80%+`) + `40%` Avg % Viewed (`75–80%+` on `<45 s`, `~70%` on `60–90 s`) + `20%` Topic (`>= 85/100` flies) |
-| **Long-Form CTR & Loops** | *Gen-Z Way* + retention craft | CTR `6–10%` (small channel) / `5%+` (`50k+` views); **Power Transfer** hook (`0–15 s`); forward-tease open loop every **`~2 min`** |
-| **Target ASL (Our Videos)** | V4 Audit + YouTube Doc Craft | **`2.5–4.0 s`** ASL; **`0` static holds `> 5.0 s`** (Act 1 V4 = `3.7 s`; Acts 2–6 V4 had `42` holds avg `11.4 s` — must hit `0`!) |
+| **Long-Form Cold Open (`0–60 s`)** | Dhruv 2026 (`R01–R05, T04`, `7.7–34.9M`) | **`22–28` cuts/min** (`med 24`), `0` logos/greetings for `42–128 s`, `12–26 s` zero-host visual run, `0.4–1.0 s` dip → braam/black reset |
+| **Long-Form Body Pacing** | Dhruv 2026 (`R01–R05, T04`) | **`14.6–22.8` cuts/min** (`med 19.6`), **`1.73–2.16 s` median ASL** (`<=3.3 s` mean), **`70.9–80.8%` `<=4 s`**, **`outro 60s: 16–26` cuts/min** |
+| **Motion Discipline (Anti-Churn)** | Dhruv ALL 10 (`275.4M+` views) | **`mot_med 0.029–0.065`** (`med 0.048`) — rock-steady cards + fast cuts beat wavy Ken Burns drift (`V6 = 0.1202` clipped 6 headlines!) |
+| **Audio Dynamic Range (`LRA`)** | Dhruv 2026 (`R01–R05, T04`) | **`-14.4` to `-17.0 LUFS`**, **`LRA 4.3–5.8 LU`** (`11.5–12.2 dB` half-sec swings!), `bass 1.8–5.6/min` (0–5m), `6–9` act BGM mood shifts |
+| **YouTube Heatmap Laws** | 9 Dhruv Heatmaps (`900` buckets) | Peaks = irony clips, receipts, clear analogies, `70–80%` re-hooks, `95%` cliffhangers; **`0.00` craters = redundant recaps, early sponsor cliffs, `>7 s` post-hook clips** |
+| **Zero-Chapters Retention Rule** | Dhruv ALL 10 (`10 / 10` videos!) | `0` YouTube chapters prevents scrubbing past setup (use crisp editorial act resets inside the cut instead) |
+| **Shorts Algorithm (`40/40/20`)** | *Gen-Z Way* (`34:53`) + Nepal Short (`50.3M`) | `40%` Swipe (`70–80%+`) + `40%` Avg % Viewed (`75–80%+` `<45 s`) + `20%` Topic; `mean_frame_diff = 0.0843` |
+| **Target Gate (Our Videos)** | `benchmark_compare.py` (`16` gates) | **`cold >= 22`, `body >= 16` (min 2m `>= 14`), `outro >= 20`, `ASL med <= 2.3 s`, `LRA 4.8–7.0 LU`, `TP <= -1.0 dBTP`, `mot_med 0.025–0.075`** |
 
 ---
 
@@ -86,14 +89,17 @@ Use **only** when 3D genuinely elevates the shot (terrain/geopolitical maps, EUV
 
 ---
 
-## 6. Broadcast Sound Design & Mix Mastering
+## 6. Broadcast Sound Design & Mix Mastering (Calibrated to Dhruv 2026 `LRA 4.3–5.8 LU`)
 
 | Parameter | Target Spec | Why |
 | :--- | :--- | :--- |
-| **Integrated Loudness** | **`-14.0 LUFS`** (YouTube delivery; `-16 to -14` Shorts) | Avoids YouTube crushing dynamics or playing weak |
-| **True Peak Ceiling** | **`-1.0 dBTP`** | Prevents inter-sample distortion on mobile/web |
-| **VO Short-Term / LRA** | **`-18 to -16 LUFS` / `2.0–3.0 LU`** | Tight, confident baritone presence (`~80 Hz` HPF, gentle comp, de-esser) |
-| **Active Density** | **`> 90%`** (`> -30 dB`) | Zero unintentional dead air; reserve `0.8–1.5 s` silence drops strictly for post-hook / act resets |
+| **Integrated Loudness** | **`-14.5` to `-15.5 LUFS`** (`-14` Shorts) | Punchy broadcast level without brickwall fatigue (Dhruv 2026 = `-14.4` to `-17.0`) |
+| **True Peak Ceiling** | **`<= -1.0 dBTP` strict** | Prevents inter-sample distortion (beats Dhruv's `+0.1` to `+0.4` overshoots!) |
+| **Full-Mix `LRA`** | **`4.8–7.0 LU`** *(NOT `2.0–3.0`!)* | `V6`'s `2.0 LU` sounded flat/robotic; Dhruv 2026 hits **`4.3–5.8 LU`** via `11.5–12.2 dB` half-sec swings! |
+| **Active Density** | **`76%–84%`** (`> -30 dB`) | Keeps momentum alive while carving dramatic `0.4–1.2 s` tension pockets before reveals (`>= 10` pockets, max `>= 0.45 s`) |
+| **Act Music Architecture** | **`6–8+` distinct BGM stems per video** | Never 1 endless synth loop! Fill VO pause pockets with `-35 to -43 dB` drone bed + pre-impact `-27 to -40 dB` vacuum dips |
+| **Bass Impacts (`0–5 min`)** | **`2.4–4.5 / min`** (`40–90 Hz`) | Physical chest weight on turns/titles (beats V6's weak `1.0/min` thin UI ticks) |
+| **Soundbites** | **`12–18` English (`3–7 s` cap)** | Mix `+2 to +5 dB` livelier than VO with EQ-cleaned real room acoustics; never drag `> 7 s` post-hook (`T01 0.002`!) |
 | **Music EQ Carving** | **`-2 to -4 dB` @ `1.5–3 kHz`** | Clears vocal intelligibility range without making music sound thin |
 | **Sidechain Ducking** | **`2–4 dB` dip** (`attack 5–10 ms`, `release 200–400 ms`) | Smooth, invisible ducking (never DJ pumping!) |
 | **J-Cut / L-Cut Offsets** | **`0.5–1.5 s` lead / trail** | Subconsciously pulls viewer across visual cuts |

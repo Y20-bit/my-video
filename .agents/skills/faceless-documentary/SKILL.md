@@ -12,7 +12,7 @@ description: >-
 # Self-Learning Faceless Documentary Workflow
 
 ## Phase 0 — Load Prior Lessons, Packaging & Retention Plan
-1. Read [quality_ledger.md](./references/quality_ledger.md), [rejected_media.md](./references/rejected_media.md), and relevant sections of [craft_playbook.md](./references/craft_playbook.md) **before** scripting, designing scenes, or picking clips.
+1. Read [quality_ledger.md](./references/quality_ledger.md), [rejected_media.md](./references/rejected_media.md), [dhruv_10_forensic_bible.md](./references/dhruv_10_forensic_bible.md), and relevant sections of [craft_playbook.md](./references/craft_playbook.md) **before** scripting, designing scenes, or picking clips.
 2. Copy the latest video's metrics row and commit to **>= 3 concrete V+1 targets** that beat it (quality, pacing, charts, and retention).
 3. **Script & Retention Architecture Check (before building scenes):**
    - **Long-form:**
@@ -42,11 +42,11 @@ description: >-
   - Follow `craft_playbook.md` Section 5 (`useCurrentFrame()` deterministic timing, `ACESFilmicToneMapping`, HDR **PMREM** `<Environment>`, animated `<DepthOfField>` + restrained `<Bloom>`). Never ship cheap/flat/unlit toy primitives. If a 3D frame looks plastic on contact-sheet QA, upgrade its shaders/lighting/post-FX or swap it for real footage or 2.5D parallax.
 - **Tactile Cohesion, Snap-Ins & Audio Mastering (full spec in [craft_playbook.md](./references/craft_playbook.md)):**
   - Unify mixed stock/archival/3D plates with subtle film grain, single-hue mood grades on tense beats, **snap-in photo easing** (6–8f exponential ease + blur clear), match-cut anchor continuity, and only 2 signature transitions (`Film Burn` peak-frame on cut, `Ink Reveal` w/ white frame-hold).
-  - Master audio to **`-14.0 LUFS` integrated / `-1.0 dBTP`**, `LRA 2.0–3.0 LU`, **`>90%`** active density, **`1.5–3 kHz` EQ carving (`-2 to -4 dB`)** + gentle sidechain (`attack 5–10 ms`, `release 200–400 ms`), `0.5–1.5 s` J/L-cuts, and frame-locked layered foley (reserve `riser→whoosh→sub-drop` for real narrative shifts).
-- **Zero-Boredom `<= 4–5 s` Visual-Change Rule:**
-  - Target `2.5–4.0 s` ASL. Split **every** `8–14 s` chart, press card, playbook card, or metaphor beat into `3–4` visual state changes/sub-cuts (use J/L-cuts, `10–15%` punch-in jumps, kinetic `1–3` word stamps, SFX glue on every reveal).
-  - Default `BrollMotionScene` to `headlineVariant="hidden"`, use `hero-center` for rare stamps, and `chapterIntro` for minimalist serif section cards.
-  - Keep `Metaphor2DScene` opaque full-bleed stages (`lily-pond`, `two-endings-fork`, `road-fork`) edge-to-edge with Ken Burns push-in and skip hidden `<LoopingVideoClip>` backdrops beneath them.
+  - Master audio to **`-14.5` to `-15.5 LUFS` / `<= -1.0 dBTP`**, **`LRA 4.8–7.0 LU`** (calibrated to Dhruv 2026's `4.3–5.8 LU` — never `2.0 LU` flat synth!), **`76–84%`** active density with **`6–8+` distinct act BGM stems**, **`>= 10` dramatic `0.4–1.4 s` pause/dip pockets**, **`2.4–4.5/min` sub-bass impacts (0–5m)**, **`12–18` EQ-matched English soundbites capped at `3–7 s`**, **`1.5–3 kHz` EQ carving (`-2 to -4 dB`)**, `0.5–1.5 s` J/L-cuts, and `-28 to -34 dB` diegetic ambience beds under real footage.
+- **Zero-Boredom Retention & Anti-Churn Law (Dhruv 10-Video Benchmark):**
+  - Hit **`22–28` cold-open cuts/min**, **`>= 16` body cuts/min** (min 2-min bucket `>= 14`), **`20–26` outro-60s cuts/min**, **`median ASL <= 2.3 s`** (`>= 70% <= 4 s`), and keep press cards/charts **rock-steady** (`motion_diff_median 0.025–0.075`, `>= 8%` safe padding — never wavy Ken Burns that clips headlines!). Split **every** `8–14 s` beat into `3–4` visual state changes; zero redundant recaps (`0.00` heatmap trough!).
+  - Default `BrollMotionScene` to `headlineVariant="hidden"`, strip duplicate bottom-center dark uppercase caption banners, use `hero-center` for rare stamps, and `chapterIntro` for minimalist serif/hollow-numeral act cards.
+  - Keep `Metaphor2DScene` opaque full-bleed stages (`lily-pond`, `two-endings-fork`, `road-fork`) edge-to-edge with epic cinema footage (no tractors, no 39s algae zooms) and skip hidden `<LoopingVideoClip>` backdrops beneath them.
 - **Media screen:** Cross-check every clip/image against [rejected_media.md](./references/rejected_media.md), verify `media_manifest.json`, and run a quoted-path reuse audit across **all** active scene files (not just `acts/*.tsx`). Keep audio on the 4-track English mix (narration, mood-reset music, ambience, frame-locked SFX/soundbites).
 
 ## Phase 2 — Static Checks, Pipeline Tests & Contact Sheets (PowerShell 5.1)
@@ -86,7 +86,7 @@ Fix every defect, add rejected assets to `rejected_media.md`, re-render only tou
 2. Download via `curl.exe -fSL --retry 5 --retry-delay 5 --retry-all-errors -C - -o E:\documentry\_tmp_render.zip "<signed_url>"` (no auth header).
 3. Extract `final.mp4` to `E:\documentry\<OutputName>.mp4` and delete temp zip/folder.
 4. Confirm via `ffprobe`: `1920x1080`, `60/1 fps`, exact expected `nb_frames`, `aac 48000 Hz` stereo, matching audio/video duration.
-5. Extract ~8 key spot frames straight from the downloaded MP4 (`ffmpeg -y -ss <sec> -i <mp4> -frames:v 1 -q:v 3 <out.jpg>`) and visually inspect every frame via `read_file`.
+5. Extract ~8 key spot frames straight from the downloaded MP4 (`ffmpeg -y -ss <sec> -i <mp4> -frames:v 1 -q:v 3 <out.jpg>`) AND run **`python scripts/doc_pipeline/benchmark_compare.py --video <mp4>`** (must pass core 2026 pacing, `LRA >= 4.5 LU`, `TP <= -1.0 dBTP`, `mot_med 0.025–0.075`, `outro >= 20` gates) plus inspect a full 40-frame body grid & 24-frame cold-open 1s burst via `read_file`.
 
 ## Phase 6 — Mandatory Post-Render & Analytics Self-Learning Retro
 1. **Update [quality_ledger.md](./references/quality_ledger.md):** Record date, version, commit SHA, run ID, specs, `validate_doc.py` stats, max single-template hold duration, verbatim user feedback, and (once published) **YouTube Studio metrics** (`CTR`, `Swipe Ratio`, `AVD`, exact retention drop-point timestamps).

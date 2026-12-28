@@ -32,10 +32,21 @@ import { KNIGHT_FPS, KNIGHT_TOTAL_FRAMES } from "./videos/knight/timeline";
 import { Ai2027Doc } from "./videos/ai2027/Ai2027Doc";
 import { AI2027_FPS, AI2027_TOTAL_FRAMES } from "./videos/ai2027/timeline";
 import { Ai2027PilotV4, AI2027_PILOT_V4_FRAMES } from "./videos/ai2027/Ai2027PilotV4";
+import { Ai2027V7Doc } from "./videos/ai2027v7/Ai2027V7Doc";
+import { V7_FPS, V7_TOTAL_FRAMES } from "./videos/ai2027v7/v7Data";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="Ai2027V7Doc"
+        component={Ai2027V7Doc}
+        durationInFrames={V7_TOTAL_FRAMES}
+        fps={V7_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ withAudio: true }}
+      />
       <Composition
         id="Ai2027PilotV4"
         component={Ai2027PilotV4}
