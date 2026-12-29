@@ -193,10 +193,13 @@ const V7ShotRenderer: React.FC<{ beat: V7Beat }> = ({ beat }) => {
               <div
                 style={{
                   position: "absolute",
-                  top: 64,
-                  left: 88,
+                  top: 76,
+                  left: 96,
+                  padding: "10px 20px",
+                  backgroundColor: "rgba(7, 9, 15, 0.72)",
+                  borderLeft: "4px solid #F59E0B",
                   fontFamily: "monospace",
-                  fontSize: 36,
+                  fontSize: 34,
                   fontWeight: 800,
                   letterSpacing: "0.14em",
                   color: "#F59E0B",

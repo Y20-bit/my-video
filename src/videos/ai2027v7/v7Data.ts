@@ -69,8 +69,8 @@ export const V7_BEATS: V7Beat[] = [
     "endFrame": 647,
     "kind": "video",
     "props": {
-      "src": "ai2027/video/security_cctv.mp4",
-      "startSec": 1.5,
+      "src": "ai2027/video/solar_array_cleanroom.mp4",
+      "startSec": 1.0,
       "wash": "dark"
     }
   },

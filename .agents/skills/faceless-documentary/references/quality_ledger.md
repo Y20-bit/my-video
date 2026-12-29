@@ -21,6 +21,21 @@ See [dhruv_10_forensic_bible.md](./dhruv_10_forensic_bible.md) & run `scripts/do
 
 ## Version History & Verified Scorecards
 
+### `Ai2027V7Doc` V7 Polished (Post-`a2b3e23` Cleanup) — 2026-12-29
+- **Cleanup Verified (`@cleanup`):** Removed `src/videos/ai2027v8/`, `public/ai2027v8/`, and `Ai2027V8Doc` from `src/Root.tsx`; removed Opus 5.6 / Astra additions from `SKILL.md` and `craft_playbook.md`. V6 `Ai2027Doc` and V7 `Ai2027V7Doc` intact.
+- **Audio Verified (`@audio`, exact `benchmark_compare.py` DSP on `public/ai2027v7/mix.wav`):**
+  - Removed howling drone (`act5c_deep_noise.mp3`), removed `alarm_riser.wav` and excess `whoosh.wav` cues, fixed `sb_01_imf_warning` trailing cut-off (`6.08 s` inside same `6.12 s` splice, **zero timeline shift**, `durationSec=620.74s`).
+  - `LUFS = -15.1` (PASS), `LRA = 5.5 LU` (PASS), `true_peak_db = -2.2 dBTP` (PASS, target `<= -1.4 dBTP`), **`active_density_pct = 84.1%` (PASS, gate `[72.0, 86.0]`, down from `90.7%`)**, `longest_pause_sec = 1.195s` (PASS), `bass_impacts_per_min_5m = 2.2` (PASS, down from `7.4`).
+- **Visuals Verified (`@visuals` + `@verifier` `read_file` QA on `--scale 0.5` stills):**
+  - `v7_qa_willsmith_2023.png`: Clean `v8_willsmith_2023_crop.mp4` (no face blur / no watermark).
+  - `v7_qa_1night_scrim.png`: Dark radial scrim behind `"1 NIGHT = 1 WEEK"` amber stamp reads crisply over bright `nasa_eng_team.mp4`.
+  - `v7_qa_v7_005_clean.png`: Replaced `security_cctv.mp4` (`ID:001` watermark) with `@media`-verified `solar_array_cleanroom.mp4`.
+  - `v7_qa_adp_chart.png`: Matte editorial FT-style paper chart, clean right-aligned `-19% · Ages 22–25 (AI-Exposed)` label.
+  - `v7_qa_compute3d.png`: `ComputeGrid3D` top label padded (`top: 76, left: 96`) with dark translucent backdrop and amber accent rule.
+- **Automated Checks:** `npx.cmd tsc --noEmit` (`TSC_EXIT=0`), `scripts/doc_pipeline/test_pipeline.py` (**13/13 OK**, `TEST_EXIT=0`).
+- **Media Pool Note (`@media`):** Verified 11 unused clean local MP4s in `public/ai2027/video/`. External `yt-dlp` hit a bot-check gate (stopped per rules) and Wikimedia returned HTTP 429.
+- **Status:** **READY for GitHub Actions 1080p60 render.**
+
 ### `Ai2027V7Doc` V7 Full — `b4ed775` (Run `52309475756`, 2026-12-28)
 - **Output:** `E:\documentry\Ai2027Doc_v7_final.mp4` (`539.94 MB`, `566,171,321` bytes, `1920x1080 @ 60 fps`, exact `37,244` frames, `620.73 s` video / `620.74 s` AAC `48 kHz` stereo — **`3.7 ms` A/V sync**, `7.30 Mbps`; `12/12` GitHub Actions jobs `completed/success`; safe NoRedirect Azure Blob download).
 - **Script & Audio:** Built from user's own `9:40.6` (`580.60 s`) thriller narration MP3 (`uploaded_media_1798450657243.mp3`), `140` segs / `1,585` words aligned via `faster-whisper`, mixed across **8 real Kevin MacLeod stems**, `11` real SFX, **6 cropped/EQ-matched English soundbites** (`sb_02`, `sb_03`, `v7_sb_01_imf` chyron-free, `v7_sb_05_trump` chyron-free, `sb_04_sam_altman`, `sb_06_control_hearing`), and **8 dramatic `-90 dB` breath pockets** (max `0.99 s`).

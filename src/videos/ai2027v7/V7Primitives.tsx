@@ -236,40 +236,50 @@ export const V7VideoCut: React.FC<{
       )}
 
       {bareWord && localFrame >= safeDur * (bareWord.appearFrac ?? 0) && (
-        <AbsoluteFill
-          style={{
-            padding: "76px 96px",
-            display: "flex",
-            pointerEvents: "none",
-            alignItems:
-              bareWord.position === "top-left" || bareWord.position === "top-center"
-                ? "flex-start"
-                : bareWord.position === "bottom-right"
-                  ? "flex-end"
-                  : "center",
-            justifyContent:
-              bareWord.position === "top-left"
-                ? "flex-start"
-                : bareWord.position === "bottom-right"
-                  ? "flex-end"
-                  : "center",
-          }}
-        >
-          <div
+        <>
+          <AbsoluteFill
             style={{
-              fontFamily: bareWord.serif !== false ? FONT_SERIF : FONT_CONDENSED,
-              fontSize: bareWord.size ?? 116,
-              fontWeight: 700,
-              letterSpacing: bareWord.serif !== false ? "-0.02em" : "0.06em",
-              color: bareWord.color ?? "#FFFFFF",
-              textShadow: TEXT_SHADOW,
+              background:
+                "radial-gradient(ellipse 68% 48% at 50% 50%, rgba(5,7,12,0.74) 0%, rgba(5,7,12,0.38) 54%, rgba(5,7,12,0) 100%)",
+              pointerEvents: "none",
               opacity: easeOutCubic(seg(localFrame - safeDur * (bareWord.appearFrac ?? 0), 0, 8)),
-              textAlign: bareWord.position === "top-left" ? "left" : "center",
+            }}
+          />
+          <AbsoluteFill
+            style={{
+              padding: "76px 96px",
+              display: "flex",
+              pointerEvents: "none",
+              alignItems:
+                bareWord.position === "top-left" || bareWord.position === "top-center"
+                  ? "flex-start"
+                  : bareWord.position === "bottom-right"
+                    ? "flex-end"
+                    : "center",
+              justifyContent:
+                bareWord.position === "top-left"
+                  ? "flex-start"
+                  : bareWord.position === "bottom-right"
+                    ? "flex-end"
+                    : "center",
             }}
           >
-            {bareWord.text}
-          </div>
-        </AbsoluteFill>
+            <div
+              style={{
+                fontFamily: bareWord.serif !== false ? FONT_SERIF : FONT_CONDENSED,
+                fontSize: bareWord.size ?? 116,
+                fontWeight: 700,
+                letterSpacing: bareWord.serif !== false ? "-0.02em" : "0.06em",
+                color: bareWord.color ?? "#FFFFFF",
+                textShadow: TEXT_SHADOW,
+                opacity: easeOutCubic(seg(localFrame - safeDur * (bareWord.appearFrac ?? 0), 0, 8)),
+                textAlign: bareWord.position === "top-left" ? "left" : "center",
+              }}
+            >
+              {bareWord.text}
+            </div>
+          </AbsoluteFill>
+        </>
       )}
 
       {isSoundbite && sbSpeaker && (
@@ -412,8 +422,8 @@ export const V7WillSmithCompare: React.FC<{
           height: "100%",
           objectFit: "cover",
           // Gently trim faint bottom watermark off 2023 square meme without distorting face!
-          objectPosition: cropWatermark ? "50% 30%" : "50% 50%",
-          transform: cropWatermark ? "scale(1.14)" : "scale(1.02)",
+          objectPosition: cropWatermark ? "50% 18%" : "50% 50%",
+          transform: cropWatermark ? "scale(1.16)" : "scale(1.02)",
         }}
       />
       <div
@@ -440,7 +450,7 @@ export const V7WillSmithCompare: React.FC<{
       <AbsoluteFill style={{ backgroundColor: "#090B0E" }}>
         <AbsoluteFill style={{ opacity: 0.42 }}>
           <OffthreadVideo
-            src={staticFile("ai2027/video/willsmith_2023.mp4")}
+            src={staticFile("ai2027/video/v8_willsmith_2023_crop.mp4")}
             muted
             style={{ width: "100%", height: "100%", objectFit: "cover", filter: "blur(28px) brightness(0.6)" }}
           />
@@ -448,9 +458,9 @@ export const V7WillSmithCompare: React.FC<{
         <AbsoluteFill style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
           <div style={{ height: "86%", aspectRatio: "768 / 650", overflow: "hidden", boxShadow: "0 24px 80px rgba(0,0,0,0.85)", position: "relative" }}>
             <OffthreadVideo
-              src={staticFile("ai2027/video/willsmith_2023.mp4")}
+              src={staticFile("ai2027/video/v8_willsmith_2023_crop.mp4")}
               muted
-              style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 10%" }}
+              style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 15%", transform: "scale(1.06)" }}
             />
           </div>
         </AbsoluteFill>
@@ -472,7 +482,7 @@ export const V7WillSmithCompare: React.FC<{
   }
   return (
     <AbsoluteFill style={{ display: "flex", flexDirection: "row", gap: 6, backgroundColor: "#050608" }}>
-      {panel("2023", "ai2027/video/willsmith_2023.mp4", true, ACCENT_RED)}
+      {panel("2023", "ai2027/video/v8_willsmith_2023_crop.mp4", true, ACCENT_RED)}
       {panel("2026", "ai2027/video/willsmith_2026.mp4", false, "#22C55E")}
     </AbsoluteFill>
   );
@@ -578,7 +588,7 @@ export const V7AdpChart: React.FC<{ localFrame: number; durationFrames: number }
           strokeDashoffset={1550 * (1 - p)}
         />
         <circle cx={1460} cy={467} r={11} fill={ACCENT_RED} opacity={clamp01((p - 0.72) * 4)} />
-        <text x={1440} y={518} textAnchor="end" fontFamily={FONT_CONDENSED} fontSize={44} fontWeight={900} fill={ACCENT_RED} opacity={clamp01((p - 0.65) * 3)}>
+        <text x={1460} y={518} textAnchor="end" fontFamily={FONT_CONDENSED} fontSize={44} fontWeight={900} fill={ACCENT_RED} opacity={clamp01((p - 0.65) * 3)}>
           -19%  ·  Ages 22–25 (AI-Exposed)
         </text>
       </svg>
