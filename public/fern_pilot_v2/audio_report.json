@@ -1,0 +1,62 @@
+{
+  "slug": "fern_pilot_v2",
+  "mixSampleCount": 2764800,
+  "durationSec": 57.6,
+  "sampleRate": 48000,
+  "channels": 2,
+  "baseSource": "public/fern_pilot/mix.wav (exact V7 0-57.60s slice, zero voice shift)",
+  "voiceAlignmentCorr": 1.0,
+  "flacRoundtripExact": true,
+  "flacRoundtripSamples": 2764800,
+  "ebur128": {
+    "integratedLufs": -15.4,
+    "lraLu": 6.1,
+    "truePeakDbfs": -1.9
+  },
+  "targets": {
+    "integratedLufs": "[-16.0, -14.5]",
+    "lraLu": ">= 5.0",
+    "truePeakDbfs": "<= -1.8",
+    "allPass": true
+  },
+  "silencesGt250ms": 1,
+  "longestSilenceSec": 1.104,
+  "sfxBus": {
+    "peakDbfs": -13.05,
+    "rmsDbfs": -35.86,
+    "totalCues": 42,
+    "whooshCount": 11,
+    "typingClickCount": 18,
+    "redactionSlamCount": 6,
+    "shutterBlinkCount": 1,
+    "uiPopCount": 4,
+    "typingIndicatorTickCount": 2,
+    "transientNotes": [
+      "ui_pop sourced from sfx_raw/ui_pop.flac [0.728..0.905s] (same CC0 pop 1.flac; sfx/ui_pop.wav truncated leading silence).",
+      "whoosh sourced from sfx_raw/whoosh.flac full rising sweep (47 Hz -> 4.3 kHz), reversed for b005->b006 bunker drop-whoosh.",
+      "shutter sourced from sfx_raw/shutter.flac [0.035..0.178s] (double mechanical clap, motor wind trimmed) + subtle 105->44 Hz body.",
+      "mouse_click trimmed past 140 ms leading silence in sfx/mouse_click.wav."
+    ]
+  },
+  "keyCueDeltaPeakDbfs": {
+    "whoosh_b002_b003": -13.54,
+    "drop_b005_b006": -14.5,
+    "redact_b009_4": -16.47,
+    "shutter_b009_b010": -15.0,
+    "whoosh_b013_b014": -13.25,
+    "pop_1": -13.61,
+    "pop_2": -13.49,
+    "pop_3": -13.37,
+    "pop_4": -13.05
+  },
+  "flacParts": [
+    {
+      "file": "mix_p1.flac",
+      "mb": 4.65
+    }
+  ],
+  "fadeOutSec": [
+    57.4,
+    57.6
+  ]
+}
