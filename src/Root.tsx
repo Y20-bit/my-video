@@ -34,10 +34,21 @@ import { AI2027_FPS, AI2027_TOTAL_FRAMES } from "./videos/ai2027/timeline";
 import { Ai2027PilotV4, AI2027_PILOT_V4_FRAMES } from "./videos/ai2027/Ai2027PilotV4";
 import { Ai2027V7Doc } from "./videos/ai2027v7/Ai2027V7Doc";
 import { V7_FPS, V7_TOTAL_FRAMES } from "./videos/ai2027v7/v7Data";
+import { FernAiPilot } from "./videos/fern_pilot/FernAiPilot";
+import { FERN_FPS, FERN_HEIGHT, FERN_TOTAL_FRAMES, FERN_WIDTH } from "./videos/fern_pilot/worldBible";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="FernAiPilot"
+        component={FernAiPilot}
+        durationInFrames={FERN_TOTAL_FRAMES}
+        fps={FERN_FPS}
+        width={FERN_WIDTH}
+        height={FERN_HEIGHT}
+        defaultProps={{ withAudio: true }}
+      />
       <Composition
         id="Ai2027V7Doc"
         component={Ai2027V7Doc}

@@ -1,0 +1,30 @@
+{
+  "slug": "fern_pilot",
+  "composition": "FernAiPilot",
+  "fps": 60,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 3456,
+  "durationSec": 57.6,
+  "beats": [
+    { "id": "b001", "act": 1, "startFrame": 0, "endFrame": 126, "engine": "C_depth25d", "worldSetId": "set_test_room", "transitionIn": "cut" },
+    { "id": "b002", "act": 1, "startFrame": 126, "endFrame": 330, "engine": "D_diegetic_rig", "worldSetId": "set_test_room", "transitionIn": "cut" },
+    { "id": "b003", "act": 1, "startFrame": 330, "endFrame": 550, "engine": "C_depth25d", "worldSetId": "set_test_room", "transitionIn": "cut" },
+    { "id": "b004", "act": 1, "startFrame": 550, "endFrame": 744, "engine": "C_depth25d", "worldSetId": "set_test_room", "transitionIn": "cut" },
+    { "id": "b005", "act": 1, "startFrame": 744, "endFrame": 906, "engine": "D_diegetic_rig", "worldSetId": "set_test_room", "transitionIn": "cut" },
+    { "id": "b006", "act": 1, "startFrame": 906, "endFrame": 1026, "engine": "C_depth25d", "worldSetId": "set_test_room", "transitionIn": "cut" },
+    { "id": "b007", "act": 1, "startFrame": 1026, "endFrame": 1158, "engine": "C_depth25d", "worldSetId": "set_shutdown_wall", "transitionIn": "cut" },
+    { "id": "b008", "act": 1, "startFrame": 1158, "endFrame": 1297, "engine": "A_threejs", "worldSetId": "set_shutdown_wall", "transitionIn": "cut" },
+    { "id": "b009", "act": 1, "startFrame": 1297, "endFrame": 1446, "engine": "D_diegetic_rig", "worldSetId": "set_test_room", "transitionIn": "cut" },
+    { "id": "b010", "act": 1, "startFrame": 1446, "endFrame": 1554, "engine": "D_diegetic_rig", "worldSetId": "set_void_stage", "transitionIn": "cut" },
+    { "id": "b011", "act": 1, "startFrame": 1554, "endFrame": 1686, "engine": "D_diegetic_rig", "worldSetId": "set_void_stage", "transitionIn": "cut" },
+    { "id": "b012", "act": 1, "startFrame": 1686, "endFrame": 1904, "engine": "A_threejs", "worldSetId": "set_empty_offices", "transitionIn": "cut" },
+    { "id": "b013", "act": 1, "startFrame": 1904, "endFrame": 2100, "engine": "C_depth25d", "worldSetId": "set_empty_offices", "transitionIn": "cut" },
+    { "id": "b014", "act": 1, "startFrame": 2100, "endFrame": 2273, "engine": "A_threejs", "worldSetId": "set_empty_offices", "transitionIn": "cut" },
+    { "id": "b015", "act": 1, "startFrame": 2273, "endFrame": 2478, "engine": "A_threejs", "worldSetId": "set_test_room", "transitionIn": "cut" },
+    { "id": "b016", "act": 1, "startFrame": 2478, "endFrame": 2730, "engine": "C_depth25d", "worldSetId": "set_archive_desk", "transitionIn": "cut" },
+    { "id": "b017", "act": 1, "startFrame": 2730, "endFrame": 2958, "engine": "C_depth25d", "worldSetId": "set_street_diorama", "transitionIn": "cut" },
+    { "id": "b018", "act": 1, "startFrame": 2958, "endFrame": 3180, "engine": "D_diegetic_rig", "worldSetId": "set_street_diorama", "transitionIn": "cut" },
+    { "id": "b019", "act": 1, "startFrame": 3180, "endFrame": 3456, "engine": "D_diegetic_rig", "worldSetId": "set_street_diorama", "transitionIn": "cut" }
+  ]
+}

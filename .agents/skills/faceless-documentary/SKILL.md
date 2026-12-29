@@ -12,9 +12,17 @@ description: >-
 # Self-Learning Faceless Documentary Workflow
 
 ## Phase 0 — Load Prior Lessons, Packaging & Retention Plan
-1. Read [quality_ledger.md](./references/quality_ledger.md), [rejected_media.md](./references/rejected_media.md), [dhruv_10_forensic_bible.md](./references/dhruv_10_forensic_bible.md), and relevant sections of [craft_playbook.md](./references/craft_playbook.md) **before** scripting, designing scenes, or picking clips.
-2. Copy the latest video's metrics row and commit to **>= 3 concrete V+1 targets** that beat it (quality, pacing, charts, and retention).
-3. **Script & Retention Architecture Check (before building scenes):**
+1. Read [quality_ledger.md](./references/quality_ledger.md), [rejected_media.md](./references/rejected_media.md), [fern_style_bible.md](./references/fern_style_bible.md), [dhruv_10_forensic_bible.md](./references/dhruv_10_forensic_bible.md), and relevant sections of [craft_playbook.md](./references/craft_playbook.md) **before** scripting, designing scenes, or picking clips.
+2. Copy the latest video's metrics row and commit to **>= 3 concrete V+1 targets** that beat it (quality, cohesion, pacing, charts, and retention).
+3. **Mandatory Storyboard-First Fern Workflow (`fern_beatsheet.json`):**
+   - **Never build asset-pool-first.** Lock `world_bible.json` (70/20/10 *Cold Case Silicon* palette or video-specific override + `4–8` persistent `worldSetId`s + `MASTER_STYLE_PROMPT`) **before** generating or sourcing a single frame.
+   - Author `fern_beatsheet.json` enforcing **`1 Spoken Sentence = 1 Literal Visual Proof`** across the **4 Visual Engines** (`A_threejs`, `B_omni_i2v`, `C_depth25d`, `D_diegetic_rig`), aligned strictly to **word-level timestamps** (never segment-start `find_ms()` guesses that cause collisions/deletions!).
+   - **PERMANENTLY BANNED:**
+     - **`EXTRA_POOL` round-robin stock filler** (or any automated filler loop injecting unrelated clips to hit cut-rate targets — caused `115/258` random beats in V7!).
+     - **Hardcoded post-soundbite patch clips** (e.g. `v6_office_dev_4k.mp4@0.5s` spawning micro-flash glitches and `10×` reuse).
+     - **Mid-read shredding** of charts or press cards with random B-roll cutaways.
+     - **Non-evidence stock wallpaper** (`ai2027/video/*` requires `isPrimaryEvidence: true` + non-empty `evidenceLabel` and must pass `rejected_media.md`).
+4. **Script & Retention Architecture Check (before building scenes):**
    - **Long-form:**
      - **Packaging first ("Power Transfer"):** Confirm Title + Thumbnail (`2–4` words max, never repeat title verbatim, 1 accent color, `<20 ms` mobile scan, visual curiosity gap) pulls curiosity via concrete human stakes; `0:00–0:30` has zero logos/preamble, `0–15 s` pays off the click promise immediately, then pivots into the deeper thesis.
      - **Hard black reset** exiting the cold open; music mood switches completely for the body.
@@ -23,7 +31,7 @@ description: >-
    - **Shorts (`40–45 s`):**
      - `Hook (3–5 s)` visual+verbal interrupt → `Base (~35 s)` in 3 tight beats with a **`~15 s` curiosity re-spike** → `CTA (3–5 s)`.
      - Compress ruthlessly: cut every filler phrase (3 lines → 1 punchy line).
-4. When a reference video is provided, perform a side-by-side contact-sheet **and** audio audit before locking the storyboard.
+5. When a reference video is provided, perform a side-by-side contact-sheet **and** audio audit before locking the storyboard.
 
 ## Phase 1 — Visual System, Editorial Charts, 3D Bar & Media Audit
 - **Reusable V4 kit** (`src/videos/ai2027/components/v4/DhruvV4Kit.tsx`):
@@ -37,9 +45,9 @@ description: >-
   - `1 px` hairline horizontal gridlines, crisp zero-baseline ticks, **1 accent color** (90% muted ink/gray), direct curve/bar annotations, editorial serif takeaway headline stating *what happened*, clean `Source:` footnote bottom-left.
   - **Never** use glowing rounded navy cards, neon `box-shadow` glows, diagonal plastic shine sweeps (`sweepPct`), thick gradient pills, or invented bar lengths (`FactCheckLedgerView` must be an honest `✓ / ✗` table with exact values/dates).
   - **Scaffolded camera animation:** Build progressively (`axes 0.5 s` → `Series A` → camera zoom/pan along `Series B` to outlier → `2–3 s` real-footage proof cutaway → optional climax return).
-- **Cinema-Grade 3D Quality Bar:**
-  - High-craft 3D IS welcome whenever it elevates storytelling (3D terrain/route maps, photorealistic hardware cutaways like EUV optics/chips, volumetric light/shadows, depth-of-field, smooth curved camera flythroughs).
-  - Follow `craft_playbook.md` Section 5 (`useCurrentFrame()` deterministic timing, `ACESFilmicToneMapping`, HDR **PMREM** `<Environment>`, animated `<DepthOfField>` + restrained `<Bloom>`). Never ship cheap/flat/unlit toy primitives. If a 3D frame looks plastic on contact-sheet QA, upgrade its shaders/lighting/post-FX or swap it for real footage or 2.5D parallax.
+- **Cinema-Grade 3D Quality Bar (`--gl=swangle`-Safe!):**
+  - High-craft 3D IS welcome whenever it elevates storytelling (persistent dark dioramas, terrain/route tables, hardware cutaways, additive volumetric shafts, curved camera flythroughs).
+  - Follow `craft_playbook.md` Section 5 & `fern_style_bible.md` Section 4: `useCurrentFrame()` deterministic timing, `ACESFilmicToneMapping`, `shadows={false}` + radial contact AO decals, procedural matte `CanvasTexture` PBR (`roughness 0.78–0.94`), 3-point tungsten+teal rim lighting + `<fogExp2>`, additive Fresnel volumetric cone shaders, `<= 120` draw calls via `InstancedMesh`. **Never use R3F `<EffectComposer>` or async `PMREMGenerator` in documentary compositions** (caused V6 blank renders on `--gl=swangle`!). If a 3D frame looks plastic on contact-sheet QA, upgrade its materials/lighting/haze or swap it for Engine B/C.
 - **Tactile Cohesion, Snap-Ins & Audio Mastering (full spec in [craft_playbook.md](./references/craft_playbook.md)):**
   - Unify mixed stock/archival/3D plates with subtle film grain, single-hue mood grades on tense beats, **snap-in photo easing** (6–8f exponential ease + blur clear), match-cut anchor continuity, and only 2 signature transitions (`Film Burn` peak-frame on cut, `Ink Reveal` w/ white frame-hold).
   - Master audio to **`-14.5` to `-15.5 LUFS` / `<= -1.0 dBTP`**, **`LRA 4.8–7.0 LU`** (calibrated to Dhruv 2026's `4.3–5.8 LU` — never `2.0 LU` flat synth!), **`76–84%`** active density with **`6–8+` distinct act BGM stems**, **`>= 10` dramatic `0.4–1.4 s` pause/dip pockets**, **`2.4–4.5/min` sub-bass impacts (0–5m)**, **`12–18` EQ-matched English soundbites capped at `3–7 s`**, **`1.5–3 kHz` EQ carving (`-2 to -4 dB`)**, `0.5–1.5 s` J/L-cuts, and `-28 to -34 dB` diegetic ambience beds under real footage.
@@ -57,15 +65,17 @@ description: >-
    ```
    All tests must pass (`test_04`, `test_07`, `test_08`, `test_11`, `test_12`, `test_13`).
 2. ```powershell
+   python scripts/doc_pipeline/validate_fern.py --beatsheet src/videos/<slug>/fern_beatsheet.json --composition-dir src/videos/<slug>
    python scripts/doc_pipeline/validate_doc.py --composition <CompId> --slug <slug> --verify-flac --motion-check --map-check --max-stills 48
    ```
+   *(Pass `--words <words.json>` to `validate_fern.py` whenever word-level timestamps exist; verify `0` `EXTRA_POOL`, `0` rejected media, `<= 1` raw clip reuse, `0` unsplit holds `> 5.0 s`, semantic completeness, and palette cohesion **before** rendering!)*
 3. Fast targeted spot stills (single webpack bundle pass):
    ```powershell
    node scripts/doc_pipeline/render_stills.mjs --composition <CompId> --slug <slug> --scale 0.5 --out-dir out/<slug>/verify_fixes --frames "<f1,f2,...>"
    ```
 
 ## Phase 3 — Visual QA & Side-by-Side Regression Check
-Open `contact_sheet_1.png`, `contact_sheet_2.png`, `map_choreography_sheet.png`, and targeted close-ups via `read_file`. Check explicitly for:
+Open **`100%` unique-beat contact sheets** (for Fern beatsheets: ~20 beats/sheet covering *every* unique beat!) plus `contact_sheet_1.png`, `contact_sheet_2.png`, `map_choreography_sheet.png`, and targeted close-ups via `read_file`. Check explicitly for:
 - AI-slop charts (glow/gloss/arbitrary bars/cluttered legends) or cheap/plastic 3D shading.
 - Single static visual states held `> 5.0 s`.
 - Cropped faces/eyes (`9:16` clips inside `16:9`).

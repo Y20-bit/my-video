@@ -77,15 +77,18 @@ Full forensic data & YouTube heatmaps live in [dhruv_10_forensic_bible.md](./dhr
 
 ---
 
-## 5. Cinema-Grade 3D Engineering (`@remotion/three` + R3F)
+## 5. Cinema-Grade 3D Engineering (`@remotion/three` — `--gl=swangle`-Safe!)
 
-Use **only** when 3D genuinely elevates the shot (terrain/geopolitical maps, EUV/chip hardware cutaways, volumetric spaces). Never ship cheap unlit toy primitives.
+Use **only** when 3D genuinely elevates the shot (persistent dark dioramas, terrain/route tables, hardware cutaways, volumetric shafts). Never ship cheap unlit toy primitives. Full Cold Case Silicon spec: [fern_style_bible.md](./fern_style_bible.md).
 
-1. **Deterministic Frame Timing:** Drive **all** camera, light, and object animation strictly from Remotion's `useCurrentFrame()` / `useVideoConfig()` — **never** `clock.getDelta()` (causes stutter/desync in headless Chromium renders).
-2. **Filmic Color Science:** Configure `<ThreeCanvas gl={{ preserveDrawingBuffer: true, antialias: false, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.15, outputColorSpace: THREE.SRGBColorSpace }}>` (eliminates harsh blown-out sRGB plastic!).
-3. **PMREM Image-Based Lighting:** Load an `.hdr` / `.exr` studio/outdoor map via Drei `<Environment files="..." environmentIntensity={1.0} />` for physical roughness-based specular reflections + soft directional key light (`shadow-mapSize={[2048, 2048]}`) + restrained ambient (`~0.15–0.25`).
-4. **Lens Bokeh & Atmosphere:** Use `@react-three/postprocessing` `<EffectComposer multisampling={4}>` with frame-animated `<DepthOfField focusDistance={...} focalLength={0.05} bokehScale={3..4} />` + restrained `<Bloom luminanceThreshold={0.9} intensity={0.35..0.55} />`. Add drifting volumetric cloud/mist layers in front of map titles.
-5. **Visual Gate:** If any 3D frame still looks plastic/toy-like on `read_file` contact-sheet QA, upgrade its HDRI/roughness maps/lighting/DoF or swap it for real footage or 2.5D multi-plane parallax.
+> **V6 Blank-Render Regression (`quality_ledger.md`, `Cinema3DStages.tsx:31-36`):** `@react-three/postprocessing` `<EffectComposer>` and async `useEffect` `PMREMGenerator` / Drei HDR `<Environment files="*.hdr">` caused **blank frames on frame 0 and chunked GitHub Actions renders** under headless Chromium SwiftShader (`--gl=swangle`). **Do NOT use `<EffectComposer>`, `<DepthOfField>` post-passes, `<Bloom>` post-passes, or async `PMREMGenerator` inside documentary compositions.**
+
+1. **Deterministic Frame Timing:** Drive **all** camera, light, and object animation strictly from Remotion's `useCurrentFrame()` / `useVideoConfig()` — **never** `clock.getDelta()` or `useFrame()` side effects (causes stutter/desync in headless Chromium renders).
+2. **Swangle-Safe `<ThreeCanvas>` Config:** Use `shadows={false}` (replace real-time shadow maps with baked radial **contact AO shadow decals** at `y = 0.01` — 4× faster & cleaner on SwiftShader!), `gl={{ preserveDrawingBuffer: true, antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.12, outputColorSpace: THREE.SRGBColorSpace }}`, `camera={{ fov: 36, near: 0.1, far: 120 }}`, and **`<= 120` draw calls/frame** via `InstancedMesh` (avoid external CDN `DRACOLoader` decoders).
+3. **Matte PBR Materials (Zero Plastic Toys):** Generate deterministic procedural `CanvasTexture` albedo/bump/roughness maps (or reuse verified local textures in `public/scroll2am/assets/tex/` & `public/santa/assets/tex/`). Keep architectural `roughness: 0.78–0.94`, `metalness: 0.08–0.35`, with beveled edges to catch rim highlights.
+4. **3-Point Theatrical Lighting + Exponential Fog:** Pair `<color attach="background" args={["#0B0E14"]} />` + `<fogExp2 attach="fog" args={["#0B0E14", 0.055]} />` with cool hemisphere fill (`#B9D4EC` / `#1B1612`), warm tungsten key directional (`#F2D2A2`), strong **cool teal rim light** (`#5B8FA8`) behind silhouettes, and `1` localized practical accent `<pointLight color="#D98A1E" />`.
+5. **Additive Volumetric Shafts & Fake-DOF:** Build light cones from open-ended `<coneGeometry>` with a custom deterministic `ShaderMaterial` (`transparent: true`, `depthWrite: false`, `blending: THREE.AdditiveBlending`, `side: THREE.DoubleSide`) fading along `vUv.y` and Fresnel angle — zero raymarching cost (`<1 ms` on SwiftShader). Add subtle DOM radial edge blur/vignette + projected world-space monospace callouts outside `<ThreeCanvas>`. *(Note: imperative `postprocessing` `EffectComposer` with `multisampling: 0` is used only in stylized cartoon shorts; never ship it in documentaries unless verified blank-free on a `--scale 0.5 --gl=swangle` still first.)*
+6. **Visual Gate:** If any 3D frame looks plastic/toy-like on `read_file` contact-sheet QA, upgrade its matte textures/bevels/rim-light/volumetric haze — or swap it for locked-style Engine B video or Engine C 2.5D parallax.
 
 ---
 

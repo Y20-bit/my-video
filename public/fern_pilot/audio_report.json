@@ -1,0 +1,25 @@
+{
+  "slug": "fern_pilot",
+  "mixSampleCount": 2764800,
+  "durationSec": 57.6,
+  "sampleRate": 48000,
+  "channels": 2,
+  "ebur128": {
+    "integratedLufs": -15.5,
+    "lraLu": 6.4,
+    "truePeakDbfs": -2.4
+  },
+  "silencesGt250ms": 1,
+  "longestSilenceSec": 0.592,
+  "flacParts": [
+    {
+      "file": "mix_p1.flac",
+      "mb": 4.41
+    }
+  ],
+  "fadeOutSec": [
+    57.4,
+    57.6
+  ],
+  "source": "public/ai2027v7/mix.wav"
+}
