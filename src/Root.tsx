@@ -43,10 +43,26 @@ import {
   FERN_V2_TOTAL_FRAMES,
   FERN_V2_WIDTH,
 } from "./videos/fern_pilot_v2/worldBible";
+import { FernAi2027Full } from "./videos/fern_full/FernAi2027Full";
+import {
+  FERN_FULL_FPS,
+  FERN_FULL_HEIGHT,
+  FERN_FULL_TOTAL_FRAMES,
+  FERN_FULL_WIDTH,
+} from "./videos/fern_full/fullBeats";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="FernAi2027Full"
+        component={FernAi2027Full}
+        durationInFrames={FERN_FULL_TOTAL_FRAMES}
+        fps={FERN_FULL_FPS}
+        width={FERN_FULL_WIDTH}
+        height={FERN_FULL_HEIGHT}
+        defaultProps={{ withAudio: true }}
+      />
       <Composition
         id="FernAiPilotV2"
         component={FernAiPilotV2}

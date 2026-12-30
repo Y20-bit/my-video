@@ -1,0 +1,1522 @@
+{
+  "slug": "fern_full",
+  "composition": "FernAi2027Full",
+  "fps": 60,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 37244,
+  "durationSec": 620.733,
+  "audioDurationSec": 620.738,
+  "beats": [
+    {
+      "id": "b001",
+      "act": 1,
+      "startFrame": 0,
+      "endFrame": 126,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_test_room",
+      "kind": "live25d",
+      "transitionIn": "COLD_OPEN_FRAME_0"
+    },
+    {
+      "id": "b002",
+      "act": 1,
+      "startFrame": 126,
+      "endFrame": 330,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_test_room",
+      "kind": "reasoning_log",
+      "transitionIn": "MATCH_MONITOR_RECT_CENTER"
+    },
+    {
+      "id": "b003",
+      "act": 1,
+      "startFrame": 330,
+      "endFrame": 550,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_test_room",
+      "kind": "live25d",
+      "transitionIn": "MATCH_AMBER_ACCENT_LOWER_RIGHT"
+    },
+    {
+      "id": "b004",
+      "act": 1,
+      "startFrame": 550,
+      "endFrame": 744,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_test_room",
+      "kind": "live25d",
+      "transitionIn": "REVERSE_ANGLE_SAME_DESK"
+    },
+    {
+      "id": "b005",
+      "act": 1,
+      "startFrame": 744,
+      "endFrame": 906,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_test_room",
+      "kind": "reasoning_log",
+      "transitionIn": "MATCH_DARK_MONITOR_PLANE"
+    },
+    {
+      "id": "b006",
+      "act": 1,
+      "startFrame": 906,
+      "endFrame": 1026,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_test_room",
+      "kind": "live25d",
+      "transitionIn": "FOLLOW_AMBER_TRACE_TO_CABLE"
+    },
+    {
+      "id": "b007",
+      "act": 1,
+      "startFrame": 1026,
+      "endFrame": 1158,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_shutdown_wall",
+      "kind": "live25d",
+      "transitionIn": "MATCH_AMBER_CABLE_VERTICAL"
+    },
+    {
+      "id": "b008",
+      "act": 1,
+      "startFrame": 1158,
+      "endFrame": 1297,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_shutdown_wall",
+      "kind": "live25d",
+      "transitionIn": "TILT_UP_CONDUIT_TO_CEILING"
+    },
+    {
+      "id": "b009",
+      "act": 1,
+      "startFrame": 1297,
+      "endFrame": 1446,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_test_room",
+      "kind": "reasoning_log",
+      "transitionIn": "HARD_CUT_TO_LOG_MONITOR"
+    },
+    {
+      "id": "b010",
+      "act": 1,
+      "startFrame": 1446,
+      "endFrame": 1554,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "FADE_OUT_SILENT_LOG_GLOW"
+    },
+    {
+      "id": "b011",
+      "act": 1,
+      "startFrame": 1554,
+      "endFrame": 1686,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "CONTINUOUS_VOID_STAGE_SHIFT"
+    },
+    {
+      "id": "b012",
+      "act": 1,
+      "startFrame": 1686,
+      "endFrame": 1904,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_empty_offices",
+      "kind": "live25d",
+      "transitionIn": "CROSS_HORIZON_LINE_TO_DESKS"
+    },
+    {
+      "id": "b013",
+      "act": 1,
+      "startFrame": 1904,
+      "endFrame": 2100,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_empty_offices",
+      "kind": "live25d",
+      "transitionIn": "MATCH_CENTER_AISLE_SYMMETRY"
+    },
+    {
+      "id": "b014",
+      "act": 1,
+      "startFrame": 2100,
+      "endFrame": 2273,
+      "engine": "A_threejs",
+      "worldSetId": "set_empty_offices",
+      "kind": "empty_offices_3d",
+      "transitionIn": "PUSH_THROUGH_CENTER_CONSOLE"
+    },
+    {
+      "id": "b015",
+      "act": 1,
+      "startFrame": 2273,
+      "endFrame": 2478,
+      "engine": "A_threejs",
+      "worldSetId": "set_test_room",
+      "kind": "test_room_3d",
+      "transitionIn": "CALLBACK_AMBER_GLOW_TO_CHAMBER"
+    },
+    {
+      "id": "b016",
+      "act": 1,
+      "startFrame": 2478,
+      "endFrame": 2730,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_archive_desk",
+      "kind": "live25d",
+      "transitionIn": "MATCH_AMBER_WORKSTATION_TO_ARCHIVE_DESK"
+    },
+    {
+      "id": "b017",
+      "act": 1,
+      "startFrame": 2730,
+      "endFrame": 2958,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_street_diorama",
+      "kind": "live25d",
+      "transitionIn": "DESCEND_FROM_ARCHIVE_TO_STREET"
+    },
+    {
+      "id": "b018",
+      "act": 1,
+      "startFrame": 2958,
+      "endFrame": 3180,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_street_diorama",
+      "kind": "social_feed",
+      "transitionIn": "MATCH_SCOOTER_DIORAMA_TO_PHONE_FRAME"
+    },
+    {
+      "id": "b019",
+      "act": 1,
+      "startFrame": 3180,
+      "endFrame": 3456,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_street_diorama",
+      "kind": "social_feed",
+      "transitionIn": "SWIPE_UP_SAME_PHONE_BEZEL"
+    },
+    {
+      "id": "b020",
+      "act": 2,
+      "startFrame": 3456,
+      "endFrame": 3591,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_street_diorama",
+      "kind": "real_video",
+      "transitionIn": "MATCH_CUT_FROM_PHONE_NEXT_CLIP"
+    },
+    {
+      "id": "b021",
+      "act": 2,
+      "startFrame": 3591,
+      "endFrame": 3823,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_street_diorama",
+      "kind": "real_video",
+      "transitionIn": "MATCH_AXIS_WIDE_TO_CLOSEUP"
+    },
+    {
+      "id": "b022",
+      "act": 2,
+      "startFrame": 3823,
+      "endFrame": 3996,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_street_diorama",
+      "kind": "real_video",
+      "transitionIn": "CUT_ON_VACUUM_PAUSE_SHUTTER"
+    },
+    {
+      "id": "b023",
+      "act": 2,
+      "startFrame": 3996,
+      "endFrame": 4151,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "DISSOLVE_DARK_DOORWAY_TO_SLATE"
+    },
+    {
+      "id": "b024",
+      "act": 2,
+      "startFrame": 4151,
+      "endFrame": 4435,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "willsmith_compare",
+      "transitionIn": "MATCH_CENTER_FRAME_RATIO"
+    },
+    {
+      "id": "b025",
+      "act": 2,
+      "startFrame": 4435,
+      "endFrame": 4607,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "willsmith_compare",
+      "transitionIn": "HORIZONTAL_SPLIT_WIPE_2023_TO_2026"
+    },
+    {
+      "id": "b026",
+      "act": 2,
+      "startFrame": 4607,
+      "endFrame": 4687,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "CUT_TO_AUDIO_PRELAP"
+    },
+    {
+      "id": "b027",
+      "act": 2,
+      "startFrame": 4687,
+      "endFrame": 4933,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "soundbite",
+      "transitionIn": "MATCH_BEZEL_TO_SOUNDBITE_STAGE"
+    },
+    {
+      "id": "b028",
+      "act": 2,
+      "startFrame": 4933,
+      "endFrame": 5188,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "MATCH_SOUNDBITE_TO_DARK_STAGE"
+    },
+    {
+      "id": "b029",
+      "act": 2,
+      "startFrame": 5188,
+      "endFrame": 5417,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_street_diorama",
+      "kind": "real_video",
+      "transitionIn": "MATCH_PHONE_GLOW_AXIS"
+    },
+    {
+      "id": "b030",
+      "act": 2,
+      "startFrame": 5417,
+      "endFrame": 5657,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_corporate_floor",
+      "kind": "flow_video",
+      "transitionIn": "MATCH_THUMB_MOTION_TO_MOUSE"
+    },
+    {
+      "id": "b031",
+      "act": 3,
+      "startFrame": 5657,
+      "endFrame": 5876,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_corporate_floor",
+      "kind": "real_video",
+      "transitionIn": "MATCH_CURSOR_ACTION_SCREEN"
+    },
+    {
+      "id": "b032",
+      "act": 3,
+      "startFrame": 5876,
+      "endFrame": 6072,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_corporate_floor",
+      "kind": "real_video",
+      "transitionIn": "MATCH_DESKTOP_WINDOW_PLANE"
+    },
+    {
+      "id": "b033",
+      "act": 3,
+      "startFrame": 6072,
+      "endFrame": 6378,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "time_bar_30v2",
+      "transitionIn": "CLEAN_MATCH_TO_PAPER_LEDGER"
+    },
+    {
+      "id": "b034",
+      "act": 3,
+      "startFrame": 6378,
+      "endFrame": 6502,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "CONTRACT_BAR_TO_HORIZON_RULE"
+    },
+    {
+      "id": "b035",
+      "act": 3,
+      "startFrame": 6502,
+      "endFrame": 6872,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_editorial_paper",
+      "kind": "real_video",
+      "transitionIn": "CUT_TO_MECHANICAL_HAND_KEYS"
+    },
+    {
+      "id": "b036",
+      "act": 3,
+      "startFrame": 6872,
+      "endFrame": 7127,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "piano_roll_59",
+      "transitionIn": "MATCH_PIANO_KEYS_TO_SCORE_GRID"
+    },
+    {
+      "id": "b037",
+      "act": 3,
+      "startFrame": 7127,
+      "endFrame": 7326,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "piano_roll_59",
+      "transitionIn": "HOLD_EXACT_SCORE_GRID_SHIFT_PASS"
+    },
+    {
+      "id": "b038",
+      "act": 3,
+      "startFrame": 7326,
+      "endFrame": 7652,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "piano_roll_59",
+      "transitionIn": "CONTINUOUS_GRID_CLEAN_SWEEP"
+    },
+    {
+      "id": "b039",
+      "act": 3,
+      "startFrame": 7652,
+      "endFrame": 7908,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "soundbite",
+      "transitionIn": "MATCH_SCORE_TO_SOUNDBITE_FRAME"
+    },
+    {
+      "id": "b040",
+      "act": 3,
+      "startFrame": 7908,
+      "endFrame": 8148,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "HARD_CUT_FROM_PIANO_AUDIO"
+    },
+    {
+      "id": "b041",
+      "act": 3,
+      "startFrame": 8148,
+      "endFrame": 8416,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_corporate_floor",
+      "kind": "flow_video",
+      "transitionIn": "MATCH_RATIO_TO_CENTER_DESK"
+    },
+    {
+      "id": "b042",
+      "act": 3,
+      "startFrame": 8416,
+      "endFrame": 8766,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_corporate_floor",
+      "kind": "flow_video",
+      "transitionIn": "PAN_FROM_EMPTY_DESKS_TO_DOOR"
+    },
+    {
+      "id": "b043",
+      "act": 3,
+      "startFrame": 8766,
+      "endFrame": 8962,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "MATCH_CRIMSON_LED_TO_SLATE"
+    },
+    {
+      "id": "b044",
+      "act": 3,
+      "startFrame": 8962,
+      "endFrame": 9192,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "map_stanford",
+      "transitionIn": "MATCH_HORIZON_TO_US_RELIEF"
+    },
+    {
+      "id": "b045",
+      "act": 3,
+      "startFrame": 9192,
+      "endFrame": 9494,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_corporate_floor",
+      "kind": "flow_video",
+      "transitionIn": "ZOOM_FROM_MAP_NODE_INTO_ARCHIVE"
+    },
+    {
+      "id": "b046",
+      "act": 3,
+      "startFrame": 9494,
+      "endFrame": 9745,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "adp_chart",
+      "transitionIn": "MATCH_CREAM_PAPER_TO_CHART"
+    },
+    {
+      "id": "b047",
+      "act": 3,
+      "startFrame": 9745,
+      "endFrame": 10096,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_corporate_floor",
+      "kind": "flow_video",
+      "transitionIn": "DESCEND_AXIS_CHART_TO_LADDER"
+    },
+    {
+      "id": "b048",
+      "act": 3,
+      "startFrame": 10096,
+      "endFrame": 10379,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "adp_chart",
+      "transitionIn": "MATCH_LADDER_DROP_TO_RED_LINE"
+    },
+    {
+      "id": "b049",
+      "act": 3,
+      "startFrame": 10379,
+      "endFrame": 10836,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_corporate_floor",
+      "kind": "flow_video",
+      "transitionIn": "CUT_FROM_CHART_TO_SKEPTIC_DESK"
+    },
+    {
+      "id": "b050",
+      "act": 3,
+      "startFrame": 10836,
+      "endFrame": 10908,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "SNAP_FROM_DESK_TO_SKEPTIC_STAMP"
+    },
+    {
+      "id": "b051",
+      "act": 3,
+      "startFrame": 10908,
+      "endFrame": 11200,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "map_yale",
+      "transitionIn": "MATCH_COLUMN_TO_NORTHEAST_MAP"
+    },
+    {
+      "id": "b052",
+      "act": 3,
+      "startFrame": 11200,
+      "endFrame": 11400,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "adp_chart",
+      "transitionIn": "MATCH_MAP_END_TO_LOCKED_GAP"
+    },
+    {
+      "id": "b053",
+      "act": 3,
+      "startFrame": 11400,
+      "endFrame": 11694,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "press_card",
+      "transitionIn": "MATCH_PAPER_STOCK_PRESS_CARD"
+    },
+    {
+      "id": "b054",
+      "act": 3,
+      "startFrame": 11694,
+      "endFrame": 11856,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "imf_chart",
+      "transitionIn": "SLIDE_DOSSIER_TO_BAR_AXIS"
+    },
+    {
+      "id": "b055",
+      "act": 3,
+      "startFrame": 11856,
+      "endFrame": 12124,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "imf_chart",
+      "transitionIn": "HOLD_AXIS_EXTEND_60_BAR"
+    },
+    {
+      "id": "b056",
+      "act": 3,
+      "startFrame": 12124,
+      "endFrame": 12489,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "soundbite",
+      "transitionIn": "MATCH_IMF_CHART_TO_ARCHIVE_FRAME"
+    },
+    {
+      "id": "b057",
+      "act": 3,
+      "startFrame": 12489,
+      "endFrame": 12626,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "DROP_CURTAIN_FROM_IMF_STAGE"
+    },
+    {
+      "id": "b058",
+      "act": 3,
+      "startFrame": 12626,
+      "endFrame": 12896,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "HOLD_VOID_STAGE_SHIFT_WORD"
+    },
+    {
+      "id": "b059",
+      "act": 4,
+      "startFrame": 12896,
+      "endFrame": 13329,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_lily_pond",
+      "kind": "flow_video",
+      "transitionIn": "CROSS_ACT_RESET_TO_WATER_MIRROR"
+    },
+    {
+      "id": "b060",
+      "act": 4,
+      "startFrame": 13329,
+      "endFrame": 13519,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_lily_pond",
+      "kind": "real_video",
+      "transitionIn": "MATCH_POND_SURFACE_1_TO_100"
+    },
+    {
+      "id": "b061",
+      "act": 4,
+      "startFrame": 13519,
+      "endFrame": 13704,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_lily_pond",
+      "kind": "lily_doubling_diagram",
+      "transitionIn": "MORPH_FULL_POND_TO_BLUEPRINT_DISK"
+    },
+    {
+      "id": "b062",
+      "act": 4,
+      "startFrame": 13704,
+      "endFrame": 13884,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_lily_pond",
+      "kind": "lily_doubling_diagram",
+      "transitionIn": "HOLD_DISK_STAMP_DAY_15"
+    },
+    {
+      "id": "b063",
+      "act": 4,
+      "startFrame": 13884,
+      "endFrame": 14088,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_lily_pond",
+      "kind": "lily_doubling_diagram",
+      "transitionIn": "SNAP_HALF_CIRCLE_EXACT_50_PCT"
+    },
+    {
+      "id": "b064",
+      "act": 4,
+      "startFrame": 14088,
+      "endFrame": 14388,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_lily_pond",
+      "kind": "lily_doubling_diagram",
+      "transitionIn": "REWIND_DISK_50_TO_25_PCT"
+    },
+    {
+      "id": "b065",
+      "act": 4,
+      "startFrame": 14388,
+      "endFrame": 14559,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_lily_pond",
+      "kind": "lily_doubling_diagram",
+      "transitionIn": "HIGHLIGHT_OPEN_75_QUADRANT"
+    },
+    {
+      "id": "b066",
+      "act": 4,
+      "startFrame": 14559,
+      "endFrame": 14990,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_lily_pond",
+      "kind": "flow_video",
+      "transitionIn": "DESCEND_BLUEPRINT_TO_SHORE_BANK"
+    },
+    {
+      "id": "b067",
+      "act": 4,
+      "startFrame": 14990,
+      "endFrame": 15144,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "CROSS_POND_BANK_TO_SLATE"
+    },
+    {
+      "id": "b068",
+      "act": 4,
+      "startFrame": 15144,
+      "endFrame": 15395,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "metr_chart",
+      "transitionIn": "MATCH_POND_CURVE_TO_METR_AXES"
+    },
+    {
+      "id": "b069",
+      "act": 4,
+      "startFrame": 15395,
+      "endFrame": 15729,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "press_card",
+      "transitionIn": "SLIDE_CHART_TO_METHOD_DEFINITION"
+    },
+    {
+      "id": "b070",
+      "act": 4,
+      "startFrame": 15729,
+      "endFrame": 16026,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "metr_chart",
+      "transitionIn": "ZOOM_FROM_METHOD_TO_GPT4_DOT"
+    },
+    {
+      "id": "b071",
+      "act": 4,
+      "startFrame": 16026,
+      "endFrame": 16362,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "metr_chart",
+      "transitionIn": "TRACE_EXPONENTIAL_SPLINE_UPWARD"
+    },
+    {
+      "id": "b072",
+      "act": 4,
+      "startFrame": 16362,
+      "endFrame": 16656,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "metr_chart",
+      "transitionIn": "FLIP_AXIS_TO_DOUBLING_INTERVAL"
+    },
+    {
+      "id": "b073",
+      "act": 4,
+      "startFrame": 16656,
+      "endFrame": 16825,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "metr_chart",
+      "transitionIn": "COLLAPSE_210_DAYS_TO_89"
+    },
+    {
+      "id": "b074",
+      "act": 4,
+      "startFrame": 16825,
+      "endFrame": 17179,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "metr_chart",
+      "transitionIn": "HOLD_89_DAY_CADENCE_STEP_FORWARD"
+    },
+    {
+      "id": "b075",
+      "act": 4,
+      "startFrame": 17179,
+      "endFrame": 17492,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "EXTEND_METR_CURVE_INTO_DARK_HORIZON"
+    },
+    {
+      "id": "b076",
+      "act": 5,
+      "startFrame": 17492,
+      "endFrame": 17958,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "flow_video",
+      "transitionIn": "CROSS_THRESHOLD_INTO_INFINITE_LOOP"
+    },
+    {
+      "id": "b077",
+      "act": 5,
+      "startFrame": 17958,
+      "endFrame": 18330,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_archive_desk",
+      "kind": "flow_video",
+      "transitionIn": "MATCH_PRISM_GLOW_TO_DESK_LAMP"
+    },
+    {
+      "id": "b078",
+      "act": 5,
+      "startFrame": 18330,
+      "endFrame": 18474,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "ZOOM_DOSSIER_COVER_TO_TITLE"
+    },
+    {
+      "id": "b079",
+      "act": 5,
+      "startFrame": 18474,
+      "endFrame": 18564,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "HOLD_TITLE_STAMP_SUBLINE"
+    },
+    {
+      "id": "b080",
+      "act": 5,
+      "startFrame": 18564,
+      "endFrame": 18928,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "press_card",
+      "transitionIn": "MATCH_DOSSIER_PAGE_TO_PRESS_CARD"
+    },
+    {
+      "id": "b081",
+      "act": 5,
+      "startFrame": 18928,
+      "endFrame": 19146,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "press_card",
+      "transitionIn": "FLIP_CARD_2025_TO_2021_ARCHIVE"
+    },
+    {
+      "id": "b082",
+      "act": 5,
+      "startFrame": 19146,
+      "endFrame": 19368,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "press_card",
+      "transitionIn": "ZOOM_IN_HIGHLIGHTED_LINE"
+    },
+    {
+      "id": "b083",
+      "act": 5,
+      "startFrame": 19368,
+      "endFrame": 19657,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "flow_video",
+      "transitionIn": "PULL_BACK_ARCHIVE_TO_WAR_TABLE"
+    },
+    {
+      "id": "b084",
+      "act": 5,
+      "startFrame": 19657,
+      "endFrame": 19865,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "map_pacific",
+      "transitionIn": "MATCH_WAR_TABLE_TO_2D_MAP_ARC"
+    },
+    {
+      "id": "b085",
+      "act": 5,
+      "startFrame": 19865,
+      "endFrame": 20040,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "SNAP_PACIFIC_ARC_TO_TIMELINE"
+    },
+    {
+      "id": "b086",
+      "act": 5,
+      "startFrame": 20040,
+      "endFrame": 20465,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "flow_video",
+      "transitionIn": "DESCEND_2027_TO_SEALED_AIRGAP"
+    },
+    {
+      "id": "b087",
+      "act": 5,
+      "startFrame": 20465,
+      "endFrame": 20666,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "flow_video",
+      "transitionIn": "MATCH_INNER_GLOW_TO_SOLO_SCREEN"
+    },
+    {
+      "id": "b088",
+      "act": 5,
+      "startFrame": 20666,
+      "endFrame": 20981,
+      "engine": "A_threejs",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "compute3d_v2",
+      "transitionIn": "PUSH_THROUGH_SWARM_WALL_INTO_3D"
+    },
+    {
+      "id": "b089",
+      "act": 5,
+      "startFrame": 20981,
+      "endFrame": 21384,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "flow_video",
+      "transitionIn": "EXIT_COMPUTE_GRID_TO_ENGINEER_DESK"
+    },
+    {
+      "id": "b090",
+      "act": 5,
+      "startFrame": 21384,
+      "endFrame": 21792,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "flow_video",
+      "transitionIn": "MATCH_LAPTOP_EDGE_TO_GLASS_WALL"
+    },
+    {
+      "id": "b091",
+      "act": 5,
+      "startFrame": 21792,
+      "endFrame": 21960,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "HARD_CUT_ON_TRAP_SNAP"
+    },
+    {
+      "id": "b092",
+      "act": 5,
+      "startFrame": 21960,
+      "endFrame": 22308,
+      "engine": "A_threejs",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "compute3d_v2",
+      "transitionIn": "PLUNGE_FROM_50_TO_1_INTO_GRID"
+    },
+    {
+      "id": "b093",
+      "act": 5,
+      "startFrame": 22308,
+      "endFrame": 22775,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "flow_video",
+      "transitionIn": "RISE_OUT_OF_GRID_TO_BOARDROOMS"
+    },
+    {
+      "id": "b094",
+      "act": 5,
+      "startFrame": 22775,
+      "endFrame": 23058,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "CENTER_DIVIDER_RULE_TO_TEXT"
+    },
+    {
+      "id": "b095",
+      "act": 5,
+      "startFrame": 23058,
+      "endFrame": 23262,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "soundbite",
+      "transitionIn": "MATCH_STANDOFF_TO_ARCHIVE_FRAME"
+    },
+    {
+      "id": "b096",
+      "act": 5,
+      "startFrame": 23262,
+      "endFrame": 23478,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "flow_video",
+      "transitionIn": "MATCH_ARCHIVE_EXIT_TO_CLIFF_EDGE"
+    },
+    {
+      "id": "b097",
+      "act": 5,
+      "startFrame": 23478,
+      "endFrame": 23700,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "edge_split_forks",
+      "transitionIn": "MORPH_TWO_BRIDGES_TO_FULL_SPLIT"
+    },
+    {
+      "id": "b098",
+      "act": 5,
+      "startFrame": 23700,
+      "endFrame": 23957,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "edge_split_forks",
+      "transitionIn": "HOLD_SPLIT_CHECKMARK_LOCK"
+    },
+    {
+      "id": "b099",
+      "act": 5,
+      "startFrame": 23957,
+      "endFrame": 24320,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "edge_split_forks",
+      "transitionIn": "WHIP_SPLIT_FOCUS_LEFT_TO_RIGHT"
+    },
+    {
+      "id": "b100",
+      "act": 5,
+      "startFrame": 24320,
+      "endFrame": 24661,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "flow_video",
+      "transitionIn": "CALLBACK_BRAKE_WHEEL_DISCONNECTED"
+    },
+    {
+      "id": "b101",
+      "act": 5,
+      "startFrame": 24661,
+      "endFrame": 24853,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "soundbite",
+      "transitionIn": "HARD_CUT_TO_SENATE_TESTIMONY"
+    },
+    {
+      "id": "b102",
+      "act": 6,
+      "startFrame": 24853,
+      "endFrame": 25010,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "CROSS_ACT_WHOOSH_RESET"
+    },
+    {
+      "id": "b103",
+      "act": 6,
+      "startFrame": 25010,
+      "endFrame": 25170,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "HOLD_VOID_SHIFT_TO_REALITY"
+    },
+    {
+      "id": "b104",
+      "act": 6,
+      "startFrame": 25170,
+      "endFrame": 25588,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_archive_desk",
+      "kind": "flow_video",
+      "transitionIn": "DESCEND_TITLE_TO_SCOREBOARD_DESK"
+    },
+    {
+      "id": "b105",
+      "act": 6,
+      "startFrame": 25588,
+      "endFrame": 25815,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "SNAP_LEFT_COLUMN_HEADER"
+    },
+    {
+      "id": "b106",
+      "act": 6,
+      "startFrame": 25815,
+      "endFrame": 26065,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "fc_miss_stocks",
+      "transitionIn": "MATCH_LEDGER_ROW_01"
+    },
+    {
+      "id": "b107",
+      "act": 6,
+      "startFrame": 26065,
+      "endFrame": 26380,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "fc_miss_protest",
+      "transitionIn": "STEP_DOWN_TO_LEDGER_ROW_02"
+    },
+    {
+      "id": "b108",
+      "act": 6,
+      "startFrame": 26380,
+      "endFrame": 26694,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "fc_miss_beijing",
+      "transitionIn": "STEP_DOWN_TO_LEDGER_ROW_03"
+    },
+    {
+      "id": "b109",
+      "act": 6,
+      "startFrame": 26694,
+      "endFrame": 26952,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "gary_marcus_quote",
+      "transitionIn": "SLIDE_LEDGER_TO_CRITIC_PORTRAIT"
+    },
+    {
+      "id": "b110",
+      "act": 6,
+      "startFrame": 26952,
+      "endFrame": 27189,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "gary_marcus_quote",
+      "transitionIn": "HOLD_DOSSIER_SWEEP_WALLS"
+    },
+    {
+      "id": "b111",
+      "act": 6,
+      "startFrame": 27189,
+      "endFrame": 27459,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "gary_marcus_quote",
+      "transitionIn": "HOLD_DOSSIER_SHIFT_HIGHLIGHT"
+    },
+    {
+      "id": "b112",
+      "act": 6,
+      "startFrame": 27459,
+      "endFrame": 27657,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "PAGE_FLIP_TO_RIGHT_COLUMN"
+    },
+    {
+      "id": "b113",
+      "act": 6,
+      "startFrame": 27657,
+      "endFrame": 27934,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "fc_hit_agents",
+      "transitionIn": "MATCH_HIT_LEDGER_ROW_01"
+    },
+    {
+      "id": "b114",
+      "act": 6,
+      "startFrame": 27934,
+      "endFrame": 28116,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "flow_video",
+      "transitionIn": "CUT_LEDGER_TO_GRID_INFRASTRUCTURE"
+    },
+    {
+      "id": "b115",
+      "act": 6,
+      "startFrame": 28116,
+      "endFrame": 28276,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "fc_hit_power",
+      "transitionIn": "MATCH_AMBER_CONDUIT_TO_ROW_02"
+    },
+    {
+      "id": "b116",
+      "act": 6,
+      "startFrame": 28276,
+      "endFrame": 28527,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "fc_hit_revenue",
+      "transitionIn": "STEP_DOWN_TO_REVENUE_LEDGER"
+    },
+    {
+      "id": "b117",
+      "act": 6,
+      "startFrame": 28527,
+      "endFrame": 28692,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "fc_hit_revenue",
+      "transitionIn": "HOLD_AXIS_SURGE_PAST_35B_LINE"
+    },
+    {
+      "id": "b118",
+      "act": 6,
+      "startFrame": 28692,
+      "endFrame": 29045,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "tracker_70_90",
+      "transitionIn": "ZOOM_OUT_TO_MASTER_PACE_RULER"
+    },
+    {
+      "id": "b119",
+      "act": 7,
+      "startFrame": 29045,
+      "endFrame": 29279,
+      "engine": "A_threejs",
+      "worldSetId": "set_test_room",
+      "kind": "callback_chamber",
+      "transitionIn": "CALLBACK_BOOKEND_TO_BEAT_001"
+    },
+    {
+      "id": "b120",
+      "act": 7,
+      "startFrame": 29279,
+      "endFrame": 29550,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_test_room",
+      "kind": "callback_chamber",
+      "transitionIn": "MATCH_TEST_ROOM_MONITOR_PLANE"
+    },
+    {
+      "id": "b121",
+      "act": 7,
+      "startFrame": 29550,
+      "endFrame": 29830,
+      "engine": "A_threejs",
+      "worldSetId": "set_test_room",
+      "kind": "callback_chamber",
+      "transitionIn": "ZOOM_INTO_FLOOR_TETHER_CABLE"
+    },
+    {
+      "id": "b122",
+      "act": 7,
+      "startFrame": 29830,
+      "endFrame": 29972,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_test_room",
+      "kind": "callback_chamber",
+      "transitionIn": "HARD_CUT_TO_REDACTED_LOG"
+    },
+    {
+      "id": "b123",
+      "act": 7,
+      "startFrame": 29972,
+      "endFrame": 30172,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_test_room",
+      "kind": "callback_chamber",
+      "transitionIn": "PULL_BACK_LOG_TO_EVIDENCE_CARD"
+    },
+    {
+      "id": "b124",
+      "act": 7,
+      "startFrame": 30172,
+      "endFrame": 30398,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_test_room",
+      "kind": "callback_chamber",
+      "transitionIn": "STAMP_DOCUMENTED_LAB_TESTS"
+    },
+    {
+      "id": "b125",
+      "act": 7,
+      "startFrame": 30398,
+      "endFrame": 30582,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "CUT_DOSSIER_TO_MOTIVE_SLATE"
+    },
+    {
+      "id": "b126",
+      "act": 7,
+      "startFrame": 30582,
+      "endFrame": 31040,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_street_diorama",
+      "kind": "flow_video",
+      "transitionIn": "CUT_SLATE_TO_NIGHT_HIGHWAY"
+    },
+    {
+      "id": "b127",
+      "act": 7,
+      "startFrame": 31040,
+      "endFrame": 31340,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "soundbite",
+      "transitionIn": "CUT_TRAFFIC_TO_SENATE_HEARING"
+    },
+    {
+      "id": "b128",
+      "act": 7,
+      "startFrame": 31340,
+      "endFrame": 31494,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "MATCH_HEARING_EXIT_TO_SLATE"
+    },
+    {
+      "id": "b129",
+      "act": 7,
+      "startFrame": 31494,
+      "endFrame": 31787,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "CONTINUOUS_VOID_SHIFT_HEADLINE"
+    },
+    {
+      "id": "b130",
+      "act": 7,
+      "startFrame": 31787,
+      "endFrame": 32046,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_classroom_diorama",
+      "kind": "flow_video",
+      "transitionIn": "DESCEND_SLATE_INTO_CLASSROOM"
+    },
+    {
+      "id": "b131",
+      "act": 7,
+      "startFrame": 32046,
+      "endFrame": 32229,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_classroom_diorama",
+      "kind": "real_video",
+      "transitionIn": "MATCH_CLASSROOM_LAMP_AXIS"
+    },
+    {
+      "id": "b132",
+      "act": 7,
+      "startFrame": 32229,
+      "endFrame": 32513,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "wharton_chart",
+      "transitionIn": "MATCH_DESK_TO_ARCHIVAL_COLUMNS"
+    },
+    {
+      "id": "b133",
+      "act": 7,
+      "startFrame": 32513,
+      "endFrame": 32772,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_classroom_diorama",
+      "kind": "flow_video",
+      "transitionIn": "SNAP_SCREEN_OFF_TO_PAPER_EXAM"
+    },
+    {
+      "id": "b134",
+      "act": 7,
+      "startFrame": 32772,
+      "endFrame": 32964,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "wharton_chart",
+      "transitionIn": "MATCH_PENCIL_DROP_TO_NEGATIVE_BAR"
+    },
+    {
+      "id": "b135",
+      "act": 7,
+      "startFrame": 32964,
+      "endFrame": 33139,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "wharton_chart",
+      "transitionIn": "HOLD_AXIS_LOCK_CONTROL_RULER"
+    },
+    {
+      "id": "b136",
+      "act": 7,
+      "startFrame": 33139,
+      "endFrame": 33468,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "wharton_chart",
+      "transitionIn": "HOLD_WHARTON_GAP_ANNOTATION"
+    },
+    {
+      "id": "b137",
+      "act": 7,
+      "startFrame": 33468,
+      "endFrame": 33797,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_classroom_diorama",
+      "kind": "flow_video",
+      "transitionIn": "SLIDE_FROM_CHART_TO_GUARDRAIL_DESK"
+    },
+    {
+      "id": "b138",
+      "act": 7,
+      "startFrame": 33797,
+      "endFrame": 34108,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "wharton_chart",
+      "transitionIn": "MATCH_HINT_CARD_TO_FULL_CHART"
+    },
+    {
+      "id": "b139",
+      "act": 7,
+      "startFrame": 34108,
+      "endFrame": 34296,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "donut_77_pct",
+      "transitionIn": "MORPH_BAR_BASELINE_TO_DONUT_ARC"
+    },
+    {
+      "id": "b140",
+      "act": 7,
+      "startFrame": 34296,
+      "endFrame": 34476,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_editorial_paper",
+      "kind": "donut_77_pct",
+      "transitionIn": "HOLD_DONUT_SEPARATE_23_PCT"
+    },
+    {
+      "id": "b141",
+      "act": 7,
+      "startFrame": 34476,
+      "endFrame": 34816,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_corporate_floor",
+      "kind": "flow_video",
+      "transitionIn": "DESCEND_DONUT_INTO_TANGLED_DESKS"
+    },
+    {
+      "id": "b142",
+      "act": 8,
+      "startFrame": 34816,
+      "endFrame": 34902,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_void_stage",
+      "kind": "chapter_title",
+      "transitionIn": "CROSS_ACT_WHOOSH_FINALE"
+    },
+    {
+      "id": "b143",
+      "act": 8,
+      "startFrame": 34902,
+      "endFrame": 35190,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_pacific_warroom",
+      "kind": "map_pacific",
+      "transitionIn": "OPEN_SLATE_TO_PACIFIC_RIVALRY"
+    },
+    {
+      "id": "b144",
+      "act": 8,
+      "startFrame": 35190,
+      "endFrame": 35488,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_euv_vault",
+      "kind": "flow_video",
+      "transitionIn": "DIVE_BELOW_PACIFIC_MAP_TO_NODE"
+    },
+    {
+      "id": "b145",
+      "act": 8,
+      "startFrame": 35488,
+      "endFrame": 35833,
+      "engine": "A_threejs",
+      "worldSetId": "set_euv_vault",
+      "kind": "compute3d_v2",
+      "transitionIn": "RISE_FROM_NODE_TO_GLOBAL_CLUSTERS"
+    },
+    {
+      "id": "b146",
+      "act": 8,
+      "startFrame": 35833,
+      "endFrame": 36060,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_euv_vault",
+      "kind": "real_video",
+      "transitionIn": "DIVE_THROUGH_CONVERGENCE_TO_OPTICS"
+    },
+    {
+      "id": "b147",
+      "act": 8,
+      "startFrame": 36060,
+      "endFrame": 36354,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_euv_vault",
+      "kind": "flow_video",
+      "transitionIn": "PULL_OUT_OPTICS_TO_WHOLE_FACTORY"
+    },
+    {
+      "id": "b148",
+      "act": 8,
+      "startFrame": 36354,
+      "endFrame": 36508,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_euv_vault",
+      "kind": "flow_video",
+      "transitionIn": "DIVE_INTO_VACUUM_LASER_CHAMBER"
+    },
+    {
+      "id": "b149",
+      "act": 8,
+      "startFrame": 36508,
+      "endFrame": 36724,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_euv_vault",
+      "kind": "flow_video",
+      "transitionIn": "BOOKEND_MATCH_TO_BEAT_003_CLOCK"
+    },
+    {
+      "id": "b150",
+      "act": 8,
+      "startFrame": 36724,
+      "endFrame": 36880,
+      "engine": "D_diegetic_rig",
+      "worldSetId": "set_euv_vault",
+      "kind": "euv_end_card",
+      "transitionIn": "FROZEN_CLOCK_REVEALS_END_SCREEN"
+    },
+    {
+      "id": "b151",
+      "act": 8,
+      "startFrame": 36880,
+      "endFrame": 37244,
+      "engine": "B_omni_i2v",
+      "worldSetId": "set_euv_vault",
+      "kind": "flow_video",
+      "transitionIn": "OPEN_END_FRAME_TO_FINAL_PULLBACK"
+    }
+  ]
+}

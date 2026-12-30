@@ -1,0 +1,142 @@
+{
+  "slug": "fern_full",
+  "mixSampleCount": 29795401,
+  "durationSec": 620.737521,
+  "sampleRate": 48000,
+  "channels": 2,
+  "targetExactMatchV7": true,
+  "pilotSplice": {
+    "source": "public/fern_pilot_v2/mix.wav",
+    "preservedRangeSec": [
+      0.0,
+      57.4
+    ],
+    "crossfadeSec": [
+      57.36,
+      57.4
+    ],
+    "crossfadeMs": 40,
+    "seamMaxAbsDiff": 0.0,
+    "seamRmsComparison": {
+      "57.30s": {
+        "fullDb": -29.9,
+        "v7Db": -29.9
+      },
+      "57.35s": {
+        "fullDb": -28.1,
+        "v7Db": -26.8
+      },
+      "57.40s": {
+        "fullDb": -36.7,
+        "v7Db": -26.7
+      },
+      "57.45s": {
+        "fullDb": -42.4,
+        "v7Db": -27.4
+      },
+      "57.50s": {
+        "fullDb": -46.3,
+        "v7Db": -28.4
+      },
+      "57.55s": {
+        "fullDb": -49.8,
+        "v7Db": -31.9
+      },
+      "57.60s": {
+        "fullDb": -26.0,
+        "v7Db": -25.2
+      }
+    },
+    "note": "Crossfaded at 57.36-57.40s rather than 57.56-57.60s because fern_pilot_v2/mix.wav has a 200ms pilot tail fade-out at 57.40-57.60s; zero V2 SFX occur after 55.763s."
+  },
+  "voiceAlignmentCorr": {
+    "pilot_0.5_1.5s": 1.0,
+    "pilot_50_52s": 1.0,
+    "v7_seg13_58_62s": 0.991796,
+    "v7_desk_150_155s": 0.995196,
+    "v7_metr_255_260s": 0.990991,
+    "v7_race_340_345s": 0.982385,
+    "v7_fact_440_445s": 0.997414,
+    "v7_whart_535_540s": 0.989873,
+    "v7_euv_595_600s": 0.976879,
+    "sb_02_ai_video_2026": 0.998747,
+    "sb_03_robot_piano": 0.998808,
+    "sb_01_imf_warning": 0.997815,
+    "sb_05_donald_trump": 0.999268,
+    "sb_04_sam_altman": 0.997342,
+    "sb_06_control_hearing": 0.997477
+  },
+  "flacRoundtripExact": true,
+  "flacRoundtripSamples": 29795401,
+  "flacRoundtripMaxAbsDiff": 0,
+  "ebur128": {
+    "integratedLufs": -15.2,
+    "lraLu": 5.3,
+    "truePeakDbfs": -1.8
+  },
+  "activeDensityPct": 84.12,
+  "silencesGt250ms": 123,
+  "longestSilenceSec": 1.104,
+  "sfxTransientsPerMin": 76.1,
+  "bassImpactsPerMinFirst5m": 5.2,
+  "postAac192kCheck": {
+    "integratedLufs": -15.2,
+    "lraLu": 5.3,
+    "truePeakDbfs": -1.6,
+    "activeDensityPct": 84.11,
+    "silencesGt250ms": 123,
+    "longestSilenceSec": 1.104,
+    "sfxTransientsPerMin": 76.1,
+    "bassImpactsPerMinFirst5m": 5.2
+  },
+  "scorePocketDucking": {
+    "duckLin": 0.14,
+    "activeThrDb": -30.5,
+    "minGapSec": 0.12,
+    "v7LimiterDelayAlignSamples": 72,
+    "note": "Score-only gap breathing envelope driven by live VO + soundbite energy (zero touch to voice/soundbites) to bring active_density_pct inside [72.0, 86.0], +72-sample alignment matching build_v7_mix.py's alimiter(attack=1.5ms, latency=false)."
+  },
+  "fernFullSfxBus": {
+    "peakDbfs": -15.57,
+    "rmsDbfs": -50.77,
+    "actTransitionWhooshCount": 6,
+    "pauseShutterCount": 6,
+    "totalAddedCues": 12,
+    "sourceFiles": [
+      "ai2027-short/audio/sfx_raw/whoosh.flac",
+      "ai2027-short/audio/sfx_raw/shutter.flac"
+    ],
+    "note": "44.10s act transition and 26.085s hold_on_drop pause remain owned by fern_pilot_v2. 93.725s grabbed_mouse pause omits shutter because act2->act3 whoosh sweeps at 93.60s."
+  },
+  "targets": {
+    "integratedLufs": "[-16.0, -14.5]",
+    "lraLu": ">= 4.8",
+    "truePeakDbfs": "<= -1.8",
+    "activeDensityPct": "[72.0, 86.0]",
+    "flacChunkMaxMb": 25.0,
+    "allPass": true
+  },
+  "flacParts": [
+    {
+      "file": "mix_p1.flac",
+      "samples": 9931800,
+      "startSample": 0,
+      "endSample": 9931800,
+      "mb": 14.42
+    },
+    {
+      "file": "mix_p2.flac",
+      "samples": 9931800,
+      "startSample": 9931800,
+      "endSample": 19863600,
+      "mb": 16.12
+    },
+    {
+      "file": "mix_p3.flac",
+      "samples": 9931801,
+      "startSample": 19863600,
+      "endSample": 29795401,
+      "mb": 14.48
+    }
+  ]
+}

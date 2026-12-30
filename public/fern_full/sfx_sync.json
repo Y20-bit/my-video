@@ -1,0 +1,803 @@
+{
+  "projectId": "fern_ai_2027_full_620s",
+  "fps": 60,
+  "sampleRate": 48000,
+  "totalSamples": 29795401,
+  "durationSec": 620.737521,
+  "spliceSeam": {
+    "source": "public/fern_pilot_v2/mix.wav",
+    "crossfadeSec": [
+      57.36,
+      57.4
+    ],
+    "crossfadeCurve": "equal-power cos/sin (40 ms)",
+    "reason": "fern_pilot_v2/mix.wav applies a pilot-only cosine fade-out on [57.40, 57.60s]; last V2 SFX ends at 55.763s and [57.30, 57.40s] matches v7 identically (diff=0.0)."
+  },
+  "pilotV2": {
+    "beatTransitions": [
+      {
+        "tag": "b001->b002",
+        "kind": "whoosh_std",
+        "targetSec": 2.1,
+        "targetFrame": 126,
+        "startSec": 1.7804,
+        "durationSec": 0.64,
+        "peakDbfs": -15.5,
+        "semitones": 0.0,
+        "pan": 0.08,
+        "alignMode": "peak",
+        "note": "Whip push-in -> monitor task ticket"
+      },
+      {
+        "tag": "b002->b003",
+        "kind": "whoosh_fast",
+        "targetSec": 5.5,
+        "targetFrame": 330,
+        "startSec": 5.2441,
+        "durationSec": 0.508,
+        "peakDbfs": -14.5,
+        "semitones": 0.0,
+        "pan": 0.16,
+        "alignMode": "peak",
+        "note": "Whip right -> clock & deadline bar"
+      },
+      {
+        "tag": "b003->b004",
+        "kind": "whoosh_std",
+        "targetSec": 9.1667,
+        "targetFrame": 550,
+        "startSec": 8.8279,
+        "durationSec": 0.678,
+        "peakDbfs": -16.2,
+        "semitones": -1.0,
+        "pan": -0.14,
+        "alignMode": "peak",
+        "note": "Reverse-angle whip -> dark glass"
+      },
+      {
+        "tag": "b005->b006",
+        "kind": "whoosh_drop",
+        "targetSec": 15.1,
+        "targetFrame": 906,
+        "startSec": 14.7317,
+        "durationSec": 0.76,
+        "peakDbfs": -14.5,
+        "semitones": 0.0,
+        "pan": 0.0,
+        "alignMode": "raw_peak",
+        "note": "Tilt-down drop-whoosh into underfloor bunker"
+      },
+      {
+        "tag": "b006->b007",
+        "kind": "whoosh_fast",
+        "targetSec": 17.1,
+        "targetFrame": 1026,
+        "startSec": 16.8514,
+        "durationSec": 0.494,
+        "peakDbfs": -15.0,
+        "semitones": 0.5,
+        "pan": 0.1,
+        "alignMode": "peak",
+        "note": "Z-punch -> crimson breaker box bypass"
+      },
+      {
+        "tag": "b007->b008",
+        "kind": "whoosh_std",
+        "targetSec": 19.3,
+        "targetFrame": 1158,
+        "startSec": 18.9411,
+        "durationSec": 0.587,
+        "peakDbfs": -16.0,
+        "semitones": 1.5,
+        "pan": 0.0,
+        "alignMode": "peak",
+        "note": "Upward crane tilt -> ceiling dome camera"
+      },
+      {
+        "tag": "b012->b013",
+        "kind": "whoosh_std",
+        "targetSec": 31.7333,
+        "targetFrame": 1904,
+        "startSec": 31.4041,
+        "durationSec": 0.658,
+        "peakDbfs": -15.5,
+        "semitones": -0.5,
+        "pan": 0.0,
+        "alignMode": "peak",
+        "note": "Aisle sweep -> central brake console"
+      },
+      {
+        "tag": "b013->b014",
+        "kind": "whoosh_fast",
+        "targetSec": 35.0,
+        "targetFrame": 2100,
+        "startSec": 34.7582,
+        "durationSec": 0.48,
+        "peakDbfs": -14.0,
+        "semitones": 1.0,
+        "pan": 0.12,
+        "alignMode": "peak",
+        "note": "Z-punch -> racing past lone mannequin"
+      },
+      {
+        "tag": "b015->b016",
+        "kind": "whoosh_std",
+        "targetSec": 41.3,
+        "targetFrame": 2478,
+        "startSec": 40.951,
+        "durationSec": 0.698,
+        "peakDbfs": -16.0,
+        "semitones": -1.5,
+        "pan": -0.1,
+        "alignMode": "peak",
+        "note": "Push-through -> open archive evidence desk"
+      },
+      {
+        "tag": "b016->b017",
+        "kind": "whoosh_std",
+        "targetSec": 45.5,
+        "targetFrame": 2730,
+        "startSec": 45.1708,
+        "durationSec": 0.658,
+        "peakDbfs": -15.5,
+        "semitones": -0.5,
+        "pan": 0.08,
+        "alignMode": "peak",
+        "note": "Descend sweep -> night street scooter diorama"
+      }
+    ],
+    "phoneSlide": {
+      "tag": "b018->b019_slide",
+      "kind": "whoosh_slide",
+      "targetSec": 53.1667,
+      "targetFrame": 3190,
+      "startSec": 52.8753,
+      "durationSec": 0.587,
+      "peakDbfs": -16.5,
+      "semitones": 1.5,
+      "pan": -0.18,
+      "alignMode": "peak",
+      "note": "Phone whip-slide left (x:0 -> -360px, rotateY +11deg)"
+    },
+    "typingClicks": [
+      {
+        "tag": "b002_type_1",
+        "kind": "mouse_click",
+        "targetSec": 2.2667,
+        "targetFrame": 136,
+        "startSec": 2.2285,
+        "durationSec": 0.106,
+        "peakDbfs": -22.5,
+        "semitones": -0.6,
+        "pan": -0.08,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b002_type_2",
+        "kind": "mouse_click",
+        "targetSec": 2.4833,
+        "targetFrame": 149,
+        "startSec": 2.4482,
+        "durationSec": 0.097,
+        "peakDbfs": -23.0,
+        "semitones": 0.9,
+        "pan": 0.05,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b002_type_3",
+        "kind": "mouse_click",
+        "targetSec": 2.7333,
+        "targetFrame": 164,
+        "startSec": 2.6959,
+        "durationSec": 0.103,
+        "peakDbfs": -22.0,
+        "semitones": -0.2,
+        "pan": -0.04,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b002_type_4",
+        "kind": "mouse_click",
+        "targetSec": 3.0667,
+        "targetFrame": 184,
+        "startSec": 3.0326,
+        "durationSec": 0.094,
+        "peakDbfs": -22.8,
+        "semitones": 1.4,
+        "pan": 0.07,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b002_type_5",
+        "kind": "mouse_click",
+        "targetSec": 3.3833,
+        "targetFrame": 203,
+        "startSec": 3.3441,
+        "durationSec": 0.108,
+        "peakDbfs": -22.2,
+        "semitones": -1.0,
+        "pan": -0.06,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b002_type_6",
+        "kind": "mouse_click",
+        "targetSec": 3.7167,
+        "targetFrame": 223,
+        "startSec": 3.6806,
+        "durationSec": 0.1,
+        "peakDbfs": -22.6,
+        "semitones": 0.4,
+        "pan": 0.04,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b002_type_7",
+        "kind": "mouse_click",
+        "targetSec": 4.0833,
+        "targetFrame": 245,
+        "startSec": 4.0486,
+        "durationSec": 0.096,
+        "peakDbfs": -22.0,
+        "semitones": 1.1,
+        "pan": 0.06,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b002_type_8",
+        "kind": "mouse_click",
+        "targetSec": 4.4333,
+        "targetFrame": 266,
+        "startSec": 4.3946,
+        "durationSec": 0.107,
+        "peakDbfs": -22.4,
+        "semitones": -0.8,
+        "pan": -0.05,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b002_type_9",
+        "kind": "mouse_click",
+        "targetSec": 4.8167,
+        "targetFrame": 289,
+        "startSec": 4.7802,
+        "durationSec": 0.101,
+        "peakDbfs": -21.8,
+        "semitones": 0.2,
+        "pan": 0.0,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b005_log_1",
+        "kind": "mouse_click",
+        "targetSec": 12.6833,
+        "targetFrame": 761,
+        "startSec": 12.6446,
+        "durationSec": 0.107,
+        "peakDbfs": -23.2,
+        "semitones": -0.8,
+        "pan": -0.06,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b005_log_2",
+        "kind": "mouse_click",
+        "targetSec": 13.0167,
+        "targetFrame": 781,
+        "startSec": 12.9804,
+        "durationSec": 0.1,
+        "peakDbfs": -22.8,
+        "semitones": 0.3,
+        "pan": 0.05,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b005_log_3",
+        "kind": "mouse_click",
+        "targetSec": 13.3333,
+        "targetFrame": 800,
+        "startSec": 13.298,
+        "durationSec": 0.097,
+        "peakDbfs": -22.4,
+        "semitones": 0.8,
+        "pan": -0.04,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b005_log_4",
+        "kind": "mouse_click",
+        "targetSec": 13.6333,
+        "targetFrame": 818,
+        "startSec": 13.5957,
+        "durationSec": 0.104,
+        "peakDbfs": -22.2,
+        "semitones": -0.3,
+        "pan": 0.07,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b005_log_5",
+        "kind": "mouse_click",
+        "targetSec": 13.9167,
+        "targetFrame": 835,
+        "startSec": 13.8822,
+        "durationSec": 0.095,
+        "peakDbfs": -21.9,
+        "semitones": 1.2,
+        "pan": -0.05,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b005_log_6",
+        "kind": "mouse_click",
+        "targetSec": 14.1667,
+        "targetFrame": 850,
+        "startSec": 14.13,
+        "durationSec": 0.101,
+        "peakDbfs": -21.8,
+        "semitones": 0.1,
+        "pan": 0.04,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b005_log_7",
+        "kind": "mouse_click",
+        "targetSec": 14.3833,
+        "targetFrame": 863,
+        "startSec": 14.3496,
+        "durationSec": 0.093,
+        "peakDbfs": -21.6,
+        "semitones": 1.6,
+        "pan": -0.06,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b005_log_8",
+        "kind": "mouse_click",
+        "targetSec": 14.5833,
+        "targetFrame": 875,
+        "startSec": 14.5482,
+        "durationSec": 0.097,
+        "peakDbfs": -21.5,
+        "semitones": 0.9,
+        "pan": 0.05,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b005_log_9",
+        "kind": "mouse_click",
+        "targetSec": 14.7667,
+        "targetFrame": 886,
+        "startSec": 14.7338,
+        "durationSec": 0.091,
+        "peakDbfs": -21.5,
+        "semitones": 2.0,
+        "pan": 0.0,
+        "alignMode": "raw_peak"
+      }
+    ],
+    "redactionSlams": [
+      {
+        "tag": "b009_redact_1",
+        "kind": "redaction_stamp",
+        "targetSec": 21.75,
+        "targetFrame": 1305,
+        "startSec": 21.7355,
+        "durationSec": 0.168,
+        "peakDbfs": -18.0,
+        "semitones": -0.8,
+        "pan": -0.05,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b009_redact_2",
+        "kind": "redaction_stamp",
+        "targetSec": 22.1,
+        "targetFrame": 1326,
+        "startSec": 22.086,
+        "durationSec": 0.163,
+        "peakDbfs": -17.5,
+        "semitones": -0.3,
+        "pan": 0.04,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b009_redact_3",
+        "kind": "redaction_stamp",
+        "targetSec": 22.45,
+        "targetFrame": 1347,
+        "startSec": 22.4364,
+        "durationSec": 0.158,
+        "peakDbfs": -17.2,
+        "semitones": 0.2,
+        "pan": -0.04,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b009_redact_4",
+        "kind": "redaction_stamp",
+        "targetSec": 22.8167,
+        "targetFrame": 1369,
+        "startSec": 22.8034,
+        "durationSec": 0.155,
+        "peakDbfs": -16.8,
+        "semitones": 0.6,
+        "pan": 0.05,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b009_redact_5",
+        "kind": "redaction_stamp",
+        "targetSec": 23.1833,
+        "targetFrame": 1391,
+        "startSec": 23.1691,
+        "durationSec": 0.165,
+        "peakDbfs": -16.5,
+        "semitones": -0.5,
+        "pan": -0.03,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b009_redact_6",
+        "kind": "redaction_stamp",
+        "targetSec": 23.5667,
+        "targetFrame": 1414,
+        "startSec": 23.5521,
+        "durationSec": 0.17,
+        "peakDbfs": -16.2,
+        "semitones": -1.0,
+        "pan": 0.0,
+        "alignMode": "raw_peak"
+      }
+    ],
+    "shutterBlink": {
+      "startSec": 24.1,
+      "endSec": 24.2,
+      "startFrame": 1446,
+      "endFrame": 1452,
+      "durationFrames": 6,
+      "peakDbfs": -15.0
+    },
+    "uiPops": [
+      {
+        "tag": "comment_1",
+        "kind": "ui_pop",
+        "targetSec": 53.9,
+        "targetFrame": 3234,
+        "startSec": 53.868,
+        "durationSec": 0.177,
+        "peakDbfs": -14.0,
+        "semitones": 0.0,
+        "pan": 0.06,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "comment_2",
+        "kind": "ui_pop",
+        "targetSec": 54.45,
+        "targetFrame": 3267,
+        "startSec": 54.4201,
+        "durationSec": 0.165,
+        "peakDbfs": -14.0,
+        "semitones": 1.2,
+        "pan": 0.08,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "comment_3",
+        "kind": "ui_pop",
+        "targetSec": 55.0,
+        "targetFrame": 3300,
+        "startSec": 54.9721,
+        "durationSec": 0.154,
+        "peakDbfs": -14.0,
+        "semitones": 2.4,
+        "pan": 0.1,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "comment_4_payoff",
+        "kind": "ui_pop",
+        "targetSec": 55.65,
+        "targetFrame": 3339,
+        "startSec": 55.624,
+        "durationSec": 0.144,
+        "peakDbfs": -13.8,
+        "semitones": 3.6,
+        "pan": 0.12,
+        "alignMode": "raw_peak"
+      }
+    ],
+    "typingIndicator": [
+      {
+        "tag": "b019_typing_dot_1",
+        "kind": "mouse_click",
+        "targetSec": 55.2667,
+        "targetFrame": 3316,
+        "startSec": 55.2287,
+        "durationSec": 0.105,
+        "peakDbfs": -25.5,
+        "semitones": -0.5,
+        "pan": 0.1,
+        "alignMode": "raw_peak"
+      },
+      {
+        "tag": "b019_typing_dot_2",
+        "kind": "mouse_click",
+        "targetSec": 55.4,
+        "targetFrame": 3324,
+        "startSec": 55.3641,
+        "durationSec": 0.099,
+        "peakDbfs": -25.5,
+        "semitones": 0.5,
+        "pan": 0.1,
+        "alignMode": "raw_peak"
+      }
+    ]
+  },
+  "fullActTransitions": [
+    {
+      "tag": "act2->act3_desk_receipts",
+      "kind": "whoosh_std",
+      "targetSec": 93.6,
+      "targetFrame": 5616,
+      "rawEventSec": 93.6,
+      "startSec": 93.2804,
+      "durationSec": 0.64,
+      "peakDbfs": -16.8,
+      "semitones": 0.0,
+      "pan": 0.08,
+      "alignMode": "peak",
+      "note": "uncanny_proof -> desk_receipts"
+    },
+    {
+      "tag": "act3->act4_lily_metr",
+      "kind": "whoosh_std",
+      "targetSec": 214.9333,
+      "targetFrame": 12896,
+      "rawEventSec": 214.94,
+      "startSec": 214.6041,
+      "durationSec": 0.658,
+      "peakDbfs": -17.2,
+      "semitones": -0.5,
+      "pan": -0.06,
+      "alignMode": "peak",
+      "note": "desk_receipts -> lily_metr"
+    },
+    {
+      "tag": "act4->act5_ai2027_race",
+      "kind": "whoosh_fast",
+      "targetSec": 293.8833,
+      "targetFrame": 17633,
+      "rawEventSec": 293.89,
+      "startSec": 293.6347,
+      "durationSec": 0.494,
+      "peakDbfs": -17.5,
+      "semitones": 0.5,
+      "pan": 0.06,
+      "alignMode": "peak",
+      "note": "lily_metr -> ai2027_race"
+    },
+    {
+      "tag": "act5->act6_factcheck",
+      "kind": "whoosh_std",
+      "targetSec": 414.8833,
+      "targetFrame": 24893,
+      "rawEventSec": 414.89,
+      "startSec": 414.5444,
+      "durationSec": 0.678,
+      "peakDbfs": -16.5,
+      "semitones": -1.0,
+      "pan": -0.08,
+      "alignMode": "peak",
+      "note": "ai2027_race -> factcheck"
+    },
+    {
+      "tag": "act6->act7_callback",
+      "kind": "whoosh_std",
+      "targetSec": 484.0833,
+      "targetFrame": 29045,
+      "rawEventSec": 484.09,
+      "startSec": 483.7541,
+      "durationSec": 0.658,
+      "peakDbfs": -16.8,
+      "semitones": -0.5,
+      "pan": 0.05,
+      "alignMode": "peak",
+      "note": "factcheck -> callback_brain"
+    },
+    {
+      "tag": "act7->act8_finale_380m",
+      "kind": "whoosh_std",
+      "targetSec": 580.2667,
+      "targetFrame": 34816,
+      "rawEventSec": 580.26,
+      "startSec": 579.9565,
+      "durationSec": 0.622,
+      "peakDbfs": -16.2,
+      "semitones": 0.5,
+      "pan": 0.1,
+      "alignMode": "peak",
+      "note": "callback_brain -> finale_380m"
+    }
+  ],
+  "fullPauseShutters": [
+    {
+      "tag": "pause_shutter_neither_exists_vacuum",
+      "kind": "shutter",
+      "targetSec": 64.0333,
+      "targetFrame": 3842,
+      "rawEventSec": 64.025,
+      "startSec": 64.0152,
+      "durationSec": 0.24,
+      "peakDbfs": -16.2,
+      "semitones": 0.0,
+      "pan": 0.0,
+      "alignMode": "raw_peak",
+      "note": "Neither of those people exists vacuum reset"
+    },
+    {
+      "tag": "pause_shutter_gap_didnt_budge",
+      "kind": "shutter",
+      "targetSec": 189.55,
+      "targetFrame": 11373,
+      "rawEventSec": 189.545,
+      "startSec": 189.5363,
+      "durationSec": 0.246,
+      "peakDbfs": -16.8,
+      "semitones": -0.4,
+      "pan": 0.0,
+      "alignMode": "raw_peak",
+      "note": "The 19% gap didn't budge reset"
+    },
+    {
+      "tag": "pause_shutter_day29_vacuum",
+      "kind": "shutter",
+      "targetSec": 231.8333,
+      "targetFrame": 13910,
+      "rawEventSec": 231.825,
+      "startSec": 231.8154,
+      "durationSec": 0.237,
+      "peakDbfs": -16.0,
+      "semitones": 0.2,
+      "pan": 0.0,
+      "alignMode": "raw_peak",
+      "note": "Day 29 lily pond reveal reset"
+    },
+    {
+      "tag": "pause_shutter_rsi_pivot",
+      "kind": "shutter",
+      "targetSec": 294.05,
+      "targetFrame": 17643,
+      "rawEventSec": 294.055,
+      "startSec": 294.0362,
+      "durationSec": 0.247,
+      "peakDbfs": -16.8,
+      "semitones": -0.5,
+      "pan": 0.0,
+      "alignMode": "raw_peak",
+      "note": "Recursive self-improvement pivot reset"
+    },
+    {
+      "tag": "pause_shutter_unstoppable_vacuum",
+      "kind": "shutter",
+      "targetSec": 542.3,
+      "targetFrame": 32538,
+      "rawEventSec": 542.305,
+      "startSec": 542.2819,
+      "durationSec": 0.24,
+      "peakDbfs": -16.5,
+      "semitones": 0.0,
+      "pan": 0.0,
+      "alignMode": "raw_peak",
+      "note": "Screen taken away exam reset"
+    },
+    {
+      "tag": "pause_shutter_factory_hold",
+      "kind": "shutter",
+      "targetSec": 606.15,
+      "targetFrame": 36369,
+      "rawEventSec": 606.145,
+      "startSec": 606.1369,
+      "durationSec": 0.236,
+      "peakDbfs": -16.0,
+      "semitones": 0.3,
+      "pan": 0.0,
+      "alignMode": "raw_peak",
+      "note": "One single factory freeze reset"
+    }
+  ],
+  "soundbites": [
+    {
+      "id": "sb_02_ai_video_2026",
+      "startSec": 78.115,
+      "endSec": 82.215,
+      "speaker": "2026 Generative AI Video Showcase"
+    },
+    {
+      "id": "sb_03_robot_piano",
+      "startSec": 127.545,
+      "endSec": 131.795,
+      "speaker": "Dexterous Robotic Hand \u00b7 Piano Demo"
+    },
+    {
+      "id": "sb_01_imf_warning",
+      "startSec": 202.065,
+      "endSec": 208.145,
+      "speaker": "Kristalina Georgieva \u00b7 IMF Director"
+    },
+    {
+      "id": "sb_05_donald_trump",
+      "startSec": 384.305,
+      "endSec": 387.705,
+      "speaker": "Donald Trump \u00b7 U.S. President"
+    },
+    {
+      "id": "sb_04_sam_altman",
+      "startSec": 411.015,
+      "endSec": 414.215,
+      "speaker": "Sam Altman \u00b7 OpenAI CEO"
+    },
+    {
+      "id": "sb_06_control_hearing",
+      "startSec": 517.335,
+      "endSec": 522.335,
+      "speaker": "Sen. Josh Hawley \u00b7 U.S. Senate Hearing"
+    }
+  ],
+  "pauses": [
+    {
+      "id": "hold_on_drop",
+      "startSec": 26.085,
+      "endSec": 26.985,
+      "durSec": 0.9
+    },
+    {
+      "id": "neither_exists_vacuum",
+      "startSec": 64.025,
+      "endSec": 65.075,
+      "durSec": 1.05
+    },
+    {
+      "id": "grabbed_mouse",
+      "startSec": 93.725,
+      "endSec": 94.225,
+      "durSec": 0.5
+    },
+    {
+      "id": "gap_didnt_budge",
+      "startSec": 189.545,
+      "endSec": 190.265,
+      "durSec": 0.72
+    },
+    {
+      "id": "day29_vacuum",
+      "startSec": 231.825,
+      "endSec": 232.775,
+      "durSec": 0.95
+    },
+    {
+      "id": "rsi_pivot",
+      "startSec": 294.055,
+      "endSec": 294.705,
+      "durSec": 0.65
+    },
+    {
+      "id": "unstoppable_vacuum",
+      "startSec": 542.305,
+      "endSec": 543.105,
+      "durSec": 0.8
+    },
+    {
+      "id": "factory_hold",
+      "startSec": 606.145,
+      "endSec": 606.825,
+      "durSec": 0.68
+    }
+  ],
+  "tailFadeOutSec": [
+    620.558,
+    620.738
+  ]
+}
