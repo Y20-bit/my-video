@@ -1,0 +1,117 @@
+{
+  "north_america": {
+    "image": "demara/maps/map_north_america.jpg",
+    "stops": [
+      {
+        "id": "lawrence",
+        "label": "Lawrence, MA",
+        "sub": "Dec 1921",
+        "lon": -71.16,
+        "lat": 42.71,
+        "dx": -18,
+        "dy": 38,
+        "anchor": "end",
+        "x": 1531.9,
+        "y": 449.8
+      },
+      {
+        "id": "lacey",
+        "label": "Lacey, WA",
+        "sub": "St. Martin's \u00b7 Dr. R.L. French",
+        "lon": -122.82,
+        "lat": 47.03,
+        "dx": 18,
+        "dy": -16,
+        "anchor": "start",
+        "x": 209.4,
+        "y": 313.8
+      },
+      {
+        "id": "alfred",
+        "label": "Alfred, ME",
+        "sub": "Brother John Payne",
+        "lon": -70.72,
+        "lat": 43.48,
+        "dx": -22,
+        "dy": -24,
+        "anchor": "end",
+        "x": 1543.2,
+        "y": 425.5
+      },
+      {
+        "id": "stjohn",
+        "label": "Saint John, NB",
+        "sub": "Mar 1951 \u00b7 RCN Enlistment",
+        "lon": -66.06,
+        "lat": 45.27,
+        "dx": 22,
+        "dy": -10,
+        "anchor": "start",
+        "active": true,
+        "x": 1662.5,
+        "y": 369.2
+      }
+    ]
+  },
+  "trans_pacific": {
+    "image": "demara/maps/map_trans_pacific.jpg",
+    "stops": [
+      {
+        "id": "cayuga",
+        "label": "Yellow Sea, Korea",
+        "sub": "HMCS Cayuga \u00b7 Oct 1951",
+        "lon": 125.4,
+        "lat": 37.6,
+        "dx": 18,
+        "dy": 42,
+        "anchor": "start",
+        "active": true,
+        "x": 184.4,
+        "y": 528.0
+      },
+      {
+        "id": "grandfalls",
+        "label": "Grand Falls, NB",
+        "sub": "Real Dr. Joseph C. Cyr",
+        "lon": -67.74,
+        "lat": 47.05,
+        "dx": -20,
+        "dy": -20,
+        "anchor": "end",
+        "active": true,
+        "x": 1770.4,
+        "y": 339.0
+      }
+    ]
+  },
+  "korea_west_coast": {
+    "image": "demara/maps/map_korea_west_coast.jpg",
+    "stops": [
+      {
+        "id": "yellowsea",
+        "label": "Yellow Sea Patrol",
+        "sub": "HMCS Cayuga \u00b7 Autumn 1951",
+        "lon": 124.8,
+        "lat": 37.9,
+        "dx": -20,
+        "dy": -22,
+        "anchor": "end",
+        "active": true,
+        "x": 842.3,
+        "y": 448.7
+      },
+      {
+        "id": "inchon",
+        "label": "Incheon Coast",
+        "sub": "South Korean coast",
+        "lon": 126.7,
+        "lat": 37.45,
+        "dx": 20,
+        "dy": 14,
+        "anchor": "start",
+        "x": 1077.7,
+        "y": 495.7
+      }
+    ]
+  }
+}
