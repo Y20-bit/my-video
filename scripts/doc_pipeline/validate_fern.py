@@ -868,8 +868,9 @@ def check_palette_tokens(
             f"[palette] {len(accents)} distinct accents across worldSets {sorted(accents)} (target 1 primary + 1 override)"
         )
 
-    # Resolve world_bible.json if available
+    # Resolve world_bible.json / worldBible.ts (incl. sibling/pilot dir fallback)
     resolved_bible: Optional[str] = None
+    used_sibling_fallback = False
     candidates: List[str] = []
     if world_bible_path:
         candidates.append(world_bible_path)
@@ -888,6 +889,39 @@ def check_palette_tokens(
         if os.path.isfile(c):
             resolved_bible = c
             break
+
+    # Direct companion file inside comp_dir
+    if not resolved_bible and not world_bible_path and comp_dir and os.path.isdir(comp_dir):
+        for name in ("worldBible.ts", "world_bible.ts", "world_bible.json"):
+            cand = os.path.join(comp_dir, name)
+            if os.path.isfile(cand):
+                resolved_bible = cand
+                break
+
+    # Sibling/pilot fallback (e.g., src/videos/fern_full -> src/videos/fern_pilot_v2/worldBible.ts)
+    if not resolved_bible and not world_bible_path and comp_dir:
+        parent_dir = os.path.dirname(os.path.abspath(comp_dir))
+        if os.path.isdir(parent_dir):
+            comp_base = os.path.basename(os.path.abspath(comp_dir)).lower()
+            prefix = comp_base.split("_")[0]
+            sib_names = sorted(os.listdir(parent_dir))
+            preferred = sorted(
+                (n for n in sib_names if n.lower().startswith(prefix) and "pilot" in n.lower()),
+                reverse=True,
+            )
+            others = [n for n in sib_names if n.lower().startswith(prefix) and n not in preferred]
+            for sib in preferred + others:
+                sib_dir = os.path.join(parent_dir, sib)
+                if not os.path.isdir(sib_dir) or os.path.abspath(sib_dir) == os.path.abspath(comp_dir):
+                    continue
+                for name in ("worldBible.ts", "world_bible.ts", "world_bible.json"):
+                    cand = os.path.join(sib_dir, name)
+                    if os.path.isfile(cand):
+                        resolved_bible = cand
+                        used_sibling_fallback = True
+                        break
+                if resolved_bible:
+                    break
 
     bible_tokens: Dict[str, str] = {}
     if resolved_bible and resolved_bible.lower().endswith(".json"):
@@ -921,28 +955,417 @@ def check_palette_tokens(
                         warnings.append(f"[palette] worldSet accent {a} differs from bible accent tokens {sorted(accent_hexes)}")
         except (OSError, json.JSONDecodeError) as exc:
             errors.append(f"[palette] Failed parsing world bible '{resolved_bible}': {exc}")
+    elif resolved_bible and resolved_bible.lower().endswith(".ts"):
+        with open(resolved_bible, "r", encoding="utf-8", errors="ignore") as f:
+            hexes = set(h.upper() for h in HEX_ANY_RE.findall(f.read()))
+        if len(hexes) < 3:
+            errors.append(f"[palette] {resolved_bible} contains fewer than 3 #RRGGBB palette tokens")
+        else:
+            bible_tokens = {f"token_{i}": h for i, h in enumerate(sorted(hexes))}
+            for a in accents:
+                if a not in hexes:
+                    warnings.append(
+                        f"[palette] worldSet accent {a} not present in resolved bible {_safe_relpath(resolved_bible, REPO_ROOT)}"
+                    )
+        if used_sibling_fallback:
+            warnings.append(
+                f"[palette] worldBibleRef '{data.get('worldBibleRef')}' missing; resolved sibling bible "
+                f"'{_safe_relpath(resolved_bible, REPO_ROOT)}' (create local worldBible.ts/world_bible.json for self-containment)"
+            )
     elif world_bible_path:
         errors.append(f"[palette] --world-bible not found: {world_bible_path}")
     elif comp_dir and os.path.isdir(comp_dir):
-        ts_bibles = [
-            os.path.join(comp_dir, name)
-            for name in ("worldBible.ts", "world_bible.ts", "world_bible.json")
-            if os.path.isfile(os.path.join(comp_dir, name))
-        ]
-        if ts_bibles:
-            with open(ts_bibles[0], "r", encoding="utf-8", errors="ignore") as f:
-                hexes = set(h.upper() for h in HEX_ANY_RE.findall(f.read()))
-            if len(hexes) < 3:
-                errors.append(f"[palette] {ts_bibles[0]} contains fewer than 3 #RRGGBB palette tokens")
-            else:
-                bible_tokens = {f"token_{i}": h for i, h in enumerate(sorted(hexes))}
-        else:
-            warnings.append(f"[palette] No world_bible.json / worldBible.ts found alongside {comp_dir}")
+        warnings.append(f"[palette] No world_bible.json / worldBible.ts found alongside {comp_dir} or sibling dirs")
 
     stats = {
         "distinctWorldSetAccents": sorted(accents),
-        "worldBibleResolved": resolved_bible,
+        "worldBibleResolved": _safe_relpath(resolved_bible, REPO_ROOT) if resolved_bible else None,
+        "worldBibleFallback": used_sibling_fallback,
         "bibleTokenCount": len(bible_tokens),
+    }
+    return errors, warnings, stats
+
+
+# ---------------------------------------------------------------------------
+# Fern 10-Video Empirical Quality & Packaging Gates (Recent 5 + Top 5, Dec 2026)
+# ---------------------------------------------------------------------------
+
+TEMPORAL_ANCHOR_RE = re.compile(
+    r"\b(?:\d{4}|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|"
+    r"aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|day\s+\d+|"
+    r"morning|dawn|tonight|midnight|years?\s+ago|months?\s+later|hours?\s+ago|\d{1,2}:\d{2}|"
+    r"today|yesterday|now)\b",
+    re.IGNORECASE,
+)
+SPATIAL_ANCHOR_RE = re.compile(
+    r"\b(?:inside|outside|in\s+[a-z]{3,}|at\s+[a-z]{3,}|room|chamber|villa|cabin|mall|"
+    r"street|office|building|city|factory|lab|rally|field|highway|airport|bank|vault|"
+    r"california|beijing|washington|bangkok|alabama|montana|taiwan|london|tokyo|seoul|"
+    r"berlin|cologne|dubai|pacific|atlantic|pennsylvania|virginia|texas|england|germany)\b",
+    re.IGNORECASE,
+)
+LOGO_INTRO_RE = re.compile(r"\b(?:welcome\s+to\s+our\s+channel|subscribe|like\s+and\s+subscribe|intro\s+logo|channel\s+bumper)\b", re.IGNORECASE)
+OPEN_LOOP_RE = re.compile(
+    r"(?:\?|\b(?:but\s+|until\s+now|watch\s+what|turns\s+out|here'?s\s+the|dead\s+wrong|"
+    r"flip\s+the|the\s+real|what\s+happens|nobody\s+was\s+looking|hold\s+on\s+to|"
+    r"click\s+right|one\s+mistake|before\s+we|wait\s+until|read\s+that\s+again)\b)",
+    re.IGNORECASE,
+)
+
+
+def _classify_visual_bucket(beat: Dict[str, Any]) -> str:
+    kind = str(beat.get("kind") or "").lower()
+    eng = str(beat.get("visualEngine") or "")
+    if kind == "chapter_title" or (not kind and beat.get("worldSetId") == "set_void_stage"):
+        return "chapter_title"
+    if kind in {"flow_video", "live25d", "compute3d_v2", "test_room_3d", "empty_offices_3d"} or (
+        not kind and eng in {"A_threejs", "B_omni_i2v", "C_depth25d"}
+    ):
+        return "diorama_3d_or_flow"
+    if kind in {"real_video", "soundbite", "willsmith_compare"}:
+        return "real_footage_or_soundbite"
+    if kind.startswith("map_"):
+        return "maps"
+    if kind in {"press_card", "gary_marcus_quote"} or kind.startswith("fc_miss_") or kind.startswith("fc_hit_"):
+        return "docs_press_ledger"
+    if any(t in kind for t in ("chart", "diagram", "donut", "tracker", "time_bar", "piano_roll", "edge_split", "end_card")):
+        return "editorial_charts_diagrams"
+    return "ui_other"
+
+
+FILTER_MULTIPLY_RE = re.compile(
+    r"\{[^{}]*(?:mixBlendMode\s*:\s*['\"]multiply['\"]|mix-blend-mode\s*:\s*multiply)[^{}]*\bfilter\s*:[^{}]*\}"
+    r"|\{[^{}]*\bfilter\s*:[^{}]*(?:mixBlendMode\s*:\s*['\"]multiply['\"]|mix-blend-mode\s*:\s*multiply)[^{}]*\}",
+    re.IGNORECASE | re.DOTALL,
+)
+
+
+def _beat_is_moving_cinema(beat: Dict[str, Any]) -> bool:
+    kind = str(beat.get("kind") or "").lower()
+    props = beat.get("props") if isinstance(beat.get("props"), dict) else {}
+    asset_candidates = [
+        str(beat.get("assetPath") or ""),
+        str(props.get("src") or ""),
+        str(props.get("videoSrc") or ""),
+    ]
+    if any(p.lower().endswith((".mp4", ".webm", ".mov")) for p in asset_candidates):
+        return True
+    if kind in {"flow_video", "real_video", "soundbite", "willsmith_compare", "compute3d_v2", "test_room_3d", "empty_offices_3d"}:
+        return True
+    return str(beat.get("visualEngine") or "") == "A_threejs"
+
+
+def _beat_is_bare_text_card(beat: Dict[str, Any]) -> bool:
+    kind = str(beat.get("kind") or "").lower()
+    props = beat.get("props") if isinstance(beat.get("props"), dict) else {}
+    comp = str(props.get("component") or "").lower()
+    if kind in {"chapter_title", "bare_stamp", "text_slide", "title_card"}:
+        return True
+    if not kind and beat.get("worldSetId") == "set_void_stage":
+        return True
+    return comp in {"barestamp", "demarachaptertitle", "textslide", "titlecard"}
+
+
+def check_composition_blend_seams(composition_dir: str) -> List[str]:
+    """Flag CSS style objects combining filter + mix-blend-mode: multiply (opaque white seams in Chromium)."""
+    hits: List[str] = []
+    if not composition_dir or not os.path.isdir(composition_dir):
+        return hits
+    for root, _, files in os.walk(composition_dir):
+        for fn in sorted(files):
+            if not fn.endswith((".tsx", ".ts", ".css")):
+                continue
+            fp = os.path.join(root, fn)
+            try:
+                with open(fp, "r", encoding="utf-8", errors="ignore") as f:
+                    text = f.read()
+            except OSError:
+                continue
+            for m in FILTER_MULTIPLY_RE.finditer(text):
+                ln = text.count("\n", 0, m.start()) + 1
+                hits.append(f"{_safe_relpath(fp, REPO_ROOT)}:{ln}")
+    return hits
+
+
+def check_fern_10video_gates(
+    data: Dict[str, Any],
+    beatsheet_path: str,
+    audio_report_path: Optional[str] = None,
+    strict_fern: bool = False,
+    composition_dir: Optional[str] = None,
+) -> Tuple[List[str], List[str], Dict[str, Any]]:
+    """Evaluate empirical 10-video Fern gates (chapter restraint, engine balance, cold open, Source Vault, audio headroom, open loops)."""
+    errors: List[str] = []
+    warnings: List[str] = []
+    sink = errors if strict_fern else warnings
+
+    beats = [b for b in data.get("beats", []) if isinstance(b, dict)]
+    dur_total = float(data.get("totalDurationSec") or (beats[-1]["endSec"] if beats else 0.0))
+    is_pilot = dur_total < 120.0
+    mins = max(0.1, dur_total / 60.0)
+
+    # 1) Chapter title density & back-to-back pair check (Fern Recent 5: 0–0.23/min; Top 5: ~0.04–0.15/min)
+    ch_beats = [
+        b for b in beats
+        if str(b.get("kind") or "").lower() == "chapter_title"
+        or (not b.get("kind") and b.get("worldSetId") == "set_void_stage")
+    ]
+    ch_dur = sum(float(b["endSec"]) - float(b["startSec"]) for b in ch_beats)
+    ch_pct = 100.0 * ch_dur / max(0.01, dur_total)
+    ch_per_min = len(ch_beats) / mins
+    back_to_back: List[Tuple[str, str]] = []
+    for i in range(1, len(ch_beats)):
+        if abs(float(ch_beats[i]["startSec"]) - float(ch_beats[i - 1]["endSec"])) <= 0.05:
+            back_to_back.append((str(ch_beats[i - 1].get("id")), str(ch_beats[i].get("id"))))
+
+    chapter_stats = {
+        "count": len(ch_beats),
+        "durationSec": round(ch_dur, 2),
+        "pctRuntime": round(ch_pct, 2),
+        "perMin": round(ch_per_min, 2),
+        "backToBackPairs": back_to_back,
+    }
+    if not is_pilot:
+        if ch_per_min > 0.40 or ch_pct > 5.0:
+            sink.append(
+                f"[fern10_chapters] {len(ch_beats)} chapter_title beats ({ch_dur:.1f}s = {ch_pct:.1f}%, {ch_per_min:.2f}/min) "
+                "exceeds Fern 10-video ceiling (<=0.40/min, <=5.0% runtime; Recent 5 average 0-5/ep)"
+            )
+        if back_to_back:
+            sink.append(
+                f"[fern10_chapters] {len(back_to_back)} back-to-back chapter_title pairs found: {back_to_back}"
+            )
+
+    # 2) Visual-engine mix balance (declared JSON engine + semantic bucket breakdown)
+    eng_sec: Counter[str] = Counter()
+    bucket_sec: Counter[str] = Counter()
+    bucket_cnt: Counter[str] = Counter()
+    for b in beats:
+        d = max(0.0, float(b["endSec"]) - float(b["startSec"]))
+        eng_sec[str(b.get("visualEngine") or "unknown")] += d
+        bk = _classify_visual_bucket(b)
+        bucket_sec[bk] += d
+        bucket_cnt[bk] += 1
+
+    eng_pct = {k: round(100.0 * v / max(0.01, dur_total), 2) for k, v in sorted(eng_sec.items())}
+    bucket_pct = {k: round(100.0 * v / max(0.01, dur_total), 2) for k, v in sorted(bucket_sec.items())}
+    mix_stats = {
+        "declaredEnginePct": eng_pct,
+        "semanticBucketPct": bucket_pct,
+        "semanticBucketCounts": dict(sorted(bucket_cnt.items())),
+    }
+    if not is_pilot:
+        diorama_pct = bucket_pct.get("diorama_3d_or_flow", 0.0)
+        real_pct = bucket_pct.get("real_footage_or_soundbite", 0.0)
+        if diorama_pct < 15.0 or diorama_pct > 70.0:
+            sink.append(
+                f"[fern10_mix] 3D/diorama share {diorama_pct:.1f}% outside Fern 10-video hybrid band [15%, 70%] (Recent 5 mean 34.6%)"
+            )
+        if real_pct < 10.0:
+            warnings.append(
+                f"[fern10_mix] Real footage/soundbite share {real_pct:.1f}% < 10% (Fern Recent 5 mean 19.7%, Top 5 ~20-40%)"
+            )
+        if eng_pct.get("C_depth25d", 0.0) == 0.0:
+            warnings.append(
+                "[fern10_mix] Declared C_depth25d = 0.0% (use 2.5D multi-plane parallax or label live25d beats accurately)"
+            )
+
+    # 3) Cold-open 0:00–0:35 density & timestamp/spatial anchor check
+    co_window = min(35.0, dur_total)
+    co_beats = [b for b in beats if float(b["startSec"]) < co_window]
+    co_text = " ".join(str(b.get("narrationQuote") or "") for b in co_beats)
+    co_first_17 = " ".join(str(b.get("narrationQuote") or "") for b in beats if float(b["startSec"]) < 17.0)
+    co_words = len(_tokenize(co_text))
+    co_wpm = round(co_words / max(0.05, co_window / 60.0), 1)
+    has_temporal = bool(TEMPORAL_ANCHOR_RE.search(co_first_17)) or bool(TEMPORAL_ANCHOR_RE.search(co_text))
+    has_spatial = bool(SPATIAL_ANCHOR_RE.search(co_first_17)) or bool(SPATIAL_ANCHOR_RE.search(co_text))
+    logo_free_0 = not bool(LOGO_INTRO_RE.search(co_first_17))
+    cold_open_stats = {
+        "windowSec": round(co_window, 1),
+        "beatCount": len(co_beats),
+        "avgBeatSec": round(co_window / max(1, len(co_beats)), 2),
+        "wpmEstimate": co_wpm,
+        "hasTemporalAnchor": has_temporal,
+        "hasSpatialAnchor": has_spatial,
+        "logoFreeFrame0": logo_free_0,
+    }
+    if len(co_beats) < 6 and co_window >= 30.0:
+        sink.append(f"[fern10_cold_open] Cold open 0-{co_window:.0f}s has only {len(co_beats)} beats (<6 minimum)")
+    if not logo_free_0:
+        sink.append("[fern10_cold_open] Cold open contains logo/subscribe intro phrase in first 17s")
+    if not has_spatial:
+        sink.append("[fern10_cold_open] Cold open 0-35s lacks concrete spatial/location anchor (Fern Top 5: 5/5 anchor place inside 17s)")
+    if not has_temporal and not is_pilot:
+        warnings.append("[fern10_cold_open] Cold open 0-35s lacks explicit date/time anchor (Fern Top 5: 5/5 anchor date/time inside 17s)")
+
+    # 4) Sources / Source Vault & Packaging completeness
+    top_vault = data.get("sourceVault") or data.get("sources")
+    has_vault = bool(top_vault) and (
+        (isinstance(top_vault, str) and len(top_vault.strip()) >= 8)
+        or (isinstance(top_vault, list) and len(top_vault) > 0)
+        or (isinstance(top_vault, dict) and len(top_vault) > 0)
+    )
+    footnote_beats = [
+        b.get("id") for b in beats
+        if isinstance(b.get("props"), dict) and str(b["props"].get("source") or "").strip()
+    ]
+    ev_beats = [b.get("id") for b in beats if bool(b.get("isPrimaryEvidence", False))]
+    packaging = data.get("packaging") if isinstance(data.get("packaging"), dict) else {}
+    title_val = data.get("title") or packaging.get("title")
+    thumb_val = data.get("thumbnailBrief") or packaging.get("thumbnailBrief") or packaging.get("thumbnail")
+    src_stats = {
+        "hasSourceVault": has_vault,
+        "footnoteBeatCount": len(footnote_beats),
+        "primaryEvidenceBeatCount": len(ev_beats),
+        "hasTitle": bool(title_val),
+        "hasThumbnailBrief": bool(thumb_val),
+    }
+    if not is_pilot:
+        if not has_vault:
+            sink.append(
+                "[fern10_sources] Missing top-level 'sourceVault' or 'sources' field "
+                "(10/10 Fern Recent+Top videos publish a Google Doc Source Vault)"
+            )
+        if not title_val or not thumb_val:
+            warnings.append(
+                "[fern10_packaging] Missing 'packaging.title' / 'packaging.thumbnailBrief' "
+                "(lock 32-34 char title + 0-2 word curiosity-gap thumbnail before production)"
+            )
+
+    # 5) Mid-video open-loop cadence
+    loop_times = [float(b["startSec"]) for b in beats if OPEN_LOOP_RE.search(str(b.get("narrationQuote") or ""))]
+    max_loop_gap = 0.0
+    if loop_times:
+        anchors = [0.0] + sorted(loop_times) + [dur_total]
+        max_loop_gap = max(anchors[i + 1] - anchors[i] for i in range(len(anchors) - 1))
+    else:
+        max_loop_gap = dur_total
+    loop_stats = {"cueCount": len(loop_times), "maxGapSec": round(max_loop_gap, 1)}
+    if not is_pilot and max_loop_gap > 150.0:
+        warnings.append(
+            f"[fern10_open_loops] Max gap between open-loop/re-hook phrases is {max_loop_gap:.1f}s (>150s target; keep ~2 min escalation cadence)"
+        )
+
+    # 6) Audio headroom check when audio_report.json exists
+    resolved_audio_rep = audio_report_path
+    if not resolved_audio_rep:
+        cand = os.path.join(os.path.dirname(os.path.abspath(beatsheet_path)), "audio_report.json")
+        if os.path.isfile(cand):
+            resolved_audio_rep = cand
+    audio_stats: Dict[str, Any] = {"audioReport": None}
+    if resolved_audio_rep and os.path.isfile(resolved_audio_rep):
+        try:
+            with open(resolved_audio_rep, "r", encoding="utf-8") as f:
+                arep = json.load(f)
+            eb = arep.get("ebur128") or {}
+            wav_tp = eb.get("truePeakDbfs")
+            post192_tp = (arep.get("postAac192kCheck") or {}).get("truePeakDbfs")
+            post320_tp = (arep.get("postAac320kCheck") or {}).get("truePeakDbfs")
+            audio_stats = {
+                "audioReport": _safe_relpath(resolved_audio_rep, REPO_ROOT),
+                "integratedLufs": eb.get("integratedLufs"),
+                "lraLu": eb.get("lraLu"),
+                "wavTruePeakDbfs": wav_tp,
+                "postAac192kTruePeakDbfs": post192_tp,
+                "postAac320kTruePeakDbfs": post320_tp,
+                "activeDensityPct": arep.get("activeDensityPct"),
+            }
+            if isinstance(wav_tp, (int, float)):
+                if wav_tp > -1.5:
+                    errors_or_warns = errors if strict_fern else warnings
+                    errors_or_warns.append(
+                        f"[fern10_audio] WAV True Peak {wav_tp:.1f} dBTP > -1.5 dBTP (high risk of AAC >-1.0 dBTP clipping!)"
+                    )
+                elif wav_tp > -2.2:
+                    warnings.append(
+                        f"[fern10_audio] WAV True Peak {wav_tp:.1f} dBTP > -2.2 dBTP headroom target "
+                        "(320k AAC mux can overshoot by +0.9 dB — FernAi2027Full clipped to -0.9 dBTP from -1.8 WAV!)"
+                    )
+            if isinstance(post320_tp, (int, float)) and post320_tp > -1.0:
+                errors.append(f"[fern10_audio] postAac320k True Peak {post320_tp:.1f} dBTP > -1.0 dBTP hard gate")
+            elif post320_tp is None and post192_tp is not None:
+                warnings.append(
+                    "[fern10_audio] audio_report.json checked AAC at 192k only; verify post-mux 320k AAC matches CI"
+                )
+        except (OSError, json.JSONDecodeError) as exc:
+            warnings.append(f"[fern10_audio] Could not parse audio_report '{resolved_audio_rep}': {exc}")
+
+    # 7) No-slideshow hard floors (DemaraDoc post-mortem: moving MP4 >=55%, moving Frame 0, bare text <=4%, SVG preset <=2x, blend seams)
+    moving_sec = sum(
+        max(0.0, float(b["endSec"]) - float(b["startSec"])) for b in beats if _beat_is_moving_cinema(b)
+    )
+    moving_pct = round(100.0 * moving_sec / max(0.01, dur_total), 2)
+    frame0_moving = bool(beats) and _beat_is_moving_cinema(beats[0])
+
+    bare_beats = [b for b in beats if _beat_is_bare_text_card(b)]
+    bare_sec = sum(max(0.0, float(b["endSec"]) - float(b["startSec"])) for b in bare_beats)
+    bare_pct = round(100.0 * bare_sec / max(0.01, dur_total), 2)
+    cold_bare = [str(b.get("id")) for b in bare_beats if float(b["startSec"]) < 30.0]
+
+    preset_counts: Counter[str] = Counter()
+    for b in beats:
+        kind = str(b.get("kind") or "").lower()
+        props = b.get("props") if isinstance(b.get("props"), dict) else {}
+        comp = str(props.get("component") or "").lower()
+        preset = str(
+            props.get("preset")
+            or props.get("scenePreset")
+            or props.get("blueprintId")
+            or props.get("svgPreset")
+            or ""
+        ).strip()
+        if preset and ("blueprint" in kind or "svg" in kind or "diorama" in kind or "blueprint" in comp or "svg" in comp):
+            preset_counts[preset] += 1
+        elif preset and comp not in {"flowclipshot", "realvideoshot", "authenticpresscard"}:
+            preset_counts[preset] += 1
+    repeated_presets = {k: v for k, v in sorted(preset_counts.items()) if v > 2}
+
+    blend_seam_hits = check_composition_blend_seams(composition_dir) if composition_dir else []
+    slideshow_stats = {
+        "movingVideoPct": moving_pct,
+        "frame0IsMoving": frame0_moving,
+        "bareTextCardPct": bare_pct,
+        "coldOpenBareTextIds": cold_bare,
+        "svgPresetMaxReuse": max(preset_counts.values(), default=0),
+        "repeatedSvgPresets": repeated_presets,
+        "filterMultiplyBlendHits": blend_seam_hits,
+    }
+    if not is_pilot:
+        if moving_pct < 55.0:
+            sink.append(
+                f"[fern10_no_slideshow] Moving video/3D share {moving_pct:.1f}% < 55.0% floor "
+                "(DemaraDoc post-mortem: never ship a static slideshow)"
+            )
+        if bare_pct > 4.0:
+            sink.append(
+                f"[fern10_no_slideshow] Bare text/chapter-title card share {bare_pct:.1f}% > 4.0% cap"
+            )
+    if beats and not frame0_moving:
+        sink.append(
+            f"[fern10_no_slideshow] Frame 0 beat '{beats[0].get('id')}' is not moving video/3D "
+            "(cold open Frame 0 must be moving cinema)"
+        )
+    if cold_bare:
+        sink.append(
+            f"[fern10_no_slideshow] Bare text/title card(s) inside Cold Open 0-30s: {cold_bare}"
+        )
+    if repeated_presets:
+        sink.append(
+            f"[fern10_no_slideshow] Repeated SVG/scene preset(s) > 2x: {repeated_presets}"
+        )
+    if blend_seam_hits:
+        sink.append(
+            f"[fern10_blend_seam] CSS filter + mix-blend-mode:multiply creates white box seams at: {blend_seam_hits}"
+        )
+
+    stats = {
+        "chapterTitles": chapter_stats,
+        "engineMix": mix_stats,
+        "coldOpen": cold_open_stats,
+        "sourcesAndPackaging": src_stats,
+        "openLoops": loop_stats,
+        "audioHeadroom": audio_stats,
+        "noSlideshow": slideshow_stats,
     }
     return errors, warnings, stats
 
@@ -953,11 +1376,13 @@ def main() -> int:
     parser.add_argument("--composition-dir", default=None, help="Optional composition source dir to scan for EXTRA_POOL/rejected/swangle hazards")
     parser.add_argument("--words", default=None, help="Optional words.json or audio_events.json for verbatim VO match")
     parser.add_argument("--world-bible", default=None, help="Optional world_bible.json path")
+    parser.add_argument("--audio-report", default=None, help="Optional audio_report.json path (auto-detected next to beatsheet)")
     parser.add_argument("--rejected-md", default=DEFAULT_REJECTED_MD, help="Path to rejected_media.md")
     parser.add_argument("--max-hold-sec", type=float, default=5.0, help="Max allowed unsplit hold duration (default 5.0)")
     parser.add_argument("--min-beat-sec", type=float, default=0.40, help="Min allowed beat duration (default 0.40)")
     parser.add_argument("--max-gap-sec", type=float, default=0.02, help="Max allowed gap/overlap between beats (default 0.02)")
     parser.add_argument("--strict-assets", action="store_true", help="Fail if referenced assetPath files do not exist on disk")
+    parser.add_argument("--strict-fern", action="store_true", help="Promote Fern 10-video editorial/headroom checks from warnings to errors")
     parser.add_argument("--json", action="store_true", help="Print machine-readable JSON summary")
     args = parser.parse_args()
 
@@ -986,12 +1411,19 @@ def main() -> int:
         e5, w5, reuse_stats = check_clip_reuse(data)
         e6, w6 = check_semantic_completeness(data)
         e7, w7, pal_stats = check_palette_tokens(data, args.beatsheet, args.world_bible, args.composition_dir)
-        for es in (e2, e3, e4, e5, e6, e7):
+        e8, w8, fern10_stats = check_fern_10video_gates(
+            data,
+            args.beatsheet,
+            audio_report_path=args.audio_report,
+            strict_fern=args.strict_fern,
+            composition_dir=args.composition_dir,
+        )
+        for es in (e2, e3, e4, e5, e6, e7, e8):
             all_errors.extend(es)
-        for ws in (w2, w3, w4, w5, w6, w7):
+        for ws in (w2, w3, w4, w5, w6, w7, w8):
             all_warnings.extend(ws)
     else:
-        cov_stats, pace_stats, reuse_stats, pal_stats = {}, {}, {}, {}
+        cov_stats, pace_stats, reuse_stats, pal_stats, fern10_stats = {}, {}, {}, {}, {}
 
     report = {
         "beatsheet": os.path.abspath(args.beatsheet),
@@ -1006,6 +1438,7 @@ def main() -> int:
             "pacing": pace_stats,
             "reuse": reuse_stats,
             "palette": pal_stats,
+            "fern10": fern10_stats,
         },
     }
 
@@ -1016,8 +1449,22 @@ def main() -> int:
         print(f"FERN VALIDATION {status}: {args.beatsheet}")
         print(
             f"  Coverage: {cov_stats} | Pacing: {pace_stats} | Reuse: {reuse_stats} | "
-            f"Accents: {pal_stats.get('distinctWorldSetAccents', [])}"
+            f"Accents: {pal_stats.get('distinctWorldSetAccents', [])} | Bible: {pal_stats.get('worldBibleResolved')}"
         )
+        if fern10_stats:
+            ch = fern10_stats["chapterTitles"]
+            co = fern10_stats["coldOpen"]
+            mx = fern10_stats["engineMix"]["semanticBucketPct"]
+            sp = fern10_stats["sourcesAndPackaging"]
+            ah = fern10_stats["audioHeadroom"]
+            ol = fern10_stats["openLoops"]
+            print(
+                f"  Fern10: chapters={ch['count']} ({ch['perMin']}/m, {ch['pctRuntime']}%, b2b={len(ch['backToBackPairs'])}) | "
+                f"coldOpen={co['beatCount']}b/{co['wpmEstimate']}wpm (date={co['hasTemporalAnchor']}, place={co['hasSpatialAnchor']}) | "
+                f"sourceVault={sp['hasSourceVault']} (fn={sp['footnoteBeatCount']}) | "
+                f"openLoopMaxGap={ol['maxGapSec']}s | wavTP={ah.get('wavTruePeakDbfs')}"
+            )
+            print(f"  EngineMix(%): {mx}")
         if all_warnings:
             print(f"  Warnings ({len(all_warnings)}):")
             for w in all_warnings:

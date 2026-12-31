@@ -119,17 +119,17 @@ export const ParallaxPhoto25D: React.FC<ParallaxPhoto25DProps> = ({
   const bgTy = -breath.y * 0.45;
 
   if (!freezeDuringOval) {
-    if (driftDir === "push") fgScale = lerp(1.01, 1.075, e);
-    else if (driftDir === "pull") fgScale = lerp(1.08, 1.01, e);
+    if (driftDir === "push") fgScale = lerp(1.02, 1.18, e);
+    else if (driftDir === "pull") fgScale = lerp(1.18, 1.02, e);
     else if (driftDir === "left") {
-      fgScale = 1.06;
-      fgTx += lerp(22, -22, e);
+      fgScale = 1.15;
+      fgTx += lerp(48, -48, e);
     } else {
-      fgScale = 1.06;
-      fgTx += lerp(-22, 22, e);
+      fgScale = 1.15;
+      fgTx += lerp(-48, 48, e);
     }
   } else {
-    fgScale = lerp(1.01, 1.022, clamp01(localFrame / 37));
+    fgScale = lerp(1.01, 1.04, clamp01(localFrame / 37));
   }
 
   let shiftScaleAdd = 0;

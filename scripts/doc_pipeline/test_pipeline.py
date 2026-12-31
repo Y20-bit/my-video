@@ -1449,6 +1449,334 @@ console.log(JSON.stringify([0, 0.5, 1.0].map((t) => fn('day28_locked', t))));
         self.assertIn('washGradient = (wash: BrollCutItem["wash"] = "none")', broll_txt)
         self.assertIn('activeCut.wash ?? "none"', broll_txt)
 
+    def test_14_validate_fern_10video_gates_and_compat(self) -> None:
+        import validate_fern  # noqa: E402
+
+        # 1) Backward-compat positive checks on FernAi2027Full & FernAiPilotV2 (0 errors, JSON stats populated)
+        for bs_rel, comp_rel, expect_bible in (
+            ("public/fern_full/fern_beatsheet.json", "src/videos/fern_full", "fern_pilot_v2/worldBible.ts"),
+            ("public/fern_pilot_v2/fern_beatsheet.json", "src/videos/fern_pilot_v2", "fern_pilot_v2/worldBible.ts"),
+        ):
+            bs_path = os.path.join(REPO_ROOT, bs_rel)
+            comp_path = os.path.join(REPO_ROOT, comp_rel)
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    os.path.join(PIPELINE_DIR, "validate_fern.py"),
+                    "--beatsheet",
+                    bs_path,
+                    "--composition-dir",
+                    comp_path,
+                    "--json",
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, f"validate_fern failed on {bs_rel}: {proc.stderr or proc.stdout}")
+            rep = json.loads(proc.stdout)
+            self.assertTrue(rep["passed"])
+            self.assertEqual(rep["errorCount"], 0)
+            self.assertIn("fern10", rep["stats"])
+            self.assertIn("chapterTitles", rep["stats"]["fern10"])
+            self.assertIn("engineMix", rep["stats"]["fern10"])
+            self.assertIn("coldOpen", rep["stats"]["fern10"])
+            self.assertIn("sourcesAndPackaging", rep["stats"]["fern10"])
+            self.assertIn("audioHeadroom", rep["stats"]["fern10"])
+            resolved = str(rep["stats"]["palette"].get("worldBibleResolved") or "").replace("\\", "/")
+            self.assertTrue(resolved.endswith(expect_bible), f"Expected bible ending with {expect_bible}, got {resolved!r}")
+
+        # 2) Strict negative checks: chapter spam + back-to-back pair, missing sourceVault, missing spatial anchor, bad WAV TP
+        with tempfile.TemporaryDirectory() as tmp:
+            bad_bs = {
+                "projectId": "fern_strict_neg",
+                "fps": 60,
+                "worldBibleRef": "world_bible.json",
+                "totalDurationSec": 180.0,
+                "worldSets": [
+                    {
+                        "worldSetId": "set_void_stage",
+                        "description": "Atmospheric obsidian stage for chapter titles.",
+                        "primaryEngine": "D_diegetic_rig",
+                        "lightingMood": "soft haze",
+                        "paletteAccent": "#D98A1E",
+                    },
+                    {
+                        "worldSetId": "set_main_room",
+                        "description": "Concrete testing room diorama with desk.",
+                        "primaryEngine": "A_threejs",
+                        "lightingMood": "tungsten key",
+                        "paletteAccent": "#D98A1E",
+                    },
+                ],
+                "beats": [],
+            }
+            for i in range(60):
+                is_ch = i in (10, 11, 20, 30, 40)
+                bad_bs["beats"].append(
+                    {
+                        "id": f"b{i + 1:03d}",
+                        "startSec": float(i * 3),
+                        "endSec": float((i + 1) * 3),
+                        "narrationQuote": "Something dramatic happens next.",
+                        "keyNouns": ["dramatic"],
+                        "literalSubject": "Dramatic tungsten desk shot inside the concrete room.",
+                        "visualEngine": "D_diegetic_rig" if is_ch else "A_threejs",
+                        "worldSetId": "set_void_stage" if is_ch else "set_main_room",
+                        "kind": "chapter_title" if is_ch else "compute3d_v2",
+                        "cameraMove": "Slow dolly forward across concrete desk.",
+                        "matchCutFromPrev": "MATCH_PREV",
+                        "startFramePrompt": None,
+                        "endFramePrompt": None,
+                        "sfxCue": "NONE",
+                        "bannedStockCheck": {
+                            "usesGenericStock": False,
+                            "verifiedAgainstRejectedList": True,
+                            "semanticAlignmentSelfScore": 5,
+                            "rationale": "Synthetic negative test beat.",
+                        },
+                    }
+                )
+            bs_p = os.path.join(tmp, "fern_beatsheet.json")
+            ar_p = os.path.join(tmp, "audio_report.json")
+            with open(bs_p, "w", encoding="utf-8") as f:
+                json.dump(bad_bs, f)
+            with open(ar_p, "w", encoding="utf-8") as f:
+                json.dump({"ebur128": {"integratedLufs": -15.2, "lraLu": 5.3, "truePeakDbfs": -1.2}}, f)
+
+            errs, warns, stats = validate_fern.check_fern_10video_gates(bad_bs, bs_p, audio_report_path=ar_p, strict_fern=True)
+            joined = "\n".join(errs)
+            self.assertIn("[fern10_chapters]", joined)
+            self.assertIn("back-to-back", joined)
+            self.assertIn("[fern10_sources]", joined)
+            self.assertIn("[fern10_cold_open]", joined)
+            self.assertIn("[fern10_audio]", joined)
+            self.assertEqual(stats["chapterTitles"]["count"], 5)
+            self.assertEqual(stats["chapterTitles"]["backToBackPairs"], [("b011", "b012")])
+            self.assertGreaterEqual(len(warns), 0)
+
+    def test_15_benchmark_compare_dual_scdet_and_tp(self) -> None:
+        import benchmark_compare  # noqa: E402
+
+        # 1) True-peak gate boundary & headroom advisories
+        self.assertFalse(benchmark_compare.check_gate(-0.9, "<=", -1.0))
+        self.assertTrue(benchmark_compare.check_gate(-1.0, "<=", -1.0))
+        self.assertTrue(benchmark_compare.check_gate(-1.6, "<=", -1.0))
+        self.assertTrue(benchmark_compare.assess_true_peak(-0.9).startswith("FAIL"))
+        self.assertTrue(benchmark_compare.assess_true_peak(-1.2).startswith("PASS-TIGHT"))
+        self.assertTrue(benchmark_compare.assess_true_peak(-1.8).startswith("PASS-SAFE"))
+
+        # 2) Structural beatsheet report on real public/fern_full/fern_beatsheet.json
+        st = benchmark_compare.compute_structural_metrics(
+            os.path.join(REPO_ROOT, "public", "fern_full", "fern_beatsheet.json")
+        )
+        self.assertEqual(st["beat_count"], 151)
+        self.assertEqual(st["chapter_title_count"], 26)
+        self.assertAlmostEqual(st["asl_median_sec"], 3.9, places=1)
+        self.assertEqual(st["beats_gt_5s"], 36)
+
+        # 3) Synthetic dark obsidian-to-obsidian MP4: dark-adaptive detects subtle dark cuts missed by scene>0.26
+        with tempfile.TemporaryDirectory() as tmp:
+            dark_mp4 = os.path.join(tmp, "dark_cuts.mp4")
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-hide_banner",
+                    "-loglevel",
+                    "error",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "color=c=#0B0E14:s=160x90:r=10:d=2",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "color=c=#1E2A3A:s=160x90:r=10:d=2",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "color=c=#090D12:s=160x90:r=10:d=2",
+                    "-filter_complex",
+                    "[0:v][1:v][2:v]concat=n=3:v=1:a=0[v]",
+                    "-map",
+                    "[v]",
+                    "-c:v",
+                    "libx264",
+                    "-pix_fmt",
+                    "yuv420p",
+                    dark_mp4,
+                ],
+                check=True,
+            )
+            fc = benchmark_compare.build_dual_scdet_filter("std.txt", "dark.txt", std_thr=0.26, dark_thr=0.14)
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-hide_banner",
+                    "-loglevel",
+                    "error",
+                    "-i",
+                    dark_mp4,
+                    "-filter_complex",
+                    fc,
+                    "-map",
+                    "[s0]",
+                    "-an",
+                    "-f",
+                    "null",
+                    "-",
+                ],
+                cwd=tmp,
+                check=True,
+            )
+            with open(os.path.join(tmp, "std.txt"), encoding="utf-8") as f:
+                std_cuts = benchmark_compare.parse_scdet_timestamps(f.read())
+            with open(os.path.join(tmp, "dark.txt"), encoding="utf-8") as f:
+                dark_cuts = benchmark_compare.parse_scdet_timestamps(f.read())
+            self.assertEqual(std_cuts, [], "Expected standard scene>0.26 to miss subtle obsidian-to-slate cuts")
+            self.assertGreaterEqual(len(dark_cuts), 2, f"Expected dark-adaptive filter to catch >=2 cuts, got {dark_cuts}")
+
+    def test_16_export_srt_spelling_and_timestamps(self) -> None:
+        import export_srt  # noqa: E402
+
+        sample_words = {
+            "words": [
+                {"word": "AI", "start": 0.0, "end": 0.25},
+                {"word": "-controlled", "start": 0.25, "end": 0.70},
+                {"word": "hands", "start": 0.72, "end": 1.00},
+                {"word": "play", "start": 1.02, "end": 1.25},
+                {"word": "Chikovsky.", "start": 1.26, "end": 1.90},
+                {"word": "Open", "start": 2.60, "end": 2.85},
+                {"word": "brain", "start": 2.86, "end": 3.15},
+                {"word": "beats", "start": 3.18, "end": 3.45},
+                {"word": "Deep", "start": 3.48, "end": 3.70},
+                {"word": "sent", "start": 3.72, "end": 4.00},
+                {"word": "on", "start": 4.02, "end": 4.15},
+                {"word": "metr", "start": 4.16, "end": 4.55},
+                {"word": "and", "start": 4.56, "end": 4.70},
+                {"word": "chat", "start": 4.71, "end": 4.95},
+                {"word": "GPT", "start": 4.96, "end": 5.30},
+                {"word": "near", "start": 5.32, "end": 5.55},
+                {"word": "asml", "start": 5.56, "end": 5.95},
+                {"word": "euv.", "start": 5.96, "end": 6.40},
+                {"word": "Daniel", "start": 7.10, "end": 7.50},
+                {"word": "Back", "start": 8.25, "end": 8.55},
+                {"word": "in", "start": 8.56, "end": 8.70},
+                {"word": "2021.", "start": 8.71, "end": 9.10},
+            ]
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            w_path = os.path.join(tmp, "words.json")
+            out_srt = os.path.join(tmp, "out.srt")
+            with open(w_path, "w", encoding="utf-8") as f:
+                json.dump(sample_words, f)
+            res = export_srt.export_srt(out_path=out_srt, words_path=w_path)
+            self.assertTrue(res["valid"])
+            self.assertEqual(res["mergedHyphenFixes"], 1)
+            self.assertGreaterEqual(len(res["suspectGapWarnings"]), 1)
+            with open(out_srt, encoding="utf-8") as f:
+                txt = f.read()
+            self.assertEqual(export_srt.validate_srt_text(txt), [])
+            for expected in ("AI-controlled", "Tchaikovsky", "OpenBrain", "DeepCent", "METR", "ChatGPT", "ASML", "EUV"):
+                self.assertIn(expected, txt, f"Missing expected corrected term: {expected}")
+            for line in txt.splitlines():
+                if "-->" not in line and not line.strip().isdigit() and line.strip():
+                    self.assertLessEqual(len(line), 42, f"SRT line exceeds 42 chars: {line!r}")
+
+            # Beatsheet fallback mode check
+            fb_srt = os.path.join(tmp, "fb.srt")
+            res_fb = export_srt.export_srt(
+                out_path=fb_srt,
+                beatsheet_path=os.path.join(REPO_ROOT, "public", "fern_pilot_v2", "fern_beatsheet.json"),
+            )
+            self.assertTrue(res_fb["valid"])
+            self.assertGreaterEqual(res_fb["cueCount"], 10)
+            with open(fb_srt, encoding="utf-8") as f:
+                self.assertEqual(export_srt.validate_srt_text(f.read()), [])
+
+    def test_17_no_slideshow_and_blend_seam_gates(self) -> None:
+        import validate_fern  # noqa: E402
+
+        with tempfile.TemporaryDirectory() as tmp:
+            comp_dir = os.path.join(tmp, "comp")
+            os.makedirs(comp_dir, exist_ok=True)
+            with open(os.path.join(comp_dir, "BadCard.tsx"), "w", encoding="utf-8") as f:
+                f.write(
+                    'export const Bad = () => <img style={{ mixBlendMode: "multiply", filter: "contrast(1.1)" }} />;\n'
+                )
+            bs = {
+                "projectId": "slideshow_neg",
+                "fps": 25,
+                "worldBibleRef": "world_bible.json",
+                "totalDurationSec": 180.0,
+                "sourceVault": ["https://example.com/source"],
+                "worldSets": [
+                    {
+                        "worldSetId": "set_main",
+                        "description": "Flat blue blueprint backdrop.",
+                        "primaryEngine": "D_diegetic_rig",
+                        "lightingMood": "flat",
+                        "paletteAccent": "#D98A1E",
+                    }
+                ],
+                "beats": [],
+            }
+            for i in range(36):
+                is_bare = i in (0, 2, 10)
+                bs["beats"].append(
+                    {
+                        "id": f"b{i + 1:03d}",
+                        "startSec": float(i * 5),
+                        "endSec": float((i + 1) * 5),
+                        "narrationQuote": "Autumn 1951 in the Yellow Sea something moved.",
+                        "keyNouns": ["sea"],
+                        "literalSubject": "Static flat illustration beat.",
+                        "visualEngine": "D_diegetic_rig",
+                        "worldSetId": "set_main",
+                        "kind": "bare_stamp" if is_bare else "diagram_1px",
+                        "props": (
+                            {"component": "BareStamp"}
+                            if is_bare
+                            else {"component": "BlueprintSvg", "preset": "brass_cabin"}
+                        ),
+                        "cameraMove": "Static hold.",
+                        "matchCutFromPrev": "MATCH_PREV",
+                        "startFramePrompt": None,
+                        "endFramePrompt": None,
+                        "sfxCue": "NONE",
+                        "bannedStockCheck": {
+                            "usesGenericStock": False,
+                            "verifiedAgainstRejectedList": True,
+                            "semanticAlignmentSelfScore": 5,
+                            "rationale": "Synthetic negative slideshow test.",
+                        },
+                    }
+                )
+            bs_p = os.path.join(tmp, "fern_beatsheet.json")
+            with open(bs_p, "w", encoding="utf-8") as f:
+                json.dump(bs, f)
+
+            errs, _, stats = validate_fern.check_fern_10video_gates(
+                bs, bs_p, strict_fern=True, composition_dir=comp_dir
+            )
+            joined = "\n".join(errs)
+            self.assertIn("Moving video/3D share", joined)
+            self.assertIn("Bare text/chapter-title card share", joined)
+            self.assertIn("Frame 0 beat 'b001'", joined)
+            self.assertIn("Cold Open 0-30s", joined)
+            self.assertIn("Repeated SVG/scene preset", joined)
+            self.assertIn("[fern10_blend_seam]", joined)
+            self.assertFalse(stats["noSlideshow"]["frame0IsMoving"])
+            self.assertEqual(stats["noSlideshow"]["repeatedSvgPresets"], {"brass_cabin": 33})
+
+        # Workflow CI must assert post-mux ebur128 true peak <= -1.0 dBTP
+        wf_path = os.path.join(REPO_ROOT, ".github", "workflows", "render-1080p.yml")
+        with open(wf_path, encoding="utf-8") as f:
+            wf_txt = f.read()
+        self.assertIn("ebur128=peak=true", wf_txt)
+        self.assertIn("tp_val <= -1.0", wf_txt)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

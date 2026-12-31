@@ -1,6 +1,6 @@
 {
   "slug": "demara",
-  "audioEdition": "v3_demara_real_foley",
+  "audioEdition": "v5_demara_cinema_foley",
   "mixSampleCount": 23784960,
   "totalFrames": 12388,
   "fps": 25,
@@ -18,7 +18,7 @@
     "07_Nightfall_nosolo.mp3",
     "08_Filaments.mp3"
   ],
-  "discreteCueCount": 94,
+  "discreteCueCount": 95,
   "stopwatchTickCount": 100,
   "morseClickCount": 18,
   "heartbeatBeds": [
@@ -70,21 +70,21 @@
     }
   ],
   "ebur128": {
-    "integratedLufs": -15.1,
-    "lraLu": 4.8,
-    "truePeakDbfs": -2.8
+    "integratedLufs": -15.2,
+    "lraLu": 4.7,
+    "truePeakDbfs": -3.1
   },
-  "activeDensityPct": 83.97,
-  "minFloorMidDb": -45.9,
-  "sfxTransientsPerMin": 76.4,
-  "bassImpactsPerMinFirst5m": 10.8,
+  "activeDensityPct": 83.64,
+  "minFloorMidDb": -46.8,
+  "sfxTransientsPerMin": 76.8,
+  "bassImpactsPerMinFirst5m": 11.0,
   "postAac320kCheck": {
-    "integratedLufs": -15.1,
-    "lraLu": 4.8,
-    "truePeakDbfs": -2.1,
-    "activeDensityPct": 83.94,
-    "minFloorMidDb": -45.9,
-    "sfxTransientsPerMin": 76.3,
+    "integratedLufs": -15.2,
+    "lraLu": 4.7,
+    "truePeakDbfs": -2.8,
+    "activeDensityPct": 83.64,
+    "minFloorMidDb": -46.8,
+    "sfxTransientsPerMin": 76.8,
     "bassImpactsPerMinFirst5m": 11.0
   },
   "flacRoundtripExact": true,
@@ -95,21 +95,21 @@
       "samples": 7928320,
       "startSample": 0,
       "endSample": 7928320,
-      "mb": 10.34
+      "mb": 10.32
     },
     {
       "file": "mix_p2.flac",
       "samples": 7928320,
       "startSample": 7928320,
       "endSample": 15856640,
-      "mb": 11.72
+      "mb": 11.71
     },
     {
       "file": "mix_p3.flac",
       "samples": 7928320,
       "startSample": 15856640,
       "endSample": 23784960,
-      "mb": 12.21
+      "mb": 12.2
     }
   ]
 }

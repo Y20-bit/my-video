@@ -84,17 +84,17 @@ export const FlowClipShot: React.FC<FlowClipShotProps> = ({
   let baseTx = breath.x;
   const baseTy = breath.y;
   if (zoomMode === "push_in") {
-    baseScale = lerp(1.02, 1.09, e);
+    baseScale = lerp(1.03, 1.15, e);
   } else if (zoomMode === "pull_out") {
-    baseScale = lerp(1.1, 1.02, e);
+    baseScale = lerp(1.15, 1.03, e);
   } else if (zoomMode === "drift_left") {
-    baseScale = 1.07;
-    baseTx += lerp(28, -28, e);
+    baseScale = 1.10;
+    baseTx += lerp(44, -44, e);
   } else if (zoomMode === "drift_right") {
-    baseScale = 1.07;
-    baseTx += lerp(-28, 28, e);
+    baseScale = 1.10;
+    baseTx += lerp(-44, 44, e);
   } else {
-    baseScale = lerp(1.02, 1.045, e);
+    baseScale = lerp(1.03, 1.08, e);
   }
 
   // Dynamic 10-14% framing punch-ins at each internalStateShift (zero static >5s holds!)

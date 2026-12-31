@@ -319,7 +319,6 @@ export const AnatomyPlateCard: React.FC<AnatomyPlateCardProps> = ({
               width: "auto",
               objectFit: "contain",
               mixBlendMode: "multiply",
-              filter: "contrast(1.18) brightness(1.14) grayscale(0.22)",
             }}
           />
           {callout && ringU > 0.01 && (

@@ -5,7 +5,7 @@
   "totalFrames": 12388,
   "totalSamples": 23784960,
   "durationSec": 495.52,
-  "audioEdition": "v3_demara_real_foley_8_scott_buckley_cues",
+  "audioEdition": "v5_demara_cinema_foley_8_scott_buckley_cues",
   "acts": {
     "cold_open": [
       0.0,
@@ -167,56 +167,63 @@
       "kind": "cymbal_riser",
       "targetSec": 31.56,
       "targetFrame": 789,
-      "peakDbfs": -10.2
+      "peakDbfs": -12.8
     },
     {
       "tag": "riser_pocket2_days",
       "kind": "riser_short",
       "targetSec": 132.44,
       "targetFrame": 3311,
-      "peakDbfs": -12.4
+      "peakDbfs": -14.8
     },
     {
       "tag": "riser_pocket3_pulled",
       "kind": "riser_short",
       "targetSec": 203.52,
       "targetFrame": 5088,
-      "peakDbfs": -11.8
+      "peakDbfs": -14.2
     },
     {
       "tag": "riser_pocket4_16surgeries",
       "kind": "cymbal_riser",
       "targetSec": 276.4,
       "targetFrame": 6910,
-      "peakDbfs": -9.6
+      "peakDbfs": -12.2
     },
     {
       "tag": "riser_pocket5_trial_twist",
       "kind": "cymbal_riser",
       "targetSec": 352.16,
       "targetFrame": 8804,
-      "peakDbfs": -10.6
+      "peakDbfs": -13.2
     },
     {
       "tag": "riser_until_1956",
       "kind": "cymbal_riser",
       "targetSec": 421.68,
       "targetFrame": 10542,
-      "peakDbfs": -10.6
+      "peakDbfs": -13.2
     },
     {
       "tag": "riser_ch2_korea_coast",
       "kind": "riser_short",
       "targetSec": 215.12,
       "targetFrame": 5378,
-      "peakDbfs": -11.6
+      "peakDbfs": -14.0
     },
     {
       "tag": "bell_cold_open_sea",
       "kind": "ship_bell",
       "targetSec": 0.04,
       "targetFrame": 1,
-      "peakDbfs": -12.5
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "hull_cold_open_swell",
+      "kind": "hull_thud",
+      "targetSec": 0.08,
+      "targetFrame": 2,
+      "peakDbfs": -12.2
     },
     {
       "tag": "hull_thud_boat_bangs",
@@ -412,133 +419,133 @@
       "kind": "whip_cut",
       "targetSec": 13.2,
       "targetFrame": 330,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_02",
       "kind": "whip_cut",
       "targetSec": 44.0,
       "targetFrame": 1100,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_03",
       "kind": "whip_cut",
       "targetSec": 62.2,
       "targetFrame": 1555,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_04",
       "kind": "whip_cut",
       "targetSec": 76.8,
       "targetFrame": 1920,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_05",
       "kind": "whip_cut",
       "targetSec": 91.52,
       "targetFrame": 2288,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_06",
       "kind": "whip_cut",
       "targetSec": 108.48,
       "targetFrame": 2712,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_07",
       "kind": "whip_cut",
       "targetSec": 123.0,
       "targetFrame": 3075,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_08",
       "kind": "whip_cut",
       "targetSec": 161.52,
       "targetFrame": 4038,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_09",
       "kind": "whip_cut",
       "targetSec": 185.0,
       "targetFrame": 4625,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_10",
       "kind": "whip_cut",
       "targetSec": 233.0,
       "targetFrame": 5825,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_11",
       "kind": "whip_cut",
       "targetSec": 248.48,
       "targetFrame": 6212,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_12",
       "kind": "whip_cut",
       "targetSec": 281.52,
       "targetFrame": 7038,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_13",
       "kind": "whip_cut",
       "targetSec": 310.0,
       "targetFrame": 7750,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_14",
       "kind": "whip_cut",
       "targetSec": 344.0,
       "targetFrame": 8600,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_15",
       "kind": "whip_cut",
       "targetSec": 360.48,
       "targetFrame": 9012,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_16",
       "kind": "whip_cut",
       "targetSec": 378.0,
       "targetFrame": 9450,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_17",
       "kind": "whip_cut",
       "targetSec": 400.0,
       "targetFrame": 10000,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_18",
       "kind": "whip_cut",
       "targetSec": 430.0,
       "targetFrame": 10750,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "whip_19",
       "kind": "whip_cut",
       "targetSec": 459.0,
       "targetFrame": 11475,
-      "peakDbfs": -15.4
+      "peakDbfs": -17.8
     },
     {
       "tag": "telegraph_typing_burst",
@@ -559,7 +566,7 @@
       "kind": "chime_hi",
       "targetSec": 14.56,
       "targetFrame": 364,
-      "peakDbfs": -11.4
+      "peakDbfs": -13.6
     },
     {
       "tag": "yr_1921",
@@ -587,14 +594,14 @@
       "kind": "chime_hi",
       "targetSec": 131.0,
       "targetFrame": 3275,
-      "peakDbfs": -11.0
+      "peakDbfs": -13.2
     },
     {
       "tag": "date_jun15_1951",
       "kind": "chime_hi",
       "targetSec": 135.52,
       "targetFrame": 3388,
-      "peakDbfs": -11.4
+      "peakDbfs": -13.6
     },
     {
       "tag": "num_16_surg",
@@ -608,14 +615,14 @@
       "kind": "chime_hi",
       "targetSec": 226.8,
       "targetFrame": 5670,
-      "peakDbfs": -11.4
+      "peakDbfs": -13.6
     },
     {
       "tag": "num_0_deaths_survived",
       "kind": "chime_hi",
       "targetSec": 289.84,
       "targetFrame": 7246,
-      "peakDbfs": -10.6
+      "peakDbfs": -13.0
     },
     {
       "tag": "date_oct_1951",
@@ -629,7 +636,7 @@
       "kind": "chime_hi",
       "targetSec": 391.0,
       "targetFrame": 9775,
-      "peakDbfs": -11.4
+      "peakDbfs": -13.6
     },
     {
       "tag": "yr_1955_jones",
@@ -643,7 +650,7 @@
       "kind": "chime_hi",
       "targetSec": 421.92,
       "targetFrame": 10548,
-      "peakDbfs": -11.2
+      "peakDbfs": -13.4
     },
     {
       "tag": "yr_1982",

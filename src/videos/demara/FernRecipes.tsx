@@ -118,7 +118,7 @@ export const BareStamp: React.FC<BareStampProps> = ({
               color: fg,
               textTransform: isCenter && !asQuote ? "uppercase" : asQuote ? "none" : "uppercase",
               textShadow: isLight
-                ? "0 6px 28px rgba(10,16,24,0.72), 0 2px 8px rgba(10,16,24,0.65)"
+                ? "0 2px 10px rgba(8,14,20,0.92), 0 6px 28px rgba(8,14,20,0.84), 0 0 2px rgba(8,14,20,0.9)"
                 : "none",
               whiteSpace: isCenter ? "normal" : "nowrap",
             }}
@@ -1159,69 +1159,7 @@ export interface FlatGeoMap2DProps {
   autoCamera?: boolean;
 }
 
-// Smooth high-density coastline outlines (lon, lat) for clean matte Fern cartography
-const LAND_POLYS: Record<string, Array<Array<[number, number]>>> = {
-  north_america: [
-    [
-      [-128, 56], [-126.5, 53.5], [-125.2, 50.8], [-124.7, 48.4], [-124.5, 46.2],
-      [-124.6, 43.2], [-124.2, 40.5], [-122.4, 37.8], [-120.7, 35.1], [-118.4, 33.8],
-      [-117.2, 32.5], [-114.6, 32.2], [-110.5, 31.3], [-106.5, 31.6], [-103.0, 29.0],
-      [-99.5, 27.2], [-97.1, 25.9], [-96.4, 28.0], [-94.8, 29.3], [-92.5, 29.5],
-      [-89.3, 29.1], [-88.0, 30.2], [-85.2, 29.7], [-83.0, 29.2], [-81.8, 25.8],
-      [-80.2, 25.7], [-80.4, 28.2], [-81.2, 31.0], [-79.6, 33.0], [-76.8, 34.6],
-      [-75.5, 35.5], [-76.1, 37.0], [-74.8, 38.8], [-74.0, 40.5], [-72.0, 41.2],
-      [-70.1, 41.9], [-70.9, 42.6], [-70.0, 43.9], [-68.2, 44.3], [-66.9, 44.9],
-      [-65.8, 45.3], [-64.2, 45.2], [-61.8, 45.5], [-60.0, 46.2], [-61.5, 46.9],
-      [-64.5, 47.2], [-65.2, 48.2], [-67.8, 49.0], [-71.0, 49.8], [-75.5, 51.4],
-      [-78.8, 52.8], [-82.5, 54.0], [-89.0, 55.8], [-97.0, 56.5], [-108.0, 56.5],
-      [-119.0, 56.2], [-128, 56],
-    ],
-    // Newfoundland & Nova Scotia peninsula nuance
-    [[-66.1, 44.4], [-63.4, 44.6], [-60.8, 45.6], [-61.8, 46.0], [-64.6, 45.6], [-66.1, 44.4]],
-    [[-59.3, 47.6], [-56.0, 46.9], [-53.1, 47.2], [-53.9, 49.3], [-55.6, 51.2], [-57.8, 50.2], [-59.3, 47.6]],
-  ],
-  trans_pacific: [
-    // East Asia
-    [
-      [108, 56], [116, 50], [120, 45], [122.4, 40.6], [121.0, 39.0], [118.8, 38.8],
-      [119.6, 37.2], [122.5, 37.1], [121.2, 35.6], [120.2, 34.0], [121.9, 31.3],
-      [121.4, 29.0], [119.6, 26.2], [116.5, 23.0], [112.0, 21.8], [108, 21.5], [108, 56],
-    ],
-    // Korean Peninsula
-    [
-      [124.2, 40.1], [125.1, 39.5], [125.4, 38.7], [124.9, 38.0], [126.2, 37.4],
-      [126.1, 36.1], [126.4, 34.7], [127.8, 34.7], [129.4, 35.3], [129.4, 37.2],
-      [128.4, 39.0], [127.4, 40.2], [129.6, 41.8], [127.6, 41.4], [124.2, 40.1],
-    ],
-    // Japan main arc
-    [
-      [130.0, 31.4], [131.6, 33.4], [133.5, 34.0], [135.8, 34.6], [138.6, 35.0],
-      [140.8, 35.8], [141.6, 38.2], [141.4, 41.0], [140.0, 40.5], [139.0, 38.0],
-      [136.8, 37.0], [134.8, 35.6], [131.6, 34.2], [130.0, 31.4],
-    ],
-    [[140.3, 42.1], [143.2, 42.2], [145.3, 43.4], [142.8, 44.8], [141.3, 44.2], [140.3, 42.1]],
-    // North America across Pacific
-    [
-      [232, 56], [234.8, 51.0], [235.6, 48.0], [235.5, 43.2], [237.4, 38.2], [239.4, 34.4],
-      [242.8, 32.5], [248.0, 31.0], [256.0, 29.0], [263.5, 29.0], [270.0, 29.5], [278.5, 25.8],
-      [281.5, 31.0], [285.2, 36.2], [289.2, 41.5], [292.6, 44.8], [296.5, 46.5], [292.0, 50.0],
-      [282.0, 54.0], [262.0, 56.5], [232, 56],
-    ],
-  ],
-  korea_west_coast: [
-    [
-      [123.5, 40.8], [124.5, 40.1], [125.2, 39.8], [125.5, 39.1], [125.1, 38.5],
-      [124.7, 38.1], [125.1, 37.8], [125.7, 37.6], [126.5, 37.5], [126.6, 36.9],
-      [126.1, 36.5], [126.4, 35.8], [126.3, 35.2], [127.0, 34.8], [129.8, 34.8],
-      [129.8, 40.8], [123.5, 40.8],
-    ],
-    // Shandong peninsula nuance
-    [
-      [120.0, 37.3], [120.9, 37.7], [121.9, 37.5], [122.7, 37.3],
-      [122.3, 36.7], [121.4, 36.3], [120.3, 36.0], [120.0, 36.0], [120.0, 37.3],
-    ],
-  ],
-};
+// Coordinates projected cleanly to match public/demara/maps/*.jpg (Natural Earth 50m plates)
 
 function projectGeo(
   region: FlatGeoMap2DProps["region"],
@@ -1229,19 +1167,19 @@ function projectGeo(
   lat: number,
 ): [number, number] {
   if (region === "north_america") {
-    const x = ((lon - -128) / (-56 - -128)) * 1760 + 80;
-    const y = ((53.5 - lat) / (53.5 - 24.5)) * 780 + 90;
+    const x = ((lon - -131.0) / (-56.0 - -131.0)) * 1920;
+    const y = ((57.0 - lat) / (57.0 - 26.5)) * 960;
     return [x, y];
   }
   if (region === "trans_pacific") {
-    const lonE = lon < 0 ? lon + 360 : lon;
-    const x = ((lonE - 108) / (302 - 108)) * 1820 + 50;
-    const y = ((58 - lat) / (58 - 20)) * 760 + 100;
+    const lonE = lon < 0 ? lon + 360.0 : lon;
+    const x = ((lonE - 106.0) / (308.0 - 106.0)) * 1920;
+    const y = ((64.0 - lat) / (64.0 - 16.0)) * 960;
     return [x, y];
   }
   // korea_west_coast
-  const x = ((lon - 120.0) / (129.8 - 120.0)) * 1760 + 80;
-  const y = ((40.8 - lat) / (40.8 - 34.8)) * 780 + 90;
+  const x = ((lon - 118.0) / (133.5 - 118.0)) * 1920;
+  const y = ((42.2 - lat) / (42.2 - 33.0)) * 960;
   return [x, y];
 }
 
@@ -1300,7 +1238,12 @@ export const FlatGeoMap2D: React.FC<FlatGeoMap2DProps> = ({
     }
   }
 
-  const polys = LAND_POLYS[region] ?? [];
+  const mapBgPath =
+    region === "north_america"
+      ? "demara/maps/map_north_america.jpg"
+      : region === "trans_pacific"
+        ? "demara/maps/map_trans_pacific.jpg"
+        : "demara/maps/map_korea_west_coast.jpg";
 
   return (
     <AbsoluteFill
@@ -1313,60 +1256,34 @@ export const FlatGeoMap2D: React.FC<FlatGeoMap2DProps> = ({
         style={{
           width: "100%",
           height: "100%",
+          position: "relative",
           transform: `translate3d(${camTx.toFixed(1)}px, ${camTy.toFixed(1)}px, 0) scale(${camScale.toFixed(4)})`,
           transformOrigin: "50% 50%",
         }}
       >
-        <svg width={1920} height={960} viewBox="0 0 1920 960">
-          {/* Subtle graticule lat/lon hairlines */}
-          {Array.from({ length: 12 }).map((_, i) => (
-            <line
-              key={`lon-${i}`}
-              x1={i * 160 + 80}
-              y1={0}
-              x2={i * 160 + 80}
-              y2={960}
-              stroke="rgba(31,38,46,0.06)"
-              strokeWidth={1}
-            />
-          ))}
-          {Array.from({ length: 8 }).map((_, i) => (
-            <line
-              key={`lat-${i}`}
-              x1={0}
-              y1={i * 120 + 60}
-              x2={1920}
-              y2={i * 120 + 60}
-              stroke="rgba(31,38,46,0.06)"
-              strokeWidth={1}
-            />
-          ))}
-
-          {/* Flat matte gray landmasses */}
-          {polys.map((poly, pi) => {
-            const pts = poly
-              .map(([lo, la]) => {
-                const [px, py] = projectGeo(region, lo, la);
-                return `${px.toFixed(1)},${py.toFixed(1)}`;
-              })
-              .join(" ");
-            return (
-              <polygon
-                key={pi}
-                points={pts}
-                fill={pi === 1 && region === "trans_pacific" ? STEEL_LAMP.mapActive : STEEL_LAMP.mapLand}
-                stroke={STEEL_LAMP.mapLandBorder}
-                strokeWidth={1.2}
-              />
-            );
-          })}
-
+        {/* Real Natural Earth 50m anti-aliased cartography base plate */}
+        <Img
+          src={staticFile(mapBgPath)}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: 1920,
+            height: 960,
+            objectFit: "cover",
+          }}
+        />
+        <svg
+          width={1920}
+          height={960}
+          viewBox="0 0 1920 960"
+          style={{ position: "absolute", inset: 0 }}
+        >
           {/* Ocean label on Yellow Sea inset */}
           {region === "korea_west_coast" && (
             <text
-              x={680}
+              x={520}
               y={540}
-              fill="rgba(31,38,46,0.42)"
+              fill="rgba(31,38,46,0.40)"
               fontFamily={FONT_MONO}
               fontSize={28}
               letterSpacing="0.34em"
@@ -1406,16 +1323,16 @@ export const FlatGeoMap2D: React.FC<FlatGeoMap2DProps> = ({
             if (region === "north_america") {
               if (lowLbl.includes("lawrence")) {
                 lx = s.pt[0] - 18;
-                ly = s.pt[1] + 44;
-                subLy = s.pt[1] + 68;
+                ly = s.pt[1] + 42;
+                subLy = s.pt[1] + 74;
               } else if (lowLbl.includes("alfred")) {
                 lx = s.pt[0] - 20;
                 ly = s.pt[1] - 26;
-                subLy = s.pt[1] - 52;
+                subLy = s.pt[1] - 58;
               } else if (lowLbl.includes("saint john")) {
                 lx = s.pt[0] + 18;
                 ly = s.pt[1] + 4;
-                subLy = s.pt[1] + 28;
+                subLy = s.pt[1] + 36;
               }
             }
             const effAnchor: "start" | "middle" | "end" =
@@ -1711,7 +1628,7 @@ export const EndCreditsRoll: React.FC<EndCreditsRollProps> = ({
               >
                 {c.heading}
               </div>
-              {c.lines.map((line, li) => (
+              {(Array.isArray(c.lines) ? c.lines : []).map((line, li) => (
                 <div
                   key={li}
                   style={{

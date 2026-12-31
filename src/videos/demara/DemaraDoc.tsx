@@ -121,7 +121,7 @@ const DemaraBeatView: React.FC<{ beat: DemaraBeat; idx: number }> = ({ beat, idx
   const p = beat.props ?? {};
   const comp = typeof p.component === "string" ? p.component : "";
 
-  const endFlare = p.endFlareBlackReset === true;
+  const endFlare = p.endFlareBlackReset === true || p.flareBlackReset === true;
   // Fire 4f amber flare smear (0..3) -> 22f pure #000 black reset (4..25) at START of b011!
   const inReset = endFlare && localFrame < 26;
   const inPureBlack = endFlare && localFrame >= 4 && localFrame < 26;
@@ -160,9 +160,15 @@ const DemaraBeatView: React.FC<{ beat: DemaraBeat; idx: number }> = ({ beat, idx
     const rawGrade =
       typeof p.filterGrade === "string"
         ? p.filterGrade
-        : "brightness(1.04) contrast(1.03) saturate(0.95)";
+        : src.includes("v2_kor_")
+          ? "brightness(1.02) contrast(1.08) saturate(0.18)"
+          : src.includes("v2_med_") || src.includes("v2_doc_") || src.includes("v2_tel_") || src.includes("v2_pri_") || src.includes("arch_vid_op_") || src.includes("arch_vid_press_")
+            ? "brightness(1.06) contrast(1.06) saturate(0.20)"
+            : src.includes("v2_nav_") || src.includes("arch_vid_navy_")
+              ? "brightness(1.05) contrast(1.04) saturate(0.45)"
+              : "brightness(1.04) contrast(1.03) saturate(0.95)";
     const finalGrade =
-      beat.id === "b008" ? "brightness(1.26) contrast(1.05) saturate(0.96)" : rawGrade;
+      beat.id === "b008" ? "brightness(1.20) contrast(1.06) saturate(0.95)" : rawGrade;
     const clip = (
       <FlowClipShot
         src={src}
@@ -378,6 +384,7 @@ const DemaraBeatView: React.FC<{ beat: DemaraBeat; idx: number }> = ({ beat, idx
           durationFrames={durationFrames}
           position={asStampPos(p.stampPos)}
           tone={lightSurface ? "dark" : "light"}
+          enterFrame={endFlare ? 26 : 4}
         />
       )}
 
@@ -420,7 +427,7 @@ const DemaraBeatView: React.FC<{ beat: DemaraBeat; idx: number }> = ({ beat, idx
  * 1920x960 (2.00:1 Univisium) @ 25 fps CFR · 12,388 frames (495.52 s).
  *
  * Contiguous locked beats from `public/demara/fern_beatsheet.json`, single
- * Audio v3 master (`public/demara/mix.wav`, TP -2.8 dBTP WAV / -2.1 dBTP AAC 320k).
+ * Audio v5 master (`public/demara/mix.wav`, I -15.2 LUFS, LRA 4.7 LU, TP -3.1 dBTP WAV / -2.8 dBTP AAC 320k).
  */
 export const DemaraDoc: React.FC<DemaraDocProps> = ({ withAudio = true }) => {
   const frame = useCurrentFrame();

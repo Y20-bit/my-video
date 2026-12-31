@@ -409,6 +409,37 @@ jobs:
               assert aus["codec_name"] == "aac", f"Expected AAC audio, got {aus['codec_name']}"
               assert int(aus["channels"]) == 2, f"Expected stereo audio, got {aus['channels']}ch"
               assert abs(v_dur - a_dur) <= 0.05, f"A/V duration mismatch: |{v_dur:.4f} - {a_dur:.4f}| > 0.05s"
+
+              import re
+              eb_proc = subprocess.run(
+                  [
+                      "ffmpeg",
+                      "-hide_banner",
+                      "-nostats",
+                      "-i", final_mp4,
+                      "-vn",
+                      "-af", "ebur128=peak=true",
+                      "-f", "null",
+                      "-",
+                  ],
+                  capture_output=True,
+                  text=True,
+                  check=False,
+              )
+              eb_out = eb_proc.stderr or eb_proc.stdout
+              summary_idx = eb_out.rfind("Summary:")
+              tail = eb_out[summary_idx:] if summary_idx >= 0 else eb_out
+              tp_m = re.search(r"Peak:\s*(-?\d+(?:\.\d+)?)\s*dBFS", tail)
+              i_m = re.search(r"I:\s*(-?\d+(?:\.\d+)?)\s*LUFS", tail)
+              lra_m = re.search(r"LRA:\s*(-?\d+(?:\.\d+)?)\s*LU", tail)
+              print(
+                  f"Audio loudness summary: I={i_m.group(1) if i_m else '?'} LUFS, "
+                  f"LRA={lra_m.group(1) if lra_m else '?'} LU, "
+                  f"TP={tp_m.group(1) if tp_m else '?'} dBFS"
+              )
+              assert tp_m is not None, "Could not parse true peak from ffmpeg ebur128 output"
+              tp_val = float(tp_m.group(1))
+              assert tp_val <= -1.0, f"Post-mux 320k AAC true peak {tp_val:.1f} dBTP exceeds -1.0 dBTP hard gate"
           PY
 
       - name: Upload final video artifact
