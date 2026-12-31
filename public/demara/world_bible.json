@@ -1,0 +1,127 @@
+{
+  "worldId": "steel_and_lamp",
+  "projectId": "demara_fake_surgeon_v1",
+  "title": "The Fake Surgeon Who Saved 16 Men",
+  "displayName": "Steel & Lamp",
+  "format": {
+    "width": 1920,
+    "height": 960,
+    "aspectRatio": "2.00:1",
+    "aspectLabel": "Univisium (Fern house ratio)",
+    "fps": 25,
+    "cfr": true,
+    "targetLumaMeanMin": 95,
+    "targetLumaMeanMax": 130,
+    "targetSaturationMin": 0.16,
+    "targetSaturationMax": 0.34,
+    "note": "Mid-key maritime steel lighting (~2.1x-2.8x brighter than crushed dark void 45.9)."
+  },
+  "palette": {
+    "voidBg": "#1B2530",
+    "slateBase": "#23303E",
+    "fogSlate": "#344658",
+    "steelMid": "#3B4D5E",
+    "concreteMid": "#7B8794",
+    "clayNeutral": "#B9B4AA",
+    "warmPaper": "#ECE5D6",
+    "medicalPaper": "#ECE5D6",
+    "paperInk": "#14161A",
+    "mutedInk": "#A9B4C0",
+    "brassLamp": "#C99A4E",
+    "primaryAccent": "#C99A4E",
+    "surgicalCrimson": "#B82E2E",
+    "highlighterYellow": "#E8C547",
+    "keyWarm": "#F0D3A0",
+    "keyCool": "#B8CFE2",
+    "rimTeal": "#6390A8",
+    "mapOcean": "#DDE3E8",
+    "mapLand": "#A8B0B6",
+    "mapActive": "#5E6872"
+  },
+  "allowedAccents": [
+    "#C99A4E",
+    "#B82E2E"
+  ],
+  "colorDiscipline": {
+    "basePct": 70,
+    "surfacePct": 20,
+    "accentPct": 10,
+    "emergencyOverrideMaxPct": 15,
+    "primaryAccentName": "brassLamp (#C99A4E)",
+    "emergencyAccentName": "surgicalCrimson (#B82E2E)",
+    "vignetteMaxOpacity": 0.30,
+    "filmGrainOpacity": 0.032
+  },
+  "typography": {
+    "serif": "'Liberation Serif', 'Times New Roman', Georgia, serif",
+    "sans": "'Liberation Sans', Arial, 'DejaVu Sans', sans-serif",
+    "mono": "'Liberation Mono', 'Courier New', monospace",
+    "headlineRule": "Bare 1-4 word stamps, minimalist serif chapter intertitles (<= 0.40/min), or authentic warm-paper press/document spreads; zero dark lower-third boxes."
+  },
+  "worldSets": [
+    {
+      "worldSetId": "set_cayuga_deck",
+      "name": "HMCS Cayuga Outer Deck & Yellow Sea Fog",
+      "primaryEngine": "A_threejs",
+      "lightingMood": "mid-key overcast slate fog with warm brass porthole practicals and cool sea rim",
+      "paletteAccent": "#C99A4E",
+      "targetLumaMean": 102,
+      "description": "Exterior steel hull, 4-inch naval turret, iron railing, gangway ladder, and Yellow Sea rolling fog bank aboard Tribal-class destroyer HMCS Cayuga (1951)."
+    },
+    {
+      "worldSetId": "set_surgeon_cabin",
+      "name": "Surgeon-Lieutenant's Cabin",
+      "primaryEngine": "B_omni_i2v",
+      "lightingMood": "warm swinging brass cabin desk lamp illuminating aged medical paper against slate steel bulkhead",
+      "paletteAccent": "#C99A4E",
+      "targetLumaMean": 108,
+      "description": "Compact wood-and-steel officer cabin with locking bulkhead door, brass porthole, wooden bunk, writing desk, and thick grey surgery and dental textbooks."
+    },
+    {
+      "worldSetId": "set_sickbay_or",
+      "name": "Destroyer Sickbay & Operating Table",
+      "primaryEngine": "B_omni_i2v",
+      "lightingMood": "bright clinical overhead lamp pool on white cotton sheets with mid-key steel bulkheads and crimson emergency accent",
+      "paletteAccent": "#B82E2E",
+      "targetLumaMean": 118,
+      "description": "Cramped Royal Canadian Navy destroyer infirmary with white-sheeted steel operating table, chrome dental pliers and instrument tray, penicillin vials, and overhead surgical lamp."
+    },
+    {
+      "worldSetId": "set_recruiting_desk",
+      "name": "1951 Recruiting Office, Campus & Monastery",
+      "primaryEngine": "C_depth25d",
+      "lightingMood": "soft northern daylight window key across varnished oak counter and period brick facades",
+      "paletteAccent": "#C99A4E",
+      "targetLumaMean": 114,
+      "description": "Mid-century brick streetscapes and naval recruiting counter where forged and borrowed diplomas, transcripts, and service files slid across the desk without background checks."
+    },
+    {
+      "worldSetId": "set_huntsville_prison",
+      "name": "Huntsville Prison (Walls Unit, Texas)",
+      "primaryEngine": "B_omni_i2v",
+      "lightingMood": "warm dusty ochre Texas exterior transitioning to crisp mid-key steel corridor and barred guard station",
+      "paletteAccent": "#C99A4E",
+      "targetLumaMean": 115,
+      "description": "Red-brick and concrete 1955 Texas prison perimeter wall, barred maximum-security cellblock corridor, and lieutenant guard office desk stacked with back issues of Life magazine."
+    },
+    {
+      "worldSetId": "set_archive_desk",
+      "name": "Warm Archival Editorial & Evidence Desk",
+      "primaryEngine": "D_diegetic_rig",
+      "lightingMood": "even warm reading-lamp wash over uncoated cotton paper (#ECE5D6) with 3% grain and subtle steel border",
+      "paletteAccent": "#C99A4E",
+      "targetLumaMean": 124,
+      "description": "Unified tactile editorial surface for flat matte Fern Geo maps, 1 px ship cross-sections, 1 px surgical tally ledgers, 4-stage newspaper and Life magazine highlights, primary documents, and chapter cards."
+    }
+  ],
+  "packaging": {
+    "title": "The Fake Surgeon Who Saved 16 Men",
+    "titleChars": 33,
+    "abTitle": "No Degree. 16 Surgeries. 0 Deaths",
+    "abTitleChars": 33,
+    "thumbnailTemplate": "Template B/C split (NOT lone dark 3D hero)",
+    "thumbnailBrief": "Left half: authentic archival portrait of Ferdinand Waldo Demara Jr. in naval uniform (eyes crisp, subtle warm brass rim, desaturated steel-slate backdrop). Right half: bright white-sheet overhead operating table / open 1950s Gray's Anatomy chest engraving with a single crisp surgical crimson (#B82E2E) circle around the heart/chest zone. Bare bold high-contrast grotesque sans text: 'NO DEGREE' (A/B variant: '0 DEATHS'). Zero clutter, 0-2 words, legible at 168px mobile preview."
+  },
+  "stylePromptPrefix": "STYLE BIBLE [STEEL & LAMP]: Mid-key cinematic documentary realism inspired by Fern and Lemmino, set in 1950s naval Korea and post-war North America. Shot on 50mm prime lens, 2.00:1 Univisium framing. Mid-key exposure (target luma 95-130 — rich readable shadow detail, never crushed black void). Materials: weathered matte maritime battleship steel (#23303E, #3B4D5E), brushed concrete (#7B8794), uncoated aged cotton/medical paper (#ECE5D6), worn oak, and dull brass (#C99A4E). Palette locked to slate blue-grey steel and warm brass cabin lamp light (#C99A4E), with surgical crimson (#B82E2E) reserved strictly for urgent medical moments. Soft atmospheric sea fog or subtle warm lamp haze, gentle directional rim light (#6390A8), natural film grain. Clean cinematic frame with zero on-screen text, zero UI overlays, zero watermarks, zero logos.",
+  "stylePromptNegative": "NO text, NO captions, NO watermarks, NO sparkle logos, NO neon cyan/purple/pink glow, NO crushed pure black voids, NO glossy plastic toy 3D, NO cartoon outlines, NO modern smartphones or LED strips, NO graphic gore or open blood wounds."
+}

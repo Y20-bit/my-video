@@ -1,0 +1,115 @@
+{
+  "slug": "demara",
+  "audioEdition": "v3_demara_real_foley",
+  "mixSampleCount": 23784960,
+  "totalFrames": 12388,
+  "fps": 25,
+  "durationSec": 495.52,
+  "sampleRate": 48000,
+  "channels": 2,
+  "aacBitrateKbps": 320,
+  "musicTracksUsed": [
+    "01_TheLongDark.mp3",
+    "03_Intervention_nomelody.mp3",
+    "02_SignalToNoise_nomelody.mp3",
+    "04_Incredulity.mp3",
+    "05_Simulacra.mp3",
+    "06_PassageOfTime.mp3",
+    "07_Nightfall_nosolo.mp3",
+    "08_Filaments.mp3"
+  ],
+  "discreteCueCount": 94,
+  "stopwatchTickCount": 100,
+  "morseClickCount": 18,
+  "heartbeatBeds": [
+    [
+      239.5,
+      273.6
+    ],
+    [
+      273.95,
+      289.2
+    ]
+  ],
+  "pockets": [
+    {
+      "id": "pocket_1_scalpel",
+      "startSec": 29.275,
+      "endSec": 31.675,
+      "durSec": 2.4
+    },
+    {
+      "id": "pocket_2_days",
+      "startSec": 132.15,
+      "endSec": 134.15,
+      "durSec": 2.0
+    },
+    {
+      "id": "pocket_3_pulled",
+      "startSec": 201.75,
+      "endSec": 203.65,
+      "durSec": 1.9
+    },
+    {
+      "id": "pocket_4_table",
+      "startSec": 273.9,
+      "endSec": 276.5,
+      "durSec": 2.6
+    },
+    {
+      "id": "pocket_5_admitted",
+      "startSec": 350.1,
+      "endSec": 352.3,
+      "durSec": 2.2
+    },
+    {
+      "id": "pocket_6_threewords",
+      "startSec": 471.725,
+      "endSec": 474.525,
+      "durSec": 2.8
+    }
+  ],
+  "ebur128": {
+    "integratedLufs": -15.1,
+    "lraLu": 4.8,
+    "truePeakDbfs": -2.8
+  },
+  "activeDensityPct": 83.97,
+  "minFloorMidDb": -45.9,
+  "sfxTransientsPerMin": 76.4,
+  "bassImpactsPerMinFirst5m": 10.8,
+  "postAac320kCheck": {
+    "integratedLufs": -15.1,
+    "lraLu": 4.8,
+    "truePeakDbfs": -2.1,
+    "activeDensityPct": 83.94,
+    "minFloorMidDb": -45.9,
+    "sfxTransientsPerMin": 76.3,
+    "bassImpactsPerMinFirst5m": 11.0
+  },
+  "flacRoundtripExact": true,
+  "flacMaxPcmDiff": 0,
+  "flacParts": [
+    {
+      "file": "mix_p1.flac",
+      "samples": 7928320,
+      "startSample": 0,
+      "endSample": 7928320,
+      "mb": 10.34
+    },
+    {
+      "file": "mix_p2.flac",
+      "samples": 7928320,
+      "startSample": 7928320,
+      "endSample": 15856640,
+      "mb": 11.72
+    },
+    {
+      "file": "mix_p3.flac",
+      "samples": 7928320,
+      "startSample": 15856640,
+      "endSample": 23784960,
+      "mb": 12.21
+    }
+  ]
+}

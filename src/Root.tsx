@@ -50,10 +50,26 @@ import {
   FERN_FULL_TOTAL_FRAMES,
   FERN_FULL_WIDTH,
 } from "./videos/fern_full/fullBeats";
+import { DemaraDoc } from "./videos/demara/DemaraDoc";
+import {
+  DEMARA_FPS,
+  DEMARA_HEIGHT,
+  DEMARA_TOTAL_FRAMES,
+  DEMARA_WIDTH,
+} from "./videos/demara/beats";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="DemaraDoc"
+        component={DemaraDoc}
+        durationInFrames={DEMARA_TOTAL_FRAMES}
+        fps={DEMARA_FPS}
+        width={DEMARA_WIDTH}
+        height={DEMARA_HEIGHT}
+        defaultProps={{ withAudio: true }}
+      />
       <Composition
         id="FernAi2027Full"
         component={FernAi2027Full}

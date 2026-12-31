@@ -1,0 +1,840 @@
+{
+  "projectId": "demara_fake_surgeon_1920x960_25fps",
+  "fps": 25,
+  "sampleRate": 48000,
+  "totalFrames": 12388,
+  "totalSamples": 23784960,
+  "durationSec": 495.52,
+  "audioEdition": "v3_demara_real_foley_8_scott_buckley_cues",
+  "acts": {
+    "cold_open": [
+      0.0,
+      36.68
+    ],
+    "part1_no_degree": [
+      36.68,
+      149.08
+    ],
+    "ch1_the_tooth": [
+      149.08,
+      215.2
+    ],
+    "ch2_surgeries": [
+      215.2,
+      298.98
+    ],
+    "ch3_newspaper": [
+      298.98,
+      388.4
+    ],
+    "the_guard": [
+      388.4,
+      446.24
+    ],
+    "finale_rascality": [
+      446.24,
+      495.52
+    ]
+  },
+  "pockets": [
+    {
+      "id": "pocket_1_scalpel",
+      "startSec": 29.275,
+      "endSec": 31.675,
+      "durSec": 2.4,
+      "label": "Cold open reveal pause"
+    },
+    {
+      "id": "pocket_2_days",
+      "startSec": 132.15,
+      "endSec": 134.15,
+      "durSec": 2.0,
+      "label": "Recruiting speed pause"
+    },
+    {
+      "id": "pocket_3_pulled",
+      "startSec": 201.75,
+      "endSec": 203.65,
+      "durSec": 1.9,
+      "label": "Tooth extraction climax pause"
+    },
+    {
+      "id": "pocket_4_table",
+      "startSec": 273.9,
+      "endSec": 276.5,
+      "durSec": 2.6,
+      "label": "16 surgeries pre-climax breath"
+    },
+    {
+      "id": "pocket_5_admitted",
+      "startSec": 350.1,
+      "endSec": 352.3,
+      "durSec": 2.2,
+      "label": "Court-martial twist breath"
+    },
+    {
+      "id": "pocket_6_threewords",
+      "startSec": 471.725,
+      "endSec": 474.525,
+      "durSec": 2.8,
+      "label": "Rascality quote pause"
+    }
+  ],
+  "fullActTransitions": [
+    {
+      "tag": "act0->1_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 36.68,
+      "targetFrame": 917,
+      "peakDbfs": -12.4
+    },
+    {
+      "tag": "act1->ch1_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 149.08,
+      "targetFrame": 3727,
+      "peakDbfs": -12.0
+    },
+    {
+      "tag": "ch1->ch2_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 215.2,
+      "targetFrame": 5380,
+      "peakDbfs": -11.8
+    },
+    {
+      "tag": "ch2->ch3_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 298.96,
+      "targetFrame": 7474,
+      "peakDbfs": -12.2
+    },
+    {
+      "tag": "ch3->guard_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 388.4,
+      "targetFrame": 9710,
+      "peakDbfs": -12.0
+    },
+    {
+      "tag": "guard->fin_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 446.24,
+      "targetFrame": 11156,
+      "peakDbfs": -12.6
+    }
+  ],
+  "fullPauseBells": [
+    {
+      "tag": "bell_no_med_school",
+      "kind": "foreboding_bell",
+      "targetSec": 31.68,
+      "targetFrame": 792,
+      "peakDbfs": -10.8
+    },
+    {
+      "tag": "bell_clean_out",
+      "kind": "foreboding_bell",
+      "targetSec": 203.8,
+      "targetFrame": 5095,
+      "peakDbfs": -12.6
+    },
+    {
+      "tag": "bell_one_by_one",
+      "kind": "foreboding_bell",
+      "targetSec": 276.52,
+      "targetFrame": 6913,
+      "peakDbfs": -10.6
+    },
+    {
+      "tag": "bell_until_1956",
+      "kind": "foreboding_bell",
+      "targetSec": 421.92,
+      "targetFrame": 10548,
+      "peakDbfs": -10.6
+    },
+    {
+      "tag": "bell_rascality_quote",
+      "kind": "foreboding_bell",
+      "targetSec": 474.36,
+      "targetFrame": 11859,
+      "peakDbfs": -13.2
+    }
+  ],
+  "allHighRetentionCues": [
+    {
+      "tag": "riser_pocket1_scalpel",
+      "kind": "cymbal_riser",
+      "targetSec": 31.56,
+      "targetFrame": 789,
+      "peakDbfs": -10.2
+    },
+    {
+      "tag": "riser_pocket2_days",
+      "kind": "riser_short",
+      "targetSec": 132.44,
+      "targetFrame": 3311,
+      "peakDbfs": -12.4
+    },
+    {
+      "tag": "riser_pocket3_pulled",
+      "kind": "riser_short",
+      "targetSec": 203.52,
+      "targetFrame": 5088,
+      "peakDbfs": -11.8
+    },
+    {
+      "tag": "riser_pocket4_16surgeries",
+      "kind": "cymbal_riser",
+      "targetSec": 276.4,
+      "targetFrame": 6910,
+      "peakDbfs": -9.6
+    },
+    {
+      "tag": "riser_pocket5_trial_twist",
+      "kind": "cymbal_riser",
+      "targetSec": 352.16,
+      "targetFrame": 8804,
+      "peakDbfs": -10.6
+    },
+    {
+      "tag": "riser_until_1956",
+      "kind": "cymbal_riser",
+      "targetSec": 421.68,
+      "targetFrame": 10542,
+      "peakDbfs": -10.6
+    },
+    {
+      "tag": "riser_ch2_korea_coast",
+      "kind": "riser_short",
+      "targetSec": 215.12,
+      "targetFrame": 5378,
+      "peakDbfs": -11.6
+    },
+    {
+      "tag": "bell_cold_open_sea",
+      "kind": "ship_bell",
+      "targetSec": 0.04,
+      "targetFrame": 1,
+      "peakDbfs": -12.5
+    },
+    {
+      "tag": "hull_thud_boat_bangs",
+      "kind": "hull_thud",
+      "targetSec": 7.44,
+      "targetFrame": 186,
+      "peakDbfs": -9.0
+    },
+    {
+      "tag": "slam_cabin_door_locks",
+      "kind": "slam_big",
+      "targetSec": 22.88,
+      "targetFrame": 572,
+      "peakDbfs": -8.0
+    },
+    {
+      "tag": "bell_no_med_school",
+      "kind": "foreboding_bell",
+      "targetSec": 31.68,
+      "targetFrame": 792,
+      "peakDbfs": -10.8
+    },
+    {
+      "tag": "slam_act1_open",
+      "kind": "slam_med",
+      "targetSec": 36.68,
+      "targetFrame": 917,
+      "peakDbfs": -10.2
+    },
+    {
+      "tag": "desk_knock_stjohn_recr",
+      "kind": "wood_tap",
+      "targetSec": 117.52,
+      "targetFrame": 2938,
+      "peakDbfs": -10.8
+    },
+    {
+      "tag": "slam_june15_cayuga",
+      "kind": "slam_med",
+      "targetSec": 134.24,
+      "targetFrame": 3356,
+      "peakDbfs": -10.4
+    },
+    {
+      "tag": "thud_plomer_tooth",
+      "kind": "hull_thud",
+      "targetSec": 174.0,
+      "targetFrame": 4350,
+      "peakDbfs": -10.0
+    },
+    {
+      "tag": "slam_tooth_pulled",
+      "kind": "slam_med",
+      "targetSec": 201.28,
+      "targetFrame": 5032,
+      "peakDbfs": -9.5
+    },
+    {
+      "tag": "bell_clean_out",
+      "kind": "foreboding_bell",
+      "targetSec": 203.8,
+      "targetFrame": 5095,
+      "peakDbfs": -12.6
+    },
+    {
+      "tag": "hull_thud_guerrillas",
+      "kind": "hull_thud",
+      "targetSec": 222.48,
+      "targetFrame": 5562,
+      "peakDbfs": -9.6
+    },
+    {
+      "tag": "slam_cabin_door_taylors",
+      "kind": "slam_big",
+      "targetSec": 259.6,
+      "targetFrame": 6490,
+      "peakDbfs": -8.2
+    },
+    {
+      "tag": "slam_one_by_one_surg",
+      "kind": "slam_big",
+      "targetSec": 276.48,
+      "targetFrame": 6912,
+      "peakDbfs": -7.4
+    },
+    {
+      "tag": "bell_one_by_one",
+      "kind": "foreboding_bell",
+      "targetSec": 276.52,
+      "targetFrame": 6913,
+      "peakDbfs": -10.6
+    },
+    {
+      "tag": "slam_0_deaths_survived",
+      "kind": "slam_big",
+      "targetSec": 289.84,
+      "targetFrame": 7246,
+      "peakDbfs": -7.8
+    },
+    {
+      "tag": "slam_trap_snapped_shut",
+      "kind": "slam_med",
+      "targetSec": 329.8,
+      "targetFrame": 8245,
+      "peakDbfs": -10.2
+    },
+    {
+      "tag": "slam_impostor_signal",
+      "kind": "slam_med",
+      "targetSec": 338.32,
+      "targetFrame": 8458,
+      "peakDbfs": -9.6
+    },
+    {
+      "tag": "slam_discharge_disgrace",
+      "kind": "slam_big",
+      "targetSec": 372.32,
+      "targetFrame": 9308,
+      "peakDbfs": -8.2
+    },
+    {
+      "tag": "jail_door_huntsville",
+      "kind": "jail_door",
+      "targetSec": 411.8,
+      "targetFrame": 10295,
+      "peakDbfs": -8.0
+    },
+    {
+      "tag": "bell_until_1956",
+      "kind": "foreboding_bell",
+      "targetSec": 421.92,
+      "targetFrame": 10548,
+      "peakDbfs": -10.6
+    },
+    {
+      "tag": "bell_rascality_quote",
+      "kind": "foreboding_bell",
+      "targetSec": 474.36,
+      "targetFrame": 11859,
+      "peakDbfs": -13.2
+    },
+    {
+      "tag": "slam_final_resolve",
+      "kind": "slam_big",
+      "targetSec": 492.4,
+      "targetFrame": 12310,
+      "peakDbfs": -7.6
+    },
+    {
+      "tag": "act0->1_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 36.68,
+      "targetFrame": 917,
+      "peakDbfs": -12.4
+    },
+    {
+      "tag": "act1->ch1_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 149.08,
+      "targetFrame": 3727,
+      "peakDbfs": -12.0
+    },
+    {
+      "tag": "ch1->ch2_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 215.2,
+      "targetFrame": 5380,
+      "peakDbfs": -11.8
+    },
+    {
+      "tag": "ch2->ch3_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 298.96,
+      "targetFrame": 7474,
+      "peakDbfs": -12.2
+    },
+    {
+      "tag": "ch3->guard_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 388.4,
+      "targetFrame": 9710,
+      "peakDbfs": -12.0
+    },
+    {
+      "tag": "guard->fin_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 446.24,
+      "targetFrame": 11156,
+      "peakDbfs": -12.6
+    },
+    {
+      "tag": "whip_01",
+      "kind": "whip_cut",
+      "targetSec": 13.2,
+      "targetFrame": 330,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_02",
+      "kind": "whip_cut",
+      "targetSec": 44.0,
+      "targetFrame": 1100,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_03",
+      "kind": "whip_cut",
+      "targetSec": 62.2,
+      "targetFrame": 1555,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_04",
+      "kind": "whip_cut",
+      "targetSec": 76.8,
+      "targetFrame": 1920,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_05",
+      "kind": "whip_cut",
+      "targetSec": 91.52,
+      "targetFrame": 2288,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_06",
+      "kind": "whip_cut",
+      "targetSec": 108.48,
+      "targetFrame": 2712,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_07",
+      "kind": "whip_cut",
+      "targetSec": 123.0,
+      "targetFrame": 3075,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_08",
+      "kind": "whip_cut",
+      "targetSec": 161.52,
+      "targetFrame": 4038,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_09",
+      "kind": "whip_cut",
+      "targetSec": 185.0,
+      "targetFrame": 4625,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_10",
+      "kind": "whip_cut",
+      "targetSec": 233.0,
+      "targetFrame": 5825,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_11",
+      "kind": "whip_cut",
+      "targetSec": 248.48,
+      "targetFrame": 6212,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_12",
+      "kind": "whip_cut",
+      "targetSec": 281.52,
+      "targetFrame": 7038,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_13",
+      "kind": "whip_cut",
+      "targetSec": 310.0,
+      "targetFrame": 7750,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_14",
+      "kind": "whip_cut",
+      "targetSec": 344.0,
+      "targetFrame": 8600,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_15",
+      "kind": "whip_cut",
+      "targetSec": 360.48,
+      "targetFrame": 9012,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_16",
+      "kind": "whip_cut",
+      "targetSec": 378.0,
+      "targetFrame": 9450,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_17",
+      "kind": "whip_cut",
+      "targetSec": 400.0,
+      "targetFrame": 10000,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_18",
+      "kind": "whip_cut",
+      "targetSec": 430.0,
+      "targetFrame": 10750,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "whip_19",
+      "kind": "whip_cut",
+      "targetSec": 459.0,
+      "targetFrame": 11475,
+      "peakDbfs": -15.4
+    },
+    {
+      "tag": "telegraph_typing_burst",
+      "kind": "typing_fast",
+      "targetSec": 333.16,
+      "targetFrame": 8329,
+      "peakDbfs": -14.8
+    },
+    {
+      "tag": "num_16_cold",
+      "kind": "chime_lo",
+      "targetSec": 13.76,
+      "targetFrame": 344,
+      "peakDbfs": -11.4
+    },
+    {
+      "tag": "num_19_cold",
+      "kind": "chime_hi",
+      "targetSec": 14.56,
+      "targetFrame": 364,
+      "peakDbfs": -11.4
+    },
+    {
+      "tag": "yr_1921",
+      "kind": "chime_lo",
+      "targetSec": 49.72,
+      "targetFrame": 1243,
+      "peakDbfs": -12.2
+    },
+    {
+      "tag": "name_joseph_cyr",
+      "kind": "chime_lo",
+      "targetSec": 96.28,
+      "targetFrame": 2407,
+      "peakDbfs": -11.2
+    },
+    {
+      "tag": "yr_mar_1951",
+      "kind": "chime_lo",
+      "targetSec": 110.0,
+      "targetFrame": 2750,
+      "peakDbfs": -12.0
+    },
+    {
+      "tag": "word_days",
+      "kind": "chime_hi",
+      "targetSec": 131.0,
+      "targetFrame": 3275,
+      "peakDbfs": -11.0
+    },
+    {
+      "tag": "date_jun15_1951",
+      "kind": "chime_hi",
+      "targetSec": 135.52,
+      "targetFrame": 3388,
+      "peakDbfs": -11.4
+    },
+    {
+      "tag": "num_16_surg",
+      "kind": "chime_lo",
+      "targetSec": 226.24,
+      "targetFrame": 5656,
+      "peakDbfs": -11.2
+    },
+    {
+      "tag": "num_19_surg",
+      "kind": "chime_hi",
+      "targetSec": 226.8,
+      "targetFrame": 5670,
+      "peakDbfs": -11.4
+    },
+    {
+      "tag": "num_0_deaths_survived",
+      "kind": "chime_hi",
+      "targetSec": 289.84,
+      "targetFrame": 7246,
+      "peakDbfs": -10.6
+    },
+    {
+      "tag": "date_oct_1951",
+      "kind": "chime_lo",
+      "targetSec": 331.04,
+      "targetFrame": 8276,
+      "peakDbfs": -11.6
+    },
+    {
+      "tag": "yr_1952_life",
+      "kind": "chime_hi",
+      "targetSec": 391.0,
+      "targetFrame": 9775,
+      "peakDbfs": -11.4
+    },
+    {
+      "tag": "yr_1955_jones",
+      "kind": "chime_lo",
+      "targetSec": 401.72,
+      "targetFrame": 10043,
+      "peakDbfs": -11.6
+    },
+    {
+      "tag": "yr_1956",
+      "kind": "chime_hi",
+      "targetSec": 421.92,
+      "targetFrame": 10548,
+      "peakDbfs": -11.2
+    },
+    {
+      "tag": "yr_1982",
+      "kind": "chime_lo",
+      "targetSec": 451.2,
+      "targetFrame": 11280,
+      "peakDbfs": -11.8
+    },
+    {
+      "tag": "page_cold_open_textbook",
+      "kind": "page_turn",
+      "targetSec": 24.72,
+      "targetFrame": 618,
+      "peakDbfs": -11.6
+    },
+    {
+      "tag": "page_st_martins_creds",
+      "kind": "page_turn",
+      "targetSec": 78.2,
+      "targetFrame": 1955,
+      "peakDbfs": -12.8
+    },
+    {
+      "tag": "page_cyr_degrees",
+      "kind": "page_turn",
+      "targetSec": 103.52,
+      "targetFrame": 2588,
+      "peakDbfs": -12.8
+    },
+    {
+      "tag": "page_dental_manual_1",
+      "kind": "page_turn",
+      "targetSec": 188.0,
+      "targetFrame": 4700,
+      "peakDbfs": -11.8
+    },
+    {
+      "tag": "page_dental_manual_2",
+      "kind": "page_turn",
+      "targetSec": 189.12,
+      "targetFrame": 4728,
+      "peakDbfs": -12.2
+    },
+    {
+      "tag": "page_taylors_rip_open",
+      "kind": "page_turn",
+      "targetSec": 260.0,
+      "targetFrame": 6500,
+      "peakDbfs": -11.2
+    },
+    {
+      "tag": "page_taylors_chest",
+      "kind": "page_turn",
+      "targetSec": 263.52,
+      "targetFrame": 6588,
+      "peakDbfs": -12.2
+    },
+    {
+      "tag": "page_newspapers_press",
+      "kind": "page_turn",
+      "targetSec": 304.2,
+      "targetFrame": 7605,
+      "peakDbfs": -12.0
+    },
+    {
+      "tag": "page_life_1952_spread",
+      "kind": "page_turn",
+      "targetSec": 392.0,
+      "targetFrame": 9800,
+      "peakDbfs": -12.0
+    },
+    {
+      "tag": "page_inmate_life_1956",
+      "kind": "page_turn",
+      "targetSec": 424.88,
+      "targetFrame": 10622,
+      "peakDbfs": -11.4
+    },
+    {
+      "tag": "page_final_book_close",
+      "kind": "page_turn",
+      "targetSec": 456.8,
+      "targetFrame": 11420,
+      "peakDbfs": -13.0
+    },
+    {
+      "tag": "pen_enlistment_stamp",
+      "kind": "pen",
+      "targetSec": 118.2,
+      "targetFrame": 2955,
+      "peakDbfs": -13.6
+    },
+    {
+      "tag": "pen_east_coast_map",
+      "kind": "pen",
+      "targetSec": 83.8,
+      "targetFrame": 2095,
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "pen_ship_cross_section",
+      "kind": "pen",
+      "targetSec": 158.0,
+      "targetFrame": 3950,
+      "peakDbfs": -14.4
+    },
+    {
+      "tag": "pen_surgical_ledger_01",
+      "kind": "pen",
+      "targetSec": 277.6,
+      "targetFrame": 6940,
+      "peakDbfs": -14.0
+    },
+    {
+      "tag": "pen_surgical_ledger_16",
+      "kind": "pen",
+      "targetSec": 281.4,
+      "targetFrame": 7035,
+      "peakDbfs": -14.0
+    },
+    {
+      "tag": "pen_grand_falls_map",
+      "kind": "pen",
+      "targetSec": 313.2,
+      "targetFrame": 7830,
+      "peakDbfs": -13.8
+    },
+    {
+      "tag": "pen_discharge_stamp",
+      "kind": "pen",
+      "targetSec": 372.48,
+      "targetFrame": 9312,
+      "peakDbfs": -13.6
+    },
+    {
+      "tag": "cloth_sterile_gown",
+      "kind": "cloth_rustle",
+      "targetSec": 270.4,
+      "targetFrame": 6760,
+      "peakDbfs": -13.5
+    },
+    {
+      "tag": "typing_enlistment_papers",
+      "kind": "typing_fast",
+      "targetSec": 113.52,
+      "targetFrame": 2838,
+      "peakDbfs": -15.2
+    },
+    {
+      "tag": "tap_alias_french",
+      "kind": "wood_tap",
+      "targetSec": 73.08,
+      "targetFrame": 1827,
+      "peakDbfs": -12.0
+    },
+    {
+      "tag": "tap_alias_payne",
+      "kind": "wood_tap",
+      "targetSec": 81.52,
+      "targetFrame": 2038,
+      "peakDbfs": -12.0
+    },
+    {
+      "tag": "tap_alias_ben_jones",
+      "kind": "wood_tap",
+      "targetSec": 405.8,
+      "targetFrame": 10145,
+      "peakDbfs": -12.0
+    },
+    {
+      "tag": "tap_huntsville_badge",
+      "kind": "wood_tap",
+      "targetSec": 415.0,
+      "targetFrame": 10375,
+      "peakDbfs": -12.0
+    }
+  ],
+  "stopwatchTickCount": 100,
+  "morseClickCount": 18,
+  "heartbeatBeds": [
+    [
+      239.5,
+      273.6
+    ],
+    [
+      273.95,
+      289.2
+    ]
+  ],
+  "tailFadeOutSec": [
+    495.3,
+    495.52
+  ]
+}

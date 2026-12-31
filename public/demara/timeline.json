@@ -1,0 +1,3310 @@
+{
+  "slug": "demara",
+  "composition": "DemaraDoc",
+  "fps": 25,
+  "width": 1920,
+  "height": 960,
+  "totalFrames": 12388,
+  "durationSec": 495.52,
+  "audioDurationSec": 495.52,
+  "beatCount": 118,
+  "pockets": [
+    {
+      "id": "pocket_1_scalpel",
+      "startSec": 29.275,
+      "endSec": 31.675,
+      "durSec": 2.4,
+      "label": "Cold open reveal pause"
+    },
+    {
+      "id": "pocket_2_days",
+      "startSec": 132.15,
+      "endSec": 134.15,
+      "durSec": 2.0,
+      "label": "Recruiting speed pause"
+    },
+    {
+      "id": "pocket_3_pulled",
+      "startSec": 201.75,
+      "endSec": 203.65,
+      "durSec": 1.9,
+      "label": "Tooth extraction climax pause"
+    },
+    {
+      "id": "pocket_4_table",
+      "startSec": 273.9,
+      "endSec": 276.5,
+      "durSec": 2.6,
+      "label": "16 surgeries pre-climax breath"
+    },
+    {
+      "id": "pocket_5_admitted",
+      "startSec": 350.1,
+      "endSec": 352.3,
+      "durSec": 2.2,
+      "label": "Court-martial twist breath"
+    },
+    {
+      "id": "pocket_6_threewords",
+      "startSec": 471.725,
+      "endSec": 474.525,
+      "durSec": 2.8,
+      "label": "Rascality quote pause"
+    }
+  ],
+  "acts": {
+    "cold_open": [
+      0.0,
+      36.68
+    ],
+    "part1_no_degree": [
+      36.68,
+      149.08
+    ],
+    "ch1_the_tooth": [
+      149.08,
+      215.2
+    ],
+    "ch2_surgeries": [
+      215.2,
+      298.98
+    ],
+    "ch3_newspaper": [
+      298.98,
+      388.4
+    ],
+    "the_guard": [
+      388.4,
+      446.24
+    ],
+    "finale_rascality": [
+      446.24,
+      495.52
+    ]
+  },
+  "beats": [
+    {
+      "id": "b001",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 0,
+      "endFrame": 114,
+      "durationFrames": 114,
+      "startSec": 0.0,
+      "endSec": 4.56,
+      "durationSec": 4.56,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "destroyer_fog",
+        "stamp": "AUTUMN 1951 \u00b7 YELLOW SEA",
+        "stampPos": "bottom-left",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b002",
+      "kind": "flow_video",
+      "visualEngine": "B_omni_i2v",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 114,
+      "endFrame": 292,
+      "durationFrames": 178,
+      "startSec": 4.56,
+      "endSec": 11.68,
+      "durationSec": 7.12,
+      "assetPath": "demara/video/dm_01_fog_boat.mp4",
+      "props": {
+        "component": "FlowClipShot",
+        "src": "demara/video/dm_01_fog_boat.mp4",
+        "clipDurationSec": 8.0,
+        "zoomMode": "push_in",
+        "cornerBadge": "Historical reconstruction \u00b7 AI"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 8.12,
+          "action": "11% punch-in on wooden bow bumping steel hull"
+        }
+      ]
+    },
+    {
+      "id": "b003",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 292,
+      "endFrame": 380,
+      "durationFrames": 88,
+      "startSec": 11.68,
+      "endSec": 15.2,
+      "durationSec": 3.52,
+      "assetPath": "demara/keyframes/kf_01_stretcher_deck.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/keyframes/kf_01_stretcher_deck.jpg",
+        "orientation": "landscape",
+        "tintMode": "natural",
+        "brightness": 1.03,
+        "contrast": 1.03,
+        "driftDir": "push",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b004",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_sickbay_or",
+      "startFrame": 380,
+      "endFrame": 402,
+      "durationFrames": 22,
+      "startSec": 15.2,
+      "endSec": 16.08,
+      "durationSec": 0.88,
+      "assetPath": "demara/archival/arch_mash_stretcher_1951.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_mash_stretcher_1951.jpg",
+        "orientation": "landscape",
+        "tintMode": "archival_warm",
+        "brightness": 1.05,
+        "driftDir": "left",
+        "source": "U.S. Army / Wikimedia Commons (PD)",
+        "cornerBadge": "Archival photo \u00b7 Korea Sept 1951"
+      }
+    },
+    {
+      "id": "b005",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_sickbay_or",
+      "startFrame": 402,
+      "endFrame": 423,
+      "durationFrames": 21,
+      "startSec": 16.08,
+      "endSec": 16.92,
+      "durationSec": 0.84,
+      "assetPath": "demara/archival/arch_uss_repose_korea.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_uss_repose_korea.jpg",
+        "orientation": "landscape",
+        "tintMode": "steel_cool",
+        "brightness": 1.02,
+        "driftDir": "right",
+        "source": "U.S. Navy 330-PS-3111 (PD)",
+        "cornerBadge": "Archival photo \u00b7 USN Korea"
+      }
+    },
+    {
+      "id": "b006",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 423,
+      "endFrame": 444,
+      "durationFrames": 21,
+      "startSec": 16.92,
+      "endSec": 17.76,
+      "durationSec": 0.84,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "porthole_portal",
+        "launchOut": true,
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b007",
+      "kind": "diagram_1px",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 444,
+      "endFrame": 546,
+      "durationFrames": 102,
+      "startSec": 17.76,
+      "endSec": 21.84,
+      "durationSec": 4.08,
+      "assetPath": "demara/archival/arch_gray_heart_paper.jpg",
+      "props": {
+        "component": "AnatomyPlateCard",
+        "src": "demara/archival/arch_gray_heart_paper.jpg",
+        "plateTitle": "THORACIC TARGET \u00b7 HEART PROXIMITY",
+        "plateSub": "BULLET PARKED INCHES FROM CARDIAC MUSCLE",
+        "callout": {
+          "cx": 0.49,
+          "cy": 0.56,
+          "r": 0.14,
+          "label": "BULLET ZONE"
+        },
+        "footnote": "Illustration: Henry Gray, Anatomy of the Human Body (1918, Public Domain)",
+        "source": "Henry Gray, Anatomy of the Human Body (1918, PD)",
+        "cornerBadge": "Gray's Anatomy \u00b7 Public domain"
+      }
+    },
+    {
+      "id": "b008",
+      "kind": "flow_video",
+      "visualEngine": "B_omni_i2v",
+      "worldSetId": "set_surgeon_cabin",
+      "startFrame": 546,
+      "endFrame": 732,
+      "durationFrames": 186,
+      "startSec": 21.84,
+      "endSec": 29.28,
+      "durationSec": 7.44,
+      "assetPath": "demara/video/dm_02_cabin_textbook.mp4",
+      "props": {
+        "component": "FlowClipShot",
+        "src": "demara/video/dm_02_cabin_textbook.mp4",
+        "clipDurationSec": 8.0,
+        "irisPortalIn": true,
+        "irisFrames": 11,
+        "zoomMode": "push_in",
+        "filterGrade": "brightness(1.16) contrast(1.04) saturate(0.95)",
+        "cornerBadge": "Historical reconstruction \u00b7 AI"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 24.32,
+          "action": "11% punch-in onto open cream textbook pages under brass lamp"
+        },
+        {
+          "atSec": 26.8,
+          "action": "gentle push settling on turning page"
+        }
+      ]
+    },
+    {
+      "id": "b009",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_surgeon_cabin",
+      "startFrame": 732,
+      "endFrame": 792,
+      "durationFrames": 60,
+      "startSec": 29.28,
+      "endSec": 31.68,
+      "durationSec": 2.4,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "brass_cabin",
+        "lampIntensity": 1.15,
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b010",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_sickbay_or",
+      "startFrame": 792,
+      "endFrame": 857,
+      "durationFrames": 65,
+      "startSec": 31.68,
+      "endSec": 34.28,
+      "durationSec": 2.6,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "sickbay_or",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b011",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 857,
+      "endFrame": 917,
+      "durationFrames": 60,
+      "startSec": 34.28,
+      "endSec": 36.68,
+      "durationSec": 2.4,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "NO MEDICAL SCHOOL",
+        "sub": "ZERO DAYS \u00b7 ZERO DEGREES",
+        "tone": "light",
+        "position": "center",
+        "endFlareBlackReset": true
+      }
+    },
+    {
+      "id": "b012",
+      "kind": "real_video",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 917,
+      "endFrame": 1097,
+      "durationFrames": 180,
+      "startSec": 36.68,
+      "endSec": 43.88,
+      "durationSec": 7.2,
+      "assetPath": "demara/archival/arch_vid_navy_mist_bow.mp4",
+      "props": {
+        "component": "FlowClipShot",
+        "src": "demara/archival/arch_vid_navy_mist_bow.mp4",
+        "clipDurationSec": 7.48,
+        "zoomMode": "push_in",
+        "stamp": "THE QUESTION",
+        "stampPos": "bottom-left",
+        "source": "Prelinger Archives (PD)",
+        "cornerBadge": "Representative archival \u00b7 1950s"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 39.08,
+          "action": "11% punch-in on warship bow parting mist"
+        },
+        {
+          "atSec": 41.48,
+          "action": "11% punch-in on warship bow parting mist"
+        }
+      ]
+    },
+    {
+      "id": "b013",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 1097,
+      "endFrame": 1151,
+      "durationFrames": 54,
+      "startSec": 43.88,
+      "endSec": 46.04,
+      "durationSec": 2.16,
+      "assetPath": null,
+      "props": {
+        "component": "EditorialLedgerTable",
+        "kicker": "ROYAL CANADIAN NAVY \u00b7 ENTRY AUDIT",
+        "headline": "Cleared without verification",
+        "rows": [
+          {
+            "label": "MEDICAL DEGREE",
+            "value": "Copy belonging to Dr. Joseph C. Cyr",
+            "status": "cross",
+            "atSec": 44.0
+          },
+          {
+            "label": "NAME CHECK",
+            "value": "Never verified with Grand Falls, NB",
+            "status": "cross",
+            "atSec": 45.0
+          }
+        ],
+        "footnote": "Source: CFB Esquimalt Naval & Military Museum; Legion Magazine",
+        "source": "CFB Esquimalt Naval & Military Museum",
+        "tone": "paper"
+      }
+    },
+    {
+      "id": "b014",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_recruiting_desk",
+      "startFrame": 1151,
+      "endFrame": 1278,
+      "durationFrames": 127,
+      "startSec": 46.04,
+      "endSec": 51.12,
+      "durationSec": 5.08,
+      "assetPath": "demara/archival/arch_lawrence_mill_clock.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_lawrence_mill_clock.jpg",
+        "width": 1400,
+        "height": 2097,
+        "orientation": "portrait",
+        "backdropTone": "steel",
+        "tintMode": "archival_warm",
+        "brightness": 1.06,
+        "driftDir": "push",
+        "stamp": "LAWRENCE, MA \u00b7 DEC 21, 1921",
+        "stampPos": "bottom-left",
+        "source": "Wikimedia Commons (CC BY-SA 4.0)",
+        "cornerBadge": "Archival style \u00b7 Lawrence, MA"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 48.58,
+          "action": "10% gentle push toward clock face"
+        }
+      ]
+    },
+    {
+      "id": "b015",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 1278,
+      "endFrame": 1362,
+      "durationFrames": 84,
+      "startSec": 51.12,
+      "endSec": 54.48,
+      "durationSec": 3.36,
+      "assetPath": "demara/archival/arch_demara_1951_navy.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_demara_1951_navy.jpg",
+        "width": 1400,
+        "height": 2166,
+        "orientation": "portrait",
+        "backdropTone": "steel",
+        "tintMode": "natural",
+        "brightness": 0.96,
+        "contrast": 1.04,
+        "redOvalTarget": {
+          "cx": 0.5,
+          "cy": 0.34,
+          "rx": 0.14,
+          "ry": 0.16,
+          "startFrame": 4
+        },
+        "stamp": "FERDINAND DEMARA JR.",
+        "stampSub": "1921 \u2013 1982",
+        "stampPos": "bottom-left",
+        "source": "Royal Canadian Navy (Public Domain)",
+        "cornerBadge": "Archival photo \u00b7 RCN 1951"
+      }
+    },
+    {
+      "id": "b016",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 1362,
+      "endFrame": 1409,
+      "durationFrames": 47,
+      "startSec": 54.48,
+      "endSec": 56.36,
+      "durationSec": 1.88,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "NOT FOR MONEY",
+        "sub": "THE FIRST STRANGE FACT",
+        "tone": "light",
+        "position": "center"
+      }
+    },
+    {
+      "id": "b017",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 1409,
+      "endFrame": 1499,
+      "durationFrames": 90,
+      "startSec": 56.36,
+      "endSec": 59.96,
+      "durationSec": 3.6,
+      "assetPath": null,
+      "props": {
+        "component": "EditorialLedgerTable",
+        "kicker": "THE MOTIVE \u00b7 NOT MONEY",
+        "headline": "He never chased a vault full of gold",
+        "rows": [
+          {
+            "label": "FINANCIAL GAIN",
+            "value": "Zero scheme aimed at gold or cash",
+            "status": "cross",
+            "atSec": 56.8
+          },
+          {
+            "label": "REAL GOAL",
+            "value": "Wanted to be somebody respected",
+            "status": "check",
+            "atSec": 58.6
+          }
+        ],
+        "footnote": "Source: Robert Crichton, The Great Impostor (1959)",
+        "source": "Crichton, The Great Impostor (1959)",
+        "tone": "paper"
+      }
+    },
+    {
+      "id": "b018",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 1499,
+      "endFrame": 1579,
+      "durationFrames": 80,
+      "startSec": 59.96,
+      "endSec": 63.16,
+      "durationSec": 3.2,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "NO 10-YEAR WAIT",
+        "sub": "WANTED THE DIPLOMA FAST",
+        "tone": "dark",
+        "position": "center"
+      }
+    },
+    {
+      "id": "b019",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_recruiting_desk",
+      "startFrame": 1579,
+      "endFrame": 1667,
+      "durationFrames": 88,
+      "startSec": 63.16,
+      "endSec": 66.68,
+      "durationSec": 3.52,
+      "assetPath": null,
+      "props": {
+        "component": "DocumentReveal4Stage",
+        "publication": "SERVICE RECORD \u00b7 CHRONOLOGY",
+        "dateLine": "EARLY 1940s \u00b7 UNITED STATES",
+        "headline": "U.S. Army Enlistment Ended in Desertion",
+        "bodyLines": [
+          "Demara left Lawrence, Massachusetts without a college degree or formal credentials.",
+          "By his late 20s, he had abandoned the U.S. Army and vanished under borrowed names."
+        ],
+        "highlights": [
+          {
+            "text": "abandoned the U.S. Army",
+            "lineIdx": 1,
+            "atSec": 65.1
+          }
+        ],
+        "sourceFootnote": "Source: Wikipedia / Robert Crichton, The Great Impostor (1959)",
+        "source": "Crichton, The Great Impostor (1959)"
+      }
+    },
+    {
+      "id": "b020",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_recruiting_desk",
+      "startFrame": 1667,
+      "endFrame": 1708,
+      "durationFrames": 41,
+      "startSec": 66.68,
+      "endSec": 68.32,
+      "durationSec": 1.64,
+      "assetPath": "demara/keyframes/kf_02_monastery_gate.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/keyframes/kf_02_monastery_gate.jpg",
+        "orientation": "landscape",
+        "tintMode": "natural",
+        "brightness": 1.24,
+        "contrast": 1.03,
+        "driftDir": "push",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b021",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_recruiting_desk",
+      "startFrame": 1708,
+      "endFrame": 1815,
+      "durationFrames": 107,
+      "startSec": 68.32,
+      "endSec": 72.6,
+      "durationSec": 4.28,
+      "assetPath": "demara/archival/arch_st_martins_abbey.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_st_martins_abbey.jpg",
+        "orientation": "landscape",
+        "tintMode": "archival_warm",
+        "brightness": 1.12,
+        "driftDir": "right",
+        "aliasBadge": {
+          "label": "ALIAS #1: DR. R. L. FRENCH",
+          "tag": "ST. MARTIN'S, WA"
+        },
+        "source": "Wikimedia Commons (CC BY-SA 4.0)",
+        "cornerBadge": "St. Martin's Abbey \u00b7 Lacey, WA"
+      }
+    },
+    {
+      "id": "b022",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 1815,
+      "endFrame": 1919,
+      "durationFrames": 104,
+      "startSec": 72.6,
+      "endSec": 76.76,
+      "durationSec": 4.16,
+      "assetPath": null,
+      "props": {
+        "component": "EditorialLedgerTable",
+        "kicker": "STOLEN IDENTITY #1",
+        "headline": "Dr. Robert Linton French \u2014 Psychology Instructor",
+        "rows": [
+          {
+            "label": "REAL SCHOLAR",
+            "value": "Ph.D. credentials legitimately earned",
+            "status": "check",
+            "atSec": 73.2
+          },
+          {
+            "label": "TEACHING POST",
+            "value": "St. Martin's College, Lacey, Washington",
+            "status": "cross",
+            "atSec": 75.0
+          }
+        ],
+        "aliasBadge": {
+          "label": "ALIAS #1: DR. R. L. FRENCH",
+          "tag": "ST. MARTIN'S, WA",
+          "alreadyPinned": true
+        },
+        "footnote": "Source: Robert Crichton, The Great Impostor (1959)",
+        "source": "Crichton, The Great Impostor (1959)",
+        "tone": "steel"
+      }
+    },
+    {
+      "id": "b023",
+      "kind": "map_geo",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 1919,
+      "endFrame": 2090,
+      "durationFrames": 171,
+      "startSec": 76.76,
+      "endSec": 83.6,
+      "durationSec": 6.84,
+      "assetPath": null,
+      "props": {
+        "component": "FlatGeoMap2D",
+        "region": "north_america",
+        "title": "ALIAS TRAIL \u00b7 1941\u20131951",
+        "stops": [
+          {
+            "id": "ma",
+            "label": "Lawrence, MA",
+            "sub": "1921",
+            "lon": -71.16,
+            "lat": 42.71,
+            "active": false
+          },
+          {
+            "id": "wa",
+            "label": "Lacey, WA",
+            "sub": "Dr. R. L. French",
+            "lon": -122.82,
+            "lat": 47.03,
+            "active": false
+          },
+          {
+            "id": "me",
+            "label": "Alfred, ME",
+            "sub": "Brother John Payne",
+            "lon": -70.72,
+            "lat": 43.48,
+            "active": true
+          }
+        ],
+        "autoCamera": true,
+        "footnote": "Source: Wikipedia / Crichton (1959) \u2014 route schematic",
+        "source": "Wikipedia / Crichton (1959)"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 80.18,
+          "action": "pan smoothly from Lacey, WA eastward toward Maine"
+        }
+      ]
+    },
+    {
+      "id": "b024",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 2090,
+      "endFrame": 2236,
+      "durationFrames": 146,
+      "startSec": 83.6,
+      "endSec": 89.44,
+      "durationSec": 5.84,
+      "assetPath": null,
+      "props": {
+        "component": "EditorialLedgerTable",
+        "kicker": "STOLEN IDENTITY #2 \u00b7 MAINE",
+        "headline": "Brother John Payne \u2014 Helped found a college",
+        "rows": [
+          {
+            "label": "ORDER",
+            "value": "Brothers of Christian Instruction, Alfred, ME",
+            "status": "check",
+            "atSec": 84.0
+          },
+          {
+            "label": "CREDIBILITY",
+            "value": "So convincing he helped establish a college",
+            "status": "check",
+            "atSec": 87.2
+          }
+        ],
+        "aliasBadge": {
+          "label": "ALIAS #2: BROTHER JOHN PAYNE",
+          "tag": "ALFRED, ME"
+        },
+        "footnote": "Source: Wikipedia / Robert Crichton (1959)",
+        "source": "Wikipedia / Crichton (1959)",
+        "tone": "paper"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 86.52,
+          "action": "highlight 'helped found a college' row"
+        }
+      ]
+    },
+    {
+      "id": "b025",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 2236,
+      "endFrame": 2372,
+      "durationFrames": 136,
+      "startSec": 89.44,
+      "endSec": 94.88,
+      "durationSec": 5.44,
+      "assetPath": null,
+      "props": {
+        "component": "DocumentReveal4Stage",
+        "publication": "ENCOUNTER \u00b7 ALFRED, MAINE",
+        "dateLine": "c. 1950 \u00b7 CANADIAN PHYSICIAN",
+        "headline": "A Quiet Young Doctor Returns From Europe",
+        "bodyLines": [
+          "In Maine, Brother John met a Canadian physician just back from European medical school.",
+          "No verified public-domain portrait of Dr. Cyr is held in Naval archives."
+        ],
+        "highlights": [
+          {
+            "text": "European medical school",
+            "lineIdx": 0,
+            "atSec": 93.3
+          }
+        ],
+        "sourceFootnote": "Source: CFB Esquimalt Naval & Military Museum",
+        "source": "CFB Esquimalt Naval & Military Museum"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 92.16,
+          "action": "pan gently across medical school in Europe line"
+        }
+      ]
+    },
+    {
+      "id": "b026",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 2372,
+      "endFrame": 2489,
+      "durationFrames": 117,
+      "startSec": 94.88,
+      "endSec": 99.56,
+      "durationSec": 4.68,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "DR. JOSEPH C. CYR",
+        "sub": "GRAND FALLS, NEW BRUNSWICK",
+        "tone": "light",
+        "position": "center"
+      }
+    },
+    {
+      "id": "b027",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_recruiting_desk",
+      "startFrame": 2489,
+      "endFrame": 2565,
+      "durationFrames": 76,
+      "startSec": 99.56,
+      "endSec": 102.6,
+      "durationSec": 3.04,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "brass_cabin",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b028",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 2565,
+      "endFrame": 2731,
+      "durationFrames": 166,
+      "startSec": 102.6,
+      "endSec": 109.24,
+      "durationSec": 6.64,
+      "assetPath": null,
+      "props": {
+        "component": "DocumentReveal4Stage",
+        "publication": "CREDENTIAL PACKET \u00b7 STOLEN COPIES",
+        "dateLine": "1950\u20131951 \u00b7 MAINE TO NEW BRUNSWICK",
+        "headline": "Copied Medical Papers \u2014 Complete Paper Identity",
+        "bodyLines": [
+          "Demara obtained copies of Dr. Cyr's genuine university degrees and academic transcripts.",
+          "Armed with the real doctor's entire life story, he needed only one careless desk."
+        ],
+        "highlights": [
+          {
+            "text": "genuine university degrees",
+            "lineIdx": 0,
+            "atSec": 105.0
+          },
+          {
+            "text": "academic transcripts",
+            "lineIdx": 0,
+            "atSec": 106.4
+          },
+          {
+            "text": "entire life story",
+            "lineIdx": 1,
+            "atSec": 107.6
+          }
+        ],
+        "sourceFootnote": "Source: Legion Magazine / Crichton (1959)",
+        "source": "Legion Magazine / Crichton (1959)"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 105.92,
+          "action": "pan focus from degrees to transcripts and life story"
+        }
+      ]
+    },
+    {
+      "id": "b029",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_recruiting_desk",
+      "startFrame": 2731,
+      "endFrame": 2871,
+      "durationFrames": 140,
+      "startSec": 109.24,
+      "endSec": 114.84,
+      "durationSec": 5.6,
+      "assetPath": "demara/archival/arch_saint_john_harbor.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_saint_john_harbor.jpg",
+        "orientation": "landscape",
+        "tintMode": "archival_warm",
+        "brightness": 0.94,
+        "driftDir": "left",
+        "stamp": "MARCH 1951 \u00b7 SAINT JOHN, NB",
+        "stampPos": "bottom-left",
+        "source": "Wikimedia Commons (PD)",
+        "cornerBadge": "Archival photo \u00b7 Saint John, NB"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 112.04,
+          "action": "10% gentle push toward waterfront buildings"
+        }
+      ]
+    },
+    {
+      "id": "b030",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_recruiting_desk",
+      "startFrame": 2871,
+      "endFrame": 3001,
+      "durationFrames": 130,
+      "startSec": 114.84,
+      "endSec": 120.04,
+      "durationSec": 5.2,
+      "assetPath": "demara/keyframes/kf_03_recruiting_desk.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/keyframes/kf_03_recruiting_desk.jpg",
+        "orientation": "landscape",
+        "tintMode": "natural",
+        "brightness": 1.14,
+        "contrast": 1.03,
+        "driftDir": "push",
+        "aliasBadge": {
+          "label": "ALIAS #3: DR. JOSEPH C. CYR",
+          "tag": "MARCH 1951"
+        },
+        "cornerBadge": "Historical reconstruction"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 117.44,
+          "action": "11% punch-in on blank manila medical folder"
+        }
+      ]
+    },
+    {
+      "id": "b031",
+      "kind": "diagram_1px",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 3001,
+      "endFrame": 3073,
+      "durationFrames": 72,
+      "startSec": 120.04,
+      "endSec": 122.92,
+      "durationSec": 2.88,
+      "assetPath": null,
+      "props": {
+        "component": "EditorialLedgerTable",
+        "kicker": "THE BOTTLENECK \u00b7 MARCH 1951",
+        "headline": "Why nobody paused to check Dr. Cyr's papers",
+        "rows": [
+          {
+            "label": "WARTIME DEMAND",
+            "value": "Korea draining RCN medical officers",
+            "status": "check",
+            "atSec": 120.4
+          },
+          {
+            "label": "NORMAL CHECKS",
+            "value": "Reference checks quietly skipped",
+            "status": "cross",
+            "atSec": 121.6
+          }
+        ],
+        "footnote": "Source: CFB Esquimalt Naval & Military Museum",
+        "source": "CFB Esquimalt Naval & Military Museum",
+        "tone": "steel"
+      }
+    },
+    {
+      "id": "b032",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 3073,
+      "endFrame": 3148,
+      "durationFrames": 75,
+      "startSec": 122.92,
+      "endSec": 125.92,
+      "durationSec": 3.0,
+      "assetPath": "demara/archival/arch_rcn_rotterdam_1962.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_rcn_rotterdam_1962.jpg",
+        "orientation": "landscape",
+        "tintMode": "steel_cool",
+        "brightness": 0.94,
+        "driftDir": "right",
+        "source": "Eric Koch / Anefo (CC0)",
+        "cornerBadge": "Archival photo \u00b7 RCN 1962 (CC0)"
+      }
+    },
+    {
+      "id": "b033",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 3148,
+      "endFrame": 3229,
+      "durationFrames": 81,
+      "startSec": 125.92,
+      "endSec": 129.16,
+      "durationSec": 3.24,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "ZERO CHECKS",
+        "sub": "MONTHS OF VETTING SKIPPED",
+        "tone": "dark",
+        "position": "center"
+      }
+    },
+    {
+      "id": "b034",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_recruiting_desk",
+      "startFrame": 3229,
+      "endFrame": 3304,
+      "durationFrames": 75,
+      "startSec": 129.16,
+      "endSec": 132.16,
+      "durationSec": 3.0,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "brass_cabin",
+        "stamp": "APPROVED IN DAYS",
+        "stampSub": "NO BACKGROUND CHECK",
+        "stampPos": "bottom-left",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b035",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 3304,
+      "endFrame": 3354,
+      "durationFrames": 50,
+      "startSec": 132.16,
+      "endSec": 134.16,
+      "durationSec": 2.0,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "destroyer_fog",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b036",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 3354,
+      "endFrame": 3443,
+      "durationFrames": 89,
+      "startSec": 134.16,
+      "endSec": 137.72,
+      "durationSec": 3.56,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "JUNE 15, 1951",
+        "sub": "THREE MONTHS LATER",
+        "tone": "light",
+        "position": "center"
+      }
+    },
+    {
+      "id": "b037",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 3443,
+      "endFrame": 3588,
+      "durationFrames": 145,
+      "startSec": 137.72,
+      "endSec": 143.52,
+      "durationSec": 5.8,
+      "assetPath": "demara/archival/arch_cayuga_korea_1954.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_cayuga_korea_1954.jpg",
+        "orientation": "landscape",
+        "tintMode": "natural",
+        "brightness": 0.96,
+        "driftDir": "push",
+        "stamp": "HMCS CAYUGA \u00b7 SURGEON-LT.",
+        "stampPos": "bottom-left",
+        "source": "U.S. Navy 80-G-642748 (NARA, PD)",
+        "cornerBadge": "Archival photo \u00b7 U.S. Navy 1954"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 140.62,
+          "action": "11% punch-in on bridge and pennant 218"
+        }
+      ]
+    },
+    {
+      "id": "b038",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 3588,
+      "endFrame": 3727,
+      "durationFrames": 139,
+      "startSec": 143.52,
+      "endSec": 149.08,
+      "durationSec": 5.56,
+      "assetPath": "demara/archival/arch_cayuga_badge.png",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_cayuga_badge.png",
+        "width": 800,
+        "height": 1017,
+        "orientation": "portrait",
+        "backdropTone": "steel",
+        "tintMode": "natural",
+        "brightness": 0.92,
+        "driftDir": "push",
+        "stamp": "TEST #1: THE CAPTAIN",
+        "stampPos": "bottom-left",
+        "source": "Wikimedia Commons (CC BY-SA 4.0)",
+        "cornerBadge": "CC BY-SA 4.0 \u00b7 Emblem"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 146.3,
+          "action": "10% punch-in on 'It was the captain.'"
+        }
+      ]
+    },
+    {
+      "id": "b039",
+      "kind": "chapter_title",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 3727,
+      "endFrame": 3782,
+      "durationFrames": 55,
+      "startSec": 149.08,
+      "endSec": 151.28,
+      "durationSec": 2.2,
+      "assetPath": null,
+      "props": {
+        "component": "DemaraChapterTitle",
+        "kicker": "CHAPTER I",
+        "title": "The Tooth",
+        "sub": "JUNE 1951 \u00b7 YELLOW SEA"
+      }
+    },
+    {
+      "id": "b040",
+      "kind": "real_video",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 3782,
+      "endFrame": 3987,
+      "durationFrames": 205,
+      "startSec": 151.28,
+      "endSec": 159.48,
+      "durationSec": 8.2,
+      "assetPath": "demara/archival/arch_vid_korea_waves.mp4",
+      "props": {
+        "component": "FlowClipShot",
+        "src": "demara/archival/arch_vid_korea_waves.mp4",
+        "clipDurationSec": 9.0,
+        "zoomMode": "drift_right",
+        "stamp": "JUNE 18, 1951",
+        "stampPos": "bottom-left",
+        "source": "U.S. National Archives NPC-3222 (PD)",
+        "cornerBadge": "Archival footage \u00b7 NARA 1951"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 154.01,
+          "action": "11% punch-in on wave crash across bow"
+        },
+        {
+          "atSec": 156.75,
+          "action": "reframe toward superstructure"
+        }
+      ]
+    },
+    {
+      "id": "b041",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 3987,
+      "endFrame": 4060,
+      "durationFrames": 73,
+      "startSec": 159.48,
+      "endSec": 162.4,
+      "durationSec": 2.92,
+      "assetPath": "demara/archival/arch_nootka_korea_1952.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_nootka_korea_1952.jpg",
+        "orientation": "landscape",
+        "tintMode": "archival_warm",
+        "brightness": 0.98,
+        "driftDir": "left",
+        "source": "Wikimedia Commons (PD)",
+        "cornerBadge": "Archival photo \u00b7 Korea 1952"
+      }
+    },
+    {
+      "id": "b042",
+      "kind": "diagram_1px",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 4060,
+      "endFrame": 4154,
+      "durationFrames": 94,
+      "startSec": 162.4,
+      "endSec": 166.16,
+      "durationSec": 3.76,
+      "assetPath": null,
+      "props": {
+        "component": "ShipCrossSection1px",
+        "activeRoom": "sickbay",
+        "title": "HMCS CAYUGA (DDE 218) \u00b7 INFIRMARY LAYOUT",
+        "footnote": "Schematic cutaway (representative Tribal-class destroyer proportions)",
+        "source": "Naval schematic (representative)"
+      }
+    },
+    {
+      "id": "b043",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_surgeon_cabin",
+      "startFrame": 4154,
+      "endFrame": 4250,
+      "durationFrames": 96,
+      "startSec": 166.16,
+      "endSec": 170.0,
+      "durationSec": 3.84,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "brass_cabin",
+        "lampIntensity": 1.25,
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b044",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 4250,
+      "endFrame": 4330,
+      "durationFrames": 80,
+      "startSec": 170.0,
+      "endSec": 173.2,
+      "durationSec": 3.2,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "BECAUSE IT DID.",
+        "sub": "NIGHTLY TEXTBOOK DRILL",
+        "tone": "light",
+        "position": "center"
+      }
+    },
+    {
+      "id": "b045",
+      "kind": "diagram_1px",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 4330,
+      "endFrame": 4446,
+      "durationFrames": 116,
+      "startSec": 173.2,
+      "endSec": 177.84,
+      "durationSec": 4.64,
+      "assetPath": "demara/archival/arch_tooth_section.jpg",
+      "props": {
+        "component": "AnatomyPlateCard",
+        "src": "demara/archival/arch_tooth_section.jpg",
+        "plateTitle": "CAPTAIN JAMES PLOMER \u00b7 DENTAL EMERGENCY",
+        "plateSub": "ACUTE INFECTED TOOTH AT SEA",
+        "callout": {
+          "cx": 0.48,
+          "cy": 0.62,
+          "r": 0.14,
+          "label": "INFECTION"
+        },
+        "footnote": "Diagram: Public domain dental anatomy illustration",
+        "source": "Wikimedia Commons (PD)",
+        "cornerBadge": "Public domain diagram"
+      }
+    },
+    {
+      "id": "b046",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 4446,
+      "endFrame": 4560,
+      "durationFrames": 114,
+      "startSec": 177.84,
+      "endSec": 182.4,
+      "durationSec": 4.56,
+      "assetPath": null,
+      "props": {
+        "component": "EditorialLedgerTable",
+        "kicker": "AT SEA \u00b7 ZERO BACKUP",
+        "headline": "Only one medical officer aboard the destroyer",
+        "rows": [
+          {
+            "label": "SHIPBOARD DENTIST",
+            "value": "None assigned to Tribal-class destroyers",
+            "status": "cross",
+            "atSec": 178.1
+          },
+          {
+            "label": "SHORE CLINIC",
+            "value": "Unavailable on active Korean patrol",
+            "status": "cross",
+            "atSec": 179.4
+          },
+          {
+            "label": "AVAILABLE OPTION",
+            "value": "Surgeon-Lieutenant 'Dr. Joseph Cyr'",
+            "status": "check",
+            "atSec": 180.6
+          }
+        ],
+        "footnote": "Source: CFB Esquimalt Naval & Military Museum",
+        "source": "CFB Esquimalt Naval & Military Museum",
+        "tone": "steel"
+      }
+    },
+    {
+      "id": "b047",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_surgeon_cabin",
+      "startFrame": 4560,
+      "endFrame": 4663,
+      "durationFrames": 103,
+      "startSec": 182.4,
+      "endSec": 186.52,
+      "durationSec": 4.12,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "brass_cabin",
+        "stamp": "THE NIGHT BEFORE",
+        "stampPos": "bottom-left",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b048",
+      "kind": "diagram_1px",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 4663,
+      "endFrame": 4775,
+      "durationFrames": 112,
+      "startSec": 186.52,
+      "endSec": 191.0,
+      "durationSec": 4.48,
+      "assetPath": "demara/archival/arch_gray_dental_paper.jpg",
+      "props": {
+        "component": "AnatomyPlateCard",
+        "src": "demara/archival/arch_gray_dental_paper.jpg",
+        "plateTitle": "DENTAL MANUAL \u00b7 SPEED-READ EXTRACTION",
+        "plateSub": "PROCEDURE MEMORIZED OVERNIGHT",
+        "callout": {
+          "cx": 0.56,
+          "cy": 0.54,
+          "r": 0.15,
+          "label": "EXTRACTION"
+        },
+        "footnote": "Illustration: Henry Gray, Anatomy of the Human Body (1918, Public Domain)",
+        "source": "Henry Gray, Anatomy of the Human Body (1918, PD)",
+        "cornerBadge": "Gray's Anatomy \u00b7 Public domain"
+      }
+    },
+    {
+      "id": "b049",
+      "kind": "real_video",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 4775,
+      "endFrame": 4901,
+      "durationFrames": 126,
+      "startSec": 191.0,
+      "endSec": 196.04,
+      "durationSec": 5.04,
+      "assetPath": "demara/archival/arch_vid_navy_turret_sailors.mp4",
+      "props": {
+        "component": "FlowClipShot",
+        "src": "demara/archival/arch_vid_navy_turret_sailors.mp4",
+        "clipDurationSec": 5.24,
+        "zoomMode": "push_in",
+        "rackFocusOut": true,
+        "stamp": "NEXT MORNING",
+        "stampPos": "bottom-left",
+        "source": "Prelinger Archives (PD)",
+        "cornerBadge": "Representative archival \u00b7 1950s"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 193.52,
+          "action": "14f S-curve rack focus out into porthole"
+        }
+      ]
+    },
+    {
+      "id": "b050",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_sickbay_or",
+      "startFrame": 4901,
+      "endFrame": 4932,
+      "durationFrames": 31,
+      "startSec": 196.04,
+      "endSec": 197.28,
+      "durationSec": 1.24,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "porthole_portal",
+        "opticalBlurPx": 1.2,
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b051",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_sickbay_or",
+      "startFrame": 4932,
+      "endFrame": 5044,
+      "durationFrames": 112,
+      "startSec": 197.28,
+      "endSec": 201.76,
+      "durationSec": 4.48,
+      "assetPath": "demara/keyframes/kf_04_pliers_lamp.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/keyframes/kf_04_pliers_lamp.jpg",
+        "orientation": "landscape",
+        "tintMode": "natural",
+        "brightness": 1.07,
+        "contrast": 1.04,
+        "driftDir": "push",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b052",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_sickbay_or",
+      "startFrame": 5044,
+      "endFrame": 5091,
+      "durationFrames": 47,
+      "startSec": 201.76,
+      "endSec": 203.64,
+      "durationSec": 1.88,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "sickbay_or",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b053",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 5091,
+      "endFrame": 5164,
+      "durationFrames": 73,
+      "startSec": 203.64,
+      "endSec": 206.56,
+      "durationSec": 2.92,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "ZERO COMPLICATIONS",
+        "sub": "CLEAN EXTRACTION \u00b7 CAPTAIN PLOMER",
+        "tone": "dark",
+        "position": "center"
+      }
+    },
+    {
+      "id": "b054",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_surgeon_cabin",
+      "startFrame": 5164,
+      "endFrame": 5272,
+      "durationFrames": 108,
+      "startSec": 206.56,
+      "endSec": 210.88,
+      "durationSec": 4.32,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "brass_cabin",
+        "lampIntensity": 1.3,
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b055",
+      "kind": "diagram_1px",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 5272,
+      "endFrame": 5380,
+      "durationFrames": 108,
+      "startSec": 210.88,
+      "endSec": 215.2,
+      "durationSec": 4.32,
+      "assetPath": null,
+      "props": {
+        "component": "ShipCrossSection1px",
+        "activeRoom": "captain",
+        "title": "CAPTAIN'S TRUST \u00b7 ESCALATION TO COMBAT SURGERY",
+        "footnote": "Source: CFB Esquimalt Naval & Military Museum",
+        "source": "CFB Esquimalt Naval & Military Museum"
+      }
+    },
+    {
+      "id": "b056",
+      "kind": "chapter_title",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 5380,
+      "endFrame": 5435,
+      "durationFrames": 55,
+      "startSec": 215.2,
+      "endSec": 217.4,
+      "durationSec": 2.2,
+      "assetPath": null,
+      "props": {
+        "component": "DemaraChapterTitle",
+        "kicker": "CHAPTER II",
+        "title": "Sixteen Men, One Textbook",
+        "sub": "AUTUMN 1951 \u00b7 OFF KOREA"
+      }
+    },
+    {
+      "id": "b057",
+      "kind": "real_video",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 5435,
+      "endFrame": 5594,
+      "durationFrames": 159,
+      "startSec": 217.4,
+      "endSec": 223.76,
+      "durationSec": 6.36,
+      "assetPath": "demara/archival/arch_vid_korea_convoy.mp4",
+      "props": {
+        "component": "FlowClipShot",
+        "src": "demara/archival/arch_vid_korea_convoy.mp4",
+        "clipDurationSec": 8.0,
+        "zoomMode": "drift_left",
+        "stamp": "YELLOW SEA \u00b7 AUTUMN 1951",
+        "stampPos": "bottom-left",
+        "source": "U.S. National Archives NPC-3222 (PD)",
+        "cornerBadge": "Archival footage \u00b7 NARA 1951"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 220.58,
+          "action": "11% punch-in on coastal patrol waters"
+        }
+      ]
+    },
+    {
+      "id": "b058",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 5594,
+      "endFrame": 5655,
+      "durationFrames": 61,
+      "startSec": 223.76,
+      "endSec": 226.2,
+      "durationSec": 2.44,
+      "assetPath": "demara/archival/arch_athabaskan_korea_1950.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_athabaskan_korea_1950.jpg",
+        "orientation": "landscape",
+        "tintMode": "archival_warm",
+        "brightness": 0.94,
+        "driftDir": "right",
+        "source": "Wikimedia Commons (PD)",
+        "cornerBadge": "Archival photo \u00b7 Sister ship 1950"
+      }
+    },
+    {
+      "id": "b059",
+      "kind": "real_video",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 5655,
+      "endFrame": 5777,
+      "durationFrames": 122,
+      "startSec": 226.2,
+      "endSec": 231.08,
+      "durationSec": 4.88,
+      "assetPath": "demara/archival/arch_vid_korea_deck_hoist.mp4",
+      "props": {
+        "component": "FlowClipShot",
+        "src": "demara/archival/arch_vid_korea_deck_hoist.mp4",
+        "clipDurationSec": 8.0,
+        "zoomMode": "push_in",
+        "stamp": "16\u201319 CASUALTIES",
+        "stampPos": "bottom-left",
+        "source": "U.S. National Archives NPC-3222 (PD)",
+        "cornerBadge": "Archival footage \u00b7 NARA 1951"
+      }
+    },
+    {
+      "id": "b060",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_sickbay_or",
+      "startFrame": 5777,
+      "endFrame": 5814,
+      "durationFrames": 37,
+      "startSec": 231.08,
+      "endSec": 232.56,
+      "durationSec": 1.48,
+      "assetPath": "demara/archival/arch_medics_helo_korea_1953.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_medics_helo_korea_1953.jpg",
+        "orientation": "landscape",
+        "tintMode": "steel_cool",
+        "brightness": 0.96,
+        "driftDir": "left",
+        "source": "U.S. Armed Forces (PD)",
+        "cornerBadge": "Representative archival \u00b7 Korea 1953"
+      }
+    },
+    {
+      "id": "b061",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_sickbay_or",
+      "startFrame": 5814,
+      "endFrame": 5849,
+      "durationFrames": 35,
+      "startSec": 232.56,
+      "endSec": 233.96,
+      "durationSec": 1.4,
+      "assetPath": "demara/archival/arch_uss_haven_inchon_1950.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_uss_haven_inchon_1950.jpg",
+        "orientation": "landscape",
+        "tintMode": "steel_cool",
+        "brightness": 0.92,
+        "driftDir": "push",
+        "source": "U.S. Navy NH 98794 (PD)",
+        "cornerBadge": "Archival photo \u00b7 USN 1950"
+      }
+    },
+    {
+      "id": "b062",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 5849,
+      "endFrame": 5940,
+      "durationFrames": 91,
+      "startSec": 233.96,
+      "endSec": 237.6,
+      "durationSec": 3.64,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "\u201cI\u2019M NOT A DOCTOR.\u201d",
+        "sub": "OPTION A \u00b7 CONFESS",
+        "tone": "light",
+        "asQuote": true,
+        "position": "center"
+      }
+    },
+    {
+      "id": "b063",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 5940,
+      "endFrame": 6030,
+      "durationFrames": 90,
+      "startSec": 237.6,
+      "endSec": 241.2,
+      "durationSec": 3.6,
+      "assetPath": null,
+      "props": {
+        "component": "EditorialLedgerTable",
+        "kicker": "THE IMPOSSIBLE CHOICE \u00b7 AUTUMN 1951",
+        "headline": "Confess \u2014 and men die anyway",
+        "rows": [
+          {
+            "label": "PATIENTS",
+            "value": "No surgeon left aboard; wounded men die anyway",
+            "status": "cross",
+            "atSec": 237.8
+          },
+          {
+            "label": "PENALTY",
+            "value": "Immediate arrest and military prison",
+            "status": "cross",
+            "atSec": 239.4
+          }
+        ],
+        "footnote": "Source: CFB Esquimalt Naval & Military Museum / Crichton (1959)",
+        "source": "CFB Esquimalt Naval & Military Museum",
+        "tone": "steel"
+      }
+    },
+    {
+      "id": "b064",
+      "kind": "map_geo",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 6030,
+      "endFrame": 6166,
+      "durationFrames": 136,
+      "startSec": 241.2,
+      "endSec": 246.64,
+      "durationSec": 5.44,
+      "assetPath": null,
+      "props": {
+        "component": "FlatGeoMap2D",
+        "region": "korea_west_coast",
+        "title": "YELLOW SEA \u00b7 WEST KOREA PATROL ZONE",
+        "stops": [
+          {
+            "id": "inchon",
+            "label": "Inchon",
+            "sub": "37.4\u00b0N",
+            "lon": 126.6,
+            "lat": 37.45,
+            "active": false
+          },
+          {
+            "id": "cayuga",
+            "label": "HMCS Cayuga",
+            "sub": "Autumn 1951",
+            "lon": 124.7,
+            "lat": 38.05,
+            "active": true
+          }
+        ],
+        "autoCamera": true,
+        "footnote": "Schematic operational location (Yellow Sea west coast, Korea)",
+        "source": "RCN official patrol geography"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 243.92,
+          "action": "zoom tightly on Yellow Sea patrol coast"
+        }
+      ]
+    },
+    {
+      "id": "b065",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_sickbay_or",
+      "startFrame": 6166,
+      "endFrame": 6215,
+      "durationFrames": 49,
+      "startSec": 246.64,
+      "endSec": 248.6,
+      "durationSec": 1.96,
+      "assetPath": "demara/archival/arch_uss_haven_nurse_1952.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_uss_haven_nurse_1952.jpg",
+        "orientation": "landscape",
+        "tintMode": "archival_warm",
+        "brightness": 0.96,
+        "driftDir": "push",
+        "source": "U.S. Navy (PD)",
+        "cornerBadge": "Representative archival \u00b7 1952"
+      }
+    },
+    {
+      "id": "b066",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_sickbay_or",
+      "startFrame": 6215,
+      "endFrame": 6388,
+      "durationFrames": 173,
+      "startSec": 248.6,
+      "endSec": 255.52,
+      "durationSec": 6.92,
+      "assetPath": "demara/keyframes/kf_06_penicillin_vial.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/keyframes/kf_06_penicillin_vial.jpg",
+        "orientation": "landscape",
+        "tintMode": "natural",
+        "brightness": 1.1,
+        "contrast": 1.04,
+        "driftDir": "push",
+        "stamp": "PENICILLIN \u00b7 TIME BOUGHT",
+        "stampPos": "bottom-left",
+        "cornerBadge": "Historical reconstruction"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 252.06,
+          "action": "11% punch-in on amber vial needle draw"
+        }
+      ]
+    },
+    {
+      "id": "b067",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_surgeon_cabin",
+      "startFrame": 6388,
+      "endFrame": 6482,
+      "durationFrames": 94,
+      "startSec": 255.52,
+      "endSec": 259.28,
+      "durationSec": 3.76,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "brass_cabin",
+        "lampIntensity": 1.2,
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b068",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_surgeon_cabin",
+      "startFrame": 6482,
+      "endFrame": 6564,
+      "durationFrames": 82,
+      "startSec": 259.28,
+      "endSec": 262.56,
+      "durationSec": 3.28,
+      "assetPath": null,
+      "props": {
+        "component": "DocumentReveal4Stage",
+        "publication": "SURGICAL MANUAL \u00b7 CABIN DESK",
+        "dateLine": "MINUTES BEFORE OPERATION \u00b7 1951",
+        "headline": "Taylor's Principles and Practice of Surgery",
+        "bodyLines": [
+          "Demara ripped open the heavy textbook mid-crisis.",
+          "Chest wounds, cardiac anatomy, and emergency amputations."
+        ],
+        "highlights": [
+          {
+            "text": "heavy textbook mid-crisis",
+            "lineIdx": 0,
+            "atSec": 260.1
+          },
+          {
+            "text": "Chest wounds, cardiac anatomy",
+            "lineIdx": 1,
+            "atSec": 261.2
+          }
+        ],
+        "sourceFootnote": "Source: Robert Crichton, The Great Impostor (1959)",
+        "source": "Crichton, The Great Impostor (1959)"
+      }
+    },
+    {
+      "id": "b069",
+      "kind": "diagram_1px",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 6564,
+      "endFrame": 6674,
+      "durationFrames": 110,
+      "startSec": 262.56,
+      "endSec": 266.96,
+      "durationSec": 4.4,
+      "assetPath": "demara/archival/arch_gray_thorax_paper.jpg",
+      "props": {
+        "component": "AnatomyPlateCard",
+        "src": "demara/archival/arch_gray_thorax_paper.jpg",
+        "plateTitle": "CHEST WOUNDS \u00b7 RIB CAGE & HEART",
+        "plateSub": "SPEED-READING ANATOMY MINUTES BEFORE INCISION",
+        "callout": {
+          "cx": 0.5,
+          "cy": 0.55,
+          "r": 0.16,
+          "label": "CARDIAC ZONE"
+        },
+        "footnote": "Illustration: Henry Gray, Anatomy of the Human Body (1918, Public Domain)",
+        "source": "Henry Gray, Anatomy of the Human Body (1918, PD)",
+        "cornerBadge": "Gray's Anatomy \u00b7 Public domain"
+      }
+    },
+    {
+      "id": "b070",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_sickbay_or",
+      "startFrame": 6674,
+      "endFrame": 6731,
+      "durationFrames": 57,
+      "startSec": 266.96,
+      "endSec": 269.24,
+      "durationSec": 2.28,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "sickbay_or",
+        "lampIntensity": 1.25,
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b071",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_sickbay_or",
+      "startFrame": 6731,
+      "endFrame": 6847,
+      "durationFrames": 116,
+      "startSec": 269.24,
+      "endSec": 273.88,
+      "durationSec": 4.64,
+      "assetPath": "demara/keyframes/kf_05_or_gown.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/keyframes/kf_05_or_gown.jpg",
+        "orientation": "landscape",
+        "tintMode": "natural",
+        "brightness": 1.12,
+        "contrast": 1.04,
+        "driftDir": "push",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b072",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_sickbay_or",
+      "startFrame": 6847,
+      "endFrame": 6912,
+      "durationFrames": 65,
+      "startSec": 273.88,
+      "endSec": 276.48,
+      "durationSec": 2.6,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "sickbay_or",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b073",
+      "kind": "diagram_1px",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 6912,
+      "endFrame": 7161,
+      "durationFrames": 249,
+      "startSec": 276.48,
+      "endSec": 286.44,
+      "durationSec": 9.96,
+      "assetPath": null,
+      "props": {
+        "component": "SurgicalLedger1px",
+        "headline": "Casualties Operated On \u00b7 HMCS Cayuga",
+        "targetCount": 16,
+        "tone": "paper",
+        "showZeroDeaths": false,
+        "footnote": "Source: Royal Canadian Navy / press accounts (16\u201319 casualties reported)",
+        "source": "RCN / contemporary press accounts"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 279.8,
+          "action": "tally hits 04 \u2014 bullet extraction near heart"
+        },
+        {
+          "atSec": 283.12,
+          "action": "tally hits 09 \u2014 shrapnel pulled clean"
+        }
+      ]
+    },
+    {
+      "id": "b074",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 7161,
+      "endFrame": 7279,
+      "durationFrames": 118,
+      "startSec": 286.44,
+      "endSec": 291.16,
+      "durationSec": 4.72,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "0 DEATHS",
+        "sub": "16\u201319 CASUALTIES \u00b7 ALL SURVIVED",
+        "tone": "dark",
+        "accentColor": "#B82E2E",
+        "position": "center"
+      }
+    },
+    {
+      "id": "b075",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 7279,
+      "endFrame": 7365,
+      "durationFrames": 86,
+      "startSec": 291.16,
+      "endSec": 294.6,
+      "durationSec": 3.44,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "THE MISTAKE",
+        "sub": "SAVING EVERY MAN MADE HIM FAMOUS",
+        "tone": "light",
+        "position": "center"
+      }
+    },
+    {
+      "id": "b076",
+      "kind": "real_video",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 7365,
+      "endFrame": 7474,
+      "durationFrames": 109,
+      "startSec": 294.6,
+      "endSec": 298.96,
+      "durationSec": 4.36,
+      "assetPath": "demara/archival/arch_vid_navy_bow_108.mp4",
+      "props": {
+        "component": "FlowClipShot",
+        "src": "demara/archival/arch_vid_navy_bow_108.mp4",
+        "clipDurationSec": 6.52,
+        "zoomMode": "push_in",
+        "source": "Prelinger Archives (PD)",
+        "cornerBadge": "Representative archival \u00b7 1950s"
+      }
+    },
+    {
+      "id": "b077",
+      "kind": "chapter_title",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 7474,
+      "endFrame": 7529,
+      "durationFrames": 55,
+      "startSec": 298.96,
+      "endSec": 301.16,
+      "durationSec": 2.2,
+      "assetPath": null,
+      "props": {
+        "component": "DemaraChapterTitle",
+        "kicker": "CHAPTER III",
+        "title": "The Newspaper",
+        "sub": "OCTOBER 1951 \u00b7 GRAND FALLS, NB"
+      }
+    },
+    {
+      "id": "b078",
+      "kind": "real_video",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 7529,
+      "endFrame": 7625,
+      "durationFrames": 96,
+      "startSec": 301.16,
+      "endSec": 305.0,
+      "durationSec": 3.84,
+      "assetPath": "demara/archival/arch_vid_press_typebed.mp4",
+      "props": {
+        "component": "FlowClipShot",
+        "src": "demara/archival/arch_vid_press_typebed.mp4",
+        "clipDurationSec": 6.0,
+        "zoomMode": "push_in",
+        "source": "AB Svensk Filmindustri (1937, PD)",
+        "cornerBadge": "Archival footage \u00b7 1937"
+      }
+    },
+    {
+      "id": "b079",
+      "kind": "real_video",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 7625,
+      "endFrame": 7773,
+      "durationFrames": 148,
+      "startSec": 305.0,
+      "endSec": 310.92,
+      "durationSec": 5.92,
+      "assetPath": "demara/archival/arch_vid_press_rollers.mp4",
+      "props": {
+        "component": "FlowClipShot",
+        "src": "demara/archival/arch_vid_press_rollers.mp4",
+        "clipDurationSec": 9.0,
+        "zoomMode": "drift_left",
+        "filterGrade": "brightness(1.16) contrast(1.04) saturate(0.9)",
+        "source": "AB Svensk Filmindustri (1937, PD)",
+        "cornerBadge": "Archival footage \u00b7 1937"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 307.96,
+          "action": "11% punch-in on spinning newsprint rolls"
+        }
+      ]
+    },
+    {
+      "id": "b080",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 7773,
+      "endFrame": 7820,
+      "durationFrames": 47,
+      "startSec": 310.92,
+      "endSec": 312.8,
+      "durationSec": 1.88,
+      "assetPath": "demara/keyframes/kf_08_printing_press.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/keyframes/kf_08_printing_press.jpg",
+        "orientation": "landscape",
+        "tintMode": "natural",
+        "brightness": 1.1,
+        "contrast": 1.03,
+        "driftDir": "push",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b081",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_recruiting_desk",
+      "startFrame": 7820,
+      "endFrame": 7919,
+      "durationFrames": 99,
+      "startSec": 312.8,
+      "endSec": 316.76,
+      "durationSec": 3.96,
+      "assetPath": "demara/archival/arch_grand_falls_nb.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_grand_falls_nb.jpg",
+        "orientation": "landscape",
+        "tintMode": "archival_warm",
+        "brightness": 1.02,
+        "driftDir": "left",
+        "stamp": "GRAND FALLS, NB",
+        "stampPos": "bottom-left",
+        "source": "Wikimedia Commons (CC BY 4.0)",
+        "cornerBadge": "Grand Falls, NB \u00b7 CC BY 4.0"
+      }
+    },
+    {
+      "id": "b082",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_recruiting_desk",
+      "startFrame": 7919,
+      "endFrame": 7980,
+      "durationFrames": 61,
+      "startSec": 316.76,
+      "endSec": 319.2,
+      "durationSec": 2.44,
+      "assetPath": "demara/archival/arch_grand_falls_aerial.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_grand_falls_aerial.jpg",
+        "orientation": "landscape",
+        "tintMode": "archival_warm",
+        "brightness": 1.0,
+        "driftDir": "pull",
+        "source": "Wikimedia Commons (CC BY-SA 4.0)",
+        "cornerBadge": "Grand Falls, NB \u00b7 CC BY-SA 4.0"
+      }
+    },
+    {
+      "id": "b083",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 7980,
+      "endFrame": 8148,
+      "durationFrames": 168,
+      "startSec": 319.2,
+      "endSec": 325.92,
+      "durationSec": 6.72,
+      "assetPath": null,
+      "props": {
+        "component": "DocumentReveal4Stage",
+        "publication": "CANADIAN PRESS DISPATCH \u00b7 1951",
+        "dateLine": "OCTOBER 1951 \u00b7 REPRODUCED TEXT",
+        "headline": "Dr. Joseph C. Cyr Saves Wounded Fighters Off Korea",
+        "bodyLines": [
+          "Glowing naval dispatches praised the young Surgeon-Lieutenant aboard HMCS Cayuga.",
+          "Some accounts say Dr. Cyr's mother spotted the article in Grand Falls; others say Cyr heard directly."
+        ],
+        "highlights": [
+          {
+            "text": "young Surgeon-Lieutenant",
+            "lineIdx": 0,
+            "atSec": 320.2
+          },
+          {
+            "text": "mother spotted the article",
+            "lineIdx": 1,
+            "atSec": 323.9
+          }
+        ],
+        "sourceFootnote": "Source: Legion Magazine; CFB Esquimalt Naval & Military Museum (illustrative press layout)",
+        "source": "Legion Magazine / CFB Esquimalt",
+        "initialTiltDeg": -1.4
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 322.56,
+          "action": "yellow highlight sweeps onto 'Dr. Joseph C. Cyr'"
+        }
+      ]
+    },
+    {
+      "id": "b084",
+      "kind": "map_geo",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 8148,
+      "endFrame": 8315,
+      "durationFrames": 167,
+      "startSec": 325.92,
+      "endSec": 332.6,
+      "durationSec": 6.68,
+      "assetPath": null,
+      "props": {
+        "component": "FlatGeoMap2D",
+        "region": "trans_pacific",
+        "title": "THE EXPOSURE \u00b7 10,800 KM APART",
+        "stops": [
+          {
+            "id": "korea",
+            "label": "HMCS Cayuga",
+            "sub": "Yellow Sea, Korea",
+            "lon": 124.7,
+            "lat": 38.05,
+            "active": true
+          },
+          {
+            "id": "gf",
+            "label": "Grand Falls, NB",
+            "sub": "Real Dr. Cyr",
+            "lon": -67.74,
+            "lat": 47.05,
+            "active": true
+          }
+        ],
+        "autoCamera": true,
+        "footnote": "Schematic trans-Pacific distance between Grand Falls, NB and Korean coast",
+        "source": "Geographic schematic"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 329.26,
+          "action": "sweep dashed exposure vector from NB across Pacific to Korea"
+        }
+      ]
+    },
+    {
+      "id": "b085",
+      "kind": "real_video",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 8315,
+      "endFrame": 8431,
+      "durationFrames": 116,
+      "startSec": 332.6,
+      "endSec": 337.24,
+      "durationSec": 4.64,
+      "assetPath": "demara/archival/arch_vid_korea_hands_desk.mp4",
+      "props": {
+        "component": "FlowClipShot",
+        "src": "demara/archival/arch_vid_korea_hands_desk.mp4",
+        "clipDurationSec": 7.0,
+        "zoomMode": "push_in",
+        "filterGrade": "brightness(1.14) contrast(1.04) saturate(0.92)",
+        "stamp": "OCTOBER 1951 \u00b7 URGENT SIGNAL",
+        "stampPos": "bottom-left",
+        "source": "U.S. National Archives NPC-3222 (PD)",
+        "cornerBadge": "Archival footage \u00b7 NARA 1951"
+      }
+    },
+    {
+      "id": "b086",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_surgeon_cabin",
+      "startFrame": 8431,
+      "endFrame": 8492,
+      "durationFrames": 61,
+      "startSec": 337.24,
+      "endSec": 339.68,
+      "durationSec": 2.44,
+      "assetPath": "demara/keyframes/kf_07_telegraph_room.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/keyframes/kf_07_telegraph_room.jpg",
+        "orientation": "landscape",
+        "tintMode": "natural",
+        "brightness": 1.12,
+        "contrast": 1.04,
+        "driftDir": "push",
+        "stamp": "IMPOSTOR",
+        "stampPos": "center",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b087",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 8492,
+      "endFrame": 8665,
+      "durationFrames": 173,
+      "startSec": 339.68,
+      "endSec": 346.6,
+      "durationSec": 6.92,
+      "assetPath": "demara/archival/arch_rcn_yokosuka_1958.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_rcn_yokosuka_1958.jpg",
+        "orientation": "landscape",
+        "tintMode": "archival_warm",
+        "brightness": 0.96,
+        "driftDir": "left",
+        "source": "U.S. Navy (PD)",
+        "cornerBadge": "Archival photo \u00b7 USN 1958"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 343.14,
+          "action": "11% punch-in on lead destroyer hull"
+        }
+      ]
+    },
+    {
+      "id": "b088",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_surgeon_cabin",
+      "startFrame": 8665,
+      "endFrame": 8753,
+      "durationFrames": 88,
+      "startSec": 346.6,
+      "endSec": 350.12,
+      "durationSec": 3.52,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "brass_cabin",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b089",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 8753,
+      "endFrame": 8808,
+      "durationFrames": 55,
+      "startSec": 350.12,
+      "endSec": 352.32,
+      "durationSec": 2.2,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "destroyer_fog",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b090",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 8808,
+      "endFrame": 8875,
+      "durationFrames": 67,
+      "startSec": 352.32,
+      "endSec": 355.0,
+      "durationSec": 2.68,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "THE TWIST",
+        "sub": "ABOUT THE COURT-MARTIAL",
+        "tone": "light",
+        "position": "center"
+      }
+    },
+    {
+      "id": "b091",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 8875,
+      "endFrame": 9000,
+      "durationFrames": 125,
+      "startSec": 355.0,
+      "endSec": 360.0,
+      "durationSec": 5.0,
+      "assetPath": null,
+      "props": {
+        "component": "EditorialLedgerTable",
+        "kicker": "ROYAL CANADIAN NAVY \u00b7 LIABILITY",
+        "headline": "A public trial risked exposing leadership",
+        "rows": [
+          {
+            "label": "PUBLIC TRIAL",
+            "value": "Senior officers forced to testify under oath",
+            "status": "cross",
+            "atSec": 356.0
+          },
+          {
+            "label": "EXPOSURE",
+            "value": "Wartime recruiting failures on the record",
+            "status": "cross",
+            "atSec": 358.5
+          }
+        ],
+        "footnote": "Source: CFB Esquimalt Naval & Military Museum",
+        "source": "CFB Esquimalt Naval & Military Museum",
+        "tone": "paper"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 357.5,
+          "action": "11% framing punch-in & subtle highlight shift"
+        }
+      ]
+    },
+    {
+      "id": "b092",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 9000,
+      "endFrame": 9148,
+      "durationFrames": 148,
+      "startSec": 360.0,
+      "endSec": 365.92,
+      "durationSec": 5.92,
+      "assetPath": null,
+      "props": {
+        "component": "EditorialLedgerTable",
+        "kicker": "ENTRY FAILURE \u00b7 1951",
+        "headline": "No degree. No reference check. Active warship.",
+        "rows": [
+          {
+            "label": "EDUCATION",
+            "value": "Foreign high-school dropout given scalpel",
+            "status": "cross",
+            "atSec": 361.0
+          },
+          {
+            "label": "VETTING",
+            "value": "Zero reference checks completed",
+            "status": "cross",
+            "atSec": 364.2
+          }
+        ],
+        "footnote": "Source: Legion Magazine",
+        "source": "Legion Magazine",
+        "tone": "steel"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 362.96,
+          "action": "highlight 'zero reference checks' row"
+        }
+      ]
+    },
+    {
+      "id": "b093",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_recruiting_desk",
+      "startFrame": 9148,
+      "endFrame": 9230,
+      "durationFrames": 82,
+      "startSec": 365.92,
+      "endSec": 369.2,
+      "durationSec": 3.28,
+      "assetPath": "demara/archival/arch_esquimalt_harbor_hist.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_esquimalt_harbor_hist.jpg",
+        "orientation": "landscape",
+        "tintMode": "archival_warm",
+        "brightness": 0.96,
+        "driftDir": "push",
+        "stamp": "VICTORIA, BC \u00b7 COURT-MARTIAL",
+        "stampPos": "bottom-left",
+        "source": "Univ. of Washington / Commons (PD)",
+        "cornerBadge": "Historic archive \u00b7 c.1895"
+      }
+    },
+    {
+      "id": "b094",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_recruiting_desk",
+      "startFrame": 9230,
+      "endFrame": 9354,
+      "durationFrames": 124,
+      "startSec": 369.2,
+      "endSec": 374.16,
+      "durationSec": 4.96,
+      "assetPath": "demara/keyframes/kf_09_court_martial.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/keyframes/kf_09_court_martial.jpg",
+        "orientation": "landscape",
+        "tintMode": "natural",
+        "brightness": 1.12,
+        "contrast": 1.04,
+        "driftDir": "push",
+        "stamp": "DISCHARGE WITH DISGRACE",
+        "stampPos": "center",
+        "cornerBadge": "Historical reconstruction"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 371.68,
+          "action": "11% framing punch-in & subtle highlight shift"
+        }
+      ]
+    },
+    {
+      "id": "b095",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 9354,
+      "endFrame": 9478,
+      "durationFrames": 124,
+      "startSec": 374.16,
+      "endSec": 379.12,
+      "durationSec": 4.96,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "NO PRISON TERM",
+        "sub": "DEPORTED ACROSS THE U.S. BORDER",
+        "tone": "light",
+        "position": "center"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 376.64,
+          "action": "11% framing punch-in & subtle highlight shift"
+        }
+      ]
+    },
+    {
+      "id": "b096",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 9478,
+      "endFrame": 9595,
+      "durationFrames": 117,
+      "startSec": 379.12,
+      "endSec": 383.8,
+      "durationSec": 4.68,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "destroyer_fog",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b097",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_huntsville_prison",
+      "startFrame": 9595,
+      "endFrame": 9710,
+      "durationFrames": 115,
+      "startSec": 383.8,
+      "endSec": 388.4,
+      "durationSec": 4.6,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "prison_corridor",
+        "stamp": "FOUR YEARS LATER \u00b7 TEXAS",
+        "stampPos": "bottom-left",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b098",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 9710,
+      "endFrame": 9875,
+      "durationFrames": 165,
+      "startSec": 388.4,
+      "endSec": 395.0,
+      "durationSec": 6.6,
+      "assetPath": null,
+      "props": {
+        "component": "DocumentReveal4Stage",
+        "publication": "LIFE MAGAZINE \u00b7 VOL. 32, NO. 4",
+        "dateLine": "JANUARY 1952 \u00b7 ILLUSTRATIVE SPREAD",
+        "headline": "The Master Impostor: An Incredible Tale",
+        "bodyLines": [
+          "Following the HMCS Cayuga scandal, LIFE ran a full national feature with Demara's photograph.",
+          "By Joe McCarthy \u2014 exposing his faces and aliases nationwide."
+        ],
+        "highlights": [
+          {
+            "text": "full national feature",
+            "lineIdx": 0,
+            "atSec": 393.4
+          },
+          {
+            "text": "Demara's photograph",
+            "lineIdx": 0,
+            "atSec": 394.5
+          }
+        ],
+        "sourceFootnote": "Source: LIFE Magazine, Jan 1952 (Vol. 32, No. 4) \u2014 recreated layout",
+        "source": "LIFE Magazine, Jan 1952",
+        "initialTiltDeg": 1.2
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 391.7,
+          "action": "sweep highlight onto 'full national feature' and 'photograph'"
+        }
+      ]
+    },
+    {
+      "id": "b099",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 9875,
+      "endFrame": 10019,
+      "durationFrames": 144,
+      "startSec": 395.0,
+      "endSec": 400.76,
+      "durationSec": 5.76,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "CAREER OVER?",
+        "sub": "PLASTERED IN LIFE MAGAZINE",
+        "tone": "dark",
+        "position": "center"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 397.88,
+          "action": "11% framing punch-in & subtle highlight shift"
+        }
+      ]
+    },
+    {
+      "id": "b100",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 10019,
+      "endFrame": 10137,
+      "durationFrames": 118,
+      "startSec": 400.76,
+      "endSec": 405.48,
+      "durationSec": 4.72,
+      "assetPath": null,
+      "props": {
+        "component": "EditorialLedgerTable",
+        "kicker": "1955 \u00b7 NEW IDENTITY",
+        "headline": "Dr. Ben W. Jones \u2014 Borrowed Credentials",
+        "rows": [
+          {
+            "label": "YEAR",
+            "value": "1955 \u2014 three years after LIFE feature",
+            "status": "check",
+            "atSec": 401.8
+          },
+          {
+            "label": "ALIAS",
+            "value": "Credentials of college president Dr. Ben W. Jones",
+            "status": "cross",
+            "atSec": 404.2
+          }
+        ],
+        "aliasBadge": {
+          "label": "ALIAS: BEN W. JONES",
+          "tag": "1955 \u00b7 TEXAS"
+        },
+        "footnote": "Source: Wikipedia / Robert Crichton (1959)",
+        "source": "Wikipedia / Crichton (1959)",
+        "tone": "steel"
+      }
+    },
+    {
+      "id": "b101",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 10137,
+      "endFrame": 10229,
+      "durationFrames": 92,
+      "startSec": 405.48,
+      "endSec": 409.16,
+      "durationSec": 3.68,
+      "assetPath": null,
+      "props": {
+        "component": "EditorialLedgerTable",
+        "kicker": "REAL CREDENTIAL OWNER",
+        "headline": "Northeast Mississippi Junior College",
+        "rows": [
+          {
+            "label": "REAL PRESIDENT",
+            "value": "Dr. Ben W. Jones (Mississippi)",
+            "status": "check",
+            "atSec": 406.4
+          },
+          {
+            "label": "DESTINATION",
+            "value": "Huntsville, Texas \u2014 state prison system",
+            "status": "neutral",
+            "atSec": 408.2
+          }
+        ],
+        "aliasBadge": {
+          "label": "ALIAS: BEN W. JONES",
+          "tag": "1955 \u00b7 TEXAS",
+          "alreadyPinned": true
+        },
+        "footnote": "Source: Wikipedia / TIME archives",
+        "source": "TIME Archives / Wikipedia",
+        "tone": "paper"
+      }
+    },
+    {
+      "id": "b102",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_huntsville_prison",
+      "startFrame": 10229,
+      "endFrame": 10353,
+      "durationFrames": 124,
+      "startSec": 409.16,
+      "endSec": 414.12,
+      "durationSec": 4.96,
+      "assetPath": "demara/archival/arch_huntsville_walls.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_huntsville_walls.jpg",
+        "orientation": "landscape",
+        "tintMode": "archival_warm",
+        "brightness": 1.14,
+        "driftDir": "left",
+        "aliasBadge": {
+          "label": "ALIAS: BEN W. JONES",
+          "tag": "HUNTSVILLE, TX",
+          "alreadyPinned": true
+        },
+        "source": "Wikimedia Commons (CC BY-SA 2.0)",
+        "cornerBadge": "Huntsville, TX \u00b7 CC BY-SA 2.0"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 411.64,
+          "action": "11% framing punch-in & subtle highlight shift"
+        }
+      ]
+    },
+    {
+      "id": "b103",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_huntsville_prison",
+      "startFrame": 10353,
+      "endFrame": 10537,
+      "durationFrames": 184,
+      "startSec": 414.12,
+      "endSec": 421.48,
+      "durationSec": 7.36,
+      "assetPath": "demara/keyframes/kf_10_huntsville_corridor.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/keyframes/kf_10_huntsville_corridor.jpg",
+        "orientation": "landscape",
+        "tintMode": "natural",
+        "brightness": 1.06,
+        "contrast": 1.03,
+        "driftDir": "push",
+        "stamp": "LIEUTENANT \u00b7 MAX SECURITY",
+        "stampPos": "bottom-left",
+        "cornerBadge": "Historical reconstruction"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 416.57,
+          "action": "11% punch-in on lieutenant silhouette & brass keys"
+        },
+        {
+          "atSec": 419.03,
+          "action": "11% punch-in on lieutenant silhouette & brass keys"
+        }
+      ]
+    },
+    {
+      "id": "b104",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 10537,
+      "endFrame": 10588,
+      "durationFrames": 51,
+      "startSec": 421.48,
+      "endSec": 423.52,
+      "durationSec": 2.04,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "UNTIL 1956.",
+        "tone": "light",
+        "position": "center"
+      }
+    },
+    {
+      "id": "b105",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_huntsville_prison",
+      "startFrame": 10588,
+      "endFrame": 10785,
+      "durationFrames": 197,
+      "startSec": 423.52,
+      "endSec": 431.4,
+      "durationSec": 7.88,
+      "assetPath": "demara/keyframes/kf_11_prison_magazine.jpg",
+      "props": {
+        "component": "DocumentReveal4Stage",
+        "backdropSrc": "demara/keyframes/kf_11_prison_magazine.jpg",
+        "publication": "LIFE MAGAZINE \u00b7 BACK ISSUE",
+        "dateLine": "1956 \u00b7 HUNTSVILLE CANTEEN",
+        "headline": "The World's Most Notorious Impostor",
+        "bodyLines": [
+          "An inmate flipped open a four-year-old issue of LIFE inside Huntsville Prison.",
+          "He stared down at the photograph \u2014 then looked back up at his own lieutenant."
+        ],
+        "highlights": [
+          {
+            "text": "four-year-old issue of LIFE",
+            "lineIdx": 0,
+            "atSec": 426.4
+          },
+          {
+            "text": "own lieutenant",
+            "lineIdx": 1,
+            "atSec": 429.8
+          }
+        ],
+        "sourceFootnote": "Source: Wikipedia / TIME archives (recreated layout over reconstruction backdrop)",
+        "source": "TIME Archives / Wikipedia",
+        "cornerBadge": "Historical reconstruction"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 426.15,
+          "action": "11% push down onto magazine face"
+        },
+        {
+          "atSec": 428.77,
+          "action": "highlight sweeps 'notorious impostor'"
+        }
+      ]
+    },
+    {
+      "id": "b106",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_huntsville_prison",
+      "startFrame": 10785,
+      "endFrame": 10866,
+      "durationFrames": 81,
+      "startSec": 431.4,
+      "endSec": 434.64,
+      "durationSec": 3.24,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "prison_corridor",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b107",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_huntsville_prison",
+      "startFrame": 10866,
+      "endFrame": 10966,
+      "durationFrames": 100,
+      "startSec": 434.64,
+      "endSec": 438.64,
+      "durationSec": 4.0,
+      "assetPath": "demara/archival/arch_huntsville_facade.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_huntsville_facade.jpg",
+        "orientation": "landscape",
+        "tintMode": "archival_warm",
+        "brightness": 1.05,
+        "driftDir": "right",
+        "source": "Wikimedia Commons (CC BY 2.0)",
+        "cornerBadge": "Huntsville, TX \u00b7 CC BY 2.0"
+      }
+    },
+    {
+      "id": "b108",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_huntsville_prison",
+      "startFrame": 10966,
+      "endFrame": 11082,
+      "durationFrames": 116,
+      "startSec": 438.64,
+      "endSec": 443.28,
+      "durationSec": 4.64,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "prison_corridor",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b109",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_recruiting_desk",
+      "startFrame": 11082,
+      "endFrame": 11156,
+      "durationFrames": 74,
+      "startSec": 443.28,
+      "endSec": 446.24,
+      "durationSec": 2.96,
+      "assetPath": "demara/archival/arch_demara_1957_maine.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_demara_1957_maine.jpg",
+        "orientation": "landscape",
+        "tintMode": "natural",
+        "brightness": 1.04,
+        "contrast": 1.04,
+        "driftDir": "push",
+        "stamp": "1957 \u00b7 MAINE",
+        "stampPos": "bottom-left",
+        "source": "Associated Press / Commons (PD)",
+        "cornerBadge": "Archival photo \u00b7 1957"
+      }
+    },
+    {
+      "id": "b110",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 11156,
+      "endFrame": 11345,
+      "durationFrames": 189,
+      "startSec": 446.24,
+      "endSec": 453.8,
+      "durationSec": 7.56,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "JUNE 7, 1982",
+        "sub": "ANAHEIM, CALIFORNIA \u00b7 AGE 60",
+        "tone": "light",
+        "position": "center"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 448.76,
+          "action": "subtle brass hairline settle for age 60"
+        },
+        {
+          "atSec": 451.28,
+          "action": "subtle brass hairline settle for age 60"
+        }
+      ]
+    },
+    {
+      "id": "b111",
+      "kind": "press_card",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 11345,
+      "endFrame": 11485,
+      "durationFrames": 140,
+      "startSec": 453.8,
+      "endSec": 459.4,
+      "durationSec": 5.6,
+      "assetPath": null,
+      "props": {
+        "component": "EditorialLedgerTable",
+        "kicker": "LEGACY \u00b7 POP CULTURE",
+        "headline": "The Great Impostor reached millions",
+        "rows": [
+          {
+            "label": "1959 BOOK",
+            "value": "The Great Impostor \u2014 Robert Crichton (Random House)",
+            "status": "check",
+            "atSec": 454.8
+          },
+          {
+            "label": "1961 FILM",
+            "value": "Hollywood adaptation starring Tony Curtis",
+            "status": "check",
+            "atSec": 456.8
+          }
+        ],
+        "footnote": "Source: Wikipedia / Random House (1959)",
+        "source": "Random House (1959) / Wikipedia",
+        "tone": "paper"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 456.6,
+          "action": "reveal 1961 film ledger row"
+        }
+      ]
+    },
+    {
+      "id": "b112",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_surgeon_cabin",
+      "startFrame": 11485,
+      "endFrame": 11587,
+      "durationFrames": 102,
+      "startSec": 459.4,
+      "endSec": 463.48,
+      "durationSec": 4.08,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "brass_cabin",
+        "lampIntensity": 1.05,
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b113",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 11587,
+      "endFrame": 11661,
+      "durationFrames": 74,
+      "startSec": 463.48,
+      "endSec": 466.44,
+      "durationSec": 2.96,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "WHY?",
+        "sub": "ZERO PROFIT \u00b7 NO REVENGE",
+        "tone": "light",
+        "position": "center"
+      }
+    },
+    {
+      "id": "b114",
+      "kind": "live25d",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_surgeon_cabin",
+      "startFrame": 11661,
+      "endFrame": 11793,
+      "durationFrames": 132,
+      "startSec": 466.44,
+      "endSec": 471.72,
+      "durationSec": 5.28,
+      "assetPath": "demara/keyframes/kf_12_desk_lamp_close.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/keyframes/kf_12_desk_lamp_close.jpg",
+        "orientation": "landscape",
+        "tintMode": "natural",
+        "brightness": 1.16,
+        "contrast": 1.03,
+        "driftDir": "pull",
+        "cornerBadge": "Historical reconstruction"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 469.08,
+          "action": "10% gentle pullback across walnut desk"
+        }
+      ]
+    },
+    {
+      "id": "b115",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_surgeon_cabin",
+      "startFrame": 11793,
+      "endFrame": 11863,
+      "durationFrames": 70,
+      "startSec": 471.72,
+      "endSec": 474.52,
+      "durationSec": 2.8,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "brass_cabin",
+        "lampIntensity": 0.95,
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b116",
+      "kind": "bare_stamp",
+      "visualEngine": "D_diegetic_rig",
+      "worldSetId": "set_archive_desk",
+      "startFrame": 11863,
+      "endFrame": 12019,
+      "durationFrames": 156,
+      "startSec": 474.52,
+      "endSec": 480.76,
+      "durationSec": 6.24,
+      "assetPath": null,
+      "props": {
+        "component": "BareStamp",
+        "text": "\u201cRascality, pure rascality.\u201d",
+        "sub": "FERDINAND WALDO DEMARA JR.",
+        "tone": "dark",
+        "asQuote": true,
+        "position": "center"
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 477.64,
+          "action": "hold quote while fading brass rule"
+        }
+      ]
+    },
+    {
+      "id": "b117",
+      "kind": "cayuga_3d",
+      "visualEngine": "A_threejs",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 12019,
+      "endFrame": 12119,
+      "durationFrames": 100,
+      "startSec": 480.76,
+      "endSec": 484.76,
+      "durationSec": 4.0,
+      "assetPath": null,
+      "props": {
+        "component": "CayugaDiorama3D",
+        "preset": "destroyer_fog",
+        "cornerBadge": "Historical reconstruction"
+      }
+    },
+    {
+      "id": "b118",
+      "kind": "end_credits",
+      "visualEngine": "C_depth25d",
+      "worldSetId": "set_cayuga_deck",
+      "startFrame": 12119,
+      "endFrame": 12388,
+      "durationFrames": 269,
+      "startSec": 484.76,
+      "endSec": 495.52,
+      "durationSec": 10.76,
+      "assetPath": "demara/archival/arch_cayuga_underway.jpg",
+      "props": {
+        "component": "ParallaxPhoto25D",
+        "src": "demara/archival/arch_cayuga_underway.jpg",
+        "orientation": "landscape",
+        "tintMode": "natural",
+        "brightness": 1.02,
+        "driftDir": "pull",
+        "endCredits": true,
+        "source": "Royal Canadian Navy (PD)",
+        "cornerBadge": "Archival photo \u00b7 RCN",
+        "credits": [
+          {
+            "heading": "PRIMARY SOURCES",
+            "lines": [
+              "CFB Esquimalt Naval & Military Museum",
+              "Legion Magazine \u00b7 Playing Doctor Aboard Ship",
+              "Govt. of Canada \u00b7 HMCS Cayuga Official History",
+              "LIFE Magazine \u00b7 Vol. 32, No. 4 (Jan 1952)",
+              "Robert Crichton \u00b7 The Great Impostor (1959)"
+            ]
+          },
+          {
+            "heading": "SOURCE VAULT",
+            "lines": [
+              "12 verified citations linked in description",
+              "16\u201319 casualties reported across retellings",
+              "Mother vs. Dr. Cyr first sighting noted"
+            ]
+          },
+          {
+            "heading": "ARCHIVAL ATTRIBUTION",
+            "lines": [
+              "RCN, U.S. Navy, NARA NPC-3222, Prelinger PD",
+              "Gray's Anatomy (1918, Public Domain)",
+              "Wikimedia Commons: CC0 / CC BY / CC BY-SA"
+            ]
+          },
+          {
+            "heading": "MUSIC & AUDIO",
+            "lines": [
+              "Scott Buckley \u00b7 CC-BY 4.0",
+              "Full track list in description"
+            ]
+          },
+          {
+            "heading": "HISTORICAL NOTE",
+            "lines": [
+              "Select atmospheric shots are reconstructions.",
+              "Zero subscribe begs \u2014 thank you for watching."
+            ]
+          }
+        ]
+      },
+      "internalStateShifts": [
+        {
+          "atSec": 488.35,
+          "action": "reveal 'a uniform, a confident voice, a piece of paper'"
+        },
+        {
+          "atSec": 491.93,
+          "action": "credits roll cleanly past final spoken word 'underneath.'"
+        }
+      ]
+    }
+  ]
+}

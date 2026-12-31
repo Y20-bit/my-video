@@ -1,0 +1,8059 @@
+{
+  "projectId": "demara_fake_surgeon_1920x960_25fps",
+  "fps": 25,
+  "sampleRate": 48000,
+  "totalFrames": 12388,
+  "totalSamples": 23784960,
+  "durationSec": 495.52,
+  "wordCount": 1329,
+  "pockets": [
+    {
+      "id": "pocket_1_scalpel",
+      "startSec": 29.275,
+      "endSec": 31.675,
+      "durSec": 2.4,
+      "label": "Cold open reveal pause"
+    },
+    {
+      "id": "pocket_2_days",
+      "startSec": 132.15,
+      "endSec": 134.15,
+      "durSec": 2.0,
+      "label": "Recruiting speed pause"
+    },
+    {
+      "id": "pocket_3_pulled",
+      "startSec": 201.75,
+      "endSec": 203.65,
+      "durSec": 1.9,
+      "label": "Tooth extraction climax pause"
+    },
+    {
+      "id": "pocket_4_table",
+      "startSec": 273.9,
+      "endSec": 276.5,
+      "durSec": 2.6,
+      "label": "16 surgeries pre-climax breath"
+    },
+    {
+      "id": "pocket_5_admitted",
+      "startSec": 350.1,
+      "endSec": 352.3,
+      "durSec": 2.2,
+      "label": "Court-martial twist breath"
+    },
+    {
+      "id": "pocket_6_threewords",
+      "startSec": 471.725,
+      "endSec": 474.525,
+      "durSec": 2.8,
+      "label": "Rascality quote pause"
+    }
+  ],
+  "acts": {
+    "cold_open": [
+      0.0,
+      36.68
+    ],
+    "part1_no_degree": [
+      36.68,
+      149.08
+    ],
+    "ch1_the_tooth": [
+      149.08,
+      215.2
+    ],
+    "ch2_surgeries": [
+      215.2,
+      298.98
+    ],
+    "ch3_newspaper": [
+      298.98,
+      388.4
+    ],
+    "the_guard": [
+      388.4,
+      446.24
+    ],
+    "finale_rascality": [
+      446.24,
+      495.52
+    ]
+  },
+  "words": [
+    {
+      "word": "Autumn",
+      "start": 0.0,
+      "end": 0.32,
+      "segId": 0
+    },
+    {
+      "word": "1951.",
+      "start": 0.32,
+      "end": 1.34,
+      "segId": 0
+    },
+    {
+      "word": "Off",
+      "start": 2.36,
+      "end": 2.4,
+      "segId": 0
+    },
+    {
+      "word": "the",
+      "start": 2.36,
+      "end": 2.48,
+      "segId": 0
+    },
+    {
+      "word": "frozen",
+      "start": 2.48,
+      "end": 2.78,
+      "segId": 0
+    },
+    {
+      "word": "coast",
+      "start": 2.78,
+      "end": 3.24,
+      "segId": 0
+    },
+    {
+      "word": "of",
+      "start": 3.24,
+      "end": 3.42,
+      "segId": 0
+    },
+    {
+      "word": "Korea.",
+      "start": 3.42,
+      "end": 3.6,
+      "segId": 0
+    },
+    {
+      "word": "A",
+      "start": 4.6,
+      "end": 4.66,
+      "segId": 0
+    },
+    {
+      "word": "battered",
+      "start": 4.66,
+      "end": 5.02,
+      "segId": 0
+    },
+    {
+      "word": "wooden",
+      "start": 5.02,
+      "end": 5.32,
+      "segId": 0
+    },
+    {
+      "word": "boat",
+      "start": 5.32,
+      "end": 5.62,
+      "segId": 0
+    },
+    {
+      "word": "slides",
+      "start": 5.62,
+      "end": 6.0,
+      "segId": 0
+    },
+    {
+      "word": "out",
+      "start": 6.0,
+      "end": 6.4,
+      "segId": 0
+    },
+    {
+      "word": "of",
+      "start": 6.4,
+      "end": 6.46,
+      "segId": 0
+    },
+    {
+      "word": "the",
+      "start": 6.46,
+      "end": 6.56,
+      "segId": 0
+    },
+    {
+      "word": "fog",
+      "start": 6.56,
+      "end": 6.8,
+      "segId": 0
+    },
+    {
+      "word": "and",
+      "start": 6.8,
+      "end": 7.22,
+      "segId": 0
+    },
+    {
+      "word": "bangs",
+      "start": 7.22,
+      "end": 7.72,
+      "segId": 0
+    },
+    {
+      "word": "against",
+      "start": 7.72,
+      "end": 7.86,
+      "segId": 0
+    },
+    {
+      "word": "the",
+      "start": 7.86,
+      "end": 8.06,
+      "segId": 0
+    },
+    {
+      "word": "hull",
+      "start": 8.06,
+      "end": 8.24,
+      "segId": 0
+    },
+    {
+      "word": "of",
+      "start": 8.24,
+      "end": 8.44,
+      "segId": 0
+    },
+    {
+      "word": "a",
+      "start": 8.44,
+      "end": 8.5,
+      "segId": 0
+    },
+    {
+      "word": "Canadian",
+      "start": 8.5,
+      "end": 8.72,
+      "segId": 0
+    },
+    {
+      "word": "warship,",
+      "start": 8.72,
+      "end": 9.38,
+      "segId": 0
+    },
+    {
+      "word": "HMCS",
+      "start": 9.68,
+      "end": 10.48,
+      "segId": 0
+    },
+    {
+      "word": "Cayuga.",
+      "start": 10.48,
+      "end": 10.94,
+      "segId": 0
+    },
+    {
+      "word": "Up",
+      "start": 11.68,
+      "end": 12.08,
+      "segId": 0
+    },
+    {
+      "word": "the",
+      "start": 12.08,
+      "end": 12.22,
+      "segId": 0
+    },
+    {
+      "word": "steel",
+      "start": 12.22,
+      "end": 12.42,
+      "segId": 0
+    },
+    {
+      "word": "ladder,",
+      "start": 12.42,
+      "end": 12.8,
+      "segId": 0
+    },
+    {
+      "word": "sailors",
+      "start": 13.14,
+      "end": 13.34,
+      "segId": 0
+    },
+    {
+      "word": "drag",
+      "start": 13.34,
+      "end": 13.76,
+      "segId": 0
+    },
+    {
+      "word": "between",
+      "start": 13.76,
+      "end": 14.08,
+      "segId": 0
+    },
+    {
+      "word": "16",
+      "start": 14.08,
+      "end": 14.58,
+      "segId": 0
+    },
+    {
+      "word": "and",
+      "start": 14.58,
+      "end": 14.98,
+      "segId": 0
+    },
+    {
+      "word": "19",
+      "start": 14.98,
+      "end": 15.5,
+      "segId": 0
+    },
+    {
+      "word": "bleeding",
+      "start": 15.5,
+      "end": 15.98,
+      "segId": 0
+    },
+    {
+      "word": "men,",
+      "start": 15.98,
+      "end": 16.42,
+      "segId": 0
+    },
+    {
+      "word": "shrapnel,",
+      "start": 16.88,
+      "end": 17.36,
+      "segId": 0
+    },
+    {
+      "word": "torn",
+      "start": 17.8,
+      "end": 18.04,
+      "segId": 0
+    },
+    {
+      "word": "chests,",
+      "start": 18.04,
+      "end": 18.48,
+      "segId": 0
+    },
+    {
+      "word": "one",
+      "start": 18.96,
+      "end": 19.18,
+      "segId": 0
+    },
+    {
+      "word": "bullet",
+      "start": 19.18,
+      "end": 19.54,
+      "segId": 0
+    },
+    {
+      "word": "parked",
+      "start": 19.54,
+      "end": 19.8,
+      "segId": 0
+    },
+    {
+      "word": "inches",
+      "start": 19.8,
+      "end": 20.2,
+      "segId": 0
+    },
+    {
+      "word": "from",
+      "start": 20.2,
+      "end": 20.58,
+      "segId": 0
+    },
+    {
+      "word": "a",
+      "start": 20.58,
+      "end": 20.66,
+      "segId": 0
+    },
+    {
+      "word": "man's",
+      "start": 20.66,
+      "end": 20.96,
+      "segId": 0
+    },
+    {
+      "word": "heart.",
+      "start": 20.96,
+      "end": 21.16,
+      "segId": 0
+    },
+    {
+      "word": "The",
+      "start": 21.98,
+      "end": 22.1,
+      "segId": 0
+    },
+    {
+      "word": "ship's",
+      "start": 22.1,
+      "end": 22.4,
+      "segId": 0
+    },
+    {
+      "word": "only",
+      "start": 22.4,
+      "end": 22.66,
+      "segId": 0
+    },
+    {
+      "word": "surgeon",
+      "start": 22.66,
+      "end": 23.06,
+      "segId": 0
+    },
+    {
+      "word": "locks",
+      "start": 23.06,
+      "end": 23.38,
+      "segId": 0
+    },
+    {
+      "word": "his",
+      "start": 23.38,
+      "end": 23.6,
+      "segId": 0
+    },
+    {
+      "word": "cabin",
+      "start": 23.6,
+      "end": 23.86,
+      "segId": 0
+    },
+    {
+      "word": "door,",
+      "start": 23.86,
+      "end": 24.16,
+      "segId": 0
+    },
+    {
+      "word": "flips",
+      "start": 24.62,
+      "end": 24.82,
+      "segId": 0
+    },
+    {
+      "word": "open",
+      "start": 24.82,
+      "end": 25.12,
+      "segId": 0
+    },
+    {
+      "word": "a",
+      "start": 25.12,
+      "end": 25.28,
+      "segId": 0
+    },
+    {
+      "word": "thick",
+      "start": 25.28,
+      "end": 25.52,
+      "segId": 0
+    },
+    {
+      "word": "grey",
+      "start": 25.52,
+      "end": 25.8,
+      "segId": 0
+    },
+    {
+      "word": "textbook,",
+      "start": 25.8,
+      "end": 26.18,
+      "segId": 0
+    },
+    {
+      "word": "and",
+      "start": 26.68,
+      "end": 26.84,
+      "segId": 0
+    },
+    {
+      "word": "starts",
+      "start": 26.84,
+      "end": 27.02,
+      "segId": 0
+    },
+    {
+      "word": "reading",
+      "start": 27.02,
+      "end": 27.34,
+      "segId": 0
+    },
+    {
+      "word": "how",
+      "start": 27.34,
+      "end": 27.72,
+      "segId": 0
+    },
+    {
+      "word": "to",
+      "start": 27.72,
+      "end": 27.84,
+      "segId": 0
+    },
+    {
+      "word": "save",
+      "start": 27.84,
+      "end": 28.14,
+      "segId": 0
+    },
+    {
+      "word": "a",
+      "start": 28.14,
+      "end": 28.3,
+      "segId": 0
+    },
+    {
+      "word": "human",
+      "start": 28.3,
+      "end": 28.54,
+      "segId": 0
+    },
+    {
+      "word": "life.",
+      "start": 28.54,
+      "end": 28.84,
+      "segId": 0
+    },
+    {
+      "word": "Because",
+      "start": 31.95,
+      "end": 32.06,
+      "segId": 1
+    },
+    {
+      "word": "the",
+      "start": 32.0,
+      "end": 32.2,
+      "segId": 1
+    },
+    {
+      "word": "man",
+      "start": 32.2,
+      "end": 32.36,
+      "segId": 1
+    },
+    {
+      "word": "holding",
+      "start": 32.36,
+      "end": 32.66,
+      "segId": 1
+    },
+    {
+      "word": "the",
+      "start": 32.66,
+      "end": 32.84,
+      "segId": 1
+    },
+    {
+      "word": "scalpel",
+      "start": 32.84,
+      "end": 33.28,
+      "segId": 1
+    },
+    {
+      "word": "had",
+      "start": 33.28,
+      "end": 33.66,
+      "segId": 1
+    },
+    {
+      "word": "never",
+      "start": 33.66,
+      "end": 33.9,
+      "segId": 1
+    },
+    {
+      "word": "spent",
+      "start": 33.9,
+      "end": 34.26,
+      "segId": 1
+    },
+    {
+      "word": "a",
+      "start": 34.26,
+      "end": 34.44,
+      "segId": 1
+    },
+    {
+      "word": "single",
+      "start": 34.44,
+      "end": 34.7,
+      "segId": 1
+    },
+    {
+      "word": "day",
+      "start": 34.7,
+      "end": 35.18,
+      "segId": 1
+    },
+    {
+      "word": "in",
+      "start": 35.18,
+      "end": 35.32,
+      "segId": 1
+    },
+    {
+      "word": "medical",
+      "start": 35.32,
+      "end": 35.5,
+      "segId": 1
+    },
+    {
+      "word": "school.",
+      "start": 35.5,
+      "end": 35.88,
+      "segId": 1
+    },
+    {
+      "word": "So,",
+      "start": 36.68,
+      "end": 36.88,
+      "segId": 1
+    },
+    {
+      "word": "how",
+      "start": 36.94,
+      "end": 37.02,
+      "segId": 1
+    },
+    {
+      "word": "does",
+      "start": 37.02,
+      "end": 37.16,
+      "segId": 1
+    },
+    {
+      "word": "a",
+      "start": 37.16,
+      "end": 37.24,
+      "segId": 1
+    },
+    {
+      "word": "high-school",
+      "start": 37.24,
+      "end": 37.64,
+      "segId": 1
+    },
+    {
+      "word": "dropout",
+      "start": 37.64,
+      "end": 38.22,
+      "segId": 1
+    },
+    {
+      "word": "end",
+      "start": 38.22,
+      "end": 38.56,
+      "segId": 1
+    },
+    {
+      "word": "up",
+      "start": 38.56,
+      "end": 38.72,
+      "segId": 1
+    },
+    {
+      "word": "on",
+      "start": 38.72,
+      "end": 38.86,
+      "segId": 1
+    },
+    {
+      "word": "a",
+      "start": 38.86,
+      "end": 38.92,
+      "segId": 1
+    },
+    {
+      "word": "warship",
+      "start": 38.92,
+      "end": 39.44,
+      "segId": 1
+    },
+    {
+      "word": "in",
+      "start": 39.44,
+      "end": 39.62,
+      "segId": 1
+    },
+    {
+      "word": "the",
+      "start": 39.62,
+      "end": 39.7,
+      "segId": 1
+    },
+    {
+      "word": "middle",
+      "start": 39.7,
+      "end": 40.02,
+      "segId": 1
+    },
+    {
+      "word": "of",
+      "start": 40.02,
+      "end": 40.14,
+      "segId": 1
+    },
+    {
+      "word": "a",
+      "start": 40.14,
+      "end": 40.22,
+      "segId": 1
+    },
+    {
+      "word": "war",
+      "start": 40.22,
+      "end": 40.4,
+      "segId": 1
+    },
+    {
+      "word": "zone,",
+      "start": 40.4,
+      "end": 40.7,
+      "segId": 1
+    },
+    {
+      "word": "legally",
+      "start": 40.98,
+      "end": 41.3,
+      "segId": 1
+    },
+    {
+      "word": "cleared",
+      "start": 41.3,
+      "end": 41.82,
+      "segId": 1
+    },
+    {
+      "word": "to",
+      "start": 41.82,
+      "end": 41.98,
+      "segId": 1
+    },
+    {
+      "word": "cut",
+      "start": 41.98,
+      "end": 42.18,
+      "segId": 1
+    },
+    {
+      "word": "open",
+      "start": 42.18,
+      "end": 42.44,
+      "segId": 1
+    },
+    {
+      "word": "human",
+      "start": 42.44,
+      "end": 42.64,
+      "segId": 1
+    },
+    {
+      "word": "bodies",
+      "start": 42.64,
+      "end": 43.08,
+      "segId": 1
+    },
+    {
+      "word": "without",
+      "start": 43.08,
+      "end": 43.54,
+      "segId": 1
+    },
+    {
+      "word": "a",
+      "start": 43.54,
+      "end": 43.72,
+      "segId": 1
+    },
+    {
+      "word": "single",
+      "start": 43.72,
+      "end": 44.02,
+      "segId": 1
+    },
+    {
+      "word": "person",
+      "start": 44.02,
+      "end": 44.56,
+      "segId": 1
+    },
+    {
+      "word": "checking",
+      "start": 44.56,
+      "end": 44.76,
+      "segId": 1
+    },
+    {
+      "word": "his",
+      "start": 44.76,
+      "end": 45.06,
+      "segId": 1
+    },
+    {
+      "word": "name?",
+      "start": 45.06,
+      "end": 45.26,
+      "segId": 1
+    },
+    {
+      "word": "The",
+      "start": 46.08,
+      "end": 46.16,
+      "segId": 1
+    },
+    {
+      "word": "story",
+      "start": 46.16,
+      "end": 46.4,
+      "segId": 1
+    },
+    {
+      "word": "starts",
+      "start": 46.4,
+      "end": 46.74,
+      "segId": 1
+    },
+    {
+      "word": "in",
+      "start": 46.74,
+      "end": 47.02,
+      "segId": 1
+    },
+    {
+      "word": "Lawrence,",
+      "start": 47.02,
+      "end": 47.28,
+      "segId": 1
+    },
+    {
+      "word": "Massachusetts,",
+      "start": 47.52,
+      "end": 47.86,
+      "segId": 1
+    },
+    {
+      "word": "on",
+      "start": 48.42,
+      "end": 48.46,
+      "segId": 1
+    },
+    {
+      "word": "December",
+      "start": 48.44,
+      "end": 48.56,
+      "segId": 1
+    },
+    {
+      "word": "21st,",
+      "start": 48.56,
+      "end": 49.5,
+      "segId": 1
+    },
+    {
+      "word": "1921.",
+      "start": 49.72,
+      "end": 50.24,
+      "segId": 1
+    },
+    {
+      "word": "Ferdinand",
+      "start": 51.16,
+      "end": 51.62,
+      "segId": 1
+    },
+    {
+      "word": "Waldo",
+      "start": 51.62,
+      "end": 52.22,
+      "segId": 1
+    },
+    {
+      "word": "Demara",
+      "start": 52.22,
+      "end": 52.54,
+      "segId": 1
+    },
+    {
+      "word": "Jr.",
+      "start": 52.54,
+      "end": 52.9,
+      "segId": 1
+    },
+    {
+      "word": "wasn't",
+      "start": 53.22,
+      "end": 53.42,
+      "segId": 1
+    },
+    {
+      "word": "trying",
+      "start": 53.42,
+      "end": 53.64,
+      "segId": 1
+    },
+    {
+      "word": "to",
+      "start": 53.64,
+      "end": 53.82,
+      "segId": 1
+    },
+    {
+      "word": "get",
+      "start": 53.82,
+      "end": 53.96,
+      "segId": 1
+    },
+    {
+      "word": "rich.",
+      "start": 53.96,
+      "end": 54.2,
+      "segId": 1
+    },
+    {
+      "word": "That's",
+      "start": 54.78,
+      "end": 54.84,
+      "segId": 1
+    },
+    {
+      "word": "the",
+      "start": 54.84,
+      "end": 54.96,
+      "segId": 1
+    },
+    {
+      "word": "first",
+      "start": 54.96,
+      "end": 55.24,
+      "segId": 1
+    },
+    {
+      "word": "weird",
+      "start": 55.24,
+      "end": 55.46,
+      "segId": 1
+    },
+    {
+      "word": "thing",
+      "start": 55.46,
+      "end": 55.7,
+      "segId": 1
+    },
+    {
+      "word": "about",
+      "start": 55.7,
+      "end": 55.94,
+      "segId": 1
+    },
+    {
+      "word": "him.",
+      "start": 55.94,
+      "end": 56.1,
+      "segId": 1
+    },
+    {
+      "word": "He",
+      "start": 56.4,
+      "end": 56.62,
+      "segId": 1001
+    },
+    {
+      "word": "didn't",
+      "start": 56.62,
+      "end": 56.78,
+      "segId": 1001
+    },
+    {
+      "word": "want",
+      "start": 56.78,
+      "end": 56.9,
+      "segId": 1001
+    },
+    {
+      "word": "a",
+      "start": 56.9,
+      "end": 57.0,
+      "segId": 1001
+    },
+    {
+      "word": "vault",
+      "start": 57.0,
+      "end": 57.28,
+      "segId": 1001
+    },
+    {
+      "word": "full",
+      "start": 57.28,
+      "end": 57.5,
+      "segId": 1001
+    },
+    {
+      "word": "of",
+      "start": 57.5,
+      "end": 57.62,
+      "segId": 1001
+    },
+    {
+      "word": "gold,",
+      "start": 57.62,
+      "end": 57.86,
+      "segId": 1001
+    },
+    {
+      "word": "he",
+      "start": 58.38,
+      "end": 58.5,
+      "segId": 1001
+    },
+    {
+      "word": "wanted",
+      "start": 58.5,
+      "end": 58.7,
+      "segId": 1001
+    },
+    {
+      "word": "to",
+      "start": 58.7,
+      "end": 58.86,
+      "segId": 1001
+    },
+    {
+      "word": "be",
+      "start": 58.86,
+      "end": 59.12,
+      "segId": 1001
+    },
+    {
+      "word": "somebody,",
+      "start": 59.12,
+      "end": 59.54,
+      "segId": 1001
+    },
+    {
+      "word": "fast,",
+      "start": 59.98,
+      "end": 60.28,
+      "segId": 1001
+    },
+    {
+      "word": "without",
+      "start": 60.72,
+      "end": 60.88,
+      "segId": 1001
+    },
+    {
+      "word": "waiting",
+      "start": 60.88,
+      "end": 61.26,
+      "segId": 1001
+    },
+    {
+      "word": "10",
+      "start": 61.26,
+      "end": 61.54,
+      "segId": 1001
+    },
+    {
+      "word": "years",
+      "start": 61.54,
+      "end": 61.84,
+      "segId": 1001
+    },
+    {
+      "word": "for",
+      "start": 61.84,
+      "end": 62.06,
+      "segId": 1001
+    },
+    {
+      "word": "the",
+      "start": 62.06,
+      "end": 62.14,
+      "segId": 1001
+    },
+    {
+      "word": "diploma.",
+      "start": 62.14,
+      "end": 62.34,
+      "segId": 1001
+    },
+    {
+      "word": "By",
+      "start": 63.24,
+      "end": 63.32,
+      "segId": 1001
+    },
+    {
+      "word": "his",
+      "start": 63.32,
+      "end": 63.44,
+      "segId": 1001
+    },
+    {
+      "word": "late",
+      "start": 63.44,
+      "end": 63.6,
+      "segId": 1001
+    },
+    {
+      "word": "20s,",
+      "start": 63.6,
+      "end": 64.18,
+      "segId": 1001
+    },
+    {
+      "word": "Demara",
+      "start": 64.3,
+      "end": 64.62,
+      "segId": 1001
+    },
+    {
+      "word": "had",
+      "start": 64.62,
+      "end": 64.84,
+      "segId": 1001
+    },
+    {
+      "word": "already",
+      "start": 64.86,
+      "end": 65.2,
+      "segId": 2
+    },
+    {
+      "word": "abandoned",
+      "start": 65.2,
+      "end": 65.54,
+      "segId": 2
+    },
+    {
+      "word": "the",
+      "start": 65.54,
+      "end": 65.86,
+      "segId": 2
+    },
+    {
+      "word": "U.S.",
+      "start": 65.86,
+      "end": 66.14,
+      "segId": 2
+    },
+    {
+      "word": "Army,",
+      "start": 66.28,
+      "end": 66.44,
+      "segId": 2
+    },
+    {
+      "word": "disappeared",
+      "start": 66.74,
+      "end": 67.02,
+      "segId": 2
+    },
+    {
+      "word": "into",
+      "start": 67.02,
+      "end": 67.4,
+      "segId": 2
+    },
+    {
+      "word": "monasteries,",
+      "start": 67.4,
+      "end": 68.12,
+      "segId": 2
+    },
+    {
+      "word": "and",
+      "start": 68.32,
+      "end": 68.5,
+      "segId": 2
+    },
+    {
+      "word": "walked",
+      "start": 68.5,
+      "end": 68.68,
+      "segId": 2
+    },
+    {
+      "word": "straight",
+      "start": 68.68,
+      "end": 69.12,
+      "segId": 2
+    },
+    {
+      "word": "into",
+      "start": 69.12,
+      "end": 69.38,
+      "segId": 2
+    },
+    {
+      "word": "St.",
+      "start": 69.38,
+      "end": 69.6,
+      "segId": 2
+    },
+    {
+      "word": "Martin's",
+      "start": 69.76,
+      "end": 70.04,
+      "segId": 2
+    },
+    {
+      "word": "College",
+      "start": 70.04,
+      "end": 70.28,
+      "segId": 2
+    },
+    {
+      "word": "in",
+      "start": 70.28,
+      "end": 70.48,
+      "segId": 2
+    },
+    {
+      "word": "Washington",
+      "start": 70.48,
+      "end": 70.94,
+      "segId": 2
+    },
+    {
+      "word": "as",
+      "start": 70.94,
+      "end": 71.28,
+      "segId": 2
+    },
+    {
+      "word": "a",
+      "start": 71.28,
+      "end": 71.36,
+      "segId": 2
+    },
+    {
+      "word": "psychology",
+      "start": 71.36,
+      "end": 71.66,
+      "segId": 2
+    },
+    {
+      "word": "instructor,",
+      "start": 71.66,
+      "end": 72.24,
+      "segId": 2
+    },
+    {
+      "word": "borrowing",
+      "start": 72.78,
+      "end": 73.14,
+      "segId": 2
+    },
+    {
+      "word": "the",
+      "start": 73.14,
+      "end": 73.32,
+      "segId": 2
+    },
+    {
+      "word": "credentials",
+      "start": 73.32,
+      "end": 73.62,
+      "segId": 2
+    },
+    {
+      "word": "of",
+      "start": 73.62,
+      "end": 73.94,
+      "segId": 2
+    },
+    {
+      "word": "a",
+      "start": 73.94,
+      "end": 74.0,
+      "segId": 2
+    },
+    {
+      "word": "real",
+      "start": 74.0,
+      "end": 74.22,
+      "segId": 2
+    },
+    {
+      "word": "scholar",
+      "start": 74.22,
+      "end": 74.6,
+      "segId": 2
+    },
+    {
+      "word": "named",
+      "start": 74.6,
+      "end": 75.08,
+      "segId": 2
+    },
+    {
+      "word": "Robert",
+      "start": 75.08,
+      "end": 75.42,
+      "segId": 2
+    },
+    {
+      "word": "Linton",
+      "start": 75.42,
+      "end": 75.84,
+      "segId": 2
+    },
+    {
+      "word": "French.",
+      "start": 75.84,
+      "end": 76.16,
+      "segId": 2
+    },
+    {
+      "word": "When",
+      "start": 76.82,
+      "end": 77.08,
+      "segId": 2
+    },
+    {
+      "word": "that",
+      "start": 77.08,
+      "end": 77.22,
+      "segId": 2
+    },
+    {
+      "word": "identity",
+      "start": 77.22,
+      "end": 77.56,
+      "segId": 2
+    },
+    {
+      "word": "finally",
+      "start": 77.56,
+      "end": 77.88,
+      "segId": 2
+    },
+    {
+      "word": "got",
+      "start": 77.88,
+      "end": 78.16,
+      "segId": 2
+    },
+    {
+      "word": "too",
+      "start": 78.16,
+      "end": 78.36,
+      "segId": 2
+    },
+    {
+      "word": "hot,",
+      "start": 78.36,
+      "end": 78.58,
+      "segId": 2
+    },
+    {
+      "word": "he",
+      "start": 78.96,
+      "end": 79.02,
+      "segId": 2
+    },
+    {
+      "word": "moved",
+      "start": 79.02,
+      "end": 79.18,
+      "segId": 2
+    },
+    {
+      "word": "east",
+      "start": 79.18,
+      "end": 79.48,
+      "segId": 2
+    },
+    {
+      "word": "to",
+      "start": 79.48,
+      "end": 79.74,
+      "segId": 2
+    },
+    {
+      "word": "Maine",
+      "start": 79.74,
+      "end": 79.92,
+      "segId": 2
+    },
+    {
+      "word": "and",
+      "start": 79.92,
+      "end": 80.38,
+      "segId": 2
+    },
+    {
+      "word": "joined",
+      "start": 80.38,
+      "end": 80.58,
+      "segId": 2
+    },
+    {
+      "word": "a",
+      "start": 80.58,
+      "end": 80.7,
+      "segId": 2
+    },
+    {
+      "word": "Catholic",
+      "start": 80.7,
+      "end": 81.02,
+      "segId": 2
+    },
+    {
+      "word": "teaching",
+      "start": 81.02,
+      "end": 81.28,
+      "segId": 2
+    },
+    {
+      "word": "order,",
+      "start": 81.28,
+      "end": 81.68,
+      "segId": 2
+    },
+    {
+      "word": "the",
+      "start": 82.04,
+      "end": 82.12,
+      "segId": 2
+    },
+    {
+      "word": "brothers",
+      "start": 82.12,
+      "end": 82.42,
+      "segId": 2
+    },
+    {
+      "word": "of",
+      "start": 82.42,
+      "end": 82.66,
+      "segId": 2
+    },
+    {
+      "word": "Christian",
+      "start": 82.66,
+      "end": 82.86,
+      "segId": 2
+    },
+    {
+      "word": "instruction,",
+      "start": 82.86,
+      "end": 83.34,
+      "segId": 2
+    },
+    {
+      "word": "calling",
+      "start": 83.88,
+      "end": 84.18,
+      "segId": 2
+    },
+    {
+      "word": "himself",
+      "start": 84.18,
+      "end": 84.5,
+      "segId": 2
+    },
+    {
+      "word": "Brother",
+      "start": 84.5,
+      "end": 84.92,
+      "segId": 2
+    },
+    {
+      "word": "John",
+      "start": 84.92,
+      "end": 85.34,
+      "segId": 2
+    },
+    {
+      "word": "Payne.",
+      "start": 85.34,
+      "end": 85.68,
+      "segId": 2
+    },
+    {
+      "word": "He",
+      "start": 86.4,
+      "end": 86.48,
+      "segId": 1002
+    },
+    {
+      "word": "was",
+      "start": 86.48,
+      "end": 86.56,
+      "segId": 1002
+    },
+    {
+      "word": "so",
+      "start": 86.56,
+      "end": 86.82,
+      "segId": 1002
+    },
+    {
+      "word": "convincing,",
+      "start": 86.82,
+      "end": 87.2,
+      "segId": 1002
+    },
+    {
+      "word": "he",
+      "start": 87.68,
+      "end": 87.72000000000001,
+      "segId": 1002
+    },
+    {
+      "word": "helped",
+      "start": 87.7,
+      "end": 87.84,
+      "segId": 1002
+    },
+    {
+      "word": "found",
+      "start": 87.84,
+      "end": 88.1,
+      "segId": 1002
+    },
+    {
+      "word": "a",
+      "start": 88.1,
+      "end": 88.22,
+      "segId": 1002
+    },
+    {
+      "word": "college",
+      "start": 88.22,
+      "end": 88.58,
+      "segId": 1002
+    },
+    {
+      "word": "there.",
+      "start": 88.58,
+      "end": 88.84,
+      "segId": 1002
+    },
+    {
+      "word": "And",
+      "start": 89.48,
+      "end": 89.52000000000001,
+      "segId": 1002
+    },
+    {
+      "word": "in",
+      "start": 89.5,
+      "end": 89.6,
+      "segId": 1002
+    },
+    {
+      "word": "Maine,",
+      "start": 89.6,
+      "end": 89.82,
+      "segId": 1002
+    },
+    {
+      "word": "he",
+      "start": 90.22,
+      "end": 90.38,
+      "segId": 1002
+    },
+    {
+      "word": "met",
+      "start": 90.38,
+      "end": 90.5,
+      "segId": 1002
+    },
+    {
+      "word": "a",
+      "start": 90.5,
+      "end": 90.58,
+      "segId": 1002
+    },
+    {
+      "word": "quiet",
+      "start": 90.58,
+      "end": 90.94,
+      "segId": 1002
+    },
+    {
+      "word": "young",
+      "start": 90.94,
+      "end": 91.2,
+      "segId": 1002
+    },
+    {
+      "word": "Canadian",
+      "start": 91.2,
+      "end": 91.5,
+      "segId": 1002
+    },
+    {
+      "word": "doctor",
+      "start": 91.5,
+      "end": 91.98,
+      "segId": 1002
+    },
+    {
+      "word": "who",
+      "start": 91.98,
+      "end": 92.5,
+      "segId": 1002
+    },
+    {
+      "word": "had",
+      "start": 92.5,
+      "end": 92.58,
+      "segId": 1002
+    },
+    {
+      "word": "just",
+      "start": 92.58,
+      "end": 92.82,
+      "segId": 1002
+    },
+    {
+      "word": "returned",
+      "start": 92.82,
+      "end": 93.16,
+      "segId": 1002
+    },
+    {
+      "word": "from",
+      "start": 93.16,
+      "end": 93.36,
+      "segId": 1002
+    },
+    {
+      "word": "medical",
+      "start": 93.36,
+      "end": 93.56,
+      "segId": 1002
+    },
+    {
+      "word": "school",
+      "start": 93.56,
+      "end": 93.9,
+      "segId": 1002
+    },
+    {
+      "word": "in",
+      "start": 93.9,
+      "end": 94.08,
+      "segId": 1002
+    },
+    {
+      "word": "Europe.",
+      "start": 94.08,
+      "end": 94.28,
+      "segId": 1002
+    },
+    {
+      "word": "His",
+      "start": 94.9,
+      "end": 95.04,
+      "segId": 3
+    },
+    {
+      "word": "name",
+      "start": 95.04,
+      "end": 95.3,
+      "segId": 3
+    },
+    {
+      "word": "was",
+      "start": 95.3,
+      "end": 95.68,
+      "segId": 3
+    },
+    {
+      "word": "Dr.",
+      "start": 95.68,
+      "end": 95.9,
+      "segId": 3
+    },
+    {
+      "word": "Joseph",
+      "start": 96.28,
+      "end": 96.38,
+      "segId": 3
+    },
+    {
+      "word": "C.",
+      "start": 96.38,
+      "end": 96.7,
+      "segId": 3
+    },
+    {
+      "word": "Cyr.",
+      "start": 96.96,
+      "end": 97.18,
+      "segId": 3
+    },
+    {
+      "word": "Cyr",
+      "start": 97.64,
+      "end": 98.16,
+      "segId": 3
+    },
+    {
+      "word": "trusted",
+      "start": 98.16,
+      "end": 98.52,
+      "segId": 3
+    },
+    {
+      "word": "Brother",
+      "start": 98.52,
+      "end": 98.84,
+      "segId": 3
+    },
+    {
+      "word": "John.",
+      "start": 98.84,
+      "end": 99.1,
+      "segId": 3
+    },
+    {
+      "word": "He",
+      "start": 99.58,
+      "end": 99.74,
+      "segId": 3
+    },
+    {
+      "word": "talked",
+      "start": 99.74,
+      "end": 99.88,
+      "segId": 3
+    },
+    {
+      "word": "about",
+      "start": 99.88,
+      "end": 100.14,
+      "segId": 3
+    },
+    {
+      "word": "his",
+      "start": 100.14,
+      "end": 100.26,
+      "segId": 3
+    },
+    {
+      "word": "dream",
+      "start": 100.26,
+      "end": 100.56,
+      "segId": 3
+    },
+    {
+      "word": "of",
+      "start": 100.56,
+      "end": 100.78,
+      "segId": 3
+    },
+    {
+      "word": "practicing",
+      "start": 100.78,
+      "end": 101.08,
+      "segId": 3
+    },
+    {
+      "word": "medicine",
+      "start": 101.08,
+      "end": 101.56,
+      "segId": 3
+    },
+    {
+      "word": "in",
+      "start": 101.56,
+      "end": 101.8,
+      "segId": 3
+    },
+    {
+      "word": "Canada.",
+      "start": 101.8,
+      "end": 102.02,
+      "segId": 3
+    },
+    {
+      "word": "And",
+      "start": 102.62,
+      "end": 102.78,
+      "segId": 3
+    },
+    {
+      "word": "at",
+      "start": 102.78,
+      "end": 102.84,
+      "segId": 3
+    },
+    {
+      "word": "some",
+      "start": 102.84,
+      "end": 103.02,
+      "segId": 3
+    },
+    {
+      "word": "point,",
+      "start": 103.02,
+      "end": 103.3,
+      "segId": 3
+    },
+    {
+      "word": "Demara",
+      "start": 103.64,
+      "end": 103.92,
+      "segId": 3
+    },
+    {
+      "word": "got",
+      "start": 103.92,
+      "end": 104.16,
+      "segId": 3
+    },
+    {
+      "word": "his",
+      "start": 104.16,
+      "end": 104.28,
+      "segId": 3
+    },
+    {
+      "word": "hands",
+      "start": 104.28,
+      "end": 104.48,
+      "segId": 3
+    },
+    {
+      "word": "on",
+      "start": 104.48,
+      "end": 104.68,
+      "segId": 3
+    },
+    {
+      "word": "copies",
+      "start": 104.68,
+      "end": 104.94,
+      "segId": 3
+    },
+    {
+      "word": "of",
+      "start": 104.94,
+      "end": 105.2,
+      "segId": 3
+    },
+    {
+      "word": "Cyr's",
+      "start": 105.2,
+      "end": 105.54,
+      "segId": 3
+    },
+    {
+      "word": "degrees,",
+      "start": 105.54,
+      "end": 105.8,
+      "segId": 3
+    },
+    {
+      "word": "his",
+      "start": 106.34,
+      "end": 106.4,
+      "segId": 3
+    },
+    {
+      "word": "transcripts,",
+      "start": 106.4,
+      "end": 106.78,
+      "segId": 3
+    },
+    {
+      "word": "and",
+      "start": 107.26,
+      "end": 107.38,
+      "segId": 3
+    },
+    {
+      "word": "his",
+      "start": 107.38,
+      "end": 107.48,
+      "segId": 3
+    },
+    {
+      "word": "entire",
+      "start": 107.48,
+      "end": 107.82,
+      "segId": 3
+    },
+    {
+      "word": "life",
+      "start": 107.82,
+      "end": 108.26,
+      "segId": 3
+    },
+    {
+      "word": "story.",
+      "start": 108.26,
+      "end": 108.56,
+      "segId": 3
+    },
+    {
+      "word": "Then,",
+      "start": 109.26,
+      "end": 109.5,
+      "segId": 3
+    },
+    {
+      "word": "in",
+      "start": 109.76,
+      "end": 109.98,
+      "segId": 3
+    },
+    {
+      "word": "March",
+      "start": 109.98,
+      "end": 110.16,
+      "segId": 3
+    },
+    {
+      "word": "1951,",
+      "start": 110.16,
+      "end": 110.84,
+      "segId": 3
+    },
+    {
+      "word": "Demara",
+      "start": 111.58,
+      "end": 111.94,
+      "segId": 3
+    },
+    {
+      "word": "walked",
+      "start": 111.94,
+      "end": 112.24,
+      "segId": 3
+    },
+    {
+      "word": "across",
+      "start": 112.24,
+      "end": 112.56,
+      "segId": 3
+    },
+    {
+      "word": "the",
+      "start": 112.56,
+      "end": 112.8,
+      "segId": 3
+    },
+    {
+      "word": "border",
+      "start": 112.8,
+      "end": 113.02,
+      "segId": 3
+    },
+    {
+      "word": "into",
+      "start": 113.02,
+      "end": 113.3,
+      "segId": 3
+    },
+    {
+      "word": "Saint",
+      "start": 113.3,
+      "end": 113.56,
+      "segId": 3
+    },
+    {
+      "word": "John,",
+      "start": 113.58,
+      "end": 113.84,
+      "segId": 3
+    },
+    {
+      "word": "New",
+      "start": 114.0,
+      "end": 114.04,
+      "segId": 3
+    },
+    {
+      "word": "Brunswick,",
+      "start": 114.04,
+      "end": 114.3,
+      "segId": 3
+    },
+    {
+      "word": "stepped",
+      "start": 114.86,
+      "end": 115.02,
+      "segId": 3
+    },
+    {
+      "word": "into",
+      "start": 115.02,
+      "end": 115.32,
+      "segId": 3
+    },
+    {
+      "word": "a",
+      "start": 115.32,
+      "end": 115.46,
+      "segId": 3
+    },
+    {
+      "word": "Royal",
+      "start": 115.46,
+      "end": 115.64,
+      "segId": 3
+    },
+    {
+      "word": "Canadian",
+      "start": 115.64,
+      "end": 115.94,
+      "segId": 3
+    },
+    {
+      "word": "Navy",
+      "start": 115.94,
+      "end": 116.4,
+      "segId": 3
+    },
+    {
+      "word": "recruiting",
+      "start": 116.4,
+      "end": 116.7,
+      "segId": 3
+    },
+    {
+      "word": "office,",
+      "start": 116.7,
+      "end": 117.16,
+      "segId": 3
+    },
+    {
+      "word": "and",
+      "start": 117.6,
+      "end": 117.72,
+      "segId": 3
+    },
+    {
+      "word": "slid",
+      "start": 117.72,
+      "end": 117.98,
+      "segId": 3
+    },
+    {
+      "word": "a",
+      "start": 117.98,
+      "end": 118.1,
+      "segId": 3
+    },
+    {
+      "word": "stranger's",
+      "start": 118.1,
+      "end": 118.64,
+      "segId": 3
+    },
+    {
+      "word": "medical",
+      "start": 118.64,
+      "end": 118.88,
+      "segId": 3
+    },
+    {
+      "word": "papers",
+      "start": 118.88,
+      "end": 119.28,
+      "segId": 3
+    },
+    {
+      "word": "across",
+      "start": 119.28,
+      "end": 119.52,
+      "segId": 3
+    },
+    {
+      "word": "the",
+      "start": 119.52,
+      "end": 119.8,
+      "segId": 3
+    },
+    {
+      "word": "counter.",
+      "start": 119.8,
+      "end": 120.02,
+      "segId": 3
+    },
+    {
+      "word": "And",
+      "start": 120.02,
+      "end": 120.78,
+      "segId": 4
+    },
+    {
+      "word": "here's",
+      "start": 120.78,
+      "end": 121.06,
+      "segId": 4
+    },
+    {
+      "word": "the",
+      "start": 121.06,
+      "end": 121.14,
+      "segId": 4
+    },
+    {
+      "word": "timing",
+      "start": 121.14,
+      "end": 121.48,
+      "segId": 4
+    },
+    {
+      "word": "that",
+      "start": 121.48,
+      "end": 121.7,
+      "segId": 4
+    },
+    {
+      "word": "made",
+      "start": 121.7,
+      "end": 121.86,
+      "segId": 4
+    },
+    {
+      "word": "it",
+      "start": 121.86,
+      "end": 121.94,
+      "segId": 4
+    },
+    {
+      "word": "possible.",
+      "start": 121.94,
+      "end": 122.2,
+      "segId": 4
+    },
+    {
+      "word": "The",
+      "start": 122.96,
+      "end": 123.02,
+      "segId": 4
+    },
+    {
+      "word": "Korean",
+      "start": 123.02,
+      "end": 123.24,
+      "segId": 4
+    },
+    {
+      "word": "War",
+      "start": 123.24,
+      "end": 123.6,
+      "segId": 4
+    },
+    {
+      "word": "was",
+      "start": 123.6,
+      "end": 123.84,
+      "segId": 4
+    },
+    {
+      "word": "draining",
+      "start": 123.84,
+      "end": 124.24,
+      "segId": 4
+    },
+    {
+      "word": "the",
+      "start": 124.24,
+      "end": 124.52,
+      "segId": 4
+    },
+    {
+      "word": "military",
+      "start": 124.52,
+      "end": 124.78,
+      "segId": 4
+    },
+    {
+      "word": "of",
+      "start": 124.78,
+      "end": 125.1,
+      "segId": 4
+    },
+    {
+      "word": "doctors.",
+      "start": 125.1,
+      "end": 125.34,
+      "segId": 4
+    },
+    {
+      "word": "Desperate",
+      "start": 125.94,
+      "end": 126.38,
+      "segId": 4
+    },
+    {
+      "word": "recruiters",
+      "start": 126.38,
+      "end": 126.88,
+      "segId": 4
+    },
+    {
+      "word": "didn't",
+      "start": 126.88,
+      "end": 127.16,
+      "segId": 4
+    },
+    {
+      "word": "take",
+      "start": 127.16,
+      "end": 127.28,
+      "segId": 4
+    },
+    {
+      "word": "months",
+      "start": 127.28,
+      "end": 127.58,
+      "segId": 4
+    },
+    {
+      "word": "running",
+      "start": 127.58,
+      "end": 127.88,
+      "segId": 4
+    },
+    {
+      "word": "background",
+      "start": 127.88,
+      "end": 128.18,
+      "segId": 4
+    },
+    {
+      "word": "checks.",
+      "start": 128.18,
+      "end": 128.64,
+      "segId": 4
+    },
+    {
+      "word": "They",
+      "start": 129.16,
+      "end": 129.22,
+      "segId": 4
+    },
+    {
+      "word": "pushed",
+      "start": 129.22,
+      "end": 129.42,
+      "segId": 4
+    },
+    {
+      "word": "Dr.",
+      "start": 129.42,
+      "end": 129.7,
+      "segId": 4
+    },
+    {
+      "word": "Joseph",
+      "start": 129.92,
+      "end": 130.12,
+      "segId": 4
+    },
+    {
+      "word": "Cyr's",
+      "start": 130.12,
+      "end": 130.5,
+      "segId": 4
+    },
+    {
+      "word": "file",
+      "start": 130.5,
+      "end": 130.68,
+      "segId": 4
+    },
+    {
+      "word": "through",
+      "start": 130.68,
+      "end": 131.0,
+      "segId": 4
+    },
+    {
+      "word": "in",
+      "start": 131.0,
+      "end": 131.26,
+      "segId": 4
+    },
+    {
+      "word": "days.",
+      "start": 131.26,
+      "end": 131.62,
+      "segId": 4
+    },
+    {
+      "word": "Three",
+      "start": 134.3,
+      "end": 134.6,
+      "segId": 4
+    },
+    {
+      "word": "months",
+      "start": 134.6,
+      "end": 134.78,
+      "segId": 4
+    },
+    {
+      "word": "later,",
+      "start": 134.78,
+      "end": 135.12,
+      "segId": 4
+    },
+    {
+      "word": "on",
+      "start": 135.5,
+      "end": 135.54,
+      "segId": 4
+    },
+    {
+      "word": "June",
+      "start": 135.54,
+      "end": 135.74,
+      "segId": 4
+    },
+    {
+      "word": "15,",
+      "start": 135.74,
+      "end": 136.02,
+      "segId": 4
+    },
+    {
+      "word": "1951,",
+      "start": 137.12,
+      "end": 137.16,
+      "segId": 4
+    },
+    {
+      "word": "Ferdinand",
+      "start": 137.74,
+      "end": 138.1,
+      "segId": 4
+    },
+    {
+      "word": "Demara",
+      "start": 138.1,
+      "end": 138.62,
+      "segId": 4
+    },
+    {
+      "word": "walked",
+      "start": 138.62,
+      "end": 139.02,
+      "segId": 4
+    },
+    {
+      "word": "up",
+      "start": 139.02,
+      "end": 139.22,
+      "segId": 4
+    },
+    {
+      "word": "the",
+      "start": 139.22,
+      "end": 139.34,
+      "segId": 4
+    },
+    {
+      "word": "gangway",
+      "start": 139.34,
+      "end": 139.78,
+      "segId": 4
+    },
+    {
+      "word": "of",
+      "start": 139.78,
+      "end": 139.92,
+      "segId": 4
+    },
+    {
+      "word": "HMCS",
+      "start": 139.92,
+      "end": 140.64,
+      "segId": 4
+    },
+    {
+      "word": "Cayuga",
+      "start": 140.64,
+      "end": 141.1,
+      "segId": 4
+    },
+    {
+      "word": "as",
+      "start": 141.1,
+      "end": 141.56,
+      "segId": 4
+    },
+    {
+      "word": "an",
+      "start": 141.56,
+      "end": 141.62,
+      "segId": 4
+    },
+    {
+      "word": "official",
+      "start": 141.62,
+      "end": 141.92,
+      "segId": 4
+    },
+    {
+      "word": "Surgeon-Lieutenant.",
+      "start": 141.92,
+      "end": 142.72,
+      "segId": 4
+    },
+    {
+      "word": "And",
+      "start": 143.54,
+      "end": 143.58,
+      "segId": 4
+    },
+    {
+      "word": "the",
+      "start": 143.58,
+      "end": 143.66,
+      "segId": 4
+    },
+    {
+      "word": "first",
+      "start": 143.66,
+      "end": 143.86,
+      "segId": 4
+    },
+    {
+      "word": "man",
+      "start": 143.86,
+      "end": 144.16,
+      "segId": 4
+    },
+    {
+      "word": "who",
+      "start": 144.16,
+      "end": 144.32,
+      "segId": 4
+    },
+    {
+      "word": "was",
+      "start": 144.32,
+      "end": 144.4,
+      "segId": 4
+    },
+    {
+      "word": "going",
+      "start": 144.4,
+      "end": 144.56,
+      "segId": 4
+    },
+    {
+      "word": "to",
+      "start": 144.56,
+      "end": 144.68,
+      "segId": 4
+    },
+    {
+      "word": "test",
+      "start": 144.68,
+      "end": 144.9,
+      "segId": 4
+    },
+    {
+      "word": "whether",
+      "start": 144.9,
+      "end": 145.1,
+      "segId": 4
+    },
+    {
+      "word": "he",
+      "start": 145.1,
+      "end": 145.28,
+      "segId": 4
+    },
+    {
+      "word": "was",
+      "start": 145.28,
+      "end": 145.4,
+      "segId": 4
+    },
+    {
+      "word": "a",
+      "start": 145.4,
+      "end": 145.48,
+      "segId": 4
+    },
+    {
+      "word": "real",
+      "start": 145.48,
+      "end": 145.68,
+      "segId": 4
+    },
+    {
+      "word": "doctor",
+      "start": 145.68,
+      "end": 146.04,
+      "segId": 4
+    },
+    {
+      "word": "wasn't",
+      "start": 146.04,
+      "end": 146.84,
+      "segId": 4
+    },
+    {
+      "word": "a",
+      "start": 146.84,
+      "end": 146.92,
+      "segId": 4
+    },
+    {
+      "word": "sailor.",
+      "start": 146.92,
+      "end": 147.14,
+      "segId": 4
+    },
+    {
+      "word": "It",
+      "start": 147.62,
+      "end": 147.7,
+      "segId": 4
+    },
+    {
+      "word": "was",
+      "start": 147.7,
+      "end": 147.8,
+      "segId": 4
+    },
+    {
+      "word": "the",
+      "start": 147.8,
+      "end": 147.96,
+      "segId": 4
+    },
+    {
+      "word": "captain.",
+      "start": 147.96,
+      "end": 148.22,
+      "segId": 4
+    },
+    {
+      "word": "HMCS",
+      "start": 149.08,
+      "end": 149.58,
+      "segId": 4
+    },
+    {
+      "word": "Cayuga",
+      "start": 149.58,
+      "end": 150.16,
+      "segId": 4
+    },
+    {
+      "word": "sailed",
+      "start": 150.16,
+      "end": 150.54,
+      "segId": 4
+    },
+    {
+      "word": "for",
+      "start": 150.54,
+      "end": 150.78,
+      "segId": 4
+    },
+    {
+      "word": "Korea",
+      "start": 150.78,
+      "end": 150.96,
+      "segId": 4
+    },
+    {
+      "word": "on",
+      "start": 150.96,
+      "end": 151.4,
+      "segId": 4
+    },
+    {
+      "word": "June",
+      "start": 151.4,
+      "end": 151.64,
+      "segId": 4
+    },
+    {
+      "word": "18th.",
+      "start": 151.64,
+      "end": 152.0,
+      "segId": 4
+    },
+    {
+      "word": "Demara",
+      "start": 152.02,
+      "end": 153.1,
+      "segId": 5
+    },
+    {
+      "word": "had",
+      "start": 153.1,
+      "end": 153.36,
+      "segId": 5
+    },
+    {
+      "word": "one",
+      "start": 153.36,
+      "end": 153.66,
+      "segId": 5
+    },
+    {
+      "word": "secret",
+      "start": 153.66,
+      "end": 154.0,
+      "segId": 5
+    },
+    {
+      "word": "weapon.",
+      "start": 154.0,
+      "end": 154.34,
+      "segId": 5
+    },
+    {
+      "word": "He",
+      "start": 155.0,
+      "end": 155.1,
+      "segId": 5
+    },
+    {
+      "word": "didn't",
+      "start": 155.1,
+      "end": 155.48,
+      "segId": 5
+    },
+    {
+      "word": "act",
+      "start": 155.48,
+      "end": 155.64,
+      "segId": 5
+    },
+    {
+      "word": "nervous.",
+      "start": 155.64,
+      "end": 156.04,
+      "segId": 5
+    },
+    {
+      "word": "He",
+      "start": 156.72,
+      "end": 156.86,
+      "segId": 5
+    },
+    {
+      "word": "leaned",
+      "start": 156.86,
+      "end": 157.08,
+      "segId": 5
+    },
+    {
+      "word": "on",
+      "start": 157.08,
+      "end": 157.3,
+      "segId": 5
+    },
+    {
+      "word": "the",
+      "start": 157.3,
+      "end": 157.42,
+      "segId": 5
+    },
+    {
+      "word": "experienced",
+      "start": 157.42,
+      "end": 157.86,
+      "segId": 5
+    },
+    {
+      "word": "sick-berth",
+      "start": 157.86,
+      "end": 158.4,
+      "segId": 5
+    },
+    {
+      "word": "attendants",
+      "start": 158.4,
+      "end": 158.74,
+      "segId": 5
+    },
+    {
+      "word": "who",
+      "start": 158.74,
+      "end": 159.08,
+      "segId": 5
+    },
+    {
+      "word": "already",
+      "start": 159.08,
+      "end": 159.3,
+      "segId": 5
+    },
+    {
+      "word": "ran",
+      "start": 159.3,
+      "end": 159.66,
+      "segId": 5
+    },
+    {
+      "word": "the",
+      "start": 159.66,
+      "end": 159.82,
+      "segId": 5
+    },
+    {
+      "word": "infirmary",
+      "start": 159.82,
+      "end": 160.32,
+      "segId": 5
+    },
+    {
+      "word": "every",
+      "start": 160.32,
+      "end": 160.5,
+      "segId": 5
+    },
+    {
+      "word": "day,",
+      "start": 160.5,
+      "end": 160.88,
+      "segId": 5
+    },
+    {
+      "word": "stayed",
+      "start": 161.26,
+      "end": 161.56,
+      "segId": 5
+    },
+    {
+      "word": "calm,",
+      "start": 161.56,
+      "end": 161.9,
+      "segId": 5
+    },
+    {
+      "word": "read",
+      "start": 162.42,
+      "end": 162.48,
+      "segId": 5
+    },
+    {
+      "word": "constantly,",
+      "start": 162.48,
+      "end": 163.02,
+      "segId": 5
+    },
+    {
+      "word": "and",
+      "start": 163.56,
+      "end": 163.62,
+      "segId": 5
+    },
+    {
+      "word": "handed",
+      "start": 163.62,
+      "end": 163.84,
+      "segId": 5
+    },
+    {
+      "word": "out",
+      "start": 163.84,
+      "end": 164.06,
+      "segId": 5
+    },
+    {
+      "word": "generous",
+      "start": 164.06,
+      "end": 164.38,
+      "segId": 5
+    },
+    {
+      "word": "doses",
+      "start": 164.38,
+      "end": 165.0,
+      "segId": 5
+    },
+    {
+      "word": "of",
+      "start": 165.0,
+      "end": 165.12,
+      "segId": 5
+    },
+    {
+      "word": "penicillin.",
+      "start": 165.12,
+      "end": 165.58,
+      "segId": 5
+    },
+    {
+      "word": "Whenever",
+      "start": 166.18,
+      "end": 166.4,
+      "segId": 5
+    },
+    {
+      "word": "nobody",
+      "start": 166.4,
+      "end": 166.84,
+      "segId": 5
+    },
+    {
+      "word": "was",
+      "start": 166.84,
+      "end": 167.0,
+      "segId": 5
+    },
+    {
+      "word": "looking,",
+      "start": 167.0,
+      "end": 167.28,
+      "segId": 5
+    },
+    {
+      "word": "he",
+      "start": 167.66,
+      "end": 167.8,
+      "segId": 5
+    },
+    {
+      "word": "locked",
+      "start": 167.8,
+      "end": 168.02,
+      "segId": 5
+    },
+    {
+      "word": "his",
+      "start": 168.02,
+      "end": 168.26,
+      "segId": 5
+    },
+    {
+      "word": "cabin",
+      "start": 168.26,
+      "end": 168.52,
+      "segId": 5
+    },
+    {
+      "word": "door",
+      "start": 168.52,
+      "end": 168.8,
+      "segId": 5
+    },
+    {
+      "word": "and",
+      "start": 168.8,
+      "end": 169.16,
+      "segId": 5
+    },
+    {
+      "word": "memorized",
+      "start": 169.16,
+      "end": 169.74,
+      "segId": 5
+    },
+    {
+      "word": "textbooks",
+      "start": 169.74,
+      "end": 170.08,
+      "segId": 5
+    },
+    {
+      "word": "like",
+      "start": 170.08,
+      "end": 170.44,
+      "segId": 5
+    },
+    {
+      "word": "his",
+      "start": 170.44,
+      "end": 170.54,
+      "segId": 5
+    },
+    {
+      "word": "life",
+      "start": 170.54,
+      "end": 170.82,
+      "segId": 5
+    },
+    {
+      "word": "depended",
+      "start": 170.82,
+      "end": 171.04,
+      "segId": 5
+    },
+    {
+      "word": "on",
+      "start": 171.04,
+      "end": 171.58,
+      "segId": 5
+    },
+    {
+      "word": "it,",
+      "start": 171.58,
+      "end": 171.7,
+      "segId": 5
+    },
+    {
+      "word": "because",
+      "start": 172.0,
+      "end": 172.3,
+      "segId": 5
+    },
+    {
+      "word": "it",
+      "start": 172.3,
+      "end": 172.44,
+      "segId": 5
+    },
+    {
+      "word": "did.",
+      "start": 172.44,
+      "end": 172.68,
+      "segId": 5
+    },
+    {
+      "word": "Then,",
+      "start": 173.22,
+      "end": 173.74,
+      "segId": 6
+    },
+    {
+      "word": "Captain",
+      "start": 174.06,
+      "end": 174.28,
+      "segId": 6
+    },
+    {
+      "word": "James",
+      "start": 174.28,
+      "end": 174.6,
+      "segId": 6
+    },
+    {
+      "word": "Plomer",
+      "start": 174.6,
+      "end": 175.1,
+      "segId": 6
+    },
+    {
+      "word": "developed",
+      "start": 175.1,
+      "end": 175.42,
+      "segId": 6
+    },
+    {
+      "word": "an",
+      "start": 175.42,
+      "end": 175.66,
+      "segId": 6
+    },
+    {
+      "word": "agonizing,",
+      "start": 175.66,
+      "end": 176.36,
+      "segId": 6
+    },
+    {
+      "word": "infected",
+      "start": 176.36,
+      "end": 176.96,
+      "segId": 6
+    },
+    {
+      "word": "tooth.",
+      "start": 176.96,
+      "end": 177.28,
+      "segId": 6
+    },
+    {
+      "word": "There",
+      "start": 177.88,
+      "end": 177.98,
+      "segId": 6
+    },
+    {
+      "word": "was",
+      "start": 177.98,
+      "end": 178.06,
+      "segId": 6
+    },
+    {
+      "word": "no",
+      "start": 178.06,
+      "end": 178.22,
+      "segId": 6
+    },
+    {
+      "word": "dentist",
+      "start": 178.22,
+      "end": 178.52,
+      "segId": 6
+    },
+    {
+      "word": "on",
+      "start": 178.52,
+      "end": 178.76,
+      "segId": 6
+    },
+    {
+      "word": "board,",
+      "start": 178.76,
+      "end": 178.96,
+      "segId": 6
+    },
+    {
+      "word": "no",
+      "start": 179.4,
+      "end": 179.52,
+      "segId": 6
+    },
+    {
+      "word": "shore",
+      "start": 179.52,
+      "end": 179.72,
+      "segId": 6
+    },
+    {
+      "word": "clinic,",
+      "start": 179.72,
+      "end": 179.96,
+      "segId": 6
+    },
+    {
+      "word": "just",
+      "start": 180.46,
+      "end": 180.72,
+      "segId": 6
+    },
+    {
+      "word": "Dr.",
+      "start": 180.72,
+      "end": 181.18,
+      "segId": 6
+    },
+    {
+      "word": "Cyr.",
+      "start": 181.5,
+      "end": 181.66,
+      "segId": 6
+    },
+    {
+      "word": "The",
+      "start": 182.44,
+      "end": 182.5,
+      "segId": 7
+    },
+    {
+      "word": "night",
+      "start": 182.5,
+      "end": 182.68,
+      "segId": 7
+    },
+    {
+      "word": "before",
+      "start": 182.68,
+      "end": 182.86,
+      "segId": 7
+    },
+    {
+      "word": "the",
+      "start": 182.86,
+      "end": 183.1,
+      "segId": 7
+    },
+    {
+      "word": "extraction,",
+      "start": 183.1,
+      "end": 183.44,
+      "segId": 7
+    },
+    {
+      "word": "Demara",
+      "start": 183.96,
+      "end": 184.2,
+      "segId": 7
+    },
+    {
+      "word": "did",
+      "start": 184.2,
+      "end": 184.5,
+      "segId": 7
+    },
+    {
+      "word": "what",
+      "start": 184.5,
+      "end": 184.64,
+      "segId": 7
+    },
+    {
+      "word": "he",
+      "start": 184.64,
+      "end": 184.78,
+      "segId": 7
+    },
+    {
+      "word": "did",
+      "start": 184.78,
+      "end": 184.92,
+      "segId": 7
+    },
+    {
+      "word": "best.",
+      "start": 184.92,
+      "end": 185.22,
+      "segId": 7
+    },
+    {
+      "word": "He",
+      "start": 185.82,
+      "end": 185.88,
+      "segId": 7
+    },
+    {
+      "word": "locked",
+      "start": 185.88,
+      "end": 186.08,
+      "segId": 7
+    },
+    {
+      "word": "his",
+      "start": 186.08,
+      "end": 186.34,
+      "segId": 7
+    },
+    {
+      "word": "door,",
+      "start": 186.34,
+      "end": 186.56,
+      "segId": 7
+    },
+    {
+      "word": "cracked",
+      "start": 186.96,
+      "end": 187.12,
+      "segId": 7
+    },
+    {
+      "word": "open",
+      "start": 187.12,
+      "end": 187.46,
+      "segId": 7
+    },
+    {
+      "word": "a",
+      "start": 187.46,
+      "end": 187.58,
+      "segId": 7
+    },
+    {
+      "word": "dental",
+      "start": 187.58,
+      "end": 187.76,
+      "segId": 7
+    },
+    {
+      "word": "manual,",
+      "start": 187.76,
+      "end": 188.08,
+      "segId": 7
+    },
+    {
+      "word": "and",
+      "start": 188.56,
+      "end": 188.6,
+      "segId": 7
+    },
+    {
+      "word": "speed-read",
+      "start": 188.6,
+      "end": 189.24,
+      "segId": 7
+    },
+    {
+      "word": "the",
+      "start": 189.24,
+      "end": 189.44,
+      "segId": 7
+    },
+    {
+      "word": "exact",
+      "start": 189.44,
+      "end": 189.58,
+      "segId": 7
+    },
+    {
+      "word": "procedure.",
+      "start": 189.58,
+      "end": 190.22,
+      "segId": 7
+    },
+    {
+      "word": "The",
+      "start": 191.02,
+      "end": 191.1,
+      "segId": 8
+    },
+    {
+      "word": "next",
+      "start": 191.1,
+      "end": 191.22,
+      "segId": 8
+    },
+    {
+      "word": "morning,",
+      "start": 191.22,
+      "end": 191.54,
+      "segId": 8
+    },
+    {
+      "word": "standing",
+      "start": 191.76,
+      "end": 192.14,
+      "segId": 8
+    },
+    {
+      "word": "over",
+      "start": 192.14,
+      "end": 192.44,
+      "segId": 8
+    },
+    {
+      "word": "the",
+      "start": 192.44,
+      "end": 192.56,
+      "segId": 8
+    },
+    {
+      "word": "commanding",
+      "start": 192.56,
+      "end": 192.82,
+      "segId": 8
+    },
+    {
+      "word": "officer",
+      "start": 192.82,
+      "end": 193.3,
+      "segId": 8
+    },
+    {
+      "word": "of",
+      "start": 193.3,
+      "end": 193.56,
+      "segId": 8
+    },
+    {
+      "word": "a",
+      "start": 193.56,
+      "end": 193.64,
+      "segId": 8
+    },
+    {
+      "word": "Royal",
+      "start": 193.64,
+      "end": 193.9,
+      "segId": 8
+    },
+    {
+      "word": "Canadian",
+      "start": 193.9,
+      "end": 194.24,
+      "segId": 8
+    },
+    {
+      "word": "Navy",
+      "start": 194.24,
+      "end": 194.68,
+      "segId": 8
+    },
+    {
+      "word": "destroyer,",
+      "start": 194.68,
+      "end": 195.04,
+      "segId": 8
+    },
+    {
+      "word": "a",
+      "start": 195.68,
+      "end": 195.72,
+      "segId": 8
+    },
+    {
+      "word": "man",
+      "start": 195.72,
+      "end": 195.94,
+      "segId": 8
+    },
+    {
+      "word": "with",
+      "start": 195.94,
+      "end": 196.1,
+      "segId": 8
+    },
+    {
+      "word": "no",
+      "start": 196.1,
+      "end": 196.42,
+      "segId": 8
+    },
+    {
+      "word": "degree,",
+      "start": 196.42,
+      "end": 196.8,
+      "segId": 8
+    },
+    {
+      "word": "gripped",
+      "start": 197.3,
+      "end": 197.42,
+      "segId": 8
+    },
+    {
+      "word": "a",
+      "start": 197.42,
+      "end": 197.6,
+      "segId": 8
+    },
+    {
+      "word": "pair",
+      "start": 197.6,
+      "end": 197.78,
+      "segId": 8
+    },
+    {
+      "word": "of",
+      "start": 197.78,
+      "end": 197.88,
+      "segId": 8
+    },
+    {
+      "word": "pliers,",
+      "start": 197.88,
+      "end": 198.3,
+      "segId": 8
+    },
+    {
+      "word": "shot",
+      "start": 198.6,
+      "end": 198.86,
+      "segId": 8
+    },
+    {
+      "word": "up",
+      "start": 198.86,
+      "end": 199.04,
+      "segId": 8
+    },
+    {
+      "word": "the",
+      "start": 199.04,
+      "end": 199.16,
+      "segId": 8
+    },
+    {
+      "word": "captain's",
+      "start": 199.16,
+      "end": 199.56,
+      "segId": 8
+    },
+    {
+      "word": "gums",
+      "start": 199.56,
+      "end": 199.82,
+      "segId": 8
+    },
+    {
+      "word": "with",
+      "start": 199.82,
+      "end": 199.92,
+      "segId": 8
+    },
+    {
+      "word": "anesthetic,",
+      "start": 199.92,
+      "end": 200.32,
+      "segId": 8
+    },
+    {
+      "word": "and",
+      "start": 200.76,
+      "end": 200.94,
+      "segId": 8
+    },
+    {
+      "word": "pulled.",
+      "start": 200.94,
+      "end": 201.34,
+      "segId": 8
+    },
+    {
+      "word": "Clean",
+      "start": 203.88,
+      "end": 204.12,
+      "segId": 9
+    },
+    {
+      "word": "out.",
+      "start": 204.12,
+      "end": 204.46,
+      "segId": 9
+    },
+    {
+      "word": "Zero",
+      "start": 204.76,
+      "end": 205.18,
+      "segId": 9
+    },
+    {
+      "word": "complications.",
+      "start": 205.18,
+      "end": 205.54,
+      "segId": 9
+    },
+    {
+      "word": "Captain",
+      "start": 206.6,
+      "end": 206.92,
+      "segId": 9
+    },
+    {
+      "word": "Plomer",
+      "start": 206.92,
+      "end": 207.28,
+      "segId": 9
+    },
+    {
+      "word": "didn't",
+      "start": 207.28,
+      "end": 207.58,
+      "segId": 9
+    },
+    {
+      "word": "just",
+      "start": 207.58,
+      "end": 207.68,
+      "segId": 9
+    },
+    {
+      "word": "stop",
+      "start": 207.68,
+      "end": 207.94,
+      "segId": 9
+    },
+    {
+      "word": "suspecting",
+      "start": 207.94,
+      "end": 208.54,
+      "segId": 9
+    },
+    {
+      "word": "him.",
+      "start": 208.54,
+      "end": 208.64,
+      "segId": 9
+    },
+    {
+      "word": "He",
+      "start": 209.02,
+      "end": 209.08,
+      "segId": 9
+    },
+    {
+      "word": "became",
+      "start": 209.08,
+      "end": 209.32,
+      "segId": 9
+    },
+    {
+      "word": "Demara's",
+      "start": 209.32,
+      "end": 209.9,
+      "segId": 9
+    },
+    {
+      "word": "biggest",
+      "start": 209.9,
+      "end": 210.2,
+      "segId": 9
+    },
+    {
+      "word": "fan,",
+      "start": 210.2,
+      "end": 210.62,
+      "segId": 9
+    },
+    {
+      "word": "and",
+      "start": 211.2,
+      "end": 211.34,
+      "segId": 9
+    },
+    {
+      "word": "that",
+      "start": 211.34,
+      "end": 211.48,
+      "segId": 9
+    },
+    {
+      "word": "trust",
+      "start": 211.48,
+      "end": 211.76,
+      "segId": 9
+    },
+    {
+      "word": "was",
+      "start": 211.76,
+      "end": 212.22,
+      "segId": 9
+    },
+    {
+      "word": "about",
+      "start": 212.22,
+      "end": 212.44,
+      "segId": 9
+    },
+    {
+      "word": "to",
+      "start": 212.44,
+      "end": 212.62,
+      "segId": 9
+    },
+    {
+      "word": "face",
+      "start": 212.62,
+      "end": 212.84,
+      "segId": 9
+    },
+    {
+      "word": "something",
+      "start": 212.84,
+      "end": 213.12,
+      "segId": 9
+    },
+    {
+      "word": "far",
+      "start": 213.12,
+      "end": 213.54,
+      "segId": 9
+    },
+    {
+      "word": "worse",
+      "start": 213.54,
+      "end": 213.98,
+      "segId": 9
+    },
+    {
+      "word": "than",
+      "start": 213.98,
+      "end": 214.12,
+      "segId": 9
+    },
+    {
+      "word": "a",
+      "start": 214.12,
+      "end": 214.2,
+      "segId": 9
+    },
+    {
+      "word": "toothache.",
+      "start": 214.2,
+      "end": 214.6,
+      "segId": 9
+    },
+    {
+      "word": "Off",
+      "start": 215.2,
+      "end": 215.46,
+      "segId": 10
+    },
+    {
+      "word": "the",
+      "start": 215.46,
+      "end": 215.6,
+      "segId": 10
+    },
+    {
+      "word": "coast",
+      "start": 215.6,
+      "end": 215.78,
+      "segId": 10
+    },
+    {
+      "word": "of",
+      "start": 215.78,
+      "end": 215.94,
+      "segId": 10
+    },
+    {
+      "word": "Korea,",
+      "start": 215.94,
+      "end": 216.14,
+      "segId": 10
+    },
+    {
+      "word": "in",
+      "start": 216.48,
+      "end": 216.62,
+      "segId": 10
+    },
+    {
+      "word": "the",
+      "start": 216.62,
+      "end": 216.7,
+      "segId": 10
+    },
+    {
+      "word": "autumn",
+      "start": 216.7,
+      "end": 216.92,
+      "segId": 10
+    },
+    {
+      "word": "of",
+      "start": 216.92,
+      "end": 217.1,
+      "segId": 10
+    },
+    {
+      "word": "1951,",
+      "start": 217.1,
+      "end": 217.68,
+      "segId": 10
+    },
+    {
+      "word": "a",
+      "start": 218.34,
+      "end": 218.52,
+      "segId": 10
+    },
+    {
+      "word": "small",
+      "start": 218.52,
+      "end": 218.76,
+      "segId": 10
+    },
+    {
+      "word": "boat",
+      "start": 218.76,
+      "end": 219.08,
+      "segId": 10
+    },
+    {
+      "word": "carrying",
+      "start": 219.08,
+      "end": 219.48,
+      "segId": 10
+    },
+    {
+      "word": "wounded",
+      "start": 219.48,
+      "end": 219.78,
+      "segId": 10
+    },
+    {
+      "word": "South",
+      "start": 219.78,
+      "end": 220.14,
+      "segId": 10
+    },
+    {
+      "word": "Korean",
+      "start": 220.14,
+      "end": 220.5,
+      "segId": 10
+    },
+    {
+      "word": "guerrilla",
+      "start": 220.5,
+      "end": 220.88,
+      "segId": 10
+    },
+    {
+      "word": "fighters",
+      "start": 220.88,
+      "end": 221.22,
+      "segId": 10
+    },
+    {
+      "word": "pulled",
+      "start": 221.22,
+      "end": 221.64,
+      "segId": 10
+    },
+    {
+      "word": "straight",
+      "start": 221.64,
+      "end": 222.06,
+      "segId": 10
+    },
+    {
+      "word": "alongside",
+      "start": 222.06,
+      "end": 222.5,
+      "segId": 10
+    },
+    {
+      "word": "the",
+      "start": 222.5,
+      "end": 222.82,
+      "segId": 10
+    },
+    {
+      "word": "Cayuga.",
+      "start": 222.82,
+      "end": 223.16,
+      "segId": 10
+    },
+    {
+      "word": "Accounts",
+      "start": 223.84,
+      "end": 224.02,
+      "segId": 11
+    },
+    {
+      "word": "differ",
+      "start": 224.02,
+      "end": 224.36,
+      "segId": 11
+    },
+    {
+      "word": "slightly",
+      "start": 224.36,
+      "end": 224.78,
+      "segId": 11
+    },
+    {
+      "word": "on",
+      "start": 224.78,
+      "end": 225.02,
+      "segId": 11
+    },
+    {
+      "word": "the",
+      "start": 225.02,
+      "end": 225.16,
+      "segId": 11
+    },
+    {
+      "word": "exact",
+      "start": 225.16,
+      "end": 225.3,
+      "segId": 11
+    },
+    {
+      "word": "count.",
+      "start": 225.3,
+      "end": 225.78,
+      "segId": 11
+    },
+    {
+      "word": "Between",
+      "start": 226.26,
+      "end": 226.4,
+      "segId": 11
+    },
+    {
+      "word": "16",
+      "start": 226.4,
+      "end": 226.82,
+      "segId": 11
+    },
+    {
+      "word": "and",
+      "start": 226.82,
+      "end": 227.24,
+      "segId": 11
+    },
+    {
+      "word": "19",
+      "start": 227.24,
+      "end": 227.82,
+      "segId": 11
+    },
+    {
+      "word": "mangled",
+      "start": 227.82,
+      "end": 228.54,
+      "segId": 11
+    },
+    {
+      "word": "men",
+      "start": 228.54,
+      "end": 228.74,
+      "segId": 11
+    },
+    {
+      "word": "hauled",
+      "start": 228.74,
+      "end": 229.22,
+      "segId": 11
+    },
+    {
+      "word": "aboard",
+      "start": 229.22,
+      "end": 229.52,
+      "segId": 11
+    },
+    {
+      "word": "in",
+      "start": 229.52,
+      "end": 229.76,
+      "segId": 11
+    },
+    {
+      "word": "one",
+      "start": 229.76,
+      "end": 230.0,
+      "segId": 11
+    },
+    {
+      "word": "wave.",
+      "start": 230.0,
+      "end": 230.32,
+      "segId": 11
+    },
+    {
+      "word": "Bullet",
+      "start": 230.32,
+      "end": 231.14,
+      "segId": 12
+    },
+    {
+      "word": "holes,",
+      "start": 231.14,
+      "end": 231.44,
+      "segId": 12
+    },
+    {
+      "word": "shrapnel,",
+      "start": 231.8,
+      "end": 232.16,
+      "segId": 12
+    },
+    {
+      "word": "shredded",
+      "start": 232.58,
+      "end": 232.9,
+      "segId": 12
+    },
+    {
+      "word": "muscle.",
+      "start": 232.9,
+      "end": 233.2,
+      "segId": 12
+    },
+    {
+      "word": "If",
+      "start": 233.98,
+      "end": 234.06,
+      "segId": 12
+    },
+    {
+      "word": "Demara",
+      "start": 234.06,
+      "end": 234.34,
+      "segId": 12
+    },
+    {
+      "word": "confessed",
+      "start": 234.34,
+      "end": 234.66,
+      "segId": 12
+    },
+    {
+      "word": "right",
+      "start": 234.66,
+      "end": 235.08,
+      "segId": 12
+    },
+    {
+      "word": "there,",
+      "start": 235.08,
+      "end": 235.4,
+      "segId": 12
+    },
+    {
+      "word": "if",
+      "start": 235.76,
+      "end": 235.8,
+      "segId": 12
+    },
+    {
+      "word": "he",
+      "start": 235.8,
+      "end": 235.86,
+      "segId": 12
+    },
+    {
+      "word": "said,",
+      "start": 235.86,
+      "end": 236.04,
+      "segId": 12
+    },
+    {
+      "word": "wait,",
+      "start": 236.32,
+      "end": 236.42,
+      "segId": 12
+    },
+    {
+      "word": "I'm",
+      "start": 236.66,
+      "end": 236.78,
+      "segId": 12
+    },
+    {
+      "word": "not",
+      "start": 236.78,
+      "end": 236.88,
+      "segId": 12
+    },
+    {
+      "word": "a",
+      "start": 236.88,
+      "end": 236.98,
+      "segId": 12
+    },
+    {
+      "word": "doctor,",
+      "start": 236.98,
+      "end": 237.16,
+      "segId": 12
+    },
+    {
+      "word": "men",
+      "start": 237.82,
+      "end": 237.96,
+      "segId": 12
+    },
+    {
+      "word": "died",
+      "start": 237.96,
+      "end": 238.32,
+      "segId": 12
+    },
+    {
+      "word": "anyway,",
+      "start": 238.32,
+      "end": 238.62,
+      "segId": 12
+    },
+    {
+      "word": "and",
+      "start": 239.04,
+      "end": 239.12,
+      "segId": 12
+    },
+    {
+      "word": "he",
+      "start": 239.12,
+      "end": 239.22,
+      "segId": 12
+    },
+    {
+      "word": "went",
+      "start": 239.22,
+      "end": 239.34,
+      "segId": 12
+    },
+    {
+      "word": "straight",
+      "start": 239.34,
+      "end": 239.66,
+      "segId": 12
+    },
+    {
+      "word": "to",
+      "start": 239.66,
+      "end": 239.9,
+      "segId": 12
+    },
+    {
+      "word": "a",
+      "start": 239.9,
+      "end": 239.98,
+      "segId": 12
+    },
+    {
+      "word": "military",
+      "start": 239.98,
+      "end": 240.12,
+      "segId": 12
+    },
+    {
+      "word": "prison.",
+      "start": 240.12,
+      "end": 240.7,
+      "segId": 12
+    },
+    {
+      "word": "If",
+      "start": 241.28,
+      "end": 241.4,
+      "segId": 13
+    },
+    {
+      "word": "he",
+      "start": 241.4,
+      "end": 241.48,
+      "segId": 13
+    },
+    {
+      "word": "kept",
+      "start": 241.48,
+      "end": 241.64,
+      "segId": 13
+    },
+    {
+      "word": "lying,",
+      "start": 241.64,
+      "end": 241.92,
+      "segId": 13
+    },
+    {
+      "word": "he",
+      "start": 242.34,
+      "end": 242.54,
+      "segId": 13
+    },
+    {
+      "word": "had",
+      "start": 242.54,
+      "end": 242.64,
+      "segId": 13
+    },
+    {
+      "word": "to",
+      "start": 242.64,
+      "end": 242.74,
+      "segId": 13
+    },
+    {
+      "word": "actually",
+      "start": 242.74,
+      "end": 243.2,
+      "segId": 13
+    },
+    {
+      "word": "perform",
+      "start": 243.2,
+      "end": 243.56,
+      "segId": 13
+    },
+    {
+      "word": "wartime",
+      "start": 243.56,
+      "end": 243.9,
+      "segId": 13
+    },
+    {
+      "word": "trauma",
+      "start": 243.9,
+      "end": 244.46,
+      "segId": 13
+    },
+    {
+      "word": "surgery,",
+      "start": 244.46,
+      "end": 244.82,
+      "segId": 13
+    },
+    {
+      "word": "right",
+      "start": 244.82,
+      "end": 245.58,
+      "segId": 13
+    },
+    {
+      "word": "now.",
+      "start": 245.58,
+      "end": 245.92,
+      "segId": 13
+    },
+    {
+      "word": "First,",
+      "start": 246.68,
+      "end": 246.96,
+      "segId": 13
+    },
+    {
+      "word": "he",
+      "start": 247.22,
+      "end": 247.3,
+      "segId": 13
+    },
+    {
+      "word": "bought",
+      "start": 247.3,
+      "end": 247.46,
+      "segId": 13
+    },
+    {
+      "word": "himself",
+      "start": 247.46,
+      "end": 247.66,
+      "segId": 13
+    },
+    {
+      "word": "time.",
+      "start": 247.66,
+      "end": 248.0,
+      "segId": 13
+    },
+    {
+      "word": "He",
+      "start": 248.62,
+      "end": 248.74,
+      "segId": 14
+    },
+    {
+      "word": "ordered",
+      "start": 248.74,
+      "end": 248.94,
+      "segId": 14
+    },
+    {
+      "word": "his",
+      "start": 248.94,
+      "end": 249.14,
+      "segId": 14
+    },
+    {
+      "word": "sick-berth",
+      "start": 249.14,
+      "end": 249.5,
+      "segId": 14
+    },
+    {
+      "word": "attendants",
+      "start": 249.5,
+      "end": 249.78,
+      "segId": 14
+    },
+    {
+      "word": "to",
+      "start": 249.78,
+      "end": 250.14,
+      "segId": 14
+    },
+    {
+      "word": "clean",
+      "start": 250.14,
+      "end": 250.34,
+      "segId": 14
+    },
+    {
+      "word": "the",
+      "start": 250.34,
+      "end": 250.54,
+      "segId": 14
+    },
+    {
+      "word": "wounds",
+      "start": 250.54,
+      "end": 250.74,
+      "segId": 14
+    },
+    {
+      "word": "and",
+      "start": 250.74,
+      "end": 251.12,
+      "segId": 14
+    },
+    {
+      "word": "pump",
+      "start": 251.12,
+      "end": 251.34,
+      "segId": 14
+    },
+    {
+      "word": "the",
+      "start": 251.34,
+      "end": 251.56,
+      "segId": 14
+    },
+    {
+      "word": "men",
+      "start": 251.56,
+      "end": 251.72,
+      "segId": 14
+    },
+    {
+      "word": "full",
+      "start": 251.72,
+      "end": 252.02,
+      "segId": 14
+    },
+    {
+      "word": "of",
+      "start": 252.02,
+      "end": 252.16,
+      "segId": 14
+    },
+    {
+      "word": "penicillin,",
+      "start": 252.16,
+      "end": 252.66,
+      "segId": 14
+    },
+    {
+      "word": "staving",
+      "start": 253.1,
+      "end": 253.36,
+      "segId": 14
+    },
+    {
+      "word": "off",
+      "start": 253.36,
+      "end": 253.56,
+      "segId": 14
+    },
+    {
+      "word": "deadly",
+      "start": 253.56,
+      "end": 253.8,
+      "segId": 14
+    },
+    {
+      "word": "infection",
+      "start": 253.8,
+      "end": 254.4,
+      "segId": 14
+    },
+    {
+      "word": "while",
+      "start": 254.4,
+      "end": 254.68,
+      "segId": 14
+    },
+    {
+      "word": "he",
+      "start": 254.68,
+      "end": 254.8,
+      "segId": 14
+    },
+    {
+      "word": "bought",
+      "start": 254.8,
+      "end": 254.98,
+      "segId": 14
+    },
+    {
+      "word": "himself",
+      "start": 254.98,
+      "end": 255.28,
+      "segId": 14
+    },
+    {
+      "word": "minutes.",
+      "start": 255.28,
+      "end": 255.52,
+      "segId": 14
+    },
+    {
+      "word": "Then",
+      "start": 255.52,
+      "end": 256.3,
+      "segId": 15
+    },
+    {
+      "word": "he",
+      "start": 256.3,
+      "end": 256.92,
+      "segId": 15
+    },
+    {
+      "word": "stepped",
+      "start": 256.92,
+      "end": 257.14,
+      "segId": 15
+    },
+    {
+      "word": "back",
+      "start": 257.14,
+      "end": 257.4,
+      "segId": 15
+    },
+    {
+      "word": "into",
+      "start": 257.4,
+      "end": 257.58,
+      "segId": 15
+    },
+    {
+      "word": "his",
+      "start": 257.58,
+      "end": 257.74,
+      "segId": 15
+    },
+    {
+      "word": "cabin,",
+      "start": 257.74,
+      "end": 257.98,
+      "segId": 15
+    },
+    {
+      "word": "shut",
+      "start": 258.34,
+      "end": 258.56,
+      "segId": 15
+    },
+    {
+      "word": "the",
+      "start": 258.56,
+      "end": 258.72,
+      "segId": 15
+    },
+    {
+      "word": "door,",
+      "start": 258.72,
+      "end": 258.92,
+      "segId": 15
+    },
+    {
+      "word": "and",
+      "start": 259.32,
+      "end": 259.38,
+      "segId": 15
+    },
+    {
+      "word": "ripped",
+      "start": 259.38,
+      "end": 259.72,
+      "segId": 15
+    },
+    {
+      "word": "open",
+      "start": 259.72,
+      "end": 260.1,
+      "segId": 15
+    },
+    {
+      "word": "Taylor's",
+      "start": 260.1,
+      "end": 260.56,
+      "segId": 15
+    },
+    {
+      "word": "principles",
+      "start": 260.56,
+      "end": 260.9,
+      "segId": 15
+    },
+    {
+      "word": "and",
+      "start": 260.9,
+      "end": 261.16,
+      "segId": 15
+    },
+    {
+      "word": "practice",
+      "start": 261.16,
+      "end": 261.4,
+      "segId": 15
+    },
+    {
+      "word": "of",
+      "start": 261.4,
+      "end": 261.64,
+      "segId": 15
+    },
+    {
+      "word": "surgery.",
+      "start": 261.64,
+      "end": 261.84,
+      "segId": 15
+    },
+    {
+      "word": "He",
+      "start": 262.58,
+      "end": 262.7,
+      "segId": 16
+    },
+    {
+      "word": "read",
+      "start": 262.7,
+      "end": 262.86,
+      "segId": 16
+    },
+    {
+      "word": "the",
+      "start": 262.86,
+      "end": 263.0,
+      "segId": 16
+    },
+    {
+      "word": "chapter",
+      "start": 263.0,
+      "end": 263.22,
+      "segId": 16
+    },
+    {
+      "word": "on",
+      "start": 263.22,
+      "end": 263.46,
+      "segId": 16
+    },
+    {
+      "word": "chest",
+      "start": 263.46,
+      "end": 263.68,
+      "segId": 16
+    },
+    {
+      "word": "wounds.",
+      "start": 263.68,
+      "end": 263.98,
+      "segId": 16
+    },
+    {
+      "word": "He",
+      "start": 264.48,
+      "end": 264.54,
+      "segId": 16
+    },
+    {
+      "word": "studied",
+      "start": 264.54,
+      "end": 264.86,
+      "segId": 16
+    },
+    {
+      "word": "where",
+      "start": 264.86,
+      "end": 265.06,
+      "segId": 16
+    },
+    {
+      "word": "the",
+      "start": 265.06,
+      "end": 265.16,
+      "segId": 16
+    },
+    {
+      "word": "heart",
+      "start": 265.16,
+      "end": 265.36,
+      "segId": 16
+    },
+    {
+      "word": "sat",
+      "start": 265.36,
+      "end": 265.64,
+      "segId": 16
+    },
+    {
+      "word": "relative",
+      "start": 265.64,
+      "end": 265.96,
+      "segId": 16
+    },
+    {
+      "word": "to",
+      "start": 265.96,
+      "end": 266.24,
+      "segId": 16
+    },
+    {
+      "word": "the",
+      "start": 266.24,
+      "end": 266.34,
+      "segId": 16
+    },
+    {
+      "word": "bullet.",
+      "start": 266.34,
+      "end": 266.56,
+      "segId": 16
+    },
+    {
+      "word": "He",
+      "start": 266.98,
+      "end": 267.12,
+      "segId": 16
+    },
+    {
+      "word": "read",
+      "start": 267.12,
+      "end": 267.28,
+      "segId": 16
+    },
+    {
+      "word": "about",
+      "start": 267.28,
+      "end": 267.48,
+      "segId": 16
+    },
+    {
+      "word": "emergency",
+      "start": 267.48,
+      "end": 267.7,
+      "segId": 16
+    },
+    {
+      "word": "amputations.",
+      "start": 267.7,
+      "end": 268.7,
+      "segId": 16
+    },
+    {
+      "word": "And",
+      "start": 269.24,
+      "end": 269.28000000000003,
+      "segId": 17
+    },
+    {
+      "word": "then,",
+      "start": 269.28,
+      "end": 269.48,
+      "segId": 17
+    },
+    {
+      "word": "sweating",
+      "start": 269.72,
+      "end": 270.22,
+      "segId": 17
+    },
+    {
+      "word": "inside",
+      "start": 270.22,
+      "end": 270.56,
+      "segId": 17
+    },
+    {
+      "word": "a",
+      "start": 270.56,
+      "end": 270.76,
+      "segId": 17
+    },
+    {
+      "word": "sterile",
+      "start": 270.76,
+      "end": 271.02,
+      "segId": 17
+    },
+    {
+      "word": "gown,",
+      "start": 271.02,
+      "end": 271.38,
+      "segId": 17
+    },
+    {
+      "word": "he",
+      "start": 271.78,
+      "end": 271.92,
+      "segId": 17
+    },
+    {
+      "word": "walked",
+      "start": 271.92,
+      "end": 272.12,
+      "segId": 17
+    },
+    {
+      "word": "back",
+      "start": 272.12,
+      "end": 272.4,
+      "segId": 17
+    },
+    {
+      "word": "out",
+      "start": 272.4,
+      "end": 272.62,
+      "segId": 17
+    },
+    {
+      "word": "to",
+      "start": 272.62,
+      "end": 272.74,
+      "segId": 17
+    },
+    {
+      "word": "the",
+      "start": 272.74,
+      "end": 272.84,
+      "segId": 17
+    },
+    {
+      "word": "operating",
+      "start": 272.84,
+      "end": 273.12,
+      "segId": 17
+    },
+    {
+      "word": "table.",
+      "start": 273.12,
+      "end": 273.54,
+      "segId": 17
+    },
+    {
+      "word": "One",
+      "start": 276.7,
+      "end": 277.0,
+      "segId": 18
+    },
+    {
+      "word": "by",
+      "start": 277.0,
+      "end": 277.22,
+      "segId": 18
+    },
+    {
+      "word": "one,",
+      "start": 277.22,
+      "end": 277.58,
+      "segId": 18
+    },
+    {
+      "word": "Demara",
+      "start": 277.82,
+      "end": 278.06,
+      "segId": 18
+    },
+    {
+      "word": "operated.",
+      "start": 278.06,
+      "end": 278.58,
+      "segId": 18
+    },
+    {
+      "word": "Bullet",
+      "start": 279.14,
+      "end": 279.34,
+      "segId": 18
+    },
+    {
+      "word": "extraction",
+      "start": 279.34,
+      "end": 279.68,
+      "segId": 18
+    },
+    {
+      "word": "near",
+      "start": 279.68,
+      "end": 280.08,
+      "segId": 18
+    },
+    {
+      "word": "the",
+      "start": 280.08,
+      "end": 280.22,
+      "segId": 18
+    },
+    {
+      "word": "heart,",
+      "start": 280.22,
+      "end": 280.42,
+      "segId": 18
+    },
+    {
+      "word": "shrapnel",
+      "start": 280.88,
+      "end": 281.14,
+      "segId": 18
+    },
+    {
+      "word": "pulled",
+      "start": 281.14,
+      "end": 281.52,
+      "segId": 18
+    },
+    {
+      "word": "clean.",
+      "start": 281.52,
+      "end": 281.92,
+      "segId": 18
+    },
+    {
+      "word": "Major",
+      "start": 282.58,
+      "end": 282.76,
+      "segId": 19
+    },
+    {
+      "word": "trauma",
+      "start": 282.76,
+      "end": 283.08,
+      "segId": 19
+    },
+    {
+      "word": "procedures",
+      "start": 283.08,
+      "end": 283.44,
+      "segId": 19
+    },
+    {
+      "word": "performed",
+      "start": 283.44,
+      "end": 283.78,
+      "segId": 19
+    },
+    {
+      "word": "by",
+      "start": 283.78,
+      "end": 284.22,
+      "segId": 19
+    },
+    {
+      "word": "a",
+      "start": 284.22,
+      "end": 284.3,
+      "segId": 19
+    },
+    {
+      "word": "man",
+      "start": 284.3,
+      "end": 284.5,
+      "segId": 19
+    },
+    {
+      "word": "learning",
+      "start": 284.5,
+      "end": 284.78,
+      "segId": 19
+    },
+    {
+      "word": "them",
+      "start": 284.78,
+      "end": 285.02,
+      "segId": 19
+    },
+    {
+      "word": "minutes",
+      "start": 285.02,
+      "end": 285.4,
+      "segId": 19
+    },
+    {
+      "word": "earlier",
+      "start": 285.4,
+      "end": 285.7,
+      "segId": 19
+    },
+    {
+      "word": "from",
+      "start": 285.7,
+      "end": 286.12,
+      "segId": 19
+    },
+    {
+      "word": "paper.",
+      "start": 286.12,
+      "end": 286.42,
+      "segId": 19
+    },
+    {
+      "word": "When",
+      "start": 286.42,
+      "end": 287.3,
+      "segId": 20
+    },
+    {
+      "word": "the",
+      "start": 287.3,
+      "end": 287.42,
+      "segId": 20
+    },
+    {
+      "word": "night",
+      "start": 287.42,
+      "end": 287.6,
+      "segId": 20
+    },
+    {
+      "word": "finally",
+      "start": 287.6,
+      "end": 287.94,
+      "segId": 20
+    },
+    {
+      "word": "ended,",
+      "start": 287.94,
+      "end": 288.34,
+      "segId": 20
+    },
+    {
+      "word": "every",
+      "start": 288.82,
+      "end": 289.08,
+      "segId": 20
+    },
+    {
+      "word": "single",
+      "start": 289.08,
+      "end": 289.5,
+      "segId": 20
+    },
+    {
+      "word": "patient",
+      "start": 289.5,
+      "end": 289.9,
+      "segId": 20
+    },
+    {
+      "word": "survived.",
+      "start": 289.9,
+      "end": 290.36,
+      "segId": 20
+    },
+    {
+      "word": "And",
+      "start": 291.18,
+      "end": 291.26,
+      "segId": 21
+    },
+    {
+      "word": "ironically,",
+      "start": 291.26,
+      "end": 291.54,
+      "segId": 21
+    },
+    {
+      "word": "that",
+      "start": 292.18,
+      "end": 292.28,
+      "segId": 21
+    },
+    {
+      "word": "was",
+      "start": 292.28,
+      "end": 292.4,
+      "segId": 21
+    },
+    {
+      "word": "the",
+      "start": 292.4,
+      "end": 292.54,
+      "segId": 21
+    },
+    {
+      "word": "exact",
+      "start": 292.54,
+      "end": 292.76,
+      "segId": 21
+    },
+    {
+      "word": "mistake",
+      "start": 292.76,
+      "end": 293.4,
+      "segId": 21
+    },
+    {
+      "word": "that",
+      "start": 293.4,
+      "end": 293.6,
+      "segId": 21
+    },
+    {
+      "word": "destroyed",
+      "start": 293.6,
+      "end": 293.94,
+      "segId": 21
+    },
+    {
+      "word": "him.",
+      "start": 293.94,
+      "end": 294.18,
+      "segId": 21
+    },
+    {
+      "word": "Because",
+      "start": 294.62,
+      "end": 294.82,
+      "segId": 22
+    },
+    {
+      "word": "when",
+      "start": 294.82,
+      "end": 294.94,
+      "segId": 22
+    },
+    {
+      "word": "a",
+      "start": 294.94,
+      "end": 295.04,
+      "segId": 22
+    },
+    {
+      "word": "doctor",
+      "start": 295.04,
+      "end": 295.28,
+      "segId": 22
+    },
+    {
+      "word": "pulls",
+      "start": 295.28,
+      "end": 295.6,
+      "segId": 22
+    },
+    {
+      "word": "off",
+      "start": 295.6,
+      "end": 295.78,
+      "segId": 22
+    },
+    {
+      "word": "a",
+      "start": 295.78,
+      "end": 295.84,
+      "segId": 22
+    },
+    {
+      "word": "miracle",
+      "start": 295.84,
+      "end": 296.16,
+      "segId": 22
+    },
+    {
+      "word": "in",
+      "start": 296.16,
+      "end": 296.42,
+      "segId": 22
+    },
+    {
+      "word": "wartime,",
+      "start": 296.42,
+      "end": 296.62,
+      "segId": 22
+    },
+    {
+      "word": "the",
+      "start": 297.32,
+      "end": 297.4,
+      "segId": 22
+    },
+    {
+      "word": "Navy",
+      "start": 297.4,
+      "end": 297.6,
+      "segId": 22
+    },
+    {
+      "word": "doesn't",
+      "start": 297.6,
+      "end": 298.02,
+      "segId": 22
+    },
+    {
+      "word": "keep",
+      "start": 298.02,
+      "end": 298.14,
+      "segId": 22
+    },
+    {
+      "word": "it",
+      "start": 298.14,
+      "end": 298.28,
+      "segId": 22
+    },
+    {
+      "word": "quiet.",
+      "start": 298.28,
+      "end": 298.58,
+      "segId": 22
+    },
+    {
+      "word": "Proud",
+      "start": 298.98,
+      "end": 299.12,
+      "segId": 23
+    },
+    {
+      "word": "of",
+      "start": 299.12,
+      "end": 299.4,
+      "segId": 23
+    },
+    {
+      "word": "their",
+      "start": 299.4,
+      "end": 299.54,
+      "segId": 23
+    },
+    {
+      "word": "hero,",
+      "start": 299.54,
+      "end": 299.8,
+      "segId": 23
+    },
+    {
+      "word": "Royal",
+      "start": 300.24,
+      "end": 300.44,
+      "segId": 23
+    },
+    {
+      "word": "Canadian",
+      "start": 300.44,
+      "end": 300.76,
+      "segId": 23
+    },
+    {
+      "word": "Navy",
+      "start": 300.76,
+      "end": 301.2,
+      "segId": 23
+    },
+    {
+      "word": "press",
+      "start": 301.2,
+      "end": 301.52,
+      "segId": 23
+    },
+    {
+      "word": "officers",
+      "start": 301.52,
+      "end": 301.96,
+      "segId": 23
+    },
+    {
+      "word": "beamed",
+      "start": 301.96,
+      "end": 302.62,
+      "segId": 23
+    },
+    {
+      "word": "glowing",
+      "start": 302.62,
+      "end": 302.92,
+      "segId": 23
+    },
+    {
+      "word": "reports",
+      "start": 302.92,
+      "end": 303.32,
+      "segId": 23
+    },
+    {
+      "word": "back",
+      "start": 303.32,
+      "end": 303.74,
+      "segId": 23
+    },
+    {
+      "word": "home.",
+      "start": 303.74,
+      "end": 303.98,
+      "segId": 23
+    },
+    {
+      "word": "Newspapers",
+      "start": 304.56,
+      "end": 305.1,
+      "segId": 24
+    },
+    {
+      "word": "printed",
+      "start": 305.1,
+      "end": 305.4,
+      "segId": 24
+    },
+    {
+      "word": "stories",
+      "start": 305.4,
+      "end": 305.94,
+      "segId": 24
+    },
+    {
+      "word": "about",
+      "start": 305.94,
+      "end": 306.2,
+      "segId": 24
+    },
+    {
+      "word": "the",
+      "start": 306.2,
+      "end": 306.34,
+      "segId": 24
+    },
+    {
+      "word": "brilliant",
+      "start": 306.34,
+      "end": 306.78,
+      "segId": 24
+    },
+    {
+      "word": "young",
+      "start": 306.78,
+      "end": 307.08,
+      "segId": 24
+    },
+    {
+      "word": "Surgeon-Lieutenant,",
+      "start": 307.08,
+      "end": 307.84,
+      "segId": 24
+    },
+    {
+      "word": "Dr.",
+      "start": 308.3,
+      "end": 308.46,
+      "segId": 24
+    },
+    {
+      "word": "Joseph",
+      "start": 309.02,
+      "end": 309.06,
+      "segId": 24
+    },
+    {
+      "word": "Cyr,",
+      "start": 309.02,
+      "end": 309.5,
+      "segId": 24
+    },
+    {
+      "word": "saving",
+      "start": 309.8,
+      "end": 310.02,
+      "segId": 24
+    },
+    {
+      "word": "lives",
+      "start": 310.02,
+      "end": 310.38,
+      "segId": 24
+    },
+    {
+      "word": "off",
+      "start": 310.38,
+      "end": 310.72,
+      "segId": 24
+    },
+    {
+      "word": "Korea.",
+      "start": 310.72,
+      "end": 310.92,
+      "segId": 24
+    },
+    {
+      "word": "Those",
+      "start": 310.92,
+      "end": 311.86,
+      "segId": 25
+    },
+    {
+      "word": "papers",
+      "start": 311.86,
+      "end": 312.18,
+      "segId": 25
+    },
+    {
+      "word": "landed",
+      "start": 312.18,
+      "end": 312.58,
+      "segId": 25
+    },
+    {
+      "word": "in",
+      "start": 312.58,
+      "end": 312.82,
+      "segId": 25
+    },
+    {
+      "word": "Grand",
+      "start": 312.82,
+      "end": 313.06,
+      "segId": 25
+    },
+    {
+      "word": "Falls,",
+      "start": 313.06,
+      "end": 313.32,
+      "segId": 25
+    },
+    {
+      "word": "New",
+      "start": 313.52,
+      "end": 313.56,
+      "segId": 25
+    },
+    {
+      "word": "Brunswick,",
+      "start": 313.56,
+      "end": 313.8,
+      "segId": 25
+    },
+    {
+      "word": "right",
+      "start": 314.24,
+      "end": 314.54,
+      "segId": 25
+    },
+    {
+      "word": "in",
+      "start": 314.54,
+      "end": 314.7,
+      "segId": 25
+    },
+    {
+      "word": "front",
+      "start": 314.7,
+      "end": 314.82,
+      "segId": 25
+    },
+    {
+      "word": "of",
+      "start": 314.82,
+      "end": 314.94,
+      "segId": 25
+    },
+    {
+      "word": "the",
+      "start": 314.94,
+      "end": 315.02,
+      "segId": 25
+    },
+    {
+      "word": "family",
+      "start": 315.02,
+      "end": 315.36,
+      "segId": 25
+    },
+    {
+      "word": "of",
+      "start": 315.36,
+      "end": 315.62,
+      "segId": 25
+    },
+    {
+      "word": "the",
+      "start": 315.62,
+      "end": 315.72,
+      "segId": 25
+    },
+    {
+      "word": "real",
+      "start": 315.72,
+      "end": 316.0,
+      "segId": 25
+    },
+    {
+      "word": "Dr.",
+      "start": 316.0,
+      "end": 316.38,
+      "segId": 25
+    },
+    {
+      "word": "Joseph",
+      "start": 316.8,
+      "end": 316.84000000000003,
+      "segId": 25
+    },
+    {
+      "word": "Cyr,",
+      "start": 316.8,
+      "end": 317.2,
+      "segId": 25
+    },
+    {
+      "word": "who",
+      "start": 317.64,
+      "end": 317.82,
+      "segId": 26
+    },
+    {
+      "word": "was",
+      "start": 317.82,
+      "end": 317.96,
+      "segId": 26
+    },
+    {
+      "word": "very",
+      "start": 317.96,
+      "end": 318.3,
+      "segId": 26
+    },
+    {
+      "word": "much",
+      "start": 318.3,
+      "end": 318.46,
+      "segId": 26
+    },
+    {
+      "word": "alive,",
+      "start": 318.46,
+      "end": 318.7,
+      "segId": 26
+    },
+    {
+      "word": "very",
+      "start": 319.2,
+      "end": 319.5,
+      "segId": 26
+    },
+    {
+      "word": "much",
+      "start": 319.5,
+      "end": 319.78,
+      "segId": 26
+    },
+    {
+      "word": "in",
+      "start": 319.78,
+      "end": 319.92,
+      "segId": 26
+    },
+    {
+      "word": "Canada,",
+      "start": 319.92,
+      "end": 320.24,
+      "segId": 26
+    },
+    {
+      "word": "and",
+      "start": 320.68,
+      "end": 320.88,
+      "segId": 26
+    },
+    {
+      "word": "had",
+      "start": 320.88,
+      "end": 321.0,
+      "segId": 26
+    },
+    {
+      "word": "never",
+      "start": 321.0,
+      "end": 321.34,
+      "segId": 26
+    },
+    {
+      "word": "set",
+      "start": 321.34,
+      "end": 321.64,
+      "segId": 26
+    },
+    {
+      "word": "foot",
+      "start": 321.64,
+      "end": 321.88,
+      "segId": 26
+    },
+    {
+      "word": "in",
+      "start": 321.88,
+      "end": 322.04,
+      "segId": 26
+    },
+    {
+      "word": "Korea.",
+      "start": 322.04,
+      "end": 322.18,
+      "segId": 26
+    },
+    {
+      "word": "Some",
+      "start": 323.1,
+      "end": 323.28,
+      "segId": 27
+    },
+    {
+      "word": "accounts",
+      "start": 323.28,
+      "end": 323.42,
+      "segId": 27
+    },
+    {
+      "word": "say",
+      "start": 323.42,
+      "end": 323.82,
+      "segId": 27
+    },
+    {
+      "word": "his",
+      "start": 323.82,
+      "end": 323.98,
+      "segId": 27
+    },
+    {
+      "word": "mother",
+      "start": 323.98,
+      "end": 324.28,
+      "segId": 27
+    },
+    {
+      "word": "spotted",
+      "start": 324.28,
+      "end": 324.58,
+      "segId": 27
+    },
+    {
+      "word": "the",
+      "start": 324.58,
+      "end": 324.78,
+      "segId": 27
+    },
+    {
+      "word": "article",
+      "start": 324.78,
+      "end": 324.92,
+      "segId": 27
+    },
+    {
+      "word": "first.",
+      "start": 324.92,
+      "end": 325.26,
+      "segId": 27
+    },
+    {
+      "word": "Others",
+      "start": 325.92,
+      "end": 326.06,
+      "segId": 27
+    },
+    {
+      "word": "say",
+      "start": 326.06,
+      "end": 326.3,
+      "segId": 27
+    },
+    {
+      "word": "the",
+      "start": 326.3,
+      "end": 326.46,
+      "segId": 27
+    },
+    {
+      "word": "real",
+      "start": 326.46,
+      "end": 326.64,
+      "segId": 27
+    },
+    {
+      "word": "doctor",
+      "start": 326.64,
+      "end": 327.04,
+      "segId": 27
+    },
+    {
+      "word": "heard",
+      "start": 327.04,
+      "end": 327.26,
+      "segId": 27
+    },
+    {
+      "word": "it",
+      "start": 327.26,
+      "end": 327.38,
+      "segId": 27
+    },
+    {
+      "word": "directly.",
+      "start": 327.38,
+      "end": 327.66,
+      "segId": 27
+    },
+    {
+      "word": "Either",
+      "start": 328.46,
+      "end": 328.6,
+      "segId": 28
+    },
+    {
+      "word": "way,",
+      "start": 328.6,
+      "end": 328.82,
+      "segId": 28
+    },
+    {
+      "word": "the",
+      "start": 329.2,
+      "end": 329.26,
+      "segId": 28
+    },
+    {
+      "word": "trap",
+      "start": 329.26,
+      "end": 329.54,
+      "segId": 28
+    },
+    {
+      "word": "snapped",
+      "start": 329.54,
+      "end": 329.94,
+      "segId": 28
+    },
+    {
+      "word": "shut.",
+      "start": 329.94,
+      "end": 330.36,
+      "segId": 28
+    },
+    {
+      "word": "In",
+      "start": 331.04,
+      "end": 331.08000000000004,
+      "segId": 29
+    },
+    {
+      "word": "October",
+      "start": 331.04,
+      "end": 331.24,
+      "segId": 29
+    },
+    {
+      "word": "1951,",
+      "start": 331.24,
+      "end": 332.2,
+      "segId": 29
+    },
+    {
+      "word": "Canadian",
+      "start": 332.68,
+      "end": 333.0,
+      "segId": 29
+    },
+    {
+      "word": "naval",
+      "start": 333.0,
+      "end": 333.3,
+      "segId": 29
+    },
+    {
+      "word": "headquarters",
+      "start": 333.3,
+      "end": 333.82,
+      "segId": 29
+    },
+    {
+      "word": "fired",
+      "start": 333.82,
+      "end": 334.24,
+      "segId": 29
+    },
+    {
+      "word": "off",
+      "start": 334.24,
+      "end": 334.52,
+      "segId": 29
+    },
+    {
+      "word": "an",
+      "start": 334.52,
+      "end": 334.64,
+      "segId": 29
+    },
+    {
+      "word": "urgent",
+      "start": 334.64,
+      "end": 334.92,
+      "segId": 29
+    },
+    {
+      "word": "signal",
+      "start": 334.92,
+      "end": 335.42,
+      "segId": 29
+    },
+    {
+      "word": "to",
+      "start": 335.42,
+      "end": 335.6,
+      "segId": 29
+    },
+    {
+      "word": "HMCS",
+      "start": 335.6,
+      "end": 336.22,
+      "segId": 29
+    },
+    {
+      "word": "Cayuga.",
+      "start": 336.22,
+      "end": 336.62,
+      "segId": 29
+    },
+    {
+      "word": "Your",
+      "start": 336.62,
+      "end": 337.34,
+      "segId": 30
+    },
+    {
+      "word": "medical",
+      "start": 337.34,
+      "end": 337.56,
+      "segId": 30
+    },
+    {
+      "word": "officer",
+      "start": 337.56,
+      "end": 338.02,
+      "segId": 30
+    },
+    {
+      "word": "is",
+      "start": 338.02,
+      "end": 338.4,
+      "segId": 30
+    },
+    {
+      "word": "an",
+      "start": 338.4,
+      "end": 338.5,
+      "segId": 30
+    },
+    {
+      "word": "impostor.",
+      "start": 338.5,
+      "end": 339.04,
+      "segId": 30
+    },
+    {
+      "word": "Captain",
+      "start": 339.7,
+      "end": 339.96,
+      "segId": 30
+    },
+    {
+      "word": "Plomer",
+      "start": 339.96,
+      "end": 340.34,
+      "segId": 30
+    },
+    {
+      "word": "didn't",
+      "start": 340.34,
+      "end": 340.62,
+      "segId": 30
+    },
+    {
+      "word": "believe",
+      "start": 340.62,
+      "end": 340.82,
+      "segId": 30
+    },
+    {
+      "word": "it",
+      "start": 340.82,
+      "end": 340.98,
+      "segId": 30
+    },
+    {
+      "word": "at",
+      "start": 340.98,
+      "end": 341.08,
+      "segId": 30
+    },
+    {
+      "word": "first.",
+      "start": 341.08,
+      "end": 341.26,
+      "segId": 30
+    },
+    {
+      "word": "The",
+      "start": 341.84,
+      "end": 341.92,
+      "segId": 31
+    },
+    {
+      "word": "man",
+      "start": 341.92,
+      "end": 342.12,
+      "segId": 31
+    },
+    {
+      "word": "who",
+      "start": 342.12,
+      "end": 342.28,
+      "segId": 31
+    },
+    {
+      "word": "had",
+      "start": 342.28,
+      "end": 342.36,
+      "segId": 31
+    },
+    {
+      "word": "pulled",
+      "start": 342.36,
+      "end": 342.6,
+      "segId": 31
+    },
+    {
+      "word": "his",
+      "start": 342.6,
+      "end": 342.82,
+      "segId": 31
+    },
+    {
+      "word": "tooth",
+      "start": 342.82,
+      "end": 343.06,
+      "segId": 31
+    },
+    {
+      "word": "and",
+      "start": 343.06,
+      "end": 343.34,
+      "segId": 31
+    },
+    {
+      "word": "saved",
+      "start": 343.34,
+      "end": 343.6,
+      "segId": 31
+    },
+    {
+      "word": "16",
+      "start": 343.6,
+      "end": 344.12,
+      "segId": 31
+    },
+    {
+      "word": "wounded",
+      "start": 344.12,
+      "end": 344.56,
+      "segId": 31
+    },
+    {
+      "word": "fighters",
+      "start": 344.56,
+      "end": 344.88,
+      "segId": 31
+    },
+    {
+      "word": "couldn't",
+      "start": 344.88,
+      "end": 345.56,
+      "segId": 31
+    },
+    {
+      "word": "be",
+      "start": 345.56,
+      "end": 345.68,
+      "segId": 31
+    },
+    {
+      "word": "a",
+      "start": 345.68,
+      "end": 345.78,
+      "segId": 31
+    },
+    {
+      "word": "fake",
+      "start": 345.78,
+      "end": 346.08,
+      "segId": 31
+    },
+    {
+      "word": "until",
+      "start": 346.62,
+      "end": 346.92,
+      "segId": 32
+    },
+    {
+      "word": "Demara",
+      "start": 346.92,
+      "end": 347.36,
+      "segId": 32
+    },
+    {
+      "word": "was",
+      "start": 347.36,
+      "end": 347.6,
+      "segId": 32
+    },
+    {
+      "word": "confronted",
+      "start": 347.6,
+      "end": 347.96,
+      "segId": 32
+    },
+    {
+      "word": "and",
+      "start": 347.96,
+      "end": 348.68,
+      "segId": 32
+    },
+    {
+      "word": "admitted",
+      "start": 348.68,
+      "end": 348.98,
+      "segId": 32
+    },
+    {
+      "word": "everything.",
+      "start": 348.98,
+      "end": 349.54,
+      "segId": 32
+    },
+    {
+      "word": "Here's",
+      "start": 352.52,
+      "end": 352.8,
+      "segId": 33
+    },
+    {
+      "word": "the",
+      "start": 352.8,
+      "end": 352.9,
+      "segId": 33
+    },
+    {
+      "word": "twist",
+      "start": 352.9,
+      "end": 353.1,
+      "segId": 33
+    },
+    {
+      "word": "nobody",
+      "start": 353.1,
+      "end": 353.52,
+      "segId": 33
+    },
+    {
+      "word": "expects",
+      "start": 353.52,
+      "end": 353.98,
+      "segId": 33
+    },
+    {
+      "word": "about",
+      "start": 353.98,
+      "end": 354.3,
+      "segId": 33
+    },
+    {
+      "word": "the",
+      "start": 354.3,
+      "end": 354.44,
+      "segId": 33
+    },
+    {
+      "word": "trial.",
+      "start": 354.44,
+      "end": 354.68,
+      "segId": 33
+    },
+    {
+      "word": "A",
+      "start": 355.34,
+      "end": 355.38,
+      "segId": 34
+    },
+    {
+      "word": "loud",
+      "start": 355.38,
+      "end": 355.66,
+      "segId": 34
+    },
+    {
+      "word": "public",
+      "start": 355.66,
+      "end": 355.96,
+      "segId": 34
+    },
+    {
+      "word": "prosecution",
+      "start": 355.96,
+      "end": 356.6,
+      "segId": 34
+    },
+    {
+      "word": "would",
+      "start": 356.6,
+      "end": 356.94,
+      "segId": 34
+    },
+    {
+      "word": "have",
+      "start": 356.94,
+      "end": 357.02,
+      "segId": 34
+    },
+    {
+      "word": "forced",
+      "start": 357.02,
+      "end": 357.34,
+      "segId": 34
+    },
+    {
+      "word": "the",
+      "start": 357.34,
+      "end": 357.54,
+      "segId": 34
+    },
+    {
+      "word": "Royal",
+      "start": 357.54,
+      "end": 357.68,
+      "segId": 34
+    },
+    {
+      "word": "Canadian",
+      "start": 357.68,
+      "end": 357.96,
+      "segId": 34
+    },
+    {
+      "word": "Navy",
+      "start": 357.96,
+      "end": 358.42,
+      "segId": 34
+    },
+    {
+      "word": "to",
+      "start": 358.42,
+      "end": 358.64,
+      "segId": 34
+    },
+    {
+      "word": "explain,",
+      "start": 358.64,
+      "end": 359.0,
+      "segId": 34
+    },
+    {
+      "word": "under",
+      "start": 359.36,
+      "end": 359.62,
+      "segId": 34
+    },
+    {
+      "word": "oath,",
+      "start": 359.62,
+      "end": 359.84,
+      "segId": 34
+    },
+    {
+      "word": "how",
+      "start": 360.34,
+      "end": 360.42,
+      "segId": 35
+    },
+    {
+      "word": "a",
+      "start": 360.42,
+      "end": 360.5,
+      "segId": 35
+    },
+    {
+      "word": "foreign",
+      "start": 360.5,
+      "end": 360.8,
+      "segId": 35
+    },
+    {
+      "word": "high-school",
+      "start": 360.8,
+      "end": 361.36,
+      "segId": 35
+    },
+    {
+      "word": "dropout",
+      "start": 361.36,
+      "end": 361.94,
+      "segId": 35
+    },
+    {
+      "word": "got",
+      "start": 361.94,
+      "end": 362.12,
+      "segId": 35
+    },
+    {
+      "word": "handed",
+      "start": 362.12,
+      "end": 362.38,
+      "segId": 35
+    },
+    {
+      "word": "a",
+      "start": 362.38,
+      "end": 362.56,
+      "segId": 35
+    },
+    {
+      "word": "scalpel",
+      "start": 362.56,
+      "end": 363.06,
+      "segId": 35
+    },
+    {
+      "word": "and",
+      "start": 363.06,
+      "end": 363.34,
+      "segId": 35
+    },
+    {
+      "word": "an",
+      "start": 363.34,
+      "end": 363.44,
+      "segId": 35
+    },
+    {
+      "word": "officer's",
+      "start": 363.44,
+      "end": 363.92,
+      "segId": 35
+    },
+    {
+      "word": "uniform",
+      "start": 363.92,
+      "end": 364.14,
+      "segId": 35
+    },
+    {
+      "word": "without",
+      "start": 364.14,
+      "end": 364.7,
+      "segId": 35
+    },
+    {
+      "word": "a",
+      "start": 364.7,
+      "end": 364.9,
+      "segId": 35
+    },
+    {
+      "word": "single",
+      "start": 364.9,
+      "end": 365.26,
+      "segId": 35
+    },
+    {
+      "word": "reference",
+      "start": 365.26,
+      "end": 365.58,
+      "segId": 35
+    },
+    {
+      "word": "check.",
+      "start": 365.58,
+      "end": 365.94,
+      "segId": 35
+    },
+    {
+      "word": "So",
+      "start": 365.94,
+      "end": 366.68,
+      "segId": 36
+    },
+    {
+      "word": "at",
+      "start": 366.68,
+      "end": 366.8,
+      "segId": 36
+    },
+    {
+      "word": "a",
+      "start": 366.8,
+      "end": 366.86,
+      "segId": 36
+    },
+    {
+      "word": "court-martial",
+      "start": 366.86,
+      "end": 367.28,
+      "segId": 36
+    },
+    {
+      "word": "near",
+      "start": 367.28,
+      "end": 367.6,
+      "segId": 36
+    },
+    {
+      "word": "Victoria,",
+      "start": 367.6,
+      "end": 367.78,
+      "segId": 36
+    },
+    {
+      "word": "British",
+      "start": 367.78,
+      "end": 368.32,
+      "segId": 36
+    },
+    {
+      "word": "Columbia,",
+      "start": 368.32,
+      "end": 368.62,
+      "segId": 36
+    },
+    {
+      "word": "they",
+      "start": 369.2,
+      "end": 369.28,
+      "segId": 36
+    },
+    {
+      "word": "kept",
+      "start": 369.28,
+      "end": 369.46,
+      "segId": 36
+    },
+    {
+      "word": "it",
+      "start": 369.46,
+      "end": 369.6,
+      "segId": 36
+    },
+    {
+      "word": "brutally",
+      "start": 369.6,
+      "end": 369.94,
+      "segId": 36
+    },
+    {
+      "word": "simple.",
+      "start": 369.94,
+      "end": 370.44,
+      "segId": 36
+    },
+    {
+      "word": "Fraudulent",
+      "start": 371.0,
+      "end": 371.46,
+      "segId": 37
+    },
+    {
+      "word": "entry.",
+      "start": 371.46,
+      "end": 371.76,
+      "segId": 37
+    },
+    {
+      "word": "Discharge",
+      "start": 372.36,
+      "end": 372.88,
+      "segId": 37
+    },
+    {
+      "word": "with",
+      "start": 372.88,
+      "end": 373.12,
+      "segId": 37
+    },
+    {
+      "word": "disgrace.",
+      "start": 373.12,
+      "end": 373.46,
+      "segId": 37
+    },
+    {
+      "word": "No",
+      "start": 374.2,
+      "end": 374.38,
+      "segId": 37
+    },
+    {
+      "word": "long",
+      "start": 374.38,
+      "end": 374.58,
+      "segId": 37
+    },
+    {
+      "word": "prison",
+      "start": 374.58,
+      "end": 374.8,
+      "segId": 37
+    },
+    {
+      "word": "term.",
+      "start": 374.8,
+      "end": 375.14,
+      "segId": 37
+    },
+    {
+      "word": "Immigration",
+      "start": 375.64,
+      "end": 375.84,
+      "segId": 38
+    },
+    {
+      "word": "simply",
+      "start": 375.84,
+      "end": 376.4,
+      "segId": 38
+    },
+    {
+      "word": "walked",
+      "start": 376.4,
+      "end": 376.72,
+      "segId": 38
+    },
+    {
+      "word": "him",
+      "start": 376.72,
+      "end": 376.88,
+      "segId": 38
+    },
+    {
+      "word": "straight",
+      "start": 376.88,
+      "end": 377.2,
+      "segId": 38
+    },
+    {
+      "word": "back",
+      "start": 377.2,
+      "end": 377.48,
+      "segId": 38
+    },
+    {
+      "word": "across",
+      "start": 377.48,
+      "end": 377.74,
+      "segId": 38
+    },
+    {
+      "word": "the",
+      "start": 377.74,
+      "end": 377.98,
+      "segId": 38
+    },
+    {
+      "word": "U.S.",
+      "start": 377.98,
+      "end": 378.24,
+      "segId": 38
+    },
+    {
+      "word": "border.",
+      "start": 378.46,
+      "end": 378.5,
+      "segId": 38
+    },
+    {
+      "word": "And",
+      "start": 379.14,
+      "end": 379.24,
+      "segId": 39
+    },
+    {
+      "word": "if",
+      "start": 379.24,
+      "end": 379.32,
+      "segId": 39
+    },
+    {
+      "word": "you",
+      "start": 379.32,
+      "end": 379.42,
+      "segId": 39
+    },
+    {
+      "word": "think",
+      "start": 379.42,
+      "end": 379.6,
+      "segId": 39
+    },
+    {
+      "word": "getting",
+      "start": 379.6,
+      "end": 379.84,
+      "segId": 39
+    },
+    {
+      "word": "unmasked",
+      "start": 379.84,
+      "end": 380.54,
+      "segId": 39
+    },
+    {
+      "word": "in",
+      "start": 380.54,
+      "end": 380.6,
+      "segId": 39
+    },
+    {
+      "word": "international",
+      "start": 380.6,
+      "end": 380.84,
+      "segId": 39
+    },
+    {
+      "word": "headlines",
+      "start": 380.84,
+      "end": 381.38,
+      "segId": 39
+    },
+    {
+      "word": "finally",
+      "start": 381.38,
+      "end": 382.08,
+      "segId": 39
+    },
+    {
+      "word": "forced",
+      "start": 382.08,
+      "end": 382.44,
+      "segId": 39
+    },
+    {
+      "word": "Ferdinand",
+      "start": 382.44,
+      "end": 382.9,
+      "segId": 39
+    },
+    {
+      "word": "Demara",
+      "start": 382.9,
+      "end": 383.28,
+      "segId": 39
+    },
+    {
+      "word": "to",
+      "start": 383.28,
+      "end": 383.48,
+      "segId": 39
+    },
+    {
+      "word": "live",
+      "start": 383.48,
+      "end": 383.62,
+      "segId": 39
+    },
+    {
+      "word": "a",
+      "start": 383.62,
+      "end": 383.72,
+      "segId": 39
+    },
+    {
+      "word": "normal",
+      "start": 383.72,
+      "end": 383.96,
+      "segId": 39
+    },
+    {
+      "word": "life,",
+      "start": 383.96,
+      "end": 384.32,
+      "segId": 39
+    },
+    {
+      "word": "you",
+      "start": 384.88,
+      "end": 385.08,
+      "segId": 40
+    },
+    {
+      "word": "don't",
+      "start": 385.08,
+      "end": 385.2,
+      "segId": 40
+    },
+    {
+      "word": "know",
+      "start": 385.2,
+      "end": 385.38,
+      "segId": 40
+    },
+    {
+      "word": "what",
+      "start": 385.38,
+      "end": 385.52,
+      "segId": 40
+    },
+    {
+      "word": "happened",
+      "start": 385.52,
+      "end": 385.72,
+      "segId": 40
+    },
+    {
+      "word": "inside",
+      "start": 385.72,
+      "end": 386.04,
+      "segId": 40
+    },
+    {
+      "word": "a",
+      "start": 386.04,
+      "end": 386.2,
+      "segId": 40
+    },
+    {
+      "word": "Texas",
+      "start": 386.2,
+      "end": 386.54,
+      "segId": 40
+    },
+    {
+      "word": "prison",
+      "start": 386.54,
+      "end": 386.94,
+      "segId": 40
+    },
+    {
+      "word": "four",
+      "start": 386.94,
+      "end": 387.22,
+      "segId": 40
+    },
+    {
+      "word": "years",
+      "start": 387.22,
+      "end": 387.48,
+      "segId": 40
+    },
+    {
+      "word": "later.",
+      "start": 387.48,
+      "end": 387.74,
+      "segId": 40
+    },
+    {
+      "word": "The",
+      "start": 388.4,
+      "end": 388.48,
+      "segId": 41
+    },
+    {
+      "word": "Cayuga",
+      "start": 388.48,
+      "end": 388.78,
+      "segId": 41
+    },
+    {
+      "word": "scandal",
+      "start": 388.78,
+      "end": 389.06,
+      "segId": 41
+    },
+    {
+      "word": "made",
+      "start": 389.06,
+      "end": 389.44,
+      "segId": 41
+    },
+    {
+      "word": "Demara",
+      "start": 389.44,
+      "end": 389.82,
+      "segId": 41
+    },
+    {
+      "word": "famous.",
+      "start": 389.82,
+      "end": 390.2,
+      "segId": 41
+    },
+    {
+      "word": "In",
+      "start": 390.92,
+      "end": 391.0,
+      "segId": 42
+    },
+    {
+      "word": "1952,",
+      "start": 391.0,
+      "end": 391.5,
+      "segId": 42
+    },
+    {
+      "word": "Life",
+      "start": 392.06,
+      "end": 392.32,
+      "segId": 42
+    },
+    {
+      "word": "magazine",
+      "start": 392.32,
+      "end": 392.62,
+      "segId": 42
+    },
+    {
+      "word": "even",
+      "start": 392.62,
+      "end": 393.08,
+      "segId": 42
+    },
+    {
+      "word": "ran",
+      "start": 393.08,
+      "end": 393.24,
+      "segId": 42
+    },
+    {
+      "word": "a",
+      "start": 393.24,
+      "end": 393.36,
+      "segId": 42
+    },
+    {
+      "word": "full",
+      "start": 393.36,
+      "end": 393.6,
+      "segId": 42
+    },
+    {
+      "word": "spread",
+      "start": 393.6,
+      "end": 393.9,
+      "segId": 42
+    },
+    {
+      "word": "on",
+      "start": 393.9,
+      "end": 394.18,
+      "segId": 42
+    },
+    {
+      "word": "him,",
+      "start": 394.18,
+      "end": 394.3,
+      "segId": 42
+    },
+    {
+      "word": "photo",
+      "start": 394.48,
+      "end": 394.62,
+      "segId": 42
+    },
+    {
+      "word": "and",
+      "start": 394.62,
+      "end": 394.86,
+      "segId": 42
+    },
+    {
+      "word": "all.",
+      "start": 394.86,
+      "end": 395.02,
+      "segId": 42
+    },
+    {
+      "word": "You'd",
+      "start": 395.02,
+      "end": 395.78,
+      "segId": 43
+    },
+    {
+      "word": "think",
+      "start": 395.78,
+      "end": 395.9,
+      "segId": 43
+    },
+    {
+      "word": "being",
+      "start": 395.9,
+      "end": 396.14,
+      "segId": 43
+    },
+    {
+      "word": "plastered",
+      "start": 396.14,
+      "end": 396.66,
+      "segId": 43
+    },
+    {
+      "word": "in",
+      "start": 396.66,
+      "end": 396.8,
+      "segId": 43
+    },
+    {
+      "word": "one",
+      "start": 396.8,
+      "end": 396.92,
+      "segId": 43
+    },
+    {
+      "word": "of",
+      "start": 396.92,
+      "end": 397.02,
+      "segId": 43
+    },
+    {
+      "word": "America's",
+      "start": 397.02,
+      "end": 397.5,
+      "segId": 43
+    },
+    {
+      "word": "biggest",
+      "start": 397.5,
+      "end": 397.74,
+      "segId": 43
+    },
+    {
+      "word": "magazines",
+      "start": 397.74,
+      "end": 398.36,
+      "segId": 43
+    },
+    {
+      "word": "would",
+      "start": 398.36,
+      "end": 398.66,
+      "segId": 43
+    },
+    {
+      "word": "end",
+      "start": 398.66,
+      "end": 398.94,
+      "segId": 43
+    },
+    {
+      "word": "a",
+      "start": 398.94,
+      "end": 399.08,
+      "segId": 43
+    },
+    {
+      "word": "con",
+      "start": 399.08,
+      "end": 399.26,
+      "segId": 43
+    },
+    {
+      "word": "man's",
+      "start": 399.26,
+      "end": 399.58,
+      "segId": 43
+    },
+    {
+      "word": "career",
+      "start": 399.58,
+      "end": 399.78,
+      "segId": 43
+    },
+    {
+      "word": "forever.",
+      "start": 399.78,
+      "end": 400.16,
+      "segId": 43
+    },
+    {
+      "word": "Instead,",
+      "start": 400.82,
+      "end": 401.16,
+      "segId": 44
+    },
+    {
+      "word": "in",
+      "start": 401.54,
+      "end": 401.72,
+      "segId": 44
+    },
+    {
+      "word": "1955,",
+      "start": 401.72,
+      "end": 402.32,
+      "segId": 44
+    },
+    {
+      "word": "Demara",
+      "start": 402.96,
+      "end": 403.34,
+      "segId": 44
+    },
+    {
+      "word": "took",
+      "start": 403.34,
+      "end": 403.6,
+      "segId": 44
+    },
+    {
+      "word": "the",
+      "start": 403.6,
+      "end": 403.74,
+      "segId": 44
+    },
+    {
+      "word": "credentials",
+      "start": 403.74,
+      "end": 404.04,
+      "segId": 44
+    },
+    {
+      "word": "of",
+      "start": 404.04,
+      "end": 404.34,
+      "segId": 44
+    },
+    {
+      "word": "Dr.",
+      "start": 404.34,
+      "end": 404.54,
+      "segId": 44
+    },
+    {
+      "word": "Ben",
+      "start": 404.94,
+      "end": 404.98,
+      "segId": 44
+    },
+    {
+      "word": "W.",
+      "start": 404.94,
+      "end": 405.36,
+      "segId": 44
+    },
+    {
+      "word": "Jones,",
+      "start": 405.62,
+      "end": 405.66,
+      "segId": 44
+    },
+    {
+      "word": "the",
+      "start": 406.1,
+      "end": 406.2,
+      "segId": 45
+    },
+    {
+      "word": "real",
+      "start": 406.2,
+      "end": 406.42,
+      "segId": 45
+    },
+    {
+      "word": "president",
+      "start": 406.42,
+      "end": 406.86,
+      "segId": 45
+    },
+    {
+      "word": "of",
+      "start": 406.86,
+      "end": 407.12,
+      "segId": 45
+    },
+    {
+      "word": "Northeast",
+      "start": 407.12,
+      "end": 407.3,
+      "segId": 45
+    },
+    {
+      "word": "Mississippi",
+      "start": 407.3,
+      "end": 407.84,
+      "segId": 45
+    },
+    {
+      "word": "Junior",
+      "start": 407.84,
+      "end": 408.24,
+      "segId": 45
+    },
+    {
+      "word": "College,",
+      "start": 408.24,
+      "end": 408.64,
+      "segId": 45
+    },
+    {
+      "word": "drove",
+      "start": 409.18,
+      "end": 409.3,
+      "segId": 45
+    },
+    {
+      "word": "down",
+      "start": 409.3,
+      "end": 409.58,
+      "segId": 45
+    },
+    {
+      "word": "to",
+      "start": 409.58,
+      "end": 409.72,
+      "segId": 45
+    },
+    {
+      "word": "Texas",
+      "start": 409.72,
+      "end": 410.02,
+      "segId": 45
+    },
+    {
+      "word": "and",
+      "start": 410.02,
+      "end": 410.6,
+      "segId": 46
+    },
+    {
+      "word": "landed",
+      "start": 410.6,
+      "end": 410.86,
+      "segId": 46
+    },
+    {
+      "word": "a",
+      "start": 410.86,
+      "end": 411.04,
+      "segId": 46
+    },
+    {
+      "word": "job",
+      "start": 411.04,
+      "end": 411.22,
+      "segId": 46
+    },
+    {
+      "word": "as",
+      "start": 411.22,
+      "end": 411.46,
+      "segId": 46
+    },
+    {
+      "word": "a",
+      "start": 411.46,
+      "end": 411.52,
+      "segId": 46
+    },
+    {
+      "word": "guard",
+      "start": 411.52,
+      "end": 411.86,
+      "segId": 46
+    },
+    {
+      "word": "at",
+      "start": 411.86,
+      "end": 412.16,
+      "segId": 46
+    },
+    {
+      "word": "the",
+      "start": 412.16,
+      "end": 412.28,
+      "segId": 46
+    },
+    {
+      "word": "infamous",
+      "start": 412.28,
+      "end": 412.6,
+      "segId": 46
+    },
+    {
+      "word": "Huntsville",
+      "start": 412.6,
+      "end": 413.26,
+      "segId": 46
+    },
+    {
+      "word": "Prison.",
+      "start": 413.26,
+      "end": 413.52,
+      "segId": 46
+    },
+    {
+      "word": "Once",
+      "start": 414.14,
+      "end": 414.38,
+      "segId": 47
+    },
+    {
+      "word": "again,",
+      "start": 414.38,
+      "end": 414.68,
+      "segId": 47
+    },
+    {
+      "word": "he",
+      "start": 414.9,
+      "end": 415.06,
+      "segId": 47
+    },
+    {
+      "word": "wasn't",
+      "start": 415.06,
+      "end": 415.34,
+      "segId": 47
+    },
+    {
+      "word": "just",
+      "start": 415.34,
+      "end": 415.48,
+      "segId": 47
+    },
+    {
+      "word": "faking",
+      "start": 415.48,
+      "end": 415.8,
+      "segId": 47
+    },
+    {
+      "word": "it.",
+      "start": 415.8,
+      "end": 416.0,
+      "segId": 47
+    },
+    {
+      "word": "He",
+      "start": 416.28,
+      "end": 416.44,
+      "segId": 48
+    },
+    {
+      "word": "became",
+      "start": 416.44,
+      "end": 416.62,
+      "segId": 48
+    },
+    {
+      "word": "a",
+      "start": 416.62,
+      "end": 416.82,
+      "segId": 48
+    },
+    {
+      "word": "lieutenant",
+      "start": 416.82,
+      "end": 417.08,
+      "segId": 48
+    },
+    {
+      "word": "running",
+      "start": 417.08,
+      "end": 417.66,
+      "segId": 48
+    },
+    {
+      "word": "maximum",
+      "start": 417.66,
+      "end": 418.06,
+      "segId": 48
+    },
+    {
+      "word": "security,",
+      "start": 418.06,
+      "end": 418.62,
+      "segId": 48
+    },
+    {
+      "word": "and",
+      "start": 419.08,
+      "end": 419.2,
+      "segId": 48
+    },
+    {
+      "word": "by",
+      "start": 419.2,
+      "end": 419.32,
+      "segId": 48
+    },
+    {
+      "word": "all",
+      "start": 419.32,
+      "end": 419.5,
+      "segId": 48
+    },
+    {
+      "word": "accounts,",
+      "start": 419.5,
+      "end": 419.74,
+      "segId": 48
+    },
+    {
+      "word": "doing",
+      "start": 420.06,
+      "end": 420.26,
+      "segId": 48
+    },
+    {
+      "word": "it",
+      "start": 420.26,
+      "end": 420.46,
+      "segId": 48
+    },
+    {
+      "word": "brilliantly.",
+      "start": 420.46,
+      "end": 420.82,
+      "segId": 48
+    },
+    {
+      "word": "Until",
+      "start": 421.76,
+      "end": 422.24,
+      "segId": 49
+    },
+    {
+      "word": "1956,",
+      "start": 422.24,
+      "end": 422.72,
+      "segId": 49
+    },
+    {
+      "word": "an",
+      "start": 423.56,
+      "end": 423.84,
+      "segId": 49
+    },
+    {
+      "word": "inmate",
+      "start": 423.84,
+      "end": 424.08,
+      "segId": 49
+    },
+    {
+      "word": "sitting",
+      "start": 424.08,
+      "end": 424.44,
+      "segId": 49
+    },
+    {
+      "word": "inside",
+      "start": 424.44,
+      "end": 424.86,
+      "segId": 49
+    },
+    {
+      "word": "the",
+      "start": 424.86,
+      "end": 424.98,
+      "segId": 49
+    },
+    {
+      "word": "prison",
+      "start": 424.98,
+      "end": 425.24,
+      "segId": 49
+    },
+    {
+      "word": "flipped",
+      "start": 425.24,
+      "end": 425.68,
+      "segId": 49
+    },
+    {
+      "word": "open",
+      "start": 425.68,
+      "end": 426.02,
+      "segId": 49
+    },
+    {
+      "word": "a",
+      "start": 426.02,
+      "end": 426.14,
+      "segId": 49
+    },
+    {
+      "word": "back",
+      "start": 426.14,
+      "end": 426.36,
+      "segId": 49
+    },
+    {
+      "word": "issue",
+      "start": 426.36,
+      "end": 426.6,
+      "segId": 49
+    },
+    {
+      "word": "of",
+      "start": 426.6,
+      "end": 426.84,
+      "segId": 49
+    },
+    {
+      "word": "Life",
+      "start": 426.84,
+      "end": 427.0,
+      "segId": 49
+    },
+    {
+      "word": "magazine.",
+      "start": 427.0,
+      "end": 427.24,
+      "segId": 49
+    },
+    {
+      "word": "He",
+      "start": 428.02,
+      "end": 428.14,
+      "segId": 50
+    },
+    {
+      "word": "looked",
+      "start": 428.14,
+      "end": 428.28,
+      "segId": 50
+    },
+    {
+      "word": "down",
+      "start": 428.28,
+      "end": 428.54,
+      "segId": 50
+    },
+    {
+      "word": "at",
+      "start": 428.54,
+      "end": 428.64,
+      "segId": 50
+    },
+    {
+      "word": "the",
+      "start": 428.64,
+      "end": 428.72,
+      "segId": 50
+    },
+    {
+      "word": "photo",
+      "start": 428.72,
+      "end": 428.96,
+      "segId": 50
+    },
+    {
+      "word": "of",
+      "start": 428.96,
+      "end": 429.18,
+      "segId": 50
+    },
+    {
+      "word": "the",
+      "start": 429.18,
+      "end": 429.28,
+      "segId": 50
+    },
+    {
+      "word": "world's",
+      "start": 429.28,
+      "end": 429.64,
+      "segId": 50
+    },
+    {
+      "word": "most",
+      "start": 429.64,
+      "end": 429.78,
+      "segId": 50
+    },
+    {
+      "word": "notorious",
+      "start": 429.78,
+      "end": 430.3,
+      "segId": 50
+    },
+    {
+      "word": "impostor,",
+      "start": 430.3,
+      "end": 430.92,
+      "segId": 50
+    },
+    {
+      "word": "looked",
+      "start": 431.44,
+      "end": 431.6,
+      "segId": 51
+    },
+    {
+      "word": "back",
+      "start": 431.6,
+      "end": 431.82,
+      "segId": 51
+    },
+    {
+      "word": "up",
+      "start": 431.82,
+      "end": 432.02,
+      "segId": 51
+    },
+    {
+      "word": "at",
+      "start": 432.02,
+      "end": 432.14,
+      "segId": 51
+    },
+    {
+      "word": "his",
+      "start": 432.14,
+      "end": 432.24,
+      "segId": 51
+    },
+    {
+      "word": "own",
+      "start": 432.24,
+      "end": 432.4,
+      "segId": 51
+    },
+    {
+      "word": "lieutenant,",
+      "start": 432.4,
+      "end": 432.62,
+      "segId": 51
+    },
+    {
+      "word": "and",
+      "start": 433.22,
+      "end": 433.32,
+      "segId": 51
+    },
+    {
+      "word": "alerted",
+      "start": 433.32,
+      "end": 433.58,
+      "segId": 51
+    },
+    {
+      "word": "the",
+      "start": 433.58,
+      "end": 433.82,
+      "segId": 51
+    },
+    {
+      "word": "warden.",
+      "start": 433.82,
+      "end": 434.1,
+      "segId": 51
+    },
+    {
+      "word": "When",
+      "start": 434.68,
+      "end": 434.82,
+      "segId": 52
+    },
+    {
+      "word": "confronted,",
+      "start": 434.82,
+      "end": 435.2,
+      "segId": 52
+    },
+    {
+      "word": "Demara",
+      "start": 435.6,
+      "end": 435.92,
+      "segId": 52
+    },
+    {
+      "word": "pointed",
+      "start": 435.92,
+      "end": 436.28,
+      "segId": 52
+    },
+    {
+      "word": "calmly",
+      "start": 436.28,
+      "end": 436.62,
+      "segId": 52
+    },
+    {
+      "word": "to",
+      "start": 436.62,
+      "end": 436.98,
+      "segId": 52
+    },
+    {
+      "word": "his",
+      "start": 436.98,
+      "end": 437.1,
+      "segId": 52
+    },
+    {
+      "word": "spotless",
+      "start": 437.1,
+      "end": 437.62,
+      "segId": 52
+    },
+    {
+      "word": "work",
+      "start": 437.62,
+      "end": 437.84,
+      "segId": 52
+    },
+    {
+      "word": "record.",
+      "start": 437.84,
+      "end": 438.06,
+      "segId": 52
+    },
+    {
+      "word": "Then,",
+      "start": 438.66,
+      "end": 438.9,
+      "segId": 53
+    },
+    {
+      "word": "knowing",
+      "start": 439.12,
+      "end": 439.4,
+      "segId": 53
+    },
+    {
+      "word": "the",
+      "start": 439.4,
+      "end": 439.58,
+      "segId": 53
+    },
+    {
+      "word": "jig",
+      "start": 439.58,
+      "end": 439.76,
+      "segId": 53
+    },
+    {
+      "word": "was",
+      "start": 439.76,
+      "end": 439.88,
+      "segId": 53
+    },
+    {
+      "word": "up,",
+      "start": 439.88,
+      "end": 440.1,
+      "segId": 53
+    },
+    {
+      "word": "he",
+      "start": 440.4,
+      "end": 440.6,
+      "segId": 53
+    },
+    {
+      "word": "slipped",
+      "start": 440.6,
+      "end": 440.84,
+      "segId": 53
+    },
+    {
+      "word": "away",
+      "start": 440.84,
+      "end": 441.22,
+      "segId": 53
+    },
+    {
+      "word": "before",
+      "start": 441.22,
+      "end": 441.52,
+      "segId": 53
+    },
+    {
+      "word": "anyone",
+      "start": 441.52,
+      "end": 441.94,
+      "segId": 53
+    },
+    {
+      "word": "could",
+      "start": 441.94,
+      "end": 442.22,
+      "segId": 53
+    },
+    {
+      "word": "lock",
+      "start": 442.22,
+      "end": 442.4,
+      "segId": 53
+    },
+    {
+      "word": "him",
+      "start": 442.4,
+      "end": 442.54,
+      "segId": 53
+    },
+    {
+      "word": "down.",
+      "start": 442.54,
+      "end": 442.78,
+      "segId": 53
+    },
+    {
+      "word": "He",
+      "start": 443.32,
+      "end": 443.54,
+      "segId": 54
+    },
+    {
+      "word": "was",
+      "start": 443.54,
+      "end": 443.64,
+      "segId": 54
+    },
+    {
+      "word": "finally",
+      "start": 443.64,
+      "end": 444.06,
+      "segId": 54
+    },
+    {
+      "word": "caught",
+      "start": 444.06,
+      "end": 444.38,
+      "segId": 54
+    },
+    {
+      "word": "in",
+      "start": 444.38,
+      "end": 444.56,
+      "segId": 54
+    },
+    {
+      "word": "Maine",
+      "start": 444.56,
+      "end": 444.76,
+      "segId": 54
+    },
+    {
+      "word": "a",
+      "start": 444.76,
+      "end": 445.04,
+      "segId": 54
+    },
+    {
+      "word": "year",
+      "start": 445.04,
+      "end": 445.24,
+      "segId": 54
+    },
+    {
+      "word": "later.",
+      "start": 445.24,
+      "end": 445.56,
+      "segId": 54
+    },
+    {
+      "word": "Ferdinand",
+      "start": 446.24,
+      "end": 446.84,
+      "segId": 55
+    },
+    {
+      "word": "Waldo",
+      "start": 446.84,
+      "end": 447.44,
+      "segId": 55
+    },
+    {
+      "word": "Demara",
+      "start": 447.44,
+      "end": 447.76,
+      "segId": 55
+    },
+    {
+      "word": "Jr.",
+      "start": 447.76,
+      "end": 448.14,
+      "segId": 55
+    },
+    {
+      "word": "died",
+      "start": 448.48,
+      "end": 448.6,
+      "segId": 55
+    },
+    {
+      "word": "in",
+      "start": 448.6,
+      "end": 448.84,
+      "segId": 55
+    },
+    {
+      "word": "Anaheim,",
+      "start": 448.84,
+      "end": 449.06,
+      "segId": 55
+    },
+    {
+      "word": "California",
+      "start": 449.5,
+      "end": 449.78,
+      "segId": 55
+    },
+    {
+      "word": "on",
+      "start": 449.78,
+      "end": 450.34,
+      "segId": 55
+    },
+    {
+      "word": "June",
+      "start": 450.34,
+      "end": 450.58,
+      "segId": 55
+    },
+    {
+      "word": "7,",
+      "start": 450.58,
+      "end": 450.98,
+      "segId": 55
+    },
+    {
+      "word": "1982,",
+      "start": 451.22,
+      "end": 451.72,
+      "segId": 55
+    },
+    {
+      "word": "at",
+      "start": 452.34,
+      "end": 452.38,
+      "segId": 55
+    },
+    {
+      "word": "the",
+      "start": 452.36,
+      "end": 452.46,
+      "segId": 55
+    },
+    {
+      "word": "age",
+      "start": 452.46,
+      "end": 452.62,
+      "segId": 55
+    },
+    {
+      "word": "of",
+      "start": 452.62,
+      "end": 452.76,
+      "segId": 55
+    },
+    {
+      "word": "60.",
+      "start": 452.76,
+      "end": 452.98,
+      "segId": 55
+    },
+    {
+      "word": "His",
+      "start": 453.84,
+      "end": 453.98,
+      "segId": 56
+    },
+    {
+      "word": "life",
+      "start": 453.98,
+      "end": 454.2,
+      "segId": 56
+    },
+    {
+      "word": "inspired",
+      "start": 454.2,
+      "end": 454.5,
+      "segId": 56
+    },
+    {
+      "word": "a",
+      "start": 454.5,
+      "end": 454.8,
+      "segId": 56
+    },
+    {
+      "word": "bestselling",
+      "start": 454.8,
+      "end": 455.38,
+      "segId": 56
+    },
+    {
+      "word": "book",
+      "start": 455.38,
+      "end": 455.68,
+      "segId": 56
+    },
+    {
+      "word": "and",
+      "start": 455.68,
+      "end": 456.04,
+      "segId": 56
+    },
+    {
+      "word": "a",
+      "start": 456.04,
+      "end": 456.12,
+      "segId": 56
+    },
+    {
+      "word": "1961",
+      "start": 456.12,
+      "end": 456.72,
+      "segId": 56
+    },
+    {
+      "word": "Hollywood",
+      "start": 456.72,
+      "end": 457.26,
+      "segId": 56
+    },
+    {
+      "word": "movie",
+      "start": 457.26,
+      "end": 457.78,
+      "segId": 56
+    },
+    {
+      "word": "starring",
+      "start": 457.78,
+      "end": 458.06,
+      "segId": 56
+    },
+    {
+      "word": "Tony",
+      "start": 458.06,
+      "end": 458.38,
+      "segId": 56
+    },
+    {
+      "word": "Curtis.",
+      "start": 458.38,
+      "end": 458.66,
+      "segId": 56
+    },
+    {
+      "word": "When",
+      "start": 459.42,
+      "end": 459.64,
+      "segId": 57
+    },
+    {
+      "word": "people",
+      "start": 459.64,
+      "end": 459.82,
+      "segId": 57
+    },
+    {
+      "word": "asked",
+      "start": 459.82,
+      "end": 460.1,
+      "segId": 57
+    },
+    {
+      "word": "him",
+      "start": 460.1,
+      "end": 460.28,
+      "segId": 57
+    },
+    {
+      "word": "why?",
+      "start": 460.28,
+      "end": 460.64,
+      "segId": 57
+    },
+    {
+      "word": "Why",
+      "start": 461.1,
+      "end": 461.38,
+      "segId": 57
+    },
+    {
+      "word": "risk",
+      "start": 461.38,
+      "end": 461.66,
+      "segId": 57
+    },
+    {
+      "word": "prison",
+      "start": 461.66,
+      "end": 462.04,
+      "segId": 57
+    },
+    {
+      "word": "over",
+      "start": 462.04,
+      "end": 462.5,
+      "segId": 57
+    },
+    {
+      "word": "and",
+      "start": 462.5,
+      "end": 462.84,
+      "segId": 57
+    },
+    {
+      "word": "over?",
+      "start": 462.84,
+      "end": 463.16,
+      "segId": 57
+    },
+    {
+      "word": "Why",
+      "start": 463.62,
+      "end": 463.8,
+      "segId": 58
+    },
+    {
+      "word": "steal",
+      "start": 463.8,
+      "end": 464.08,
+      "segId": 58
+    },
+    {
+      "word": "lives",
+      "start": 464.08,
+      "end": 464.52,
+      "segId": 58
+    },
+    {
+      "word": "he",
+      "start": 464.52,
+      "end": 464.72,
+      "segId": 58
+    },
+    {
+      "word": "didn't",
+      "start": 464.72,
+      "end": 465.0,
+      "segId": 58
+    },
+    {
+      "word": "even",
+      "start": 465.0,
+      "end": 465.12,
+      "segId": 58
+    },
+    {
+      "word": "profit",
+      "start": 465.12,
+      "end": 465.42,
+      "segId": 58
+    },
+    {
+      "word": "from?",
+      "start": 465.42,
+      "end": 465.82,
+      "segId": 58
+    },
+    {
+      "word": "He",
+      "start": 466.48,
+      "end": 466.56,
+      "segId": 59
+    },
+    {
+      "word": "never",
+      "start": 466.56,
+      "end": 466.7,
+      "segId": 59
+    },
+    {
+      "word": "gave",
+      "start": 466.7,
+      "end": 467.0,
+      "segId": 59
+    },
+    {
+      "word": "a",
+      "start": 467.0,
+      "end": 467.12,
+      "segId": 59
+    },
+    {
+      "word": "dramatic",
+      "start": 467.12,
+      "end": 467.38,
+      "segId": 59
+    },
+    {
+      "word": "speech",
+      "start": 467.38,
+      "end": 467.88,
+      "segId": 59
+    },
+    {
+      "word": "about",
+      "start": 467.88,
+      "end": 468.2,
+      "segId": 59
+    },
+    {
+      "word": "trauma",
+      "start": 468.2,
+      "end": 468.54,
+      "segId": 59
+    },
+    {
+      "word": "or",
+      "start": 468.54,
+      "end": 468.98,
+      "segId": 59
+    },
+    {
+      "word": "revenge.",
+      "start": 468.98,
+      "end": 469.26,
+      "segId": 59
+    },
+    {
+      "word": "He",
+      "start": 470.08,
+      "end": 470.14,
+      "segId": 60
+    },
+    {
+      "word": "answered",
+      "start": 470.14,
+      "end": 470.38,
+      "segId": 60
+    },
+    {
+      "word": "in",
+      "start": 470.38,
+      "end": 470.62,
+      "segId": 60
+    },
+    {
+      "word": "three",
+      "start": 470.62,
+      "end": 470.84,
+      "segId": 60
+    },
+    {
+      "word": "words:",
+      "start": 470.84,
+      "end": 471.26,
+      "segId": 60
+    },
+    {
+      "word": "Rascality,",
+      "start": 474.75,
+      "end": 475.36,
+      "segId": 61
+    },
+    {
+      "word": "pure",
+      "start": 475.92,
+      "end": 476.28,
+      "segId": 61
+    },
+    {
+      "word": "rascality.",
+      "start": 476.28,
+      "end": 477.2,
+      "segId": 61
+    },
+    {
+      "word": "Which",
+      "start": 477.88,
+      "end": 478.2,
+      "segId": 61
+    },
+    {
+      "word": "leaves",
+      "start": 478.2,
+      "end": 478.4,
+      "segId": 61
+    },
+    {
+      "word": "one",
+      "start": 478.4,
+      "end": 478.8,
+      "segId": 61
+    },
+    {
+      "word": "unsettling",
+      "start": 478.8,
+      "end": 479.38,
+      "segId": 61
+    },
+    {
+      "word": "question.",
+      "start": 479.38,
+      "end": 479.9,
+      "segId": 61
+    },
+    {
+      "word": "Demara",
+      "start": 480.78,
+      "end": 481.06,
+      "segId": 62
+    },
+    {
+      "word": "didn't",
+      "start": 481.06,
+      "end": 481.44,
+      "segId": 62
+    },
+    {
+      "word": "beat",
+      "start": 481.44,
+      "end": 481.64,
+      "segId": 62
+    },
+    {
+      "word": "a",
+      "start": 481.64,
+      "end": 481.74,
+      "segId": 62
+    },
+    {
+      "word": "supercomputer",
+      "start": 481.74,
+      "end": 482.28,
+      "segId": 62
+    },
+    {
+      "word": "or",
+      "start": 482.28,
+      "end": 482.86,
+      "segId": 62
+    },
+    {
+      "word": "crack",
+      "start": 482.86,
+      "end": 483.08,
+      "segId": 62
+    },
+    {
+      "word": "a",
+      "start": 483.08,
+      "end": 483.3,
+      "segId": 62
+    },
+    {
+      "word": "classified",
+      "start": 483.3,
+      "end": 483.64,
+      "segId": 62
+    },
+    {
+      "word": "vault.",
+      "start": 483.64,
+      "end": 484.08,
+      "segId": 62
+    },
+    {
+      "word": "He",
+      "start": 484.78,
+      "end": 484.86,
+      "segId": 63
+    },
+    {
+      "word": "beat",
+      "start": 484.86,
+      "end": 485.08,
+      "segId": 63
+    },
+    {
+      "word": "trust,",
+      "start": 485.08,
+      "end": 485.46,
+      "segId": 63
+    },
+    {
+      "word": "a",
+      "start": 486.06,
+      "end": 486.4,
+      "segId": 63
+    },
+    {
+      "word": "world",
+      "start": 486.4,
+      "end": 486.64,
+      "segId": 63
+    },
+    {
+      "word": "that",
+      "start": 486.64,
+      "end": 486.86,
+      "segId": 63
+    },
+    {
+      "word": "looks",
+      "start": 486.86,
+      "end": 487.08,
+      "segId": 63
+    },
+    {
+      "word": "at",
+      "start": 487.08,
+      "end": 487.22,
+      "segId": 63
+    },
+    {
+      "word": "a",
+      "start": 487.22,
+      "end": 487.3,
+      "segId": 63
+    },
+    {
+      "word": "uniform,",
+      "start": 487.3,
+      "end": 487.54,
+      "segId": 63
+    },
+    {
+      "word": "a",
+      "start": 488.18,
+      "end": 488.22,
+      "segId": 63
+    },
+    {
+      "word": "confident",
+      "start": 488.2,
+      "end": 488.62,
+      "segId": 63
+    },
+    {
+      "word": "voice,",
+      "start": 488.62,
+      "end": 488.96,
+      "segId": 63
+    },
+    {
+      "word": "and",
+      "start": 489.4,
+      "end": 489.44,
+      "segId": 63
+    },
+    {
+      "word": "a",
+      "start": 489.42,
+      "end": 489.5,
+      "segId": 63
+    },
+    {
+      "word": "piece",
+      "start": 489.5,
+      "end": 489.7,
+      "segId": 63
+    },
+    {
+      "word": "of",
+      "start": 489.7,
+      "end": 489.86,
+      "segId": 63
+    },
+    {
+      "word": "paper",
+      "start": 489.86,
+      "end": 490.22,
+      "segId": 63
+    },
+    {
+      "word": "and",
+      "start": 490.22,
+      "end": 490.86,
+      "segId": 64
+    },
+    {
+      "word": "forgets",
+      "start": 490.86,
+      "end": 491.34,
+      "segId": 64
+    },
+    {
+      "word": "to",
+      "start": 491.34,
+      "end": 491.48,
+      "segId": 64
+    },
+    {
+      "word": "verify",
+      "start": 491.48,
+      "end": 491.72,
+      "segId": 64
+    },
+    {
+      "word": "what's",
+      "start": 491.72,
+      "end": 492.24,
+      "segId": 64
+    },
+    {
+      "word": "underneath.",
+      "start": 492.24,
+      "end": 492.52,
+      "segId": 64
+    }
+  ]
+}
