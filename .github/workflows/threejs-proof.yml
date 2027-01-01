@@ -1,0 +1,84 @@
+name: Three.js Cabin 3D Proof Render (1920x960)
+
+on:
+  workflow_dispatch:
+    inputs:
+      scale:
+        description: "Render scale (1 = full 1920x960 @ 25 fps Univisium)"
+        required: true
+        default: "1"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install FFmpeg & headless Chromium deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-liberation libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 >/dev/null
+          mkdir -p /tmp/remotion-tmp
+
+      - name: Install Node packages & ensure Chromium
+        run: |
+          npm ci
+          npx remotion browser ensure
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      - name: Render Cabin3DProof (125 frames, Three.js WebGL via Swangle)
+        env:
+          TEMP: /tmp/remotion-tmp
+          TMP: /tmp/remotion-tmp
+          REMOTION_TMP: /tmp/remotion-tmp
+        run: |
+          mkdir -p /tmp/t3_out
+          npx remotion render src/index.ts Cabin3DProof /tmp/t3_out/video_silent.mp4 \
+            --image-format=jpeg \
+            --jpeg-quality=94 \
+            --codec=h264 \
+            --crf=15 \
+            --pixel-format=yuv420p \
+            --scale=${{ inputs.scale || '1' }} \
+            --gl=swangle \
+            --concurrency=2 \
+            --timeout=600000 \
+            --props='{"withAudio":false}'
+
+      - name: Mux exact Audio v5 cabin excerpt (22.0-27.0s) & verify loudness
+        run: |
+          ffmpeg -y -hide_banner -loglevel error \
+            -i /tmp/t3_out/video_silent.mp4 \
+            -i public/demara/cabin3d/audio_cabin_5s.wav \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v copy -c:a aac -b:a 320k -movflags +faststart \
+            /tmp/t3_out/threejs_proof_cabin.mp4
+          ffmpeg -y -hide_banner -loglevel error -ss 2.5 -i /tmp/t3_out/threejs_proof_cabin.mp4 -frames:v 1 /tmp/t3_out/threejs_preview_mid.png
+          ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames,duration -of default=nw=1 /tmp/t3_out/threejs_proof_cabin.mp4
+          python3 - <<'PY'
+          import re, subprocess
+          eb = subprocess.run(
+              ["ffmpeg", "-hide_banner", "-nostats", "-i", "/tmp/t3_out/threejs_proof_cabin.mp4", "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"],
+              capture_output=True, text=True, check=False,
+          )
+          tail = (eb.stderr or eb.stdout).rsplit("Summary:", 1)[-1]
+          print(tail)
+          tp = float(re.search(r"Peak:\s*(-?\d+(?:\.\d+)?)\s*dBFS", tail).group(1))
+          assert tp <= -1.0, f"True peak {tp} > -1.0 dBTP"
+          PY
+
+      - name: Upload Three.js proof MP4 + mid preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: threejs-proof-cabin
+          path: |
+            /tmp/t3_out/threejs_proof_cabin.mp4
+            /tmp/t3_out/threejs_preview_mid.png
+          retention-days: 7
