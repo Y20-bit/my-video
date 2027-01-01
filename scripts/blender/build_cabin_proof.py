@@ -32,8 +32,35 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--samples", type=int, default=28)
     ap.add_argument("--tex-dir", type=str, required=True)
     ap.add_argument("--out-dir", type=str, required=True)
+    ap.add_argument("--device", type=str, default="CPU", choices=["CPU", "GPU"])
+    ap.add_argument("--skip-existing", action="store_true")
     ap.add_argument("--preview-only", action="store_true")
     return ap.parse_args(argv)
+
+
+def configure_cycles_device(scene, device_mode: str) -> str:
+    scene.render.engine = "CYCLES"
+    if device_mode.upper() != "GPU":
+        scene.cycles.device = "CPU"
+        print("Cycles device: CPU", flush=True)
+        return "CPU"
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for backend in ("OPTIX", "CUDA"):
+        try:
+            prefs.compute_device_type = backend
+            prefs.refresh_devices()
+            gpus = [d for d in prefs.devices if d.type == backend]
+            if gpus:
+                for d in prefs.devices:
+                    d.use = (d.type == backend)
+                scene.cycles.device = "GPU"
+                print(f"Cycles GPU enabled via {backend}: {[d.name for d in gpus]}", flush=True)
+                return backend
+        except Exception as exc:
+            print(f"Cycles backend {backend} unavailable: {exc}", flush=True)
+    print("WARNING: No CUDA/OPTIX GPU detected; falling back to CPU.", flush=True)
+    scene.cycles.device = "CPU"
+    return "CPU"
 
 
 def clear_scene() -> None:
@@ -234,21 +261,25 @@ def build_rivet_strip(name: str, start: Vector, end: Vector, count: int, radius:
 def build_scene(args: argparse.Namespace) -> None:
     clear_scene()
     scene = bpy.context.scene
-    scene.render.engine = "CYCLES"
-    scene.cycles.device = "CPU"
+    active_dev = configure_cycles_device(scene, args.device)
     scene.cycles.samples = args.samples
     scene.cycles.use_adaptive_sampling = True
-    scene.cycles.adaptive_threshold = 0.03
+    scene.cycles.adaptive_threshold = 0.025 if active_dev != "CPU" else 0.04
     scene.cycles.use_denoising = True
     scene.cycles.denoiser = "OPENIMAGEDENOISE"
     scene.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+    if hasattr(scene.cycles, "denoising_use_gpu"):
+        scene.cycles.denoising_use_gpu = False
     scene.cycles.max_bounces = 6
     scene.cycles.diffuse_bounces = 3
     scene.cycles.glossy_bounces = 3
     scene.cycles.transmission_bounces = 4
     scene.cycles.volume_bounces = 0
+    scene.cycles.volume_step_rate = 3.0 if active_dev != "CPU" else 5.0
+    scene.cycles.volume_max_steps = 64
     scene.cycles.transparent_max_bounces = 4
     scene.cycles.sample_clamp_indirect = 6.0
+    scene.render.use_persistent_data = True
 
     scene.render.resolution_x = args.width
     scene.render.resolution_y = args.height
@@ -607,8 +638,13 @@ def main() -> None:
         return
 
     for f in range(args.start_frame, args.end_frame + 1):
+        out_path = out_dir / f"frame_{f:04d}.png"
+        if args.skip_existing and out_path.is_file() and out_path.stat().st_size > 10_000:
+            if (f - args.start_frame) % 10 == 0 or f == args.end_frame:
+                print(f"Skipped existing frame {f}/{args.end_frame}", flush=True)
+            continue
         scene.frame_set(f)
-        scene.render.filepath = str(out_dir / f"frame_{f:04d}.png")
+        scene.render.filepath = str(out_path)
         bpy.ops.render.render(write_still=True)
         if (f - args.start_frame) % 5 == 0 or f == args.end_frame:
             print(f"Rendered frame {f}/{args.end_frame}", flush=True)
