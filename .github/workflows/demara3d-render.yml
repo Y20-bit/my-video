@@ -1,0 +1,190 @@
+name: Render Demara3D Full Documentary (1920x960, 16 Chunks)
+
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: "Parallel chunk count (default 16 -> ~775 frames / 31s each)"
+        required: true
+        default: "16"
+      scale:
+        description: "Render scale (1 = full 1920x960 @ 25 fps Univisium)"
+        required: true
+        default: "1"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    env:
+      CHUNKS: ${{ inputs.chunks || '16' }}
+      SCALE: ${{ inputs.scale || '1' }}
+    outputs:
+      total_frames: ${{ steps.plan.outputs.total_frames }}
+      chunk_count: ${{ steps.plan.outputs.chunk_count }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: npm ci
+      - name: Type-check
+        run: npx tsc --noEmit
+      - name: Plan 16 parallel chunks
+        id: plan
+        run: |
+          python3 - <<'PY'
+          import json, math, os
+          tl = json.load(open("public/demara/timeline.json", encoding="utf-8"))
+          total = int(tl["totalFrames"])
+          chunks = max(1, min(20, int(os.environ["CHUNKS"])))
+          matrix = []
+          for i in range(chunks):
+              s = math.floor(i * total / chunks)
+              e = math.floor((i + 1) * total / chunks) - 1
+              matrix.append({"index": f"{i:02d}", "start": s, "end": e})
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"total_frames={total}\n")
+              out.write(f"chunk_count={len(matrix)}\n")
+              out.write(f"matrix={json.dumps(matrix)}\n")
+          print("Chunks:", len(matrix), "Total:", total)
+          PY
+
+  render_chunk:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix:
+        chunk: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - name: Install FFmpeg & headless Chromium deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-liberation fonts-dejavu-core libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 >/dev/null
+          mkdir -p /tmp/remotion-tmp
+      - name: Install packages & Chromium
+        run: |
+          npm ci
+          npx remotion browser ensure
+      - name: Render chunk ${{ matrix.chunk.index }} (frames ${{ matrix.chunk.start }}-${{ matrix.chunk.end }})
+        env:
+          TEMP: /tmp/remotion-tmp
+          TMP: /tmp/remotion-tmp
+          REMOTION_TMP: /tmp/remotion-tmp
+        run: |
+          mkdir -p out/chunks
+          npx remotion render src/index.ts Demara3D "out/chunks/chunk-${{ matrix.chunk.index }}.mp4" \
+            --image-format=jpeg \
+            --jpeg-quality=92 \
+            --codec=h264 \
+            --crf=16 \
+            --pixel-format=yuv420p \
+            --scale=${{ inputs.scale || '1' }} \
+            --gl=swangle \
+            --concurrency=2 \
+            --timeout=600000 \
+            --props='{"withAudio":false}' \
+            --frames=${{ matrix.chunk.start }}-${{ matrix.chunk.end }}
+      - name: Upload chunk ${{ matrix.chunk.index }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: d3d-chunk-${{ matrix.chunk.index }}
+          path: out/chunks/chunk-${{ matrix.chunk.index }}.mp4
+          retention-days: 2
+
+  assemble:
+    needs: [prepare, render_chunk]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Ensure FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg >/dev/null
+          fi
+      - name: Download all chunk artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: d3d-chunk-*
+          path: out/chunks
+          merge-multiple: true
+      - name: Reconstruct mix.wav from Audio v5 FLAC parts
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, re, subprocess, wave
+          parts = sorted(
+              glob.glob("public/demara/mix_p*.flac"),
+              key=lambda p: int(re.search(r"mix_p(\d+)\.flac$", p).group(1)),
+          )
+          buf = []
+          total = 0
+          for pt in parts:
+              pcm = subprocess.check_output(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", pt, "-f", "s16le", "-ar", "48000", "-ac", "2", "pipe:1"])
+              assert len(pcm) % 4 == 0
+              total += len(pcm) // 4
+              buf.append(pcm)
+          rep = json.load(open("public/demara/audio_report.json", encoding="utf-8"))
+          if rep.get("mixSampleCount") is not None:
+              assert total == int(rep["mixSampleCount"]), f"{total} != {rep['mixSampleCount']}"
+          with wave.open("public/demara/mix.wav", "wb") as w:
+              w.setnchannels(2)
+              w.setsampwidth(2)
+              w.setframerate(48000)
+              for c in buf:
+                  w.writeframes(c)
+          print(f"Reconstructed mix.wav ({total} samples)")
+          PY
+      - name: Concatenate chunks & mux Audio v5 (320k AAC)
+        run: |
+          mkdir -p out/demara3d
+          : > out/chunks/concat.txt
+          for mp4 in $(ls out/chunks/chunk-*.mp4 | sort -V); do
+            ts="${mp4%.mp4}.ts"
+            ffmpeg -y -hide_banner -loglevel error -i "$mp4" -c copy -bsf:v h264_mp4toannexb -f mpegts "$ts"
+            rm -f "$mp4"
+            echo "file '$(basename "$ts")'" >> out/chunks/concat.txt
+          done
+          ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i out/chunks/concat.txt -c copy -fflags +genpts out/demara3d/video_silent.mp4
+          ffmpeg -y -hide_banner -loglevel error -i out/demara3d/video_silent.mp4 -i public/demara/mix.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -movflags +faststart out/demara3d/Demara3D_final.mp4
+          rm -rf out/chunks out/demara3d/video_silent.mp4
+      - name: Verify frame count, A/V sync & ebur128 TP <= -1.0 dBTP
+        env:
+          TOTAL_FRAMES: ${{ needs.prepare.outputs.total_frames }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          mp4 = "out/demara3d/Demara3D_final.mp4"
+          v = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries", "stream=width,height,r_frame_rate,nb_read_frames,duration", "-of", "json", mp4], text=True))["streams"][0]
+          a = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=codec_name,channels,sample_rate,duration", "-of", "json", mp4], text=True))["streams"][0]
+          print("VIDEO:", v)
+          print("AUDIO:", a)
+          assert int(v["nb_read_frames"]) == int(os.environ["TOTAL_FRAMES"])
+          assert abs(float(v["duration"]) - float(a["duration"])) <= 0.05
+          eb = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", mp4, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True)
+          tail = (eb.stderr or eb.stdout).rsplit("Summary:", 1)[-1]
+          print(tail)
+          tp = float(re.search(r"Peak:\s*(-?\d+(?:\.\d+)?)\s*dBFS", tail).group(1))
+          assert tp <= -1.0, f"Post-mux TP {tp} > -1.0 dBTP"
+          PY
+      - name: Upload Demara3D_final.mp4
+        uses: actions/upload-artifact@v4
+        with:
+          name: Demara3D-render
+          path: out/demara3d/Demara3D_final.mp4
+          retention-days: 7

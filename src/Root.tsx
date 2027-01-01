@@ -64,10 +64,26 @@ import {
   CABIN3D_WIDTH,
   Cabin3DProof,
 } from "./videos/cabin3d/Cabin3DProof";
+import {
+  DEMARA3D_FPS,
+  DEMARA3D_HEIGHT,
+  DEMARA3D_TOTAL_FRAMES,
+  DEMARA3D_WIDTH,
+  Demara3DDoc,
+} from "./videos/demara3d/Demara3DDoc";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="Demara3D"
+        component={Demara3DDoc}
+        durationInFrames={DEMARA3D_TOTAL_FRAMES}
+        fps={DEMARA3D_FPS}
+        width={DEMARA3D_WIDTH}
+        height={DEMARA3D_HEIGHT}
+        defaultProps={{ withAudio: true }}
+      />
       <Composition
         id="Cabin3DProof"
         component={Cabin3DProof}
