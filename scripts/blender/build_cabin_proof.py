@@ -288,45 +288,64 @@ def build_scene(args: argparse.Namespace) -> None:
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
 
-    # AgX Filmic cinema color grading (mid-key, zero crushed black voids!)
+    # AgX Filmic cinema color grading (Fern moody twilight interior — deep contrast, crisp readable paper!)
     scene.view_settings.view_transform = "AgX"
     try:
         scene.view_settings.look = "AgX - Medium High Contrast"
     except Exception:
         scene.view_settings.look = "None"
-    scene.view_settings.exposure = 0.35
+    scene.view_settings.exposure = -1.15
 
-    # Subtle ambient world so shadowed steel bulkheads hold crisp detail!
+    # Low ambient world so shadowed steel bulkheads stay moody teal-slate without crushing black!
     world = bpy.data.worlds.new("CabinWorld")
     scene.world = world
     world.use_nodes = True
     wnt = world.node_tree
     bg = wnt.nodes.get("Background")
     if bg:
-        bg.inputs["Color"].default_value = (0.045, 0.068, 0.095, 1.0)
-        bg.inputs["Strength"].default_value = 0.35
+        bg.inputs["Color"].default_value = (0.025, 0.044, 0.068, 1.0)
+        bg.inputs["Strength"].default_value = 0.14
 
     # Cabin Root Empty (receives gentle Yellow Sea swell roll!)
     cabin = bpy.data.objects.new("CabinRoot", None)
     bpy.context.collection.objects.link(cabin)
 
     tex_dir = Path(args.tex_dir)
-    mat_steel = make_pbr_mat("HullSteel", (0.085, 0.125, 0.165), roughness=0.56, metallic=0.38, noise_scale=18.0, bump_strength=0.10, color_var=0.16)
-    mat_steel_dark = make_pbr_mat("SteelRib", (0.055, 0.082, 0.112), roughness=0.50, metallic=0.52, noise_scale=22.0, bump_strength=0.08, color_var=0.12)
-    mat_floor = make_pbr_mat("OakFloor", (0.14, 0.09, 0.055), roughness=0.54, metallic=0.0, noise_scale=9.0, bump_strength=0.12, color_var=0.20, scale_vec=(1.2, 6.0, 1.0))
-    mat_oak = make_pbr_mat("DeskOak", (0.21, 0.135, 0.072), roughness=0.42, metallic=0.0, noise_scale=11.0, bump_strength=0.08, color_var=0.16, coat=0.22, scale_vec=(4.5, 1.2, 1.0))
-    mat_brass = make_pbr_mat("AgedBrass", (0.68, 0.49, 0.21), roughness=0.27, metallic=0.92, noise_scale=26.0, bump_strength=0.04, color_var=0.10)
-    mat_chrome = make_pbr_mat("SurgicalChrome", (0.78, 0.81, 0.84), roughness=0.18, metallic=0.96, noise_scale=30.0, bump_strength=0.02, color_var=0.05)
-    mat_amber_glass = make_pbr_mat("AmberVial", (0.58, 0.28, 0.06), roughness=0.07, metallic=0.0, bump_strength=0.0, transmission=0.90, ior=1.52)
-    mat_clear_glass = make_pbr_mat("ClearGlass", (0.90, 0.94, 0.96), roughness=0.06, metallic=0.0, bump_strength=0.0, transmission=0.92, ior=1.50)
-    mat_cloth_grey = make_pbr_mat("BookClothGrey", (0.28, 0.30, 0.32), roughness=0.88, metallic=0.0, noise_scale=85.0, bump_strength=0.14, color_var=0.09)
-    mat_paper_edge = make_pbr_mat("PaperBlock", (0.82, 0.77, 0.67), roughness=0.86, metallic=0.0, noise_scale=60.0, bump_strength=0.09, color_var=0.07, scale_vec=(1.0, 1.0, 28.0))
-    mat_crimson = make_pbr_mat("CrimsonSilk", (0.52, 0.08, 0.07), roughness=0.68, metallic=0.0, noise_scale=40.0, bump_strength=0.05)
-    mat_olive = make_pbr_mat("WoolOlive", (0.14, 0.17, 0.12), roughness=0.92, metallic=0.0, noise_scale=45.0, bump_strength=0.16)
-    mat_pillow = make_pbr_mat("CottonCream", (0.78, 0.75, 0.69), roughness=0.88, metallic=0.0, noise_scale=55.0, bump_strength=0.10)
-    mat_cork = make_pbr_mat("Cork", (0.45, 0.31, 0.18), roughness=0.88, metallic=0.0, noise_scale=65.0, bump_strength=0.22)
-    mat_bulb = make_emission_mat("TungstenBulb", (1.0, 0.80, 0.48), 32.0)
-    mat_fog_sky = make_emission_mat("FogPorthole", (0.58, 0.72, 0.84), 6.2)
+    mat_steel = make_pbr_mat("HullSteel", (0.055, 0.088, 0.125), roughness=0.52, metallic=0.45, noise_scale=16.0, bump_strength=0.14, color_var=0.22)
+    mat_steel_dark = make_pbr_mat("SteelRib", (0.032, 0.052, 0.078), roughness=0.46, metallic=0.58, noise_scale=22.0, bump_strength=0.11, color_var=0.16)
+    mat_floor = make_pbr_mat("OakFloor", (0.085, 0.050, 0.028), roughness=0.48, metallic=0.0, noise_scale=10.0, bump_strength=0.16, color_var=0.24, scale_vec=(1.2, 8.0, 1.0))
+    mat_oak = make_pbr_mat("DeskOak", (0.095, 0.052, 0.024), roughness=0.33, metallic=0.0, noise_scale=10.0, bump_strength=0.14, color_var=0.22, coat=0.35, scale_vec=(1.4, 14.0, 1.0))
+    mat_brass = make_pbr_mat("AgedBrass", (0.64, 0.44, 0.16), roughness=0.26, metallic=0.94, noise_scale=28.0, bump_strength=0.05, color_var=0.14)
+    mat_chrome = make_pbr_mat("SurgicalChrome", (0.76, 0.80, 0.84), roughness=0.16, metallic=0.97, noise_scale=30.0, bump_strength=0.02, color_var=0.05)
+    mat_amber_glass = make_pbr_mat("AmberVial", (0.56, 0.24, 0.04), roughness=0.06, metallic=0.0, bump_strength=0.0, transmission=0.92, ior=1.52)
+    mat_clear_glass = make_pbr_mat("ClearGlass", (0.88, 0.93, 0.96), roughness=0.05, metallic=0.0, bump_strength=0.0, transmission=0.94, ior=1.50)
+    mat_cloth_grey = make_pbr_mat("BookClothGrey", (0.14, 0.16, 0.18), roughness=0.88, metallic=0.0, noise_scale=95.0, bump_strength=0.18, color_var=0.14)
+    mat_cloth_navy = make_pbr_mat("BookClothNavy", (0.07, 0.09, 0.13), roughness=0.86, metallic=0.0, noise_scale=95.0, bump_strength=0.16, color_var=0.14)
+    mat_paper_edge = make_pbr_mat("PaperBlock", (0.72, 0.66, 0.54), roughness=0.88, metallic=0.0, noise_scale=60.0, bump_strength=0.10, color_var=0.09, scale_vec=(1.0, 1.0, 30.0))
+    mat_crimson = make_pbr_mat("CrimsonSilk", (0.46, 0.05, 0.045), roughness=0.62, metallic=0.0, noise_scale=40.0, bump_strength=0.06)
+    mat_olive = make_pbr_mat("WoolOlive", (0.085, 0.11, 0.075), roughness=0.94, metallic=0.0, noise_scale=52.0, bump_strength=0.20)
+    mat_pillow = make_pbr_mat("CottonCream", (0.58, 0.55, 0.49), roughness=0.90, metallic=0.0, noise_scale=55.0, bump_strength=0.12)
+    mat_cork = make_pbr_mat("Cork", (0.36, 0.23, 0.12), roughness=0.90, metallic=0.0, noise_scale=70.0, bump_strength=0.24)
+    mat_bulb = make_emission_mat("TungstenBulb", (1.0, 0.78, 0.42), 18.0)
+    # Overcast moody Yellow Sea twilight sky gradient through porthole (no flat white nuke!)
+    mat_fog_sky = bpy.data.materials.new("FogPorthole")
+    mat_fog_sky.use_nodes = True
+    fnt = mat_fog_sky.node_tree
+    fnt.nodes.clear()
+    fout = fnt.nodes.new("ShaderNodeOutputMaterial")
+    fem = fnt.nodes.new("ShaderNodeEmission")
+    ftc = fnt.nodes.new("ShaderNodeTexCoord")
+    fsep = fnt.nodes.new("ShaderNodeSeparateXYZ")
+    framp = fnt.nodes.new("ShaderNodeValToRGB")
+    framp.color_ramp.elements[0].position = 0.25
+    framp.color_ramp.elements[0].color = (0.08, 0.14, 0.21, 1.0)  # Dark autumn sea horizon
+    framp.color_ramp.elements[1].position = 0.78
+    framp.color_ramp.elements[1].color = (0.42, 0.58, 0.74, 1.0)  # Overcast steel fog sky
+    fnt.links.new(ftc.outputs["Generated"], fsep.inputs["Vector"])
+    fnt.links.new(fsep.outputs["Y"], framp.inputs["Fac"])
+    fnt.links.new(framp.outputs["Color"], fem.inputs["Color"])
+    fem.inputs["Strength"].default_value = 2.6
+    fnt.links.new(fem.outputs["Emission"], fout.inputs["Surface"])
     mat_page_l = make_image_mat("PageLeft", tex_dir / "textbook_left.png")
     mat_page_r = make_image_mat("PageRight", tex_dir / "textbook_right.png")
     mat_clock = make_image_mat("ShipClock", tex_dir / "clock_face.png", roughness=0.35, bump_strength=0.0)
@@ -384,7 +403,21 @@ def build_scene(args: argparse.Namespace) -> None:
     bpy.ops.object.shade_smooth()
     clk_ring.data.materials.append(mat_brass)
     clk_ring.parent = cabin
-    add_uv_plane("ClockFace", 0.27, 0.27, (cl_x, cl_y - 0.008, cl_z), mat_clock, cabin, rot=(math.pi / 2, 0, 0))
+    # Round UV disc flush inside brass clock bezel (zero square corners!)
+    bpy.ops.mesh.primitive_circle_add(
+        vertices=48, radius=0.144, fill_type="NGON",
+        location=(cl_x, cl_y - 0.008, cl_z), rotation=(math.pi / 2, 0, 0),
+    )
+    clk_face = bpy.context.active_object
+    clk_face.name = "ClockFace"
+    me_clk = clk_face.data
+    uv_layer = me_clk.uv_layers.new(name="UVMap")
+    for poly in me_clk.polygons:
+        for li in poly.loop_indices:
+            co = me_clk.vertices[me_clk.loops[li].vertex_index].co
+            uv_layer.data[li].uv = (co.x / 0.288 + 0.5, co.y / 0.288 + 0.5)
+    clk_face.data.materials.append(mat_clock)
+    clk_face.parent = cabin
     # Hour & minute hands
     add_box("ClkHour", (0.012, 0.006, 0.075), (cl_x - 0.02, cl_y - 0.018, cl_z + 0.022), mat_steel_dark, cabin, rot=(0, math.radians(-38), 0))
     add_box("ClkMin", (0.009, 0.006, 0.105), (cl_x + 0.032, cl_y - 0.022, cl_z + 0.025), mat_steel_dark, cabin, rot=(0, math.radians(56), 0))
@@ -397,7 +430,11 @@ def build_scene(args: argparse.Namespace) -> None:
     # ---- NAVAL BUNK (background right, soft DOF bokeh!) ----
     add_box("BunkFrame", (0.85, 1.92, 0.10), (1.62, 0.92, 0.56), mat_steel_dark, cabin, bevel=0.01)
     add_box("BunkMattress", (0.78, 1.84, 0.14), (1.62, 0.92, 0.68), mat_olive, cabin, bevel=0.03)
-    add_box("BunkPillow", (0.56, 0.36, 0.11), (1.62, 1.62, 0.78), mat_pillow, cabin, bevel=0.04)
+    pillow = add_box("BunkPillow", (0.56, 0.36, 0.115), (1.62, 1.62, 0.78), mat_pillow, cabin, bevel=0.045)
+    sub_p = pillow.modifiers.new("Subsurf", "SUBSURF")
+    sub_p.levels = 2
+    sub_p.render_levels = 2
+    bpy.ops.object.shade_smooth()
 
     # ---- HERO OAK WRITING DESK (exact top surface at z = 0.760) ----
     desk_y = 1.25
@@ -439,10 +476,12 @@ def build_scene(args: argparse.Namespace) -> None:
     cb_grp.location = (-0.49, desk_y + 0.08, 0.760)
     cb_grp.rotation_euler = (0.0, 0.0, math.radians(14.0))
     cb_grp.parent = cabin
-    add_box("CB2Bot", (0.22, 0.29, 0.008), (0.0, 0.0, 0.004), mat_cloth_grey, cb_grp, bevel=0.002)
+    add_box("CB2Bot", (0.22, 0.29, 0.008), (0.0, 0.0, 0.004), mat_cloth_navy, cb_grp, bevel=0.002)
     add_box("CB2Pages", (0.205, 0.274, 0.042), (0.008, 0.0, 0.029), mat_paper_edge, cb_grp, bevel=0.002)
-    add_box("CB2Top", (0.22, 0.29, 0.008), (0.0, 0.0, 0.054), mat_cloth_grey, cb_grp, bevel=0.002)
-    add_box("CB2Spine", (0.012, 0.29, 0.058), (-0.106, 0.0, 0.029), mat_cloth_grey, cb_grp, bevel=0.003)
+    add_box("CB2Top", (0.22, 0.29, 0.008), (0.0, 0.0, 0.054), mat_cloth_navy, cb_grp, bevel=0.002)
+    add_box("CB2Spine", (0.012, 0.29, 0.058), (-0.106, 0.0, 0.029), mat_cloth_navy, cb_grp, bevel=0.003)
+    for gy in (-0.085, 0.085):
+        add_box(f"CB2GoldBand_{gy:.2f}", (0.014, 0.010, 0.059), (-0.107, gy, 0.029), mat_brass, cb_grp)
 
     # ---- ARTICULATED BRASS BANKER LAMP (HERO WARM PRACTICAL, right side of desk!) ----
     lamp_piv = bpy.data.objects.new("LampPivot", None)
@@ -488,7 +527,7 @@ def build_scene(args: argparse.Namespace) -> None:
     bulb.parent = lamp_piv
     # Subtle warm bulb fill inside shade so inner brass rim gleams realistically
     bulb_pt = bpy.data.lights.new("BulbGlow", type="POINT")
-    bulb_pt.energy = 14.0
+    bulb_pt.energy = 3.2
     bulb_pt.color = (1.0, 0.78, 0.45)
     bulb_pt.shadow_soft_size = 0.025
     bulb_pt_obj = bpy.data.objects.new("BulbGlow", bulb_pt)
@@ -503,22 +542,30 @@ def build_scene(args: argparse.Namespace) -> None:
     add_cyl("AmberVialBody", 0.024, 0.078, (tr_x + 0.045, tr_y + 0.02, 0.809), mat_amber_glass, cabin, verts=28)
     add_cyl("AmberVialNeck", 0.013, 0.020, (tr_x + 0.045, tr_y + 0.02, 0.858), mat_amber_glass, cabin, verts=20)
     add_cyl("AmberVialCork", 0.012, 0.016, (tr_x + 0.045, tr_y + 0.02, 0.874), mat_cork, cabin, verts=16)
-    # Vintage glass syringe resting cleanly on tray
-    add_cyl("SyringeBarrel", 0.009, 0.11, (tr_x - 0.035, tr_y - 0.01, 0.779), mat_clear_glass, cabin, rot=(math.pi / 2, 0, math.radians(24)), verts=18)
-    add_cyl("SyringePlunger", 0.004, 0.06, (tr_x - 0.068, tr_y - 0.06, 0.779), mat_chrome, cabin, rot=(math.pi / 2, 0, math.radians(24)), verts=12)
+    # Vintage glass syringe assembled in local group so barrel & plunger are strictly coaxial!
+    syr_grp = bpy.data.objects.new("SyringeGroup", None)
+    bpy.context.collection.objects.link(syr_grp)
+    syr_grp.location = (tr_x - 0.038, tr_y - 0.01, 0.779)
+    syr_grp.rotation_euler = (0.0, 0.0, math.radians(24.0))
+    syr_grp.parent = cabin
+    add_cyl("SyringeBarrel", 0.0095, 0.105, (0.0, 0.0, 0.0), mat_clear_glass, syr_grp, rot=(math.pi / 2, 0, 0), verts=20)
+    add_cyl("SyringeCollar", 0.013, 0.005, (0.0, -0.053, 0.0), mat_chrome, syr_grp, rot=(math.pi / 2, 0, 0), verts=20)
+    add_cyl("SyringePlunger", 0.0038, 0.072, (0.0, -0.068, 0.0), mat_chrome, syr_grp, rot=(math.pi / 2, 0, 0), verts=14)
+    add_cyl("SyringeThumb", 0.010, 0.004, (0.0, -0.104, 0.0), mat_chrome, syr_grp, rot=(math.pi / 2, 0, 0), verts=18)
+    add_cyl("SyringeTip", 0.0028, 0.018, (0.0, 0.061, 0.0), mat_chrome, syr_grp, rot=(math.pi / 2, 0, 0), verts=12)
     # Folded white gauze pad
     add_box("GauzePad", (0.065, 0.065, 0.014), (tr_x + 0.045, tr_y - 0.04, 0.777), mat_pillow, cabin, rot=(0, 0, math.radians(8)), bevel=0.004)
     # Brass fountain pen beside textbook
     add_cyl("FountainPen", 0.006, 0.14, (0.14, desk_y - 0.24, 0.766), mat_brass, cabin, rot=(math.pi / 2, 0, math.radians(58)), verts=14)
 
-    # ---- LIGHTING: 3-POINT FERN CONTRAST (Warm Tungsten Pool vs Cool Porthole Sea Fog!) ----
-    # 1. Warm desk banker spotlight (key!)
+    # ---- LIGHTING: 3-POINT FERN CONTRAST (Moody Tungsten Pool vs Cool Porthole Sea Fog!) ----
+    # 1. Warm desk banker spotlight (key — dialed carefully so white paper + Plate 42 read razor-crisp!)
     spot_data = bpy.data.lights.new("DeskSpot", type="SPOT")
-    spot_data.energy = 190.0
-    spot_data.color = (1.0, 0.81, 0.52)
-    spot_data.spot_size = math.radians(82.0)
-    spot_data.spot_blend = 0.58
-    spot_data.shadow_soft_size = 0.065
+    spot_data.energy = 24.0
+    spot_data.color = (1.0, 0.76, 0.44)
+    spot_data.spot_size = math.radians(78.0)
+    spot_data.spot_blend = 0.62
+    spot_data.shadow_soft_size = 0.045
     spot_obj = bpy.data.objects.new("DeskSpot", spot_data)
     bpy.context.collection.objects.link(spot_obj)
     spot_obj.location = (-0.19, -0.07, 0.302)
@@ -527,27 +574,27 @@ def build_scene(args: argparse.Namespace) -> None:
 
     # 2. Cool misty porthole area rim light (aimed INTO cabin -Y and slightly right +X onto desk!)
     port_data = bpy.data.lights.new("PortholeArea", type="AREA")
-    port_data.energy = 230.0
-    port_data.color = (0.64, 0.80, 0.94)
-    port_data.size = 0.56
+    port_data.energy = 42.0
+    port_data.color = (0.56, 0.76, 0.94)
+    port_data.size = 0.54
     port_obj = bpy.data.objects.new("PortholeArea", port_data)
     bpy.context.collection.objects.link(port_obj)
     port_obj.location = (ph_x, ph_y - 0.14, ph_z)
     port_obj.rotation_euler = (math.radians(-78.0), 0.0, math.radians(16.0))
     port_obj.parent = cabin
 
-    # 3. Gentle mid-key ceiling bounce fill (prevents crushed black corners — target luma 95-125!)
+    # 3. Very subtle cool ceiling bounce fill (holds hull detail in dark corners without washing shadows!)
     fill_data = bpy.data.lights.new("CeilingFill", type="AREA")
-    fill_data.energy = 68.0
-    fill_data.color = (0.76, 0.83, 0.92)
-    fill_data.size = 2.4
+    fill_data.energy = 8.0
+    fill_data.color = (0.64, 0.76, 0.90)
+    fill_data.size = 2.6
     fill_obj = bpy.data.objects.new("CeilingFill", fill_data)
     bpy.context.collection.objects.link(fill_obj)
     fill_obj.location = (-0.15, 0.45, 2.38)
     fill_obj.rotation_euler = (0.0, 0.0, 0.0)
     fill_obj.parent = cabin
 
-    # Subtle bounded volumetric haze cube inside cabin (real lamp shaft beam!)
+    # Subtle bounded volumetric haze cube inside cabin (real golden tungsten beam cone!)
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.4, 1.3))
     vol_box = bpy.context.active_object
     vol_box.name = "CabinHazeVolume"
@@ -560,8 +607,8 @@ def build_scene(args: argparse.Namespace) -> None:
     vout = vnt.nodes.new("ShaderNodeOutputMaterial")
     pv = vnt.nodes.new("ShaderNodeVolumePrincipled")
     pv.inputs["Color"].default_value = (0.85, 0.87, 0.90, 1.0)
-    pv.inputs["Density"].default_value = 0.009
-    pv.inputs["Anisotropy"].default_value = 0.58
+    pv.inputs["Density"].default_value = 0.015
+    pv.inputs["Anisotropy"].default_value = 0.68
     vnt.links.new(pv.outputs["Volume"], vout.inputs["Volume"])
     vol_box.data.materials.append(vol_mat)
     vol_box.parent = cabin
