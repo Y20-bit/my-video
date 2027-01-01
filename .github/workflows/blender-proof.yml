@@ -1,0 +1,166 @@
+name: Blender Cycles Proof Render (Small Parallel Chunks)
+
+on:
+  workflow_dispatch:
+    inputs:
+      width:
+        description: "Render width (1280 for fast 2.00:1 Univisium proof)"
+        required: true
+        default: "1280"
+      height:
+        description: "Render height (640 for fast 2.00:1 Univisium proof)"
+        required: true
+        default: "640"
+      samples:
+        description: "Cycles samples per frame (with OIDN denoiser)"
+        required: true
+        default: "28"
+      total_frames:
+        description: "Total frames (125 = 5.0s @ 25 fps)"
+        required: true
+        default: "125"
+      chunks:
+        description: "Parallel chunk count (default 5 -> 25 frames / 1s each)"
+        required: true
+        default: "5"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    env:
+      TOTAL_FRAMES: ${{ inputs.total_frames || '125' }}
+      CHUNKS: ${{ inputs.chunks || '5' }}
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      total_frames: ${{ steps.plan.outputs.total_frames }}
+    steps:
+      - name: Plan small frame chunks
+        id: plan
+        run: |
+          python3 - <<'PY'
+          import json, math, os
+          total = int(os.environ["TOTAL_FRAMES"])
+          chunks = max(1, min(int(os.environ["CHUNKS"]), total))
+          per = math.ceil(total / chunks)
+          items = []
+          for idx in range(chunks):
+              sf = idx * per + 1
+              ef = min(total, (idx + 1) * per)
+              if sf <= ef:
+                  items.append({"index": f"{idx:02d}", "start": sf, "end": ef})
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"total_frames={total}\n")
+              fh.write(f"matrix={json.dumps({'include': items})}\n")
+          print("Chunk plan:", items)
+          PY
+
+  render_chunk:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    env:
+      WIDTH: ${{ inputs.width || '1280' }}
+      HEIGHT: ${{ inputs.height || '640' }}
+      SAMPLES: ${{ inputs.samples || '28' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install headless libs & fonts & pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxrender1 libxxf86vm1 libxfixes3 libgl1 libxkbcommon0 libsm6 libice6 fonts-liberation xz-utils >/dev/null
+          python3 -m pip install -q pillow
+
+      - name: Cache Blender 4.2.5 LTS
+        id: cache_bl
+        uses: actions/cache@v4
+        with:
+          path: /opt/blender-4.2.5-linux-x64
+          key: blender-4.2.5-linux-x64
+
+      - name: Download Blender 4.2.5 LTS (if not cached)
+        if: steps.cache_bl.outputs.cache-hit != 'true'
+        run: |
+          sudo mkdir -p /opt/blender-4.2.5-linux-x64
+          sudo chown -R "$(id -u):$(id -g)" /opt/blender-4.2.5-linux-x64
+          curl -fSL --retry 3 "https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz" -o /tmp/bl.tar.xz
+          tar -xf /tmp/bl.tar.xz -C /opt/blender-4.2.5-linux-x64 --strip-components=1
+          rm -f /tmp/bl.tar.xz
+
+      - name: Generate crisp medical plate & clock textures
+        run: python3 scripts/blender/make_cabin_textures.py /tmp/cabin_tex
+
+      - name: Render Cycles chunk ${{ matrix.index }} (frames ${{ matrix.start }}-${{ matrix.end }})
+        run: |
+          mkdir -p /tmp/chunk_out
+          /opt/blender-4.2.5-linux-x64/blender --background \
+            --python scripts/blender/build_cabin_proof.py \
+            --python-exit-code 1 \
+            -- \
+            --start-frame "${{ matrix.start }}" \
+            --end-frame "${{ matrix.end }}" \
+            --total-frames "${{ needs.prepare.outputs.total_frames }}" \
+            --width "${WIDTH}" \
+            --height "${HEIGHT}" \
+            --fps 25 \
+            --samples "${SAMPLES}" \
+            --tex-dir /tmp/cabin_tex \
+            --out-dir /tmp/chunk_out
+
+      - name: Upload chunk ${{ matrix.index }} PNGs
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-chunk-${{ matrix.index }}
+          path: /tmp/chunk_out/*.png
+          retention-days: 3
+
+  assemble:
+    needs: [prepare, render_chunk]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ensure FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg >/dev/null
+          fi
+
+      - name: Download all frame chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: blender-chunk-*
+          path: /tmp/all_chunks
+          merge-multiple: true
+
+      - name: Encode MP4 with Audio v5 cabin textbook excerpt (22.0-27.0s)
+        run: |
+          mkdir -p /tmp/bl_final
+          ls /tmp/all_chunks/*.png | wc -l
+          # Extract exact 5.0s cabin textbook audio slice (22.0-27.0s) from public/demara/mix_p1.flac!
+          ffmpeg -y -hide_banner -loglevel error \
+            -ss 22.0 -t 5.0 -i public/demara/mix_p1.flac \
+            -af "afade=t=in:st=0:d=0.12,afade=t=out:st=4.72:d=0.28" \
+            -c:a pcm_s16le /tmp/bl_final/audio_5s.wav
+          ffmpeg -y -hide_banner -loglevel error \
+            -framerate 25 -start_number 1 -i /tmp/all_chunks/frame_%04d.png \
+            -i /tmp/bl_final/audio_5s.wav \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p \
+            -c:a aac -b:a 320k -movflags +faststart \
+            /tmp/bl_final/blender_proof_cabin.mp4
+          cp /tmp/all_chunks/frame_0063.png /tmp/bl_final/preview_mid.png || cp "$(ls /tmp/all_chunks/*.png | head -n 1)" /tmp/bl_final/preview_mid.png
+          ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames,duration -of default=nw=1 /tmp/bl_final/blender_proof_cabin.mp4
+
+      - name: Upload final Blender proof MP4 + mid preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-proof-cabin
+          path: |
+            /tmp/bl_final/blender_proof_cabin.mp4
+            /tmp/bl_final/preview_mid.png
+          retention-days: 7
