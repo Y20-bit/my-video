@@ -1,0 +1,968 @@
+{
+  "audioEdition": "v6_fern_calibrated_subbass_wide_11cues",
+  "leadInSec": 1.8,
+  "totalFrames": 12533,
+  "pockets": [
+    {
+      "id": "pocket_1_scalpel",
+      "startSec": 31.075,
+      "endSec": 33.475,
+      "durSec": 2.4,
+      "rmsDb": -37.0
+    },
+    {
+      "id": "pocket_2_days",
+      "startSec": 133.95,
+      "endSec": 135.95,
+      "durSec": 2.0,
+      "rmsDb": -39.4
+    },
+    {
+      "id": "pocket_3_pulled",
+      "startSec": 203.55,
+      "endSec": 205.45,
+      "durSec": 1.9,
+      "rmsDb": -34.5
+    },
+    {
+      "id": "pocket_4_table",
+      "startSec": 275.7,
+      "endSec": 278.3,
+      "durSec": 2.6,
+      "rmsDb": -24.2
+    },
+    {
+      "id": "pocket_5_admitted",
+      "startSec": 351.9,
+      "endSec": 354.1,
+      "durSec": 2.2,
+      "rmsDb": -35.6
+    },
+    {
+      "id": "pocket_6_threewords",
+      "startSec": 473.525,
+      "endSec": 476.325,
+      "durSec": 2.8,
+      "rmsDb": -37.5
+    }
+  ],
+  "cues": [
+    {
+      "tag": "cold_open_brass_ship_bell",
+      "kind": "ship_bell",
+      "targetSec": 0.16,
+      "targetFrame": 4,
+      "peakDbfs": -11.8
+    },
+    {
+      "tag": "cold_open_sub_hit_0",
+      "kind": "sub_boom",
+      "targetSec": 0.24,
+      "targetFrame": 6,
+      "peakDbfs": -11.2
+    },
+    {
+      "tag": "cold_open_boat_bump_1",
+      "kind": "hull_thud",
+      "targetSec": 0.96,
+      "targetFrame": 24,
+      "peakDbfs": -10.6
+    },
+    {
+      "tag": "cold_open_boat_bump_2",
+      "kind": "hull_thud",
+      "targetSec": 1.52,
+      "targetFrame": 38,
+      "peakDbfs": -9.8
+    },
+    {
+      "tag": "riser_pocket1_scalpel",
+      "kind": "cymbal_riser",
+      "targetSec": 33.36,
+      "targetFrame": 834,
+      "peakDbfs": -12.4
+    },
+    {
+      "tag": "riser_pocket2_days",
+      "kind": "riser_short",
+      "targetSec": 134.24,
+      "targetFrame": 3356,
+      "peakDbfs": -14.5
+    },
+    {
+      "tag": "riser_pocket3_pulled",
+      "kind": "riser_short",
+      "targetSec": 205.32,
+      "targetFrame": 5133,
+      "peakDbfs": -13.8
+    },
+    {
+      "tag": "riser_pocket4_16surgeries",
+      "kind": "cymbal_riser",
+      "targetSec": 278.2,
+      "targetFrame": 6955,
+      "peakDbfs": -11.8
+    },
+    {
+      "tag": "riser_pocket5_trial_twist",
+      "kind": "cymbal_riser",
+      "targetSec": 354.0,
+      "targetFrame": 8850,
+      "peakDbfs": -12.8
+    },
+    {
+      "tag": "riser_until_1956",
+      "kind": "cymbal_riser",
+      "targetSec": 423.48,
+      "targetFrame": 10587,
+      "peakDbfs": -12.8
+    },
+    {
+      "tag": "riser_ch2_korea_coast",
+      "kind": "riser_short",
+      "targetSec": 216.92,
+      "targetFrame": 5423,
+      "peakDbfs": -13.5
+    },
+    {
+      "tag": "hull_thud_boat_bangs",
+      "kind": "hull_thud",
+      "targetSec": 9.24,
+      "targetFrame": 231,
+      "peakDbfs": -8.8
+    },
+    {
+      "tag": "slam_cabin_door_locks",
+      "kind": "slam_big",
+      "targetSec": 24.72,
+      "targetFrame": 618,
+      "peakDbfs": -7.6
+    },
+    {
+      "tag": "bell_no_med_school",
+      "kind": "foreboding_bell",
+      "targetSec": 33.48,
+      "targetFrame": 837,
+      "peakDbfs": -10.4
+    },
+    {
+      "tag": "slam_act1_open",
+      "kind": "slam_med",
+      "targetSec": 38.48,
+      "targetFrame": 962,
+      "peakDbfs": -9.6
+    },
+    {
+      "tag": "desk_knock_stjohn_recr",
+      "kind": "wood_tap",
+      "targetSec": 119.28,
+      "targetFrame": 2982,
+      "peakDbfs": -10.6
+    },
+    {
+      "tag": "slam_june15_cayuga",
+      "kind": "slam_med",
+      "targetSec": 136.04,
+      "targetFrame": 3401,
+      "peakDbfs": -9.8
+    },
+    {
+      "tag": "thud_plomer_tooth",
+      "kind": "hull_thud",
+      "targetSec": 175.8,
+      "targetFrame": 4395,
+      "peakDbfs": -9.6
+    },
+    {
+      "tag": "slam_tooth_pulled",
+      "kind": "slam_med",
+      "targetSec": 203.12,
+      "targetFrame": 5078,
+      "peakDbfs": -9.2
+    },
+    {
+      "tag": "bell_clean_out",
+      "kind": "foreboding_bell",
+      "targetSec": 205.6,
+      "targetFrame": 5140,
+      "peakDbfs": -12.2
+    },
+    {
+      "tag": "hull_thud_guerrillas",
+      "kind": "hull_thud",
+      "targetSec": 224.32,
+      "targetFrame": 5608,
+      "peakDbfs": -9.2
+    },
+    {
+      "tag": "slam_cabin_door_taylors",
+      "kind": "slam_big",
+      "targetSec": 261.4,
+      "targetFrame": 6535,
+      "peakDbfs": -7.8
+    },
+    {
+      "tag": "slam_one_by_one_surg",
+      "kind": "slam_big",
+      "targetSec": 278.32,
+      "targetFrame": 6958,
+      "peakDbfs": -7.0
+    },
+    {
+      "tag": "bell_one_by_one",
+      "kind": "foreboding_bell",
+      "targetSec": 278.32,
+      "targetFrame": 6958,
+      "peakDbfs": -10.2
+    },
+    {
+      "tag": "slam_0_deaths_survived",
+      "kind": "slam_big",
+      "targetSec": 291.64,
+      "targetFrame": 7291,
+      "peakDbfs": -7.4
+    },
+    {
+      "tag": "slam_trap_snapped_shut",
+      "kind": "slam_med",
+      "targetSec": 331.6,
+      "targetFrame": 8290,
+      "peakDbfs": -9.8
+    },
+    {
+      "tag": "slam_impostor_signal",
+      "kind": "slam_med",
+      "targetSec": 340.08,
+      "targetFrame": 8502,
+      "peakDbfs": -9.2
+    },
+    {
+      "tag": "slam_discharge_disgrace",
+      "kind": "slam_big",
+      "targetSec": 374.08,
+      "targetFrame": 9352,
+      "peakDbfs": -7.8
+    },
+    {
+      "tag": "jail_door_huntsville",
+      "kind": "jail_door",
+      "targetSec": 413.6,
+      "targetFrame": 10340,
+      "peakDbfs": -7.6
+    },
+    {
+      "tag": "bell_until_1956",
+      "kind": "foreboding_bell",
+      "targetSec": 423.72,
+      "targetFrame": 10593,
+      "peakDbfs": -10.2
+    },
+    {
+      "tag": "bell_rascality_quote",
+      "kind": "foreboding_bell",
+      "targetSec": 476.16,
+      "targetFrame": 11904,
+      "peakDbfs": -12.8
+    },
+    {
+      "tag": "slam_final_resolve",
+      "kind": "slam_big",
+      "targetSec": 494.2,
+      "targetFrame": 12355,
+      "peakDbfs": -7.4
+    },
+    {
+      "tag": "sub_pulse_01",
+      "kind": "bass_pulse",
+      "targetSec": 3.6,
+      "targetFrame": 90,
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "sub_pulse_02",
+      "kind": "bass_pulse",
+      "targetSec": 5.4,
+      "targetFrame": 135,
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "sub_pulse_03",
+      "kind": "bass_pulse",
+      "targetSec": 12.2,
+      "targetFrame": 305,
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "sub_pulse_04",
+      "kind": "bass_pulse",
+      "targetSec": 14.8,
+      "targetFrame": 370,
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "sub_pulse_05",
+      "kind": "bass_pulse",
+      "targetSec": 17.6,
+      "targetFrame": 440,
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "sub_pulse_06",
+      "kind": "bass_pulse",
+      "targetSec": 20.4,
+      "targetFrame": 510,
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "sub_pulse_07",
+      "kind": "bass_pulse",
+      "targetSec": 22.8,
+      "targetFrame": 570,
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "sub_pulse_08",
+      "kind": "bass_pulse",
+      "targetSec": 27.6,
+      "targetFrame": 690,
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "sub_pulse_09",
+      "kind": "bass_pulse",
+      "targetSec": 36.2,
+      "targetFrame": 905,
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "sub_pulse_10",
+      "kind": "bass_pulse",
+      "targetSec": 43.8,
+      "targetFrame": 1095,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_11",
+      "kind": "bass_pulse",
+      "targetSec": 52.0,
+      "targetFrame": 1300,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_12",
+      "kind": "bass_pulse",
+      "targetSec": 64.0,
+      "targetFrame": 1600,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_13",
+      "kind": "bass_pulse",
+      "targetSec": 78.6,
+      "targetFrame": 1965,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_14",
+      "kind": "bass_pulse",
+      "targetSec": 93.4,
+      "targetFrame": 2335,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_15",
+      "kind": "bass_pulse",
+      "targetSec": 110.2,
+      "targetFrame": 2755,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_16",
+      "kind": "bass_pulse",
+      "targetSec": 124.8,
+      "targetFrame": 3120,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_17",
+      "kind": "bass_pulse",
+      "targetSec": 130.4,
+      "targetFrame": 3260,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_18",
+      "kind": "bass_pulse",
+      "targetSec": 140.2,
+      "targetFrame": 3505,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_19",
+      "kind": "bass_pulse",
+      "targetSec": 146.4,
+      "targetFrame": 3660,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_20",
+      "kind": "bass_pulse",
+      "targetSec": 156.8,
+      "targetFrame": 3920,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_21",
+      "kind": "bass_pulse",
+      "targetSec": 166.2,
+      "targetFrame": 4155,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_22",
+      "kind": "bass_pulse",
+      "targetSec": 179.4,
+      "targetFrame": 4485,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_23",
+      "kind": "bass_pulse",
+      "targetSec": 188.0,
+      "targetFrame": 4700,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_24",
+      "kind": "bass_pulse",
+      "targetSec": 195.8,
+      "targetFrame": 4895,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_25",
+      "kind": "bass_pulse",
+      "targetSec": 209.2,
+      "targetFrame": 5230,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_26",
+      "kind": "bass_pulse",
+      "targetSec": 220.4,
+      "targetFrame": 5510,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_27",
+      "kind": "bass_pulse",
+      "targetSec": 229.8,
+      "targetFrame": 5745,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_28",
+      "kind": "bass_pulse",
+      "targetSec": 236.2,
+      "targetFrame": 5905,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_29",
+      "kind": "bass_pulse",
+      "targetSec": 244.0,
+      "targetFrame": 6100,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_30",
+      "kind": "bass_pulse",
+      "targetSec": 252.0,
+      "targetFrame": 6300,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_31",
+      "kind": "bass_pulse",
+      "targetSec": 258.0,
+      "targetFrame": 6450,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_32",
+      "kind": "bass_pulse",
+      "targetSec": 267.0,
+      "targetFrame": 6675,
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "sub_pulse_33",
+      "kind": "bass_pulse",
+      "targetSec": 272.4,
+      "targetFrame": 6810,
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "sub_pulse_34",
+      "kind": "bass_pulse",
+      "targetSec": 282.0,
+      "targetFrame": 7050,
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "sub_pulse_35",
+      "kind": "bass_pulse",
+      "targetSec": 286.4,
+      "targetFrame": 7160,
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "sub_pulse_36",
+      "kind": "bass_pulse",
+      "targetSec": 293.0,
+      "targetFrame": 7325,
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "sub_pulse_37",
+      "kind": "bass_pulse",
+      "targetSec": 306.0,
+      "targetFrame": 7650,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_38",
+      "kind": "bass_pulse",
+      "targetSec": 318.2,
+      "targetFrame": 7955,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_39",
+      "kind": "bass_pulse",
+      "targetSec": 326.8,
+      "targetFrame": 8170,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_40",
+      "kind": "bass_pulse",
+      "targetSec": 349.6,
+      "targetFrame": 8740,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_41",
+      "kind": "bass_pulse",
+      "targetSec": 366.2,
+      "targetFrame": 9155,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_42",
+      "kind": "bass_pulse",
+      "targetSec": 392.4,
+      "targetFrame": 9810,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_43",
+      "kind": "bass_pulse",
+      "targetSec": 408.2,
+      "targetFrame": 10205,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_44",
+      "kind": "bass_pulse",
+      "targetSec": 421.8,
+      "targetFrame": 10545,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_45",
+      "kind": "bass_pulse",
+      "targetSec": 434.0,
+      "targetFrame": 10850,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_46",
+      "kind": "bass_pulse",
+      "targetSec": 444.2,
+      "targetFrame": 11105,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_47",
+      "kind": "bass_pulse",
+      "targetSec": 464.0,
+      "targetFrame": 11600,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "sub_pulse_48",
+      "kind": "bass_pulse",
+      "targetSec": 484.2,
+      "targetFrame": 12105,
+      "peakDbfs": -16.8
+    },
+    {
+      "tag": "act0->1_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 38.48,
+      "targetFrame": 962,
+      "peakDbfs": -12.0
+    },
+    {
+      "tag": "act1->ch1_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 150.88,
+      "targetFrame": 3772,
+      "peakDbfs": -11.6
+    },
+    {
+      "tag": "ch1->ch2_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 217.0,
+      "targetFrame": 5425,
+      "peakDbfs": -11.4
+    },
+    {
+      "tag": "ch2->ch3_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 300.76,
+      "targetFrame": 7519,
+      "peakDbfs": -11.8
+    },
+    {
+      "tag": "ch3->guard_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 390.2,
+      "targetFrame": 9755,
+      "peakDbfs": -11.6
+    },
+    {
+      "tag": "guard->fin_thunder",
+      "kind": "thunder_swoosh",
+      "targetSec": 448.04,
+      "targetFrame": 11201,
+      "peakDbfs": -12.2
+    },
+    {
+      "tag": "whip_01",
+      "kind": "whip_cut",
+      "targetSec": 15.0,
+      "targetFrame": 375,
+      "peakDbfs": -18.2
+    },
+    {
+      "tag": "whip_02",
+      "kind": "whip_cut",
+      "targetSec": 64.0,
+      "targetFrame": 1600,
+      "peakDbfs": -18.2
+    },
+    {
+      "tag": "whip_03",
+      "kind": "whip_cut",
+      "targetSec": 186.8,
+      "targetFrame": 4670,
+      "peakDbfs": -18.2
+    },
+    {
+      "tag": "whip_04",
+      "kind": "whip_cut",
+      "targetSec": 250.32,
+      "targetFrame": 6258,
+      "peakDbfs": -18.2
+    },
+    {
+      "tag": "whip_05",
+      "kind": "whip_cut",
+      "targetSec": 431.8,
+      "targetFrame": 10795,
+      "peakDbfs": -18.2
+    },
+    {
+      "tag": "telegraph_typing_burst",
+      "kind": "typing_fast",
+      "targetSec": 334.96,
+      "targetFrame": 8374,
+      "peakDbfs": -14.8
+    },
+    {
+      "tag": "num_16_cold",
+      "kind": "chime_lo",
+      "targetSec": 15.56,
+      "targetFrame": 389,
+      "peakDbfs": -11.4
+    },
+    {
+      "tag": "num_19_cold",
+      "kind": "chime_hi",
+      "targetSec": 16.4,
+      "targetFrame": 410,
+      "peakDbfs": -13.6
+    },
+    {
+      "tag": "yr_1921",
+      "kind": "chime_lo",
+      "targetSec": 51.52,
+      "targetFrame": 1288,
+      "peakDbfs": -12.2
+    },
+    {
+      "tag": "name_joseph_cyr",
+      "kind": "chime_lo",
+      "targetSec": 98.08,
+      "targetFrame": 2452,
+      "peakDbfs": -11.2
+    },
+    {
+      "tag": "yr_mar_1951",
+      "kind": "chime_lo",
+      "targetSec": 111.76,
+      "targetFrame": 2794,
+      "peakDbfs": -12.0
+    },
+    {
+      "tag": "word_days",
+      "kind": "chime_hi",
+      "targetSec": 132.8,
+      "targetFrame": 3320,
+      "peakDbfs": -13.2
+    },
+    {
+      "tag": "date_jun15_1951",
+      "kind": "chime_hi",
+      "targetSec": 137.36,
+      "targetFrame": 3434,
+      "peakDbfs": -13.6
+    },
+    {
+      "tag": "num_16_surg",
+      "kind": "chime_lo",
+      "targetSec": 228.08,
+      "targetFrame": 5702,
+      "peakDbfs": -11.2
+    },
+    {
+      "tag": "num_19_surg",
+      "kind": "chime_hi",
+      "targetSec": 228.64,
+      "targetFrame": 5716,
+      "peakDbfs": -13.6
+    },
+    {
+      "tag": "num_0_deaths_survived",
+      "kind": "chime_hi",
+      "targetSec": 291.64,
+      "targetFrame": 7291,
+      "peakDbfs": -13.0
+    },
+    {
+      "tag": "date_oct_1951",
+      "kind": "chime_lo",
+      "targetSec": 332.84,
+      "targetFrame": 8321,
+      "peakDbfs": -11.6
+    },
+    {
+      "tag": "yr_1952_life",
+      "kind": "chime_hi",
+      "targetSec": 392.8,
+      "targetFrame": 9820,
+      "peakDbfs": -13.6
+    },
+    {
+      "tag": "yr_1955_jones",
+      "kind": "chime_lo",
+      "targetSec": 403.52,
+      "targetFrame": 10088,
+      "peakDbfs": -11.6
+    },
+    {
+      "tag": "yr_1956",
+      "kind": "chime_hi",
+      "targetSec": 423.72,
+      "targetFrame": 10593,
+      "peakDbfs": -13.4
+    },
+    {
+      "tag": "yr_1982",
+      "kind": "chime_lo",
+      "targetSec": 453.04,
+      "targetFrame": 11326,
+      "peakDbfs": -11.8
+    },
+    {
+      "tag": "page_cold_open_textbook",
+      "kind": "page_turn",
+      "targetSec": 26.48,
+      "targetFrame": 662,
+      "peakDbfs": -11.4
+    },
+    {
+      "tag": "page_st_martins_creds",
+      "kind": "page_turn",
+      "targetSec": 80.0,
+      "targetFrame": 2000,
+      "peakDbfs": -12.8
+    },
+    {
+      "tag": "page_cyr_degrees",
+      "kind": "page_turn",
+      "targetSec": 105.28,
+      "targetFrame": 2632,
+      "peakDbfs": -12.8
+    },
+    {
+      "tag": "page_dental_manual_1",
+      "kind": "page_turn",
+      "targetSec": 189.8,
+      "targetFrame": 4745,
+      "peakDbfs": -11.8
+    },
+    {
+      "tag": "page_dental_manual_2",
+      "kind": "page_turn",
+      "targetSec": 190.88,
+      "targetFrame": 4772,
+      "peakDbfs": -12.2
+    },
+    {
+      "tag": "page_taylors_rip_open",
+      "kind": "page_turn",
+      "targetSec": 261.8,
+      "targetFrame": 6545,
+      "peakDbfs": -11.0
+    },
+    {
+      "tag": "page_taylors_chest",
+      "kind": "page_turn",
+      "targetSec": 265.28,
+      "targetFrame": 6632,
+      "peakDbfs": -12.2
+    },
+    {
+      "tag": "page_newspapers_press",
+      "kind": "page_turn",
+      "targetSec": 306.0,
+      "targetFrame": 7650,
+      "peakDbfs": -12.0
+    },
+    {
+      "tag": "page_life_1952_spread",
+      "kind": "page_turn",
+      "targetSec": 393.8,
+      "targetFrame": 9845,
+      "peakDbfs": -12.0
+    },
+    {
+      "tag": "page_inmate_life_1956",
+      "kind": "page_turn",
+      "targetSec": 426.72,
+      "targetFrame": 10668,
+      "peakDbfs": -11.4
+    },
+    {
+      "tag": "page_final_book_close",
+      "kind": "page_turn",
+      "targetSec": 458.6,
+      "targetFrame": 11465,
+      "peakDbfs": -13.0
+    },
+    {
+      "tag": "pen_enlistment_stamp",
+      "kind": "pen",
+      "targetSec": 120.0,
+      "targetFrame": 3000,
+      "peakDbfs": -13.6
+    },
+    {
+      "tag": "pen_east_coast_map",
+      "kind": "pen",
+      "targetSec": 85.6,
+      "targetFrame": 2140,
+      "peakDbfs": -14.2
+    },
+    {
+      "tag": "pen_ship_cross_section",
+      "kind": "pen",
+      "targetSec": 159.8,
+      "targetFrame": 3995,
+      "peakDbfs": -14.4
+    },
+    {
+      "tag": "pen_surgical_ledger_01",
+      "kind": "pen",
+      "targetSec": 279.4,
+      "targetFrame": 6985,
+      "peakDbfs": -14.0
+    },
+    {
+      "tag": "pen_surgical_ledger_16",
+      "kind": "pen",
+      "targetSec": 283.2,
+      "targetFrame": 7080,
+      "peakDbfs": -14.0
+    },
+    {
+      "tag": "pen_grand_falls_map",
+      "kind": "pen",
+      "targetSec": 315.0,
+      "targetFrame": 7875,
+      "peakDbfs": -13.8
+    },
+    {
+      "tag": "pen_discharge_stamp",
+      "kind": "pen",
+      "targetSec": 374.32,
+      "targetFrame": 9358,
+      "peakDbfs": -13.6
+    },
+    {
+      "tag": "cloth_sterile_gown",
+      "kind": "cloth_rustle",
+      "targetSec": 272.2,
+      "targetFrame": 6805,
+      "peakDbfs": -13.2
+    },
+    {
+      "tag": "typing_enlistment_papers",
+      "kind": "typing_fast",
+      "targetSec": 115.28,
+      "targetFrame": 2882,
+      "peakDbfs": -15.0
+    },
+    {
+      "tag": "tap_alias_french",
+      "kind": "wood_tap",
+      "targetSec": 74.92,
+      "targetFrame": 1873,
+      "peakDbfs": -11.8
+    },
+    {
+      "tag": "tap_alias_payne",
+      "kind": "wood_tap",
+      "targetSec": 83.28,
+      "targetFrame": 2082,
+      "peakDbfs": -11.8
+    },
+    {
+      "tag": "tap_alias_ben_jones",
+      "kind": "wood_tap",
+      "targetSec": 407.6,
+      "targetFrame": 10190,
+      "peakDbfs": -11.8
+    },
+    {
+      "tag": "tap_huntsville_badge",
+      "kind": "wood_tap",
+      "targetSec": 416.8,
+      "targetFrame": 10420,
+      "peakDbfs": -11.8
+    }
+  ]
+}

@@ -1777,6 +1777,227 @@ console.log(JSON.stringify([0, 0.5, 1.0].map((t) => fn('day28_locked', t))));
         self.assertIn("ebur128=peak=true", wf_txt)
         self.assertIn("tp_val <= -1.0", wf_txt)
 
+    def test_18_threejs_camera_instancing_and_set_repetition_guards(self) -> None:
+        # 1) Production Three.js worlds must use frustumCulled={false} + useLayoutEffect on every <instancedMesh>
+        for rel_dir in ("src/videos/demara3d", "src/videos/fern_pilot_v2"):
+            abs_dir = os.path.join(REPO_ROOT, rel_dir)
+            if os.path.isdir(abs_dir):
+                inst_errs = lint_instanced_mesh_dir(abs_dir)
+                self.assertEqual(inst_errs, [], f"InstancedMesh lint failed for {rel_dir}: {inst_errs}")
+
+        # 2) Positive synthetic clean diorama + curved camera rig must pass with 0 errors
+        with tempfile.TemporaryDirectory() as tmp:
+            good_dir = os.path.join(tmp, "good_scene")
+            os.makedirs(good_dir, exist_ok=True)
+            with open(os.path.join(good_dir, "CleanWorld.tsx"), "w", encoding="utf-8") as f:
+                f.write(
+                    "import React, { useLayoutEffect, useRef } from 'react';\n"
+                    "export const CleanWorld = () => {\n"
+                    "  const ref = useRef(null);\n"
+                    "  useLayoutEffect(() => { /* populate matrices */ }, []);\n"
+                    "  return <instancedMesh ref={ref} args={[undefined, undefined, 16]} frustumCulled={false} />;\n"
+                    "};\n"
+                )
+            self.assertEqual(lint_instanced_mesh_dir(good_dir), [])
+
+            clean_cam_src = (
+                "const curve = new THREE.CatmullRomCurve3([p0, pMid, p1]);\n"
+                "camera.position.copy(curve.getPointAt(e));\n"
+                "camera.fov = 38 + Math.sin(t * Math.PI) * -4;\n"
+                "camera.updateProjectionMatrix();\n"
+            )
+            good_bs = {
+                "beats": [
+                    {
+                        "id": f"b{i + 1:03d}",
+                        "visualEngine": "D_diegetic_rig" if i % 4 == 3 else "A_threejs",
+                        "worldSetId": f"set_{(i // 2) % 6}",
+                        "cameraMove": f"arc_orbit_{i:02d}",
+                    }
+                    for i in range(16)
+                ]
+            }
+            self.assertEqual(
+                lint_threejs_camera_and_repetition(good_bs, scene_src_text=clean_cam_src),
+                [],
+            )
+
+            # 3) Negative synthetic InstancedMesh (missing frustumCulled={false} & only useEffect)
+            bad_dir = os.path.join(tmp, "bad_scene")
+            os.makedirs(bad_dir, exist_ok=True)
+            with open(os.path.join(bad_dir, "BrokenWorld.tsx"), "w", encoding="utf-8") as f:
+                f.write(
+                    "import React, { useEffect, useRef } from 'react';\n"
+                    "export const BrokenWorld = () => {\n"
+                    "  const ref = useRef(null);\n"
+                    "  useEffect(() => {}, []);\n"
+                    "  return <instancedMesh ref={ref} args={[undefined, undefined, 16]} castShadow />;\n"
+                    "};\n"
+                )
+            bad_inst_errs = "\n".join(lint_instanced_mesh_dir(bad_dir))
+            self.assertIn("frustumCulled={false}", bad_inst_errs)
+            self.assertIn("useLayoutEffect", bad_inst_errs)
+
+            # 4) Negative synthetic beatsheet + robotic lerp shader must trigger all 5 checks
+            bad_cam_src = (
+                "const e = t * t * (3 - 2 * t);\n"
+                "cam.position.lerpVectors(p0, p1, e);\n"
+            )
+            bad_beats = [
+                {
+                    "id": f"b{i + 1:03d}",
+                    "visualEngine": "A_threejs",
+                    "worldSetId": "set_huntsville_prison",
+                    "cameraMove": "cam1",
+                }
+                for i in range(14)
+            ]
+            bad_beats[-3]["cameraMove"] = "cam7"
+            bad_beats[-2]["cameraMove"] = "cam7"
+            bad_beats[-1]["cameraMove"] = "cam7"
+            bad_errs = "\n".join(
+                lint_threejs_camera_and_repetition({"beats": bad_beats}, scene_src_text=bad_cam_src)
+            )
+            self.assertIn("consecutive same-world", bad_errs)
+            self.assertIn("consecutive 3D", bad_errs)
+            self.assertIn("camera reuse", bad_errs)
+            self.assertIn("outro camera replay", bad_errs)
+            self.assertIn("curved camera path", bad_errs)
+            self.assertIn("dynamic FOV", bad_errs)
+
+        # 5) Prove real Demara3D defects are caught by the new lint (read-only verification)
+        demara_bs_p = os.path.join(REPO_ROOT, "public", "demara", "fern_beatsheet.json")
+        demara_sh_p = os.path.join(REPO_ROOT, "src", "videos", "demara3d", "shadersPro.ts")
+        if os.path.isfile(demara_bs_p) and os.path.isfile(demara_sh_p):
+            with open(demara_bs_p, encoding="utf-8") as f:
+                demara_bs = json.load(f)
+            with open(demara_sh_p, encoding="utf-8") as f:
+                demara_sh = f.read()
+            # Map Demara3D's non-editorial beats to A_threejs just like Demara3DDoc.tsx does
+            editorial_kinds = {"map_geo", "press_card", "anatomy_plate", "chapter_title", "surgical_ledger", "fact_ledger"}
+            remapped = {
+                "beats": [
+                    {
+                        **b,
+                        "visualEngine": "D_diegetic_rig" if b.get("kind") in editorial_kinds else "A_threejs",
+                    }
+                    for b in demara_bs.get("beats", [])
+                ]
+            }
+            d_errs = "\n".join(lint_threejs_camera_and_repetition(remapped, scene_src_text=demara_sh))
+            self.assertIn("consecutive same-world", d_errs)
+            self.assertIn("consecutive 3D", d_errs)
+            self.assertIn("curved camera path", d_errs)
+            self.assertIn("dynamic FOV", d_errs)
+
+
+def lint_instanced_mesh_dir(src_dir: str) -> list[str]:
+    """Static guard: every <instancedMesh> needs frustumCulled={false} and useLayoutEffect in its file."""
+    errors: list[str] = []
+    tag_pat = re.compile(r"<instancedMesh\b[\s\S]*?(?:/?>)", re.MULTILINE)
+    for root, _, files in os.walk(src_dir):
+        for fn in sorted(files):
+            if not fn.endswith(".tsx"):
+                continue
+            fp = os.path.join(root, fn)
+            with open(fp, encoding="utf-8") as f:
+                txt = f.read()
+            tags = tag_pat.findall(txt)
+            if not tags:
+                continue
+            rel = os.path.relpath(fp, src_dir).replace("\\", "/")
+            if "useLayoutEffect" not in txt:
+                errors.append(f"{rel}: uses <instancedMesh> without useLayoutEffect (useEffect blanks on frame 0 swangle)")
+            for idx, tag in enumerate(tags, 1):
+                if not re.search(r"frustumCulled\s*=\s*\{\s*false\s*\}", tag):
+                    errors.append(f"{rel}: <instancedMesh> #{idx} missing frustumCulled={{false}}")
+    return errors
+
+
+def lint_threejs_camera_and_repetition(
+    beatsheet: dict,
+    scene_src_text: str | None = None,
+    max_consecutive_same_world: int = 4,
+    max_consecutive_3d: int = 12,
+    max_preset_reuse_ratio: float = 0.25,
+) -> list[str]:
+    """Static guard against robotic linear cameras, preset recycling, set fatigue, and outro replays."""
+    errors: list[str] = []
+    beats = beatsheet.get("beats", [])
+    if not beats:
+        return errors
+
+    # 1) Max consecutive same-world beats & consecutive pure-3D beats
+    cur_world = None
+    cur_world_run = 0
+    max_world_run = (0, None)
+    cur_3d_run = 0
+    max_3d_run = 0
+    beats_3d = []
+    for b in beats:
+        wid = b.get("worldSetId")
+        eng = b.get("visualEngine")
+        if wid and wid == cur_world:
+            cur_world_run += 1
+        else:
+            cur_world = wid
+            cur_world_run = 1 if wid else 0
+        if cur_world_run > max_world_run[0]:
+            max_world_run = (cur_world_run, wid)
+        if eng == "A_threejs":
+            cur_3d_run += 1
+            beats_3d.append(b)
+            max_3d_run = max(max_3d_run, cur_3d_run)
+        else:
+            cur_3d_run = 0
+
+    if max_world_run[0] > max_consecutive_same_world:
+        errors.append(
+            f"Max consecutive same-world run = {max_world_run[0]} ({max_world_run[1]}) > {max_consecutive_same_world}"
+        )
+    if max_3d_run > max_consecutive_3d:
+        errors.append(f"Max consecutive 3D run = {max_3d_run} > {max_consecutive_3d} (add editorial/archival break)")
+
+    # 2) Camera preset/move reuse ratio across 3D beats
+    moves = [
+        (b.get("worldSetId") or "", str(b.get("cameraMove") or "").strip())
+        for b in beats_3d
+        if str(b.get("cameraMove") or "").strip()
+    ]
+    if len(moves) >= 4:
+        unique_moves = len(set(moves))
+        reused_beats = len(moves) - unique_moves
+        ratio = reused_beats / len(moves)
+        if ratio > max_preset_reuse_ratio:
+            errors.append(
+                f"3D camera reuse ratio = {ratio:.1%} ({reused_beats}/{len(moves)} duplicate) > {max_preset_reuse_ratio:.0%}"
+            )
+
+    # 3) Outro duplicate camera replay check (final 3 beats)
+    if len(beats_3d) >= 3:
+        tail = [
+            (b.get("worldSetId") or "", str(b.get("cameraMove") or "").strip())
+            for b in beats_3d[-3:]
+            if str(b.get("cameraMove") or "").strip()
+        ]
+        if len(tail) >= 2 and any(tail[i] == tail[i - 1] for i in range(1, len(tail))):
+            errors.append(f"Duplicate back-to-back outro camera replay in final 3D beats: {tail}")
+
+    # 4) Camera rig source-code check: reject pure linear smoothstep lerp lacking curves & dynamic FOV
+    if scene_src_text is not None:
+        has_curve = bool(
+            re.search(r"CatmullRomCurve3|QuadraticBezierCurve3|CubicBezierCurve3", scene_src_text)
+        )
+        has_smoothstep_lerp = (
+            ("lerp" in scene_src_text) and bool(re.search(r"3\s*-\s*2\s*\*\s*t|smoothstep", scene_src_text))
+        )
+        if not has_curve and has_smoothstep_lerp:
+            errors.append("Camera rig lacks curved camera path (CatmullRomCurve3/Bezier) and relies on linear smoothstep lerp")
+        if not re.search(r"\bfov\b", scene_src_text, re.IGNORECASE):
+            errors.append("Camera rig lacks dynamic FOV adjustment (no 'fov' reference found)")
+
+    return errors
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

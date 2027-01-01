@@ -26,7 +26,7 @@ export interface DiegeticChapterTitleProps {
  * Fixes V1 back-to-back dead black void titles:
  *  - Continuous sweeping volumetric amber/slate shafts spanning BOTH beats
  *  - Architectural hairline horizon reticle drifting & tightening smoothly
- *  - Rack-in optical blur snap + forceful `2027` impact scale punch synced to boom.wav@27.05s!
+ *  - Rack-in optical blur snap + forceful `2027` impact scale punch synced to the 27.05s impact hit!
  */
 export const DiegeticChapterTitle: React.FC<DiegeticChapterTitleProps> = ({
   mode,

@@ -1,0 +1,133 @@
+{
+  "slug": "demara_v4",
+  "audioEdition": "v6_fern_calibrated_subbass_wide_11cues",
+  "mixSampleCount": 24063360,
+  "totalFrames": 12533,
+  "fps": 25,
+  "durationSec": 501.32,
+  "leadInSec": 1.8,
+  "extraTailSec": 4.0,
+  "sampleRate": 48000,
+  "channels": 2,
+  "aacBitrateKbps": 320,
+  "musicCueCount": 11,
+  "uniqueMusicStems": 10,
+  "whipCutCount": 5,
+  "discreteCueCount": 131,
+  "stopwatchTickCount": 94,
+  "morseClickCount": 18,
+  "pockets": [
+    {
+      "id": "pocket_1_scalpel",
+      "startSec": 31.075,
+      "endSec": 33.475,
+      "durSec": 2.4,
+      "rmsDb": -37.0
+    },
+    {
+      "id": "pocket_2_days",
+      "startSec": 133.95,
+      "endSec": 135.95,
+      "durSec": 2.0,
+      "rmsDb": -39.4
+    },
+    {
+      "id": "pocket_3_pulled",
+      "startSec": 203.55,
+      "endSec": 205.45,
+      "durSec": 1.9,
+      "rmsDb": -34.5
+    },
+    {
+      "id": "pocket_4_table",
+      "startSec": 275.7,
+      "endSec": 278.3,
+      "durSec": 2.6,
+      "rmsDb": -24.2
+    },
+    {
+      "id": "pocket_5_admitted",
+      "startSec": 351.9,
+      "endSec": 354.1,
+      "durSec": 2.2,
+      "rmsDb": -35.6
+    },
+    {
+      "id": "pocket_6_threewords",
+      "startSec": 473.525,
+      "endSec": 476.325,
+      "durSec": 2.8,
+      "rmsDb": -37.5
+    }
+  ],
+  "ebur128": {
+    "integratedLufs": -15.4,
+    "lraLu": 5.2,
+    "truePeakDbfs": -3.1
+  },
+  "wavMetrics": {
+    "integratedLufs": -15.4,
+    "lraLu": 5.2,
+    "truePeakDbfs": -3.1,
+    "activeDensityPct": 84.2,
+    "stereoSminusMDb": -14.87,
+    "stereoCorr": 0.937,
+    "fullBands": {
+      "sub_20_80": 9.33,
+      "mud_80_250": 17.87,
+      "phone_300_4k": 59.55
+    },
+    "coldBands": {
+      "sub_20_80": 16.05,
+      "mud_80_250": 16.42,
+      "phone_300_4k": 54.24
+    },
+    "bassHits35_140PerMin": 27.2,
+    "floorFlatness": 0.066
+  },
+  "postAac320kCheck": {
+    "integratedLufs": -15.4,
+    "lraLu": 5.2,
+    "truePeakDbfs": -2.6,
+    "activeDensityPct": 84.19,
+    "stereoSminusMDb": -14.94,
+    "stereoCorr": 0.938,
+    "fullBands": {
+      "sub_20_80": 9.33,
+      "mud_80_250": 17.87,
+      "phone_300_4k": 59.56
+    },
+    "coldBands": {
+      "sub_20_80": 16.05,
+      "mud_80_250": 16.42,
+      "phone_300_4k": 54.25
+    },
+    "bassHits35_140PerMin": 27.2,
+    "floorFlatness": 0.034
+  },
+  "flacRoundtripExact": true,
+  "flacMaxPcmDiff": 0,
+  "flacParts": [
+    {
+      "file": "mix_p1.flac",
+      "samples": 8021120,
+      "startSample": 0,
+      "endSample": 8021120,
+      "mb": 11.79
+    },
+    {
+      "file": "mix_p2.flac",
+      "samples": 8021120,
+      "startSample": 8021120,
+      "endSample": 16042240,
+      "mb": 12.9
+    },
+    {
+      "file": "mix_p3.flac",
+      "samples": 8021120,
+      "startSample": 16042240,
+      "endSample": 24063360,
+      "mb": 13.44
+    }
+  ]
+}
