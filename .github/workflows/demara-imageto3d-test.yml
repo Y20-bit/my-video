@@ -1,0 +1,34 @@
+name: Render Demara Image-to-3D Three.js 15s Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render_15s_test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg & Python deps (Depth Anything V2 + Playwright Chromium)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          python -m pip install --upgrade pip -q
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision
+          pip install -q transformers timm opencv-python-headless scipy pillow playwright
+          playwright install chromium
+          playwright install-deps chromium >/dev/null 2>&1 || true
+      - name: Run Image-to-3D Depth + Three.js 15s Render (375 frames @ 1920x1080)
+        run: python scripts/demara_v6/render_imageto3d_15s.py
+      - name: Upload MP4 + Proof Sheet + Depth Preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: Demara-ImageTo3D-15s
+          path: |
+            out/demara_v6/Demara_Sickbay_ImageTo3D_15s.mp4
+            out/demara_v6/proof_ref_vs_3d.jpg
+            out/demara_v6/depth_preview.jpg
+          retention-days: 7
