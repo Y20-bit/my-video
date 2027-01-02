@@ -1,0 +1,124 @@
+{
+  "cues": [
+    {
+      "tag": "ocean_air_cold_open",
+      "sec": 0.0,
+      "peakDbfs": -29.0
+    },
+    {
+      "tag": "ocean_air_cayuga",
+      "sec": 150.5,
+      "peakDbfs": -33.0
+    },
+    {
+      "tag": "ocean_air_finale",
+      "sec": 488.32,
+      "peakDbfs": -30.5
+    },
+    {
+      "tag": "act_air_youth",
+      "sec": 38.1,
+      "peakDbfs": -19.5
+    },
+    {
+      "tag": "act_air_pacific",
+      "sec": 150.5,
+      "peakDbfs": -19.5
+    },
+    {
+      "tag": "act_air_korea",
+      "sec": 216.6,
+      "peakDbfs": -19.5
+    },
+    {
+      "tag": "act_air_huntsville",
+      "sec": 389.8,
+      "peakDbfs": -19.5
+    },
+    {
+      "tag": "warm_thump_opening",
+      "sec": 0.75,
+      "peakDbfs": -17.5
+    },
+    {
+      "tag": "warm_thump_act1",
+      "sec": 38.28,
+      "peakDbfs": -18.5
+    },
+    {
+      "tag": "warm_thump_surgeries",
+      "sec": 261.0,
+      "peakDbfs": -18.0
+    },
+    {
+      "tag": "warm_thump_1956",
+      "sec": 423.36,
+      "peakDbfs": -19.0
+    },
+    {
+      "tag": "page_turn_textbook",
+      "sec": 25.8,
+      "peakDbfs": -25.0
+    },
+    {
+      "tag": "page_turn_dossier_1",
+      "sec": 84.0,
+      "peakDbfs": -25.0
+    },
+    {
+      "tag": "page_turn_dossier_2",
+      "sec": 98.5,
+      "peakDbfs": -25.0
+    },
+    {
+      "tag": "page_turn_enlist_file",
+      "sec": 131.5,
+      "peakDbfs": -25.0
+    },
+    {
+      "tag": "page_turn_taylors",
+      "sec": 265.0,
+      "peakDbfs": -25.0
+    },
+    {
+      "tag": "page_turn_newspaper",
+      "sec": 318.0,
+      "peakDbfs": -25.0
+    },
+    {
+      "tag": "page_turn_life_mag",
+      "sec": 436.0,
+      "peakDbfs": -25.0
+    },
+    {
+      "tag": "keychron_tap_0",
+      "sec": 116.5,
+      "peakDbfs": -27.5
+    },
+    {
+      "tag": "keychron_tap_1",
+      "sec": 116.73,
+      "peakDbfs": -27.5
+    },
+    {
+      "tag": "keychron_tap_2",
+      "sec": 116.96,
+      "peakDbfs": -27.5
+    },
+    {
+      "tag": "keychron_tap_3",
+      "sec": 117.19,
+      "peakDbfs": -27.5
+    },
+    {
+      "tag": "keychron_tap_4",
+      "sec": 117.42,
+      "peakDbfs": -27.5
+    },
+    {
+      "tag": "keychron_tap_5",
+      "sec": 117.65,
+      "peakDbfs": -27.5
+    }
+  ]
+}

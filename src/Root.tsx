@@ -78,10 +78,26 @@ import {
   DEMARA_V4_WIDTH,
   DemaraV4Doc,
 } from "./videos/demara_v4/DemaraV4Doc";
+import {
+  DEMARA_V5_FPS,
+  DEMARA_V5_HEIGHT,
+  DEMARA_V5_TOTAL_FRAMES,
+  DEMARA_V5_WIDTH,
+  DemaraV5Doc,
+} from "./videos/demara_v5/DemaraV5Doc";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="DemaraV5"
+        component={DemaraV5Doc}
+        durationInFrames={DEMARA_V5_TOTAL_FRAMES}
+        fps={DEMARA_V5_FPS}
+        width={DEMARA_V5_WIDTH}
+        height={DEMARA_V5_HEIGHT}
+        defaultProps={{ withAudio: true }}
+      />
       <Composition
         id="DemaraV4"
         component={DemaraV4Doc}

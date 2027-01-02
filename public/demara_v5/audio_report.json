@@ -1,0 +1,105 @@
+{
+  "slug": "demara_v5",
+  "audioEdition": "v7_audio_fixed_exact_parity",
+  "mixSampleCount": 23919360,
+  "totalFrames": 12458,
+  "fps": 25,
+  "durationSec": 498.32,
+  "leadInSec": 1.6,
+  "subtleCueCount": 24,
+  "scoreCues": [
+    {
+      "name": "cold_open_sea",
+      "startSec": 0.0,
+      "endSec": 38.28,
+      "stem": "01_TheLongDark.mp3",
+      "lufs": -17.8
+    },
+    {
+      "name": "backstory_youth",
+      "startSec": 38.28,
+      "endSec": 104.0,
+      "stem": "06_PassageOfTime.mp3",
+      "lufs": -19.2
+    },
+    {
+      "name": "cyr_identity",
+      "startSec": 104.0,
+      "endSec": 150.68,
+      "stem": "09_Icarus.mp3",
+      "lufs": -17.6
+    },
+    {
+      "name": "cayuga_duty",
+      "startSec": 150.68,
+      "endSec": 216.8,
+      "stem": "04_Incredulity.mp3",
+      "lufs": -18.4
+    },
+    {
+      "name": "guerrilla_tension",
+      "startSec": 216.8,
+      "endSec": 261.0,
+      "stem": "10_Red_altmix.mp3",
+      "lufs": -16.8
+    },
+    {
+      "name": "surgeries_triumph",
+      "startSec": 261.0,
+      "endSec": 312.0,
+      "stem": "05_Simulacra.mp3",
+      "lufs": -15.6
+    },
+    {
+      "name": "home_press_fall",
+      "startSec": 312.0,
+      "endSec": 390.0,
+      "stem": "06_PassageOfTime.mp3",
+      "lufs": -18.8
+    },
+    {
+      "name": "huntsville_twist",
+      "startSec": 390.0,
+      "endSec": 447.8,
+      "stem": "04_Incredulity.mp3",
+      "lufs": -17.6
+    },
+    {
+      "name": "finale_emotion",
+      "startSec": 447.8,
+      "endSec": 498.32,
+      "stem": "08_Filaments.mp3",
+      "lufs": -16.2
+    }
+  ],
+  "wavMetrics": {
+    "integratedLufs": -15.2,
+    "lraLu": 2.7,
+    "truePeakDbfs": -2.1,
+    "stereoSminusMDb": -14.9
+  },
+  "postAac320kCheck": {
+    "integratedLufs": -15.2,
+    "lraLu": 2.7,
+    "truePeakDbfs": -2.0,
+    "stereoSminusMDb": -14.96
+  },
+  "flacMaxPcmDiff": 0,
+  "flacParts": [
+    {
+      "file": "mix_p1.flac",
+      "samples": 7973120,
+      "mb": 12.83
+    },
+    {
+      "file": "mix_p2.flac",
+      "samples": 7973120,
+      "mb": 12.74
+    },
+    {
+      "file": "mix_p3.flac",
+      "samples": 7973120,
+      "mb": 13.53
+    }
+  ]
+}
