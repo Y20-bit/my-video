@@ -1,0 +1,33 @@
+name: Render Demara Living 6-Cut Image-to-3D 15s Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render_living_6cuts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg & Python deps (Depth Anything V2 + Playwright Chromium)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          python -m pip install --upgrade pip -q
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision
+          pip install -q transformers timm opencv-python-headless scipy pillow playwright
+          playwright install chromium
+          playwright install-deps chromium >/dev/null 2>&1 || true
+      - name: Run 6-Cut Living Image-to-3D Render (375 frames @ 1920x1080)
+        run: python scripts/demara_v6/render_multicut_15s.py
+      - name: Upload MP4 + 6-Cut Proof Sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: Demara-Living6Cuts-15s
+          path: |
+            out/demara_v6_living/Demara_Sickbay_Living6Cuts_15s.mp4
+            out/demara_v6_living/living_6cuts_sheet.jpg
+          retention-days: 7

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  canvas { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from './three.module.min.js';
+
+const W = 1920, H = 1080, FPS = 25, SHOT_FRAMES = 62.5; // 6 x 2.5s = exact 15.0s (375 frames!)
+const TOTAL_FRAMES = 375;
+const FOV_DEG = 42.0;
+const ASPECT = W / H;
+const TAN_HALF_Y = Math.tan(THREE.MathUtils.degToRad(FOV_DEG * 0.5));
+const TAN_HALF_X = TAN_HALF_Y * ASPECT;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+document.body.appendChild(renderer.domElement);
+
+const manifest = await (await fetch('./manifest.json')).json();
+const texLoader = new THREE.TextureLoader();
+const loadTex = (url, isColor = true) => new Promise((res, rej) => texLoader.load(url, (t) => {
+  t.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  t.minFilter = THREE.LinearFilter;
+  t.magFilter = THREE.LinearFilter;
+  t.wrapS = THREE.ClampToEdgeWrapping;
+  t.wrapT = THREE.ClampToEdgeWrapping;
+  t.anisotropy = 8;
+  res(t);
+}, undefined, rej));
+
+function unproject(u, v, z) {
+  return [(2 * u - 1) * TAN_HALF_X * z, (1 - 2 * v) * TAN_HALF_Y * z, -z];
+}
+
+function sampleDepth(arr, dw, dh, u, v) {
+  const x = Math.max(0, Math.min(dw - 1, u * (dw - 1)));
+  const y = Math.max(0, Math.min(dh - 1, v * (dh - 1)));
+  const x0 = Math.floor(x), x1 = Math.min(dw - 1, x0 + 1);
+  const y0 = Math.floor(y), y1 = Math.min(dh - 1, y0 + 1);
+  const fx = x - x0, fy = y - y0;
+  return (arr[y0 * dw + x0] * (1 - fx) + arr[y0 * dw + x1] * fx) * (1 - fy) +
+         (arr[y1 * dw + x0] * (1 - fx) + arr[y1 * dw + x1] * fx) * fy;
+}
+
+function buildProjectedGeo(depthArr, dw, dh, segX, segY, zBias = 0.0, padBorder = 1.0) {
+  const nx = segX + 1, ny = segY + 1;
+  const pos = new Float32Array(nx * ny * 3);
+  const uv = new Float32Array(nx * ny * 2);
+  const idx = new Uint32Array(segX * segY * 6);
+  let k = 0;
+  for (let iy = 0; iy < ny; iy++) {
+    const vRaw = iy / segY;
+    const vTex = 1.0 - vRaw;
+    for (let ix = 0; ix < nx; ix++) {
+      const uRaw = ix / segX;
+      const uProj = 0.5 + (uRaw - 0.5) * padBorder;
+      const vProj = 0.5 + (vRaw - 0.5) * padBorder;
+      const z = sampleDepth(depthArr, dw, dh, uRaw, vRaw) + zBias;
+      const [X, Y, Z] = unproject(uProj, vProj, z);
+      pos[k * 3] = X; pos[k * 3 + 1] = Y; pos[k * 3 + 2] = Z;
+      uv[k * 2] = uRaw; uv[k * 2 + 1] = vTex;
+      k++;
+    }
+  }
+  let p = 0;
+  for (let iy = 0; iy < segY; iy++) {
+    for (let ix = 0; ix < segX; ix++) {
+      const a = iy * nx + ix, b = a + 1, c = a + nx, d = c + 1;
+      idx[p++] = a; idx[p++] = c; idx[p++] = b;
+      idx[p++] = b; idx[p++] = c; idx[p++] = d;
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  geo.setIndex(new THREE.BufferAttribute(idx, 1));
+  return geo;
+}
+
+// Shared dust sprite texture
+const spCanvas = document.createElement('canvas');
+spCanvas.width = spCanvas.height = 64;
+const sctx = spCanvas.getContext('2d');
+const gr = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+gr.addColorStop(0.0, 'rgba(245,250,252,1.0)');
+gr.addColorStop(0.35, 'rgba(215,235,240,0.42)');
+gr.addColorStop(1.0, 'rgba(215,235,240,0.0)');
+sctx.fillStyle = gr;
+sctx.fillRect(0, 0, 64, 64);
+const dustTex = new THREE.CanvasTexture(spCanvas);
+
+// Build all 6 living 3D shot scenes once!
+const shots = [];
+for (let sIdx = 0; sIdx < manifest.shots.length; sIdx++) {
+  const m = manifest.shots[sIdx];
+  const dir = `./${m.id}`;
+  const [rgbTex, bgTex, maskTex, dBuf, bdBuf] = await Promise.all([
+    loadTex(`${dir}/reference.jpg`, true),
+    loadTex(`${dir}/bg_inpainted.jpg`, true),
+    loadTex(`${dir}/edge_alpha.png`, false),
+    (await fetch(`${dir}/depth_f32.bin`)).arrayBuffer(),
+    (await fetch(`${dir}/bg_depth_f32.bin`)).arrayBuffer(),
+  ]);
+  const dArr = new Float32Array(dBuf);
+  const bdArr = new Float32Array(bdBuf);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0b1116);
+  const camera = new THREE.PerspectiveCamera(FOV_DEG, ASPECT, 0.05, 45.0);
+
+  // Layer 1: Clean inpainted background shell
+  scene.add(new THREE.Mesh(
+    buildProjectedGeo(bdArr, m.depth_w, m.depth_h, 280, 158, 0.045, 1.02),
+    new THREE.MeshBasicMaterial({ map: bgTex, side: THREE.FrontSide }),
+  ));
+
+  // Layer 2: Exact-match living hero shader (metallic glint, porthole ocean waves, IV drip, sconce flicker, daylight sweep!)
+  const fgMat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: true,
+    uniforms: {
+      uMap: { value: rgbTex },
+      uAlpha: { value: maskTex },
+      uT: { value: 0.0 },        // shot-local 0..1
+      uTime: { value: 0.0 },     // global sec
+      uShotType: { value: m.fx_type }, // 0=wide, 1=tray, 2=humans, 3=crane, 4=iv_porthole, 5=door_sconce
+      uLampUv: { value: new THREE.Vector2(m.lamp_uv[0], 1.0 - m.lamp_uv[1]) },
+      uPortCenter: { value: new THREE.Vector2(m.port_uv ? m.port_uv[0] : 0.85, m.port_uv ? 1.0 - m.port_uv[1] : 0.65) },
+      uPortRad: { value: new THREE.Vector2(m.port_r ? m.port_r[0] : 0.05, m.port_r ? m.port_r[1] : 0.11) },
+      uDripTop: { value: new THREE.Vector2(0.493, 1.0 - 0.652) },
+      uDripBot: { value: new THREE.Vector2(0.493, 1.0 - 0.728) },
+      uSconceUv: { value: new THREE.Vector2(0.825, 1.0 - 0.328) },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D uMap;
+      uniform sampler2D uAlpha;
+      uniform float uT;
+      uniform float uTime;
+      uniform float uShotType;
+      uniform vec2 uLampUv;
+      uniform vec2 uPortCenter;
+      uniform vec2 uPortRad;
+      uniform vec2 uDripTop;
+      uniform vec2 uDripBot;
+      uniform vec2 uSconceUv;
+      varying vec2 vUv;
+
+      float hash21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+
+      void main() {
+        vec3 col = texture2D(uMap, vUv).rgb;
+        float alpha = texture2D(uAlpha, vUv).r;
+
+        // Global subtle practical overhead surgical lamp breathing
+        float dLamp = length((vUv - uLampUv) * vec2(1.78, 1.0));
+        col += col * ((sin(uTime * 2.1) * 0.02 + sin(uTime * 6.3) * 0.008) * exp(-dLamp * 2.5));
+
+        // 0: Wide OR — sweeping misty daylight beam from porthole drifting across seafoam tiles + live sea outside porthole
+        if (uShotType < 0.5 || abs(uShotType - 4.0) < 0.5) {
+          vec2 pd = (vUv - uPortCenter) / max(vec2(0.001), uPortRad);
+          float pr = length(pd);
+          float pMask = smoothstep(1.02, 0.72, pr);
+          if (pMask > 0.001) {
+            float horizon = pd.y + sin(uTime * 0.95) * 0.14 + sin(pd.x * 4.0 - uTime * 1.4) * 0.04;
+            float wave1 = sin(pd.x * 7.5 - uTime * 1.8 + pd.y * 12.0) * 0.5 + 0.5;
+            float fogBand = sin(pd.x * 3.0 - uTime * 0.65) * 0.5 + 0.5;
+            vec3 skyCol = mix(vec3(0.66, 0.72, 0.76), vec3(0.92, 0.95, 0.97), smoothstep(-0.3, 0.7, pd.y) * (0.7 + 0.3 * fogBand));
+            vec3 seaCol = mix(vec3(0.14, 0.21, 0.26), vec3(0.32, 0.41, 0.46), wave1 * 0.65);
+            vec3 oceanScene = mix(seaCol, skyCol, smoothstep(-0.08, 0.10, horizon));
+            col = mix(col, oceanScene, pMask * 0.76);
+          }
+          // Subtle swaying daylight wash across room wall
+          float sweepX = 0.78 - uT * 0.24 + sin(uTime * 1.1) * 0.04;
+          float wash = exp(-pow((vUv.x - sweepX) * 3.2, 2.0)) * exp(-pow((vUv.y - 0.52) * 2.5, 2.0));
+          col += vec3(0.06, 0.085, 0.10) * wash;
+        }
+
+        // 1: Low Mayo Tray — crisp animated specular glint sweeping across gleaming chrome scalpels!
+        if (abs(uShotType - 1.0) < 0.5) {
+          float gLine = (vUv.x - 0.22 - uT * 0.62) + (vUv.y - 0.35) * 0.45;
+          float trayArea = smoothstep(0.55, 0.20, vUv.y) * smoothstep(0.10, 0.26, vUv.x);
+          float luma = dot(col, vec3(0.299, 0.587, 0.114));
+          float metal = smoothstep(0.28, 0.72, luma);
+          float glint = exp(-pow(gLine * 16.0, 2.0)) * trayArea * metal;
+          col += vec3(0.32, 0.36, 0.40) * glint;
+        }
+
+        // 2: Human Surgeons Working — rich atmospheric rim-light breathing & rising antiseptic haze over gloves!
+        if (abs(uShotType - 2.0) < 0.5) {
+          float handsY = 0.40 + sin(uTime * 0.9) * 0.02;
+          float steam = sin(vUv.x * 14.0 + uTime * 0.9) * sin(vUv.y * 10.0 - uTime * 1.7) * 0.5 + 0.5;
+          float hazeZone = exp(-pow((vUv.x - 0.50) * 3.2, 2.0)) * exp(-pow((vUv.y - handsY) * 3.0, 2.0));
+          col += vec3(0.055, 0.068, 0.072) * steam * hazeZone;
+          // Warm slight shadow swing as ship rolls
+          float rollGrad = (vUv.x - 0.5) * sin(uTime * 1.35) * 0.045;
+          col *= (1.0 + rollGrad);
+        }
+
+        // 4: Glass IV Drip Chamber — REAL animated falling droplet + meniscus ripple inside glass!
+        if (abs(uShotType - 4.0) < 0.5) {
+          float cycle = fract(uTime * 0.92 + 0.15);
+          float dropY = mix(uDripTop.y, uDripBot.y, cycle * cycle);
+          float growing = smoothstep(0.0, 0.25, cycle);
+          float falling = step(0.18, cycle);
+          vec2 dc = (vUv - vec2(uDripTop.x, mix(uDripTop.y, dropY, falling))) * vec2(1.78, 1.0);
+          float rDrop = 0.0055 * (0.45 + 0.55 * growing);
+          float dropMask = smoothstep(rDrop * 1.4, rDrop * 0.25, length(vec2(dc.x * 1.45, dc.y * 0.85)));
+          col += vec3(0.75, 0.86, 0.92) * dropMask * (1.0 - smoothstep(0.88, 1.0, cycle));
+          // Expanding meniscus ripple right when droplet hits!
+          float hit = smoothstep(0.82, 0.88, cycle) * (1.0 - smoothstep(0.90, 1.0, cycle));
+          float ringDist = abs(length((vUv - uDripBot) * vec2(1.78, 3.8)) - (cycle - 0.82) * 0.18);
+          float ripple = smoothstep(0.009, 0.001, ringDist) * hit;
+          col += vec3(0.45, 0.55, 0.60) * ripple;
+        }
+
+        // 5: Reverse Watertight Door — flickering warm amber bulkhead sconce spilling down corridor!
+        if (abs(uShotType - 5.0) < 0.5) {
+          float flk = 0.82 + 0.18 * sin(uTime * 11.3) * sin(uTime * 3.7) + 0.08 * (hash21(vec2(floor(uTime * 8.0), 1.0)) - 0.5);
+          float dSc = length((vUv - uSconceUv) * vec2(1.78, 1.0));
+          col += vec3(0.28, 0.16, 0.05) * exp(-dSc * 6.5) * flk;
+          col += vec3(0.08, 0.045, 0.015) * exp(-dSc * 2.2) * (flk - 0.5);
+          // Subtle cold mist drifting inside open corridor doorway
+          float doorMask = smoothstep(0.65, 0.70, vUv.x) * smoothstep(0.82, 0.77, vUv.x) * smoothstep(0.22, 0.30, vUv.y) * smoothstep(0.78, 0.70, vUv.y);
+          float mist = sin(vUv.y * 8.0 - uTime * 1.1) * 0.5 + 0.5;
+          col += vec3(0.04, 0.055, 0.065) * doorMask * mist;
+        }
+
+        gl_FragColor = vec4(col, alpha);
+        #include <colorspace_fragment>
+      }
+    `,
+  });
+  scene.add(new THREE.Mesh(buildProjectedGeo(dArr, m.depth_w, m.depth_h, 512, 288, 0.0, 1.0), fgMat));
+
+  // Volumetric overhead surgical dome cone
+  const lampZ = sampleDepth(dArr, m.depth_w, m.depth_h, m.lamp_uv[0], m.lamp_uv[1]);
+  const lampW = new THREE.Vector3(...unproject(m.lamp_uv[0], m.lamp_uv[1], lampZ));
+  const coneGeo = new THREE.ConeGeometry(1.15, 2.4, 42, 1, true);
+  coneGeo.translate(0, -1.2, 0);
+  const coneMat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    uniforms: { uTime: { value: 0.0 }, uIntensity: { value: 0.085 }, uColor: { value: new THREE.Color(0xcde2ea) } },
+    vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv=uv; vec4 wp=modelMatrix*vec4(position,1.0); vN=normalize(mat3(modelMatrix)*normal); vV=normalize(cameraPosition-wp.xyz); gl_Position=projectionMatrix*viewMatrix*wp; }`,
+    fragmentShader: `uniform float uTime; uniform float uIntensity; uniform vec3 uColor; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ float e=pow(abs(dot(vN,vV)),1.6); float v=smoothstep(0.0,0.22,vUv.y)*smoothstep(1.0,0.06,vUv.y); float w=0.80+0.20*sin(vUv.y*14.0-uTime*1.3+vUv.x*12.56); float a=e*v*w*uIntensity; gl_FragColor=vec4(uColor*a,a); }`,
+  });
+  const coneMesh = new THREE.Mesh(coneGeo, coneMat);
+  coneMesh.position.copy(lampW).add(new THREE.Vector3(0, -0.04, 0.08));
+  if (m.fx_type !== 4) scene.add(coneMesh);
+
+  // 240 live 3D drifting dust/vapor motes per shot
+  const nD = 240;
+  const dBase = new Float32Array(nD * 3);
+  const dPos = new Float32Array(nD * 3);
+  const dPh = new Float32Array(nD * 2);
+  let seed = 1951 + sIdx * 97;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  for (let i = 0; i < nD; i++) {
+    dBase[i * 3] = lampW.x + (rnd() - 0.5) * 3.0;
+    dBase[i * 3 + 1] = (rnd() - 0.5) * 2.1;
+    dBase[i * 3 + 2] = -2.2 - rnd() * 2.2;
+    dPh[i * 2] = rnd() * Math.PI * 2;
+    dPh[i * 2 + 1] = 0.5 + rnd() * 0.9;
+  }
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
+  const dustMat = new THREE.PointsMaterial({ map: dustTex, size: 0.022, transparent: true, opacity: 0.42, depthWrite: false, blending: THREE.AdditiveBlending });
+  scene.add(new THREE.Points(dustGeo, dustMat));
+
+  // Bold, retentive CatmullRomCurve3 camera path per shot (momentum-carrying, NEVER uniform dead-stop!)
+  const p0 = new THREE.Vector3(...m.cam_p0), p1 = new THREE.Vector3(...m.cam_p1), p2 = new THREE.Vector3(...m.cam_p2);
+  const camCurve = new THREE.CatmullRomCurve3([p0, p1, p2], false, 'centripetal', 0.5);
+  const tgtCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(...m.tgt_p0),
+    new THREE.Vector3(...m.tgt_p1),
+    new THREE.Vector3(...m.tgt_p2),
+  ], false, 'centripetal', 0.5);
+
+  shots.push({ m, scene, camera, fgMat, coneMat, dustGeo, dBase, dPh, camCurve, tgtCurve });
+}
+
+// Carry momentum easing (fast arrival + sweeping mid + living carry into cut!)
+function easeFlow(t, mode) {
+  if (mode === 'in') return t * t * (1.8 - 0.8 * t);
+  if (mode === 'out') return 1 - Math.pow(1 - t, 2.2);
+  return 0.12 * t + 0.88 * (t * t * (3 - 2 * t)); // never brakes to zero!
+}
+
+const hudCanvas = document.createElement('canvas');
+hudCanvas.width = W; hudCanvas.height = H;
+hudCanvas.style.position = 'fixed'; hudCanvas.style.left = '0'; hudCanvas.style.top = '0';
+hudCanvas.style.pointerEvents = 'none';
+document.body.appendChild(hudCanvas);
+const hctx = hudCanvas.getContext('2d');
+
+window.renderFrame = (f) => {
+  const sIdx = Math.min(shots.length - 1, Math.floor(f / SHOT_FRAMES));
+  const fStart = Math.round(sIdx * SHOT_FRAMES);
+  const fEnd = Math.round((sIdx + 1) * SHOT_FRAMES);
+  const localT = Math.max(0, Math.min(1, (f - fStart) / Math.max(1, fEnd - fStart - 1)));
+  const tSec = f / FPS;
+
+  const sh = shots[sIdx];
+  const u = easeFlow(localT, sh.m.ease);
+
+  sh.fgMat.uniforms.uT.value = localT;
+  sh.fgMat.uniforms.uTime.value = tSec;
+  sh.coneMat.uniforms.uTime.value = tSec;
+
+  const attr = sh.dustGeo.getAttribute('position');
+  for (let i = 0; i < sh.dPh.length / 2; i++) {
+    const ph = sh.dPh[i * 2], sp = sh.dPh[i * 2 + 1];
+    attr.array[i * 3]     = sh.dBase[i * 3]     + Math.sin(tSec * 0.85 * sp + ph) * 0.12;
+    attr.array[i * 3 + 1] = sh.dBase[i * 3 + 1] + ((tSec * 0.14 * sp + ph * 0.4) % 1.0) - 0.5;
+    attr.array[i * 3 + 2] = sh.dBase[i * 3 + 2] + Math.cos(tSec * 0.65 * sp + ph * 1.3) * 0.08;
+  }
+  attr.needsUpdate = true;
+
+  sh.camera.position.copy(sh.camCurve.getPointAt(u));
+  sh.camera.fov = FOV_DEG + (sh.m.fov_delta || 0) * (u - 0.5);
+  sh.camera.updateProjectionMatrix();
+  sh.camera.lookAt(sh.tgtCurve.getPointAt(u));
+  sh.camera.rotation.z += Math.sin(tSec * 1.15 + sIdx) * THREE.MathUtils.degToRad(sh.m.roll_deg || 0.7);
+
+  renderer.render(sh.scene, sh.camera);
+
+  // Subtle 2-frame optical vignette & crisp film flash-free hard match-cut
+  hctx.clearRect(0, 0, W, H);
+  const vig = hctx.createRadialGradient(W * 0.5, H * 0.48, W * 0.30, W * 0.5, H * 0.5, W * 0.68);
+  vig.addColorStop(0, 'rgba(0,0,0,0)');
+  vig.addColorStop(1, 'rgba(6,10,14,0.18)');
+  hctx.fillStyle = vig;
+  hctx.fillRect(0, 0, W, H);
+
+  // Tiny subtle rack-focus breath on cut entry (first 4 frames only!)
+  const fIn = f - fStart;
+  if (sIdx > 0 && fIn < 4) {
+    hctx.fillStyle = `rgba(12,18,24,${((1 - fIn / 4) * 0.14).toFixed(3)})`;
+    hctx.fillRect(0, 0, W, H);
+  }
+  return true;
+};
+
+window.renderFrame(0);
+window.__SCENE_READY__ = true;
+</script>
+</body>
+</html>
