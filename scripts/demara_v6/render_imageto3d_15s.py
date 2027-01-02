@@ -101,17 +101,17 @@ def build_depth_layers() -> dict:
     gx = cv2.Sobel(z_m, cv2.CV_32F, 1, 0, ksize=3)
     gy = cv2.Sobel(z_m, cv2.CV_32F, 0, 1, ksize=3)
     grad = np.sqrt(gx * gx + gy * gy)
-    cliff = (grad > 0.36).astype(np.uint8) * 255
-    cliff_dil = cv2.dilate(cliff, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)), iterations=1)
+    cliff = (grad > 0.58).astype(np.uint8) * 255
+    cliff_dil = cv2.dilate(cliff, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11)), iterations=1)
 
-    bg_inpainted = cv2.inpaint(ref_bgr, cliff_dil, inpaintRadius=11, flags=cv2.INPAINT_TELEA)
+    bg_inpainted = cv2.inpaint(ref_bgr, cliff_dil, inpaintRadius=13, flags=cv2.INPAINT_TELEA)
     cv2.imwrite(str(SCENE_DIR / "bg_inpainted.jpg"), bg_inpainted, [int(cv2.IMWRITE_JPEG_QUALITY), 95])
 
-    bg_z = cv2.dilate(z_m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)), iterations=1)
+    bg_z = cv2.dilate(z_m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)), iterations=1)
     bg_z = cv2.GaussianBlur(bg_z, (11, 11), 0)
 
     edge_alpha = np.where(cliff > 0, 0.0, 255.0).astype(np.uint8)
-    edge_alpha = cv2.GaussianBlur(edge_alpha, (5, 5), 0)
+    edge_alpha = cv2.GaussianBlur(edge_alpha, (3, 3), 0)
     cv2.imwrite(str(SCENE_DIR / "edge_alpha.png"), edge_alpha)
 
     dw, dh = 512, 288

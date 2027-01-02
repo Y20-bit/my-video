@@ -138,7 +138,7 @@ function buildProjectedMesh(depthArr, segX, segY, zBias = 0.0, padBorder = 1.0) 
 }
 
 // Layer 1: Clean Inpainted Background Shell (fills hidden wall/tile behind foreground depth cliffs!)
-const bgGeo = buildProjectedMesh(bgDepthF32, 320, 180, 0.04, 1.03);
+const bgGeo = buildProjectedMesh(bgDepthF32, 320, 180, 0.04, 1.015);
 const bgMat = new THREE.MeshBasicMaterial({ map: bgTex, side: THREE.FrontSide });
 const bgMesh = new THREE.Mesh(bgGeo, bgMat);
 scene.add(bgMesh);
@@ -185,6 +185,7 @@ const fgMat = new THREE.ShaderMaterial({
       float dPort = length((vUv - uPortUv) * vec2(1.78, 1.0));
       col += vec3(0.012, 0.016, 0.020) * (0.5 + 0.5 * sin(uTime * 0.8)) * exp(-dPort * 8.0) * uParallaxStrength;
       gl_FragColor = vec4(col, alpha);
+      #include <colorspace_fragment>
     }
   `,
 });
@@ -286,7 +287,7 @@ sctx.fillStyle = gr;
 sctx.fillRect(0, 0, 64, 64);
 const dustMat = new THREE.PointsMaterial({
   map: new THREE.CanvasTexture(spCanvas),
-  size: 0.022,
+  size: 0.016,
   transparent: true,
   opacity: 0.0,
   depthWrite: false,
@@ -306,10 +307,10 @@ const hctx = hudCanvas.getContext('2d');
 // Smooth 15-second CatmullRomCurve3 3D cinema arc (zero hard zoom-in, zero dead braking!)
 const camCurve = new THREE.CatmullRomCurve3([
   new THREE.Vector3( 0.00,  0.00,  0.00), // 0.0s: EXACT hero reference match!
-  new THREE.Vector3( 0.22,  0.03, -0.10), // 3.7s: Lateral right arc (Mayo tray parallax!)
-  new THREE.Vector3( 0.14, -0.05, -0.26), // 7.5s: Push forward under volumetric dome lamp
-  new THREE.Vector3(-0.22, -0.07, -0.22), // 11.2s: Glide left past IV bottle & table
-  new THREE.Vector3(-0.06,  0.02, -0.04), // 15.0s: Calm elegiac settle framing whole OR
+  new THREE.Vector3( 0.15,  0.025,-0.08), // 3.7s: Lateral right arc (Mayo tray parallax!)
+  new THREE.Vector3( 0.09, -0.035,-0.22), // 7.5s: Push forward under volumetric dome lamp
+  new THREE.Vector3(-0.15, -0.045,-0.18), // 11.2s: Glide left past IV bottle & table
+  new THREE.Vector3(-0.04,  0.015,-0.03), // 15.0s: Calm elegiac settle framing whole OR
 ], false, 'centripetal', 0.5);
 
 const targetCurve = new THREE.CatmullRomCurve3([
@@ -331,10 +332,10 @@ window.renderFrame = (f) => {
   fgMat.uniforms.uTime.value = tSec;
   fgMat.uniforms.uParallaxStrength.value = fxRamp;
   coneMat.uniforms.uTime.value = tSec;
-  coneMat.uniforms.uIntensity.value = 0.085 * fxRamp;
+  coneMat.uniforms.uIntensity.value = 0.065 * fxRamp;
   portMat.uniforms.uTime.value = tSec;
-  portMat.uniforms.uIntensity.value = 0.055 * fxRamp;
-  dustMat.opacity = 0.52 * fxRamp;
+  portMat.uniforms.uIntensity.value = 0.045 * fxRamp;
+  dustMat.opacity = 0.34 * fxRamp;
 
   // Move 3D dust motes gently inside lamp/porthole beams
   const attr = dustGeo.getAttribute('position');
@@ -502,20 +503,20 @@ z_m = (1.0 / (inv_far + disp_smooth * (inv_near - inv_far))).astype(np.float32)
 gx = cv2.Sobel(z_m, cv2.CV_32F, 1, 0, ksize=3)
 gy = cv2.Sobel(z_m, cv2.CV_32F, 0, 1, ksize=3)
 grad = np.sqrt(gx * gx + gy * gy)
-cliff = (grad > 0.36).astype(np.uint8) * 255
-cliff_dil = cv2.dilate(cliff, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)), iterations=1)
+cliff = (grad > 0.58).astype(np.uint8) * 255
+cliff_dil = cv2.dilate(cliff, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11)), iterations=1)
 
 # Clean inpainted background shell (hides stretched silhouettes behind tray, lamp & IV pole)
-bg_inpainted = cv2.inpaint(ref_bgr, cliff_dil, inpaintRadius=11, flags=cv2.INPAINT_TELEA)
+bg_inpainted = cv2.inpaint(ref_bgr, cliff_dil, inpaintRadius=13, flags=cv2.INPAINT_TELEA)
 cv2.imwrite(str(scene_dir / "bg_inpainted.jpg"), bg_inpainted, [int(cv2.IMWRITE_JPEG_QUALITY), 95])
 
 # Background depth pushes cliff regions cleanly to the FAR side of each edge
-bg_z = cv2.dilate(z_m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)), iterations=1)
+bg_z = cv2.dilate(z_m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)), iterations=1)
 bg_z = cv2.GaussianBlur(bg_z, (11, 11), 0)
 
 # Soft edge alpha mask ONLY cuts steep grazing triangles when camera orbits off t=0
 edge_alpha = np.where(cliff > 0, 0.0, 255.0).astype(np.uint8)
-edge_alpha = cv2.GaussianBlur(edge_alpha, (5, 5), 0)
+edge_alpha = cv2.GaussianBlur(edge_alpha, (3, 3), 0)
 cv2.imwrite(str(scene_dir / "edge_alpha.png"), edge_alpha)
 
 # Save downsampled float32 depth buffers (matching Three.js mesh grid fast loading)
